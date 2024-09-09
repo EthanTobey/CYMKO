@@ -4,13 +4,13 @@ using UnityEngine;
 
 public class CharacterMovement : MonoBehaviour {
 
-    [SerializeField] Rigidbody characterBody;
+    [SerializeField] Rigidbody2D characterBody;
     [SerializeField] float maxSpeed;
     public CharacterData script;
 
     private void Awake()
     {
-        characterBody = GetComponent<Rigidbody>();
+        characterBody = GetComponent<Rigidbody2D>();
     }
 
     // Update is called once per frame

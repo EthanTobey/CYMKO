@@ -106,7 +106,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _color.colorShift(3);
 
         if (_frameInput.Attack)
-            _color.attack();
+            _color.attack(_frameInput.Move.x);
     }
 
 

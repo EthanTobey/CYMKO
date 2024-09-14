@@ -21,6 +21,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private FrameInput _frameInput;                         //gets input from keybinds
     private Vector2 _frameVelocity;                         //current velocity
     private bool _cachedQueryStartInColliders;
+    private ColorState _color;
 
     #region Interface
 
@@ -44,6 +45,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     {
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<CapsuleCollider2D>();
+        _color = GetComponent<PlayerColor>();
 
         _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
     }
@@ -76,7 +78,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
         {
             JumpDown = Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.UpArrow),
             JumpHeld = Input.GetButton("Jump") || Input.GetKey(KeyCode.UpArrow),
-            Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"))
+            Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")),
+            Attack = Input.GetButtonDown("Fire1")
         };
 
         //if SnapInput is true, inputs from controller will be rounded to nearest integer
@@ -92,6 +95,18 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _jumpToConsume = true;
             _timeJumpWasPressed = _time;
         }
+
+        if (Input.GetButtonDown("Grey")) //idk if this will be how we really implement this but it can be
+            _color.colorShift(0);
+        else if (Input.GetButtonDown("Cyan"))
+            _color.colorShift(1);
+        else if (Input.GetButtonDown("Yellow"))
+            _color.colorShift(2);
+        else if (Input.GetButtonDown("Magenta"))
+            _color.colorShift(3);
+
+        if (_frameInput.Attack)
+            _color.attack();
     }
 
 
@@ -271,6 +286,7 @@ public struct FrameInput
     public bool JumpDown;
     public bool JumpHeld;
     public Vector2 Move;
+    public bool Attack;
 }
 
 

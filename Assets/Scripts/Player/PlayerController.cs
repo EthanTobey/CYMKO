@@ -45,7 +45,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     {
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<CapsuleCollider2D>();
-        _color = GetComponent<PlayerColor>();
+        _color = GetComponent<ColorState>();
 
         _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
     }

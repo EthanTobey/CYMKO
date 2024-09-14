@@ -51,4 +51,12 @@ public class ScriptableMoveStats : ScriptableObject
 
     [Tooltip("The amount of time we buffer a jump. This allows jump input before actually hitting the ground")]
     public float JumpBuffer = .2f;
+
+    [Header("DASH")]
+    [Tooltip("Power of dash velocity")]
+    public float dashingPower = 24f;
+    [Tooltip("How long the dash lasts")]
+    public float dashingTime = 0.2f;
+    [Tooltip("How long before player can dash again")]
+    public float dashingCooldown = 1f;
 }

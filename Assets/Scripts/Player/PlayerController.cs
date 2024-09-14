@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 
 /*  Description: A class to control the movement of the player. 
@@ -13,6 +14,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class PlayerController : MonoBehaviour, IPlayerController
 {
+    [SerializeField] private TrailRenderer tr; // trail renderer to visualize dash mechanic
     [SerializeField] private ScriptableMoveStats _stats;    //values for movement
     private Rigidbody2D _rb;                                //rigidbody component for movement
     private CapsuleCollider2D _col;                         //collider
@@ -28,6 +30,14 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     #endregion
 
+ 
+
+    //dashing variables
+    private bool _canDash = true;
+    private bool _isDashing;
+    private Vector2 _dashingDir;
+    //end dashing variables
+   
     private float _time;
 
     private void Awake()
@@ -40,8 +50,23 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     private void Update()
     {
+        if(_isDashing) { //prevents player from executing any other input while dashing
+            return;
+        }
+
         _time += Time.deltaTime;
         GatherInput();
+
+        if(Input.GetKeyDown(KeyCode.LeftShift) && _canDash) {
+            ExecuteDash();
+            if(_isDashing) {
+                _rb.velocity = _dashingDir.normalized * _stats.dashingPower;
+            }
+
+            if(_grounded) {
+                _canDash = true;
+            }
+        }
     }
 
     private void GatherInput()
@@ -73,6 +98,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
     //player movement update loop
     private void FixedUpdate()
     {
+        if(_isDashing) { //prevents player from executing any other input while dashing
+            return;
+        }
         CheckCollisions();
 
         HandleJump();
@@ -80,6 +108,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
         HandleGravity();
         
         ApplyMovement();
+
+       
     }
 
     #region Collisions
@@ -120,7 +150,34 @@ public class PlayerController : MonoBehaviour, IPlayerController
     }
 
     #endregion
+   
+    
+    
+    #region Dashing
 
+    private void ExecuteDash() { // function to execute dash
+        _canDash = false;                                                                           //sets candash to false so player cant spam
+        _isDashing = true;                                                                          //sets current dashing state to true
+         tr.emitting = true;                                                                        //enable trail renderer to visualize dash
+         _dashingDir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")); //gets the dashing direction
+         if(_dashingDir == Vector2.zero) {                                                        //if no input detected by user, find current direction the player is facing
+            _dashingDir = new Vector2(transform.localScale.x, 0);
+         }
+        
+        _rb.velocity = new Vector2(transform.localScale.x * _stats.dashingPower, 0f);             //dash
+       StartCoroutine(StopDash()); 
+       
+    }
+
+    private IEnumerator StopDash() {
+        yield return new WaitForSeconds(_stats.dashingTime);        //wait for dash to finish
+        tr.emitting = false;                                        //turn off trail
+        _isDashing = false;                                         //set current dashing state to false
+        yield return new WaitForSeconds(_stats.dashingCooldown);    //enable cool down
+        _canDash = true;                                            // set candash to true after cooldown finish
+    }
+
+    #endregion
 
     #region Jumping
 

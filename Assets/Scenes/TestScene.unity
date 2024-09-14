@@ -397,6 +397,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8856121405263351458, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: m_Material
+      value: 
+      objectReference: {fileID: 6200000, guid: a081f785d315a2b43966f129ce852878, type: 2}
+    - target: {fileID: 8856121405263351458, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_GravityScale
       value: 1
       objectReference: {fileID: 0}
@@ -411,9 +415,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2071314560}
-    - targetCorrespondingSourceObject: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2071314559}
     - targetCorrespondingSourceObject: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2071314569}
@@ -697,7 +698,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2071314555}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -735,18 +736,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!114 &2071314559
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071314555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6e13a123cb7b2524894cf935f68f7ff6, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!95 &2071314560
 Animator:
   serializedVersion: 5

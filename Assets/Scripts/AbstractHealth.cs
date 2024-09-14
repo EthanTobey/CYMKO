@@ -5,6 +5,7 @@ using UnityEngine;
 
 public abstract class AbstractHealth : MonoBehaviour
     //class to be utilized when making enemies/player character hp
+    //fields maxHealth, currentHealth, and isAlive. Also has takeDamage and Die functions.
 {
     public int maxHealth;
     public int currentHealth;

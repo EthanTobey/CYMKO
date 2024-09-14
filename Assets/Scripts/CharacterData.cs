@@ -1,34 +1,52 @@
-using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
+[RequireComponent(typeof(Animator))]
+[RequireComponent(typeof(CharacterController2D))]
+/// <summary>
+/// Used to store an character's attributes
+/// </summary>
 public class CharacterData : MonoBehaviour
 {
-    // stores character attributes
-    //make sure future attributes have [Header(AttributeGoesHere)] to ensure a more clean layout in the editor
 
+    // Character's attibrutes
     [Header("Movement")]
-    [SerializeField] public float maxSpeed;
+    public float maxSpeed;
     public float accelerationTime;
     public float decelerationTime;
+    public bool canUseSlopes;
 
     [Header("Jumping")]
+    public int maxExtraJumps;
     public float maxJumpHeight;
     public float minJumpHeight;
     public bool advancedAirControl;
     public float airAccelerationTime;
     public float airDecelerationTime;
 
-    //can add any other attributes you like to have, maybe a parry, weapon switching, color switching, etc.
+    [Header("Wall Sliding/Jumping")]
+    public bool canWallSlide;
+    public float wallSlideSpeed;
+    public bool canWallJump;
+    public float wallJumpSpeed;
 
-    void Start()
-    {
-        
-    }
+    [Header("Dashing")]
+    public bool canDash;
+    public bool omnidirectionalDash;
+    public bool dashDownSlopes;
+    public bool canJumpDuringDash;
+    public bool jumpCancelStagger;
+    public float dashDistance;
+    public float dashSpeed;
+    public float dashStagger;
+    public float maxDashCooldown;
+    public int maxAirDashes;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [Header("Ladders")]
+    public float ladderSpeed;
+    public float ladderAccelerationTime;
+    public float ladderDecelerationTime;
+    public float ladderJumpHeight;
+    public float ladderJumpSpeed;
 }

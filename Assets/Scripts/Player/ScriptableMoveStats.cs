@@ -37,6 +37,9 @@ public class ScriptableMoveStats : ScriptableObject
     [Header("JUMP")] [Tooltip("The immediate velocity applied when jumping")]
     public float JumpPower = 36;
 
+    [Tooltip("maximum number of extra jumps")]
+    public float bonusJumps = 1;
+
     [Tooltip("The maximum vertical movement speed")]
     public float MaxFallSpeed = 40;
 

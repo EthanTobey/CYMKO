@@ -201,6 +201,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private bool _endedJumpEarly;
     private bool _coyoteUsable;
     private float _timeJumpWasPressed;
+    
+    private float _bonusJumps = 1; //initialize bonus jumps -- for some reason I cant set it to _stats.bonusJumps
 
     private bool HasBufferedJump => _bufferedJumpUsable && _time < _timeJumpWasPressed + _stats.JumpBuffer;
     private bool CanUseCoyote => _coyoteUsable && !_grounded && _time < _frameLeftGrounded + _stats.CoyoteTime;
@@ -208,6 +210,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     //manages jump
     private void HandleJump()
     {
+        
         if (!_endedJumpEarly && !_grounded && !_frameInput.JumpHeld && _rb.velocity.y > 0) 
             _endedJumpEarly = true;
 
@@ -218,6 +221,13 @@ public class PlayerController : MonoBehaviour, IPlayerController
             ExecuteJump();
 
         _jumpToConsume = false;
+
+        if(_timeJumpWasPressed > 0 && _bonusJumps > 0) { //if still jumping and there is a bonus jump (can double jump)
+            _bonusJumps--;                               //decrement # of bonus jumps
+            ExecuteJump();                               //execute double jump
+
+            //bonus jumps reset when player is grounded again (go to HandleGravity() function)
+        }
     }
 
     //a helper method for HandleJump to execute jump functionality
@@ -258,6 +268,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     {
         if (_grounded && _frameVelocity.y <= 0f)
         {
+            _bonusJumps = _stats.bonusJumps; //resets bonus jump
             _frameVelocity.y = _stats.GroundingForce;
         }
         else

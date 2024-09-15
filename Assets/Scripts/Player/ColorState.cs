@@ -8,8 +8,10 @@ public class ColorState : MonoBehaviour {
     private int color;
     private float range = 1f;
     private Vector2 dir;
-    [SerializeField] LayerMask attackable;
     private Vector2 meleePos;
+    [SerializeField] LayerMask attackable;
+    [SerializeField] int[] damage; //array of damages for each color attack
+
     //this will have access to the sprites and animator as needed
     void Start() {
         colorsUnlocked = 0;
@@ -20,34 +22,28 @@ public class ColorState : MonoBehaviour {
     public void colorShift(int numColor) {
         if (numColor <= colorsUnlocked) {
             color = numColor;
-            //update sprite
+            //update sprite, animator, and potentially health script
         }
     }
 
     public void attack(float moveDir) {
-        dir = new Vector2(moveDir, 0);
+        dir = new Vector2(moveDir, 0); //attack direction follows player's movement, we can change this to follow the mouse or depend on different keybinds
         dir.Normalize();
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(meleePos, range, dir, 0f, attackable);
-        for (int i=0; i<hits.Length; i++) {
-            AbstractHealth EnemyHealth = hits[i].collider.GetComponent<AbstractHealth>();
-            if(EnemyHealth != null) {
-                //EnemyHealth.takeDamage(); //or however we do this
-            } else { 
-                //h.collider.gameObject.getComponent<Destructable>().destroyObject();
-            }
-
+        switch (color) {
+            case 0: //a melee attack
+                RaycastHit2D[] hits = Physics2D.CircleCastAll(meleePos, range, dir, 0f, attackable);
+                for (int i=0; i<hits.Length; i++) {
+                    AbstractHealth EnemyHealth = hits[i].collider.GetComponent<AbstractHealth>(); //this will be a non-abstract health class for enemies
+                    if(EnemyHealth != null) {
+                        EnemyHealth.takeDamage(damage[color]); //or however we go about this
+                    } else { 
+                        //h.collider.gameObject.getComponent<Destructable>().destroyObject(); //if we have destructables
+                    }
+                }
+                break;
+            case 1: break; // a projectile attack, which should call another script to operate the projectile
+            case 2: break; //??
+            case 3: break; //aoe?
         }
     }
-}
-
-public class GreyState : ColorState {
-}
-
-public class YellowState : ColorState
-{
-
-}
-public class MagentaState : ColorState
-{
-
 }

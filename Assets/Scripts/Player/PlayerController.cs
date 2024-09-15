@@ -123,7 +123,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
         HandleGravity();
         
         ApplyMovement();
-
+        Flip();
        
     }
 
@@ -166,6 +166,20 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     #endregion
    
+   #region Flip 
+   private bool _isFacingRight = true;
+   //flip player direction helper function
+
+   private void Flip() {
+    if(_isFacingRight && Input.GetAxisRaw("Horizontal") < 0f || !_isFacingRight && Input.GetAxisRaw("Horizontal") > 0f) {
+        Vector3 localScale = transform.localScale;
+        _isFacingRight = !_isFacingRight;
+        localScale.x *= -1f;
+        transform.localScale = localScale;
+    }
+   }
+
+   #endregion
     
     
     #region Dashing
@@ -174,7 +188,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
         _canDash = false;                                                                           //sets candash to false so player cant spam
         _isDashing = true;                                                                          //sets current dashing state to true
          tr.emitting = true;                                                                        //enable trail renderer to visualize dash
-         _dashingDir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")); //gets the dashing direction
+         _dashingDir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));  //gets the dashing direction, CHANGE Y VALUE TO 0 FOR HORIZONTAL ONLY DASH
          if(_dashingDir == Vector2.zero) {                                                        //if no input detected by user, find current direction the player is facing
             _dashingDir = new Vector2(transform.localScale.x, 0);
          }

@@ -43,9 +43,6 @@ public class ColorState : MonoBehaviour {
 public class GreyState : ColorState {
 }
 
-public class CyanState : ColorState {
-
-}
 public class YellowState : ColorState
 {
 

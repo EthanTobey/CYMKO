@@ -1,0 +1,35 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerHealth : AbstractHealth 
+{
+    // Start is called before the first frame update
+    public override void Start() {
+        base.Start();
+    }
+
+    // Update is called once per frame
+    public override void Update() {
+        base.Update();
+
+        /* FOR DEBUG PURPOSES ONLY!!! */
+        if (Input.GetKeyDown(KeyCode.P)){
+            takeDamage(1);
+        }
+    }
+
+    public override void takeDamage(int damage){ //string attackColor) {
+        //if (attackColor != this.getColor()) // where color is the enemy's color
+            this.setCurrentHealth(this.getCurrentHealth() - damage);
+            //animations and sound fx here
+        if (this.getCurrentHealth() <= 0){
+            this.Die();
+        }
+    }
+
+    public override void Die(){
+        base.Die();
+    }
+
+}

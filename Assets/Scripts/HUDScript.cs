@@ -20,7 +20,7 @@ public class HUDScript : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        currentWidth = maxWidth * (PlayerState.getCurrentHealth() / PlayerState.getMaxHealth());
+        currentWidth = maxWidth * ((float)PlayerState.getCurrentHealth() / (float)PlayerState.getMaxHealth());
         healthBar.sizeDelta = new Vector2(currentWidth, healthBar.sizeDelta.y);
     }
 }

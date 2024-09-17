@@ -51,5 +51,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "FALL2024ECSE390Team2"
+    "dotnet.defaultSolution": "FALL2024ECSE390Team2.sln"
 }

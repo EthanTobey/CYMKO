@@ -25,8 +25,12 @@ MonoBehaviour:
   GroundingForce: -1.5
   GrounderDistance: 0.05
   JumpPower: 36
+  bonusJumps: 1
   MaxFallSpeed: 40
   FallAcceleration: 110
   JumpEndEarlyGravityModifier: 3
   CoyoteTime: 0.15
   JumpBuffer: 0.2
+  dashingPower: 24
+  dashingTime: 0.2
+  dashingCooldown: 1

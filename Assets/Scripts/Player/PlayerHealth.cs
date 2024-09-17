@@ -12,6 +12,11 @@ public class PlayerHealth : AbstractHealth
     // Update is called once per frame
     public override void Update() {
         base.Update();
+
+        /* FOR DEBUG PURPOSES ONLY!!! */
+        if (Input.GetKeyDown(KeyCode.P)){
+            takeDamage(1);
+        }
     }
 
     public override void takeDamage(int damage){ //string attackColor) {

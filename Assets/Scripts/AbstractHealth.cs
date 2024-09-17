@@ -40,6 +40,10 @@ public abstract class AbstractHealth : MonoBehaviour
     public virtual void setCurrentHealth(int value){
         this.currentHealth = value;
     }
+
+    public virtual int getMaxHealth(){
+        return this.maxHealth;
+    }
     
 
     public abstract void takeDamage(int damage); //, string attackColor); //could add, int color arg here

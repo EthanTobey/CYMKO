@@ -27,7 +27,6 @@ public class BasicEnemyBehavior : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.takeDamage(basicStats.AttackDamage);
-            Debug.Log("took damage! health: " + playerHealth);
         }
     }
 

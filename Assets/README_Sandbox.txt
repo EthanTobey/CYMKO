@@ -1,14 +1,18 @@
-This Sandbox includes basic movement for the player character controlled by WAD (S currently has no functionality)
-	- Jump can also be done with the spacebar instead of the w key
+How to test:
+Navigate to Scenes Folder, click on TestScene.
+
+'A' and 'D' to move character, 'W' or 'Space' to jump.
 	- The player is capable of jumping once in the air (a double jump)
 
-There are various platforms the player can jump onto, their colors are currently irrelevant
-	- If the player falls off the main platform and does not double jump back on in time, they must restart the game or else fall forever
+The play space consists of a main platform with two smaller block platforms
+	- There are two blocks you can platform on, they have colors but these do not affect interactions
+	- If the player falls off the main platform and does not double jump back on in time, they will fall forever and must restart the game
 
-There is an enemy which will pursue the player while in direct line of sight
-When the enemy is in contact with the player, it will periodically attack, dealing damage to the player
-	- The player has a health bar visible on the screen, each time the player takes damage this bar will decrease in length
-	- When the player has no health remaining, the message "The player is dead." will print to the console but no other changes will occur
+There is an enemy (black stick figure) which will pursue the player while in direct line of sight
+	- When the enemy is in contact with the player, it will periodically attack, dealing damage to the player
+	- The player has a health bar at top left of the screen, each time the player takes damage this bar will decrease in length
+		- The player can also press 'P' to deal damage to themselves for testing
+	- When the player has no health remaining, the message "The player is dead." will print to the console but gameplay will continue
 
 The player can perform a melee attack by clicking their mouse (this currently does not deal damage to the enemy)
 The player can switch their "color state/form" by selecting a number key between 1 and 3

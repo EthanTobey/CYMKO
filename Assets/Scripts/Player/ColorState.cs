@@ -25,7 +25,6 @@ public class ColorState : MonoBehaviour {
 
     //this will have access to the sprites and animator as needed
     void Start() {
-        colorsUnlocked = 0;
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<CapsuleCollider2D>();
         pC = GetComponent<PlayerController>();
@@ -39,23 +38,22 @@ public class ColorState : MonoBehaviour {
         }
     }
 
-    public void attack(Vector2 moveDir) {
+    public void melee(Vector2 moveDir) {
         dir = new Vector2(moveDir.x, 0); //attack direction follows player's movement, we can change this to follow the mouse or depend on different keybinds
         dir.Normalize();
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(meleePos, range, dir, 0f, attackable);
+        for (int i=0; i<hits.Length; i++) {
+            AbstractHealth EnemyHealth = hits[i].collider.GetComponent<AbstractHealth>(); //this will be a non-abstract health class for enemies
+            if(EnemyHealth != null) {
+                EnemyHealth.takeDamage(damage[color]); //or however we go about this
+            } else { 
+                //h.collider.gameObject.getComponent<Destructable>().destroyObject(); //if we have destructables
+            }
+        }
+    }
+    
+    public void colorAttack(Vector2 moveDir) {
         switch (color) {
-
-            case 0: //a melee attack
-                RaycastHit2D[] hits = Physics2D.CircleCastAll(meleePos, range, dir, 0f, attackable);
-                for (int i=0; i<hits.Length; i++) {
-                    AbstractHealth EnemyHealth = hits[i].collider.GetComponent<AbstractHealth>(); //this will be a non-abstract health class for enemies
-                    if(EnemyHealth != null) {
-                        EnemyHealth.takeDamage(damage[color]); //or however we go about this
-                    } else { 
-                        //h.collider.gameObject.getComponent<Destructable>().destroyObject(); //if we have destructables
-                    }
-                }
-                break;
-
             case 1: break; // a projectile attack, which should call another script to operate the projectile
 
             case 2: //dash

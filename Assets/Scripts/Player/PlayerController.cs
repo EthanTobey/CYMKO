@@ -57,7 +57,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
             JumpDown = Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.UpArrow),
             JumpHeld = Input.GetButton("Jump") || Input.GetKey(KeyCode.UpArrow),
             Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")),
-            Attack = Input.GetButtonDown("Fire1")
+            melee = Input.GetButtonDown("Fire1"),
+            color = Input.GetKeyDown(KeyCode.LeftShift)
         };
 
         //if SnapInput is true, inputs from controller will be rounded to nearest integer
@@ -75,16 +76,16 @@ public class PlayerController : MonoBehaviour, IPlayerController
         }
 
         if (Input.GetKeyDown("1")) //idk if this will be how we really implement this but it can be
-            _color.colorShift(0);
-        else if (Input.GetKeyDown("2"))
             _color.colorShift(1);
-        else if (Input.GetKeyDown("3"))
+        else if (Input.GetKeyDown("2"))
             _color.colorShift(2);
-        else if (Input.GetKeyDown("4"))
+        else if (Input.GetKeyDown("3"))
             _color.colorShift(3);
 
-        if (_frameInput.Attack)
-            _color.attack(_frameInput.Move);
+        if (_frameInput.melee)
+            _color.melee(_frameInput.Move);
+        if (_frameInput.color)
+            _color.colorAttack(_frameInput.Move);
     }
 
 
@@ -260,7 +261,8 @@ public struct FrameInput
     public bool JumpDown;
     public bool JumpHeld;
     public Vector2 Move;
-    public bool Attack;
+    public bool melee;
+    public bool color;
 }
 
 

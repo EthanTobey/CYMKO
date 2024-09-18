@@ -14,7 +14,6 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class PlayerController : MonoBehaviour, IPlayerController
 {
-    [SerializeField] private TrailRenderer tr; // trail renderer to visualize dash mechanic
     [SerializeField] private ScriptableMoveStats _stats;    //values for movement
     private Rigidbody2D _rb;                                //rigidbody component for movement
     private CapsuleCollider2D _col;                         //collider
@@ -30,16 +29,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
     public event Action Jumped;
 
     #endregion
-
- 
-
-    //dashing variables
-    private bool _canDash = true;
-    private bool _isDashing;
-    private Vector2 _dashingDir;
-    //end dashing variables
    
     private float _time;
+    public bool _isDashing = false;
 
     private void Awake()
     {
@@ -50,29 +42,15 @@ public class PlayerController : MonoBehaviour, IPlayerController
         _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
     }
 
-    private void Update()
-    {
-        if(_isDashing) { //prevents player from executing any other input while dashing
+    private void Update() {
+        if(_isDashing) //prevents player from executing any other input while dashing
             return;
-        }
 
         _time += Time.deltaTime;
         GatherInput();
-
-        if(Input.GetKeyDown(KeyCode.LeftShift) && _canDash) {
-            ExecuteDash();
-            if(_isDashing) {
-                _rb.velocity = _dashingDir.normalized * _stats.dashingPower;
-            }
-
-            if(_grounded) {
-                _canDash = true;
-            }
-        }
     }
 
-    private void GatherInput()
-    {
+    private void GatherInput() {
         //Can add inputs through Project Input Manager OR manually in here
         _frameInput = new FrameInput
         {
@@ -96,26 +74,25 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _timeJumpWasPressed = _time;
         }
 
-        if (Input.GetButtonDown("Grey")) //idk if this will be how we really implement this but it can be
+        if (Input.GetKeyDown("1")) //idk if this will be how we really implement this but it can be
             _color.colorShift(0);
-        else if (Input.GetButtonDown("Cyan"))
+        else if (Input.GetKeyDown("2"))
             _color.colorShift(1);
-        else if (Input.GetButtonDown("Yellow"))
+        else if (Input.GetKeyDown("3"))
             _color.colorShift(2);
-        else if (Input.GetButtonDown("Magenta"))
+        else if (Input.GetKeyDown("4"))
             _color.colorShift(3);
 
         if (_frameInput.Attack)
-            _color.attack(_frameInput.Move.x);
+            _color.attack(_frameInput.Move);
     }
 
 
     //player movement update loop
-    private void FixedUpdate()
-    {
-        if(_isDashing) { //prevents player from executing any other input while dashing
+    private void FixedUpdate() {
+        if(_isDashing) //prevents player from executing any other input while dashing
             return;
-        }
+
         CheckCollisions();
 
         HandleJump();
@@ -124,7 +101,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
         
         ApplyMovement();
         Flip();
-       
     }
 
     #region Collisions
@@ -166,7 +142,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     #endregion
    
-   #region Flip 
+    #region Flip 
    private bool _isFacingRight = true;
    //flip player direction helper function
 
@@ -180,33 +156,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
    }
 
    #endregion
-    
-    
-    #region Dashing
-
-    private void ExecuteDash() { // function to execute dash
-        _canDash = false;                                                                           //sets candash to false so player cant spam
-        _isDashing = true;                                                                          //sets current dashing state to true
-         tr.emitting = true;                                                                        //enable trail renderer to visualize dash
-         _dashingDir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));  //gets the dashing direction, CHANGE Y VALUE TO 0 FOR HORIZONTAL ONLY DASH
-         if(_dashingDir == Vector2.zero) {                                                        //if no input detected by user, find current direction the player is facing
-            _dashingDir = new Vector2(transform.localScale.x, 0);
-         }
-        
-        _rb.velocity = new Vector2(transform.localScale.x * _stats.dashingPower, 0f);             //dash
-       StartCoroutine(StopDash()); 
-       
-    }
-
-    private IEnumerator StopDash() {
-        yield return new WaitForSeconds(_stats.dashingTime);        //wait for dash to finish
-        tr.emitting = false;                                        //turn off trail
-        _isDashing = false;                                         //set current dashing state to false
-        yield return new WaitForSeconds(_stats.dashingCooldown);    //enable cool down
-        _canDash = true;                                            // set candash to true after cooldown finish
-    }
-
-    #endregion
 
     #region Jumping
 

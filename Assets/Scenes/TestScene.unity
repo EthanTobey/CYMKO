@@ -1038,11 +1038,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cf935df732829f64196bc40ed1ae0509, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  colorsUnlocked: 0
+  colorsUnlocked: 3
   attackable:
     serializedVersion: 2
     m_Bits: 0
   damage: 
+  _stats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
+  tr: {fileID: 2071314573}
+--- !u!96 &2071314573 stripped
+TrailRenderer:
+  m_CorrespondingSourceObject: {fileID: 3123116130600670030, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+  m_PrefabInstance: {fileID: 304013168}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2139848668
 GameObject:
   m_ObjectHideFlags: 0

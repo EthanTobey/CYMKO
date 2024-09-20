@@ -21,7 +21,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private Vector2 _frameVelocity;                         //current velocity
     private bool _cachedQueryStartInColliders;
     private ColorState _color;
-    
+    private float cooldownDuration = 2f; //standard cooldown duration for switching
+    private float lastAttackTime = -1f; //time when last attack occured
+
 
     #region Interface
 
@@ -79,16 +81,35 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _timeJumpWasPressed = _time;
         }
 
-        if (Input.GetKeyDown("1"))
+        if (_frameInput.melee)
         {
-            _color.colorShift(1);
-            Debug.Log("Current State: Cyan");
+            _color.melee(_frameInput.Move);
+            lastAttackTime = _time;
         }
-           
-        else if (Input.GetKeyDown("2"))
-            _color.colorShift(2);
-        else if (Input.GetKeyDown("3"))
-            _color.colorShift(3);
+
+
+        if (_time - lastAttackTime >= cooldownDuration)
+        {
+            if (Input.GetKeyDown("1"))
+            {
+                _color.colorShift(1);
+                Debug.Log("Current State: Cyan");
+            }
+
+            else if (Input.GetKeyDown("2"))
+            {
+                _color.colorShift(2);
+                Debug.Log("Current State: Yellow");
+            }
+
+            else if (Input.GetKeyDown("3"))
+            {
+                _color.colorShift(3);
+                Debug.Log("Current State: Magenta");
+            }
+
+        }
+
 
         if (_frameInput.melee)
             _color.melee(_frameInput.Move);

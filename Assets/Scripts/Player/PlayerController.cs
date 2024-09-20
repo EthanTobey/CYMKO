@@ -21,8 +21,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private Vector2 _frameVelocity;                         //current velocity
     private bool _cachedQueryStartInColliders;
     private ColorState _color;
-    private float cooldownDuration = 2f; //standard cooldown duration for switching
-    private float lastAttackTime = -1f; //time when last attack occured
+    private float _cooldownDuration = 2f; //standard cooldown for switching between colors
+    private float lastAttackTime = -1f; //time when last attack occured, -1f to start
 
 
     #region Interface
@@ -88,7 +88,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
         }
 
 
-        if (_time - lastAttackTime >= cooldownDuration)
+        if (_time - lastAttackTime >= _cooldownDuration)
         {
             if (Input.GetKeyDown("1"))
             {
@@ -110,9 +110,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
         }
 
-
-        if (_frameInput.melee)
-            _color.melee(_frameInput.Move);
         if (_frameInput.color)
             _color.colorAttack(_frameInput.Move);
     }
@@ -131,6 +128,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
         
         ApplyMovement();
         Flip();
+
+ 
     }
 
     #region Collisions

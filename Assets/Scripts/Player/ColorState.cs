@@ -58,6 +58,7 @@ public class ColorState : MonoBehaviour {
 
             case 2: //dash
                 if (_canDash) {
+                    Debug.Log($"Dashing with color: {color}");
                     _canDash = false;                                                                           //sets candash to false so player cant spam
                     pC._isDashing = true;                                                                          //sets current dashing state to true
                     tr.emitting = true;                                                                        //enable trail renderer to visualize dash

@@ -14,13 +14,14 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class PlayerController : MonoBehaviour, IPlayerController
 {
-    [SerializeField] private ScriptableMoveStats _stats;    //values for movement
+    [SerializeField] private ScriptableMoveStats _stats;    //values for movement           
     private Rigidbody2D _rb;                                //rigidbody component for movement
     private CapsuleCollider2D _col;                         //collider
     private FrameInput _frameInput;                         //gets input from keybinds
     private Vector2 _frameVelocity;                         //current velocity
     private bool _cachedQueryStartInColliders;
     private ColorState _color;
+    
 
     #region Interface
 
@@ -50,6 +51,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
         GatherInput();
     }
 
+
+
+
     private void GatherInput() {
         //Can add inputs through Project Input Manager OR manually in here
         _frameInput = new FrameInput
@@ -75,8 +79,12 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _timeJumpWasPressed = _time;
         }
 
-        if (Input.GetKeyDown("1")) //idk if this will be how we really implement this but it can be
+        if (Input.GetKeyDown("1"))
+        {
             _color.colorShift(1);
+            Debug.Log("Current State: Cyan");
+        }
+           
         else if (Input.GetKeyDown("2"))
             _color.colorShift(2);
         else if (Input.GetKeyDown("3"))

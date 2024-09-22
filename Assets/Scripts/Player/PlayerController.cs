@@ -23,6 +23,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private ColorState _color;
     private float _cooldownDuration = 2f; //standard cooldown for switching between colors
     private float lastAttackTime = -1f; //time when last attack occured, -1f to start
+    private float lastColorAttack = 0f;
 
 
     #region Interface
@@ -87,6 +88,13 @@ public class PlayerController : MonoBehaviour, IPlayerController
             lastAttackTime = _time;
         }
 
+        if (_frameInput.color)
+        {
+            _color.colorAttack(_frameInput.Move);
+            lastAttackTime = _time; 
+        }
+
+
 
         if (_time - lastAttackTime >= _cooldownDuration)
         {
@@ -110,8 +118,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
         }
 
-        if (_frameInput.color)
-            _color.colorAttack(_frameInput.Move);
+        //if (_frameInput.color)
+        //    _color.colorAttack(_frameInput.Move);
     }
 
 

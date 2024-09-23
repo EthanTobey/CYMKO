@@ -161,18 +161,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f701d35928443fa41a848ca9235852dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  patrolLeftBound: 1
-  patrolRightBound: 8
+  patrolLeftBound: {fileID: 0}
+  patrolRightBound: {fileID: 0}
   patrolSpeed: 1
   entity: {fileID: 0}
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
-  sightDistance: 8
   minimumChaseDistance: 1
   maximumChaseDistance: 6
+  maximumHeightDifference: 1
   chaseSpeed: 2.2
-  distance: 0
-  isPatrolling: 1
-  currentPatrolTarget: {x: 0, y: 0, z: 0}
+  canSee: 0
+  currentState: 0
+  distanceToEntity: 0
   distanceToPatrolTarget: 0
+  currentPatrolTarget: {x: 0, y: 0, z: 0}

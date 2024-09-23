@@ -29,6 +29,11 @@ public class ColorState : MonoBehaviour {
         _col = GetComponent<CapsuleCollider2D>();
         pC = GetComponent<PlayerController>();
         meleePos = new Vector2(transform.position.x + _col.size.x/2, transform.position.y);
+        color = 0; //start with black as 0
+    }
+
+    public int getCurrentColor(){
+        return this.color;
     }
 
     public void colorShift(int numColor) {

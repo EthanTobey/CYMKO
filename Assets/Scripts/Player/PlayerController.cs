@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro.Examples;
 using UnityEngine;
 
 /*  Description: A class to control the movement of the player. 
@@ -22,7 +23,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private bool _cachedQueryStartInColliders;
     private ColorState _color;
     private float _cooldownDuration = 2f; //standard cooldown for switching between colors
-   // private float lastAttackTime = -1f; //time when last attack occured, -1f to start
     private float lastColorAttack = -1f;
 
 

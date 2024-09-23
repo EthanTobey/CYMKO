@@ -627,6 +627,10 @@ PrefabInstance:
       value: HUD
       objectReference: {fileID: 0}
     - target: {fileID: 8699110268314114643, guid: b222123f7101c734cb3c60fb11e868ae, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 2071314555}
+    - target: {fileID: 8699110268314114643, guid: b222123f7101c734cb3c60fb11e868ae, type: 3}
       propertyPath: PlayerState
       value: 
       objectReference: {fileID: 2071314566}

@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TarodevController;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class ColorState : MonoBehaviour {
     public int colorsUnlocked;
@@ -20,9 +21,10 @@ public class ColorState : MonoBehaviour {
     [SerializeField] private TrailRenderer tr; // trail renderer to visualize dash mechanic
     private bool _canDash = true;
     private Vector2 _dashingDir;
+    private bool dashAttack = false;
     //end dashing variables
 
-
+  
     //this will have access to the sprites and animator as needed
     void Start() {
         _rb = GetComponent<Rigidbody2D>();
@@ -64,6 +66,7 @@ public class ColorState : MonoBehaviour {
             case 2: //dash
                 if (_canDash) {
                     Debug.Log($"Dashing with color: {color}");
+                    dashAttack = true;
                     _canDash = false;                                                                           //sets candash to false so player cant spam
                     pC._isDashing = true;                                                                          //sets current dashing state to true
                     tr.emitting = true;                                                                        //enable trail renderer to visualize dash
@@ -80,12 +83,35 @@ public class ColorState : MonoBehaviour {
             case 3: break; //aoe?
         }
     }
-
+    
     private IEnumerator StopDash() {
         yield return new WaitForSeconds(_stats.dashingTime);        //wait for dash to finish
+        dashAttack = false;
         tr.emitting = false;                                        //turn off trail
         pC._isDashing = false;                                         //set current dashing state to false
         yield return new WaitForSeconds(_stats.dashingCooldown);    //enable cool down
         _canDash = true;                                            // set candash to true after cooldown finish
     }
+
+     private void OnTriggerEnter2D(Collider2D other) {
+        if(other.gameObject.CompareTag("Enemy")) {
+            Rigidbody2D enemy = other.GetComponent<Rigidbody2D>();
+            Debug.Log("collided with enemy");
+
+            if(dashAttack) {
+
+            if(enemy != null) {
+                // AbstractHealth EnemyHealth = enemy.GetComponent<Collider>().GetComponent<AbstractHealth>(); //this will be a non-abstract health class for enemies
+               
+                Debug.Log("dash attack");
+
+                // EnemyHealth.takeDamage(damage[color]); // change this to yellow?
+                
+                
+                 }
+            }
+           
+        }
+    }
+
 }

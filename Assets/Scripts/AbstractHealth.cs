@@ -7,10 +7,10 @@ public abstract class AbstractHealth : MonoBehaviour
     //class to be utilized when making enemies/player character hp
     //fields maxHealth, currentHealth, and isAlive. Also has takeDamage and Die functions.
 {
-    [SerializeField] private int maxHealth;
-    private int currentHealth;
-    private bool alive;
-    private string color;
+    [SerializeField] protected int maxHealth;
+    protected int currentHealth;
+    protected bool alive;
+    protected string color;
 
     public virtual void Start()
     {

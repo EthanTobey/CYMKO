@@ -365,6 +365,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6553408561238540627, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: m_IsTrigger
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Name
       value: Player
@@ -504,6 +508,10 @@ PrefabInstance:
       propertyPath: m_CollisionDetection
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 225450294373997140, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+      propertyPath: m_IncludeLayers.m_Bits
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 1915250331092832092, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
       propertyPath: m_LocalPosition.x
       value: 6.18
@@ -550,6 +558,26 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2213260731238841933, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
       propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2896955980363555452, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+      propertyPath: maxHealth
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 2896955980363555452, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+      propertyPath: enemyHealthDebug
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7185087523074337310, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+      propertyPath: maxHealth
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 7185087523074337310, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+      propertyPath: enemyColor
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7185087523074337310, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+      propertyPath: currentEnemyColor
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9040086077823599080, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
@@ -579,10 +607,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 9040086077823599080, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
-      insertIndex: 3
-      addedObject: {fileID: 1685248768}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
 --- !u!1001 &783018854
 PrefabInstance:
@@ -1194,46 +1219,6 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!1 &1685248762 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 9040086077823599080, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
-  m_PrefabInstance: {fileID: 597999277}
-  m_PrefabAsset: {fileID: 0}
---- !u!70 &1685248768
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1685248762}
-  m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.7, y: 1}
-  m_Direction: 0
 --- !u!1 &1894003931 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8929934285703776832, guid: 1b30d8b851d34d64190e8a73ca98a351, type: 3}
@@ -1281,7 +1266,7 @@ MonoBehaviour:
   attackable:
     serializedVersion: 2
     m_Bits: 0
-  damage: 
+  damage: 01000000010000000100000001000000
   _stats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
   tr: {fileID: 2071314573}
 --- !u!96 &2071314573 stripped

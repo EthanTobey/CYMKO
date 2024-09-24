@@ -10,22 +10,22 @@ public abstract class AbstractHealth : MonoBehaviour
     [SerializeField] protected int maxHealth;
     protected int currentHealth;
     protected bool alive;
-    protected string color;
+    protected int color;
 
     public virtual void Start()
     {
         currentHealth = maxHealth;
-        color = "black";
+        color = 0;
         alive = true;
     }
 
     public virtual void Update(){}
 
-    public virtual void setColor(string hue){
+    public virtual void setColor(int hue){
         this.color = hue;
     }
 
-    public virtual string getColor(){
+    public virtual int getColor(){
         return this.color;
     }
 
@@ -56,7 +56,7 @@ public abstract class AbstractHealth : MonoBehaviour
 
     public virtual void Die(){
         this.alive = false;
-        Debug.Log("The player is dead.");
+        Debug.Log("The entity is dead.");
     }
 
 }

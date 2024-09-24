@@ -106,6 +106,7 @@ public class EntityChaser : MonoBehaviour
     /// </summary>
     private void Chase() 
     {
+        if (Mathf.Abs(distanceToEntity - minimumChaseDistance) <= 0.5f) return;
         horizontalDirectionToEntity = new Vector3(entityPosition.x, chaserPosition.y, chaserPosition.z);
         MoveTowards(horizontalDirectionToEntity);
     }
@@ -148,7 +149,7 @@ public class EntityChaser : MonoBehaviour
     ///</param>
     private void MoveTowards(Vector3 target)
     {
-        Vector3 direction = (target - chaserPosition).normalized;
+        Vector3 direction = new Vector3((target.x - chaserPosition.x), 0, 0).normalized;
 
         spriteRenderer.flipX = direction.x < 0;
 

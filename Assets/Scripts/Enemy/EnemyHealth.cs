@@ -51,6 +51,7 @@ public class EnemyHealth : AbstractHealth
     /// <param name="damage">amount of damage to apply to the enemy</param>
     public override void takeDamage(int damage)
     {
+        Debug.Log("damage should take: " + damage);
         // conditions for if enemy is alive and does not match the player's color
         if (isAlive() && color != currentPlayerColor) 
         {

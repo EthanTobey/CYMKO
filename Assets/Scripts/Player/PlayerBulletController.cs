@@ -39,12 +39,14 @@ public class PlayerBulletController : MonoBehaviour
         {    
             Debug.Log("enemy hit");
             // Need EnemyHealth to work
-            /*EnemyHealth enemyHealth = collision.GetComponent<EnemyHealth>();
+            EnemyHealth enemyHealth = collision.GetComponent<EnemyHealth>();
 
             if (enemyHealth != null)
             {
                 enemyHealth.takeDamage(damage);
-            } */
+                Destroy(gameObject);
+            } 
+
         }
         else if (collision.transform.parent != null && collision.transform.parent.name == environmentParentName)
         {

@@ -608,7 +608,8 @@ PrefabInstance:
       propertyPath: patrolRightBound
       value: 
       objectReference: {fileID: 1894003931}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: -2068582242356410801, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []

@@ -15,12 +15,16 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour, IPlayerController
 {
     [SerializeField] public ScriptableMoveStats _stats;    //values for movement
+
     private Rigidbody2D _rb;                                //rigidbody component for movement
     private CapsuleCollider2D _col;                         //collider
     private FrameInput _frameInput;                         //gets input from keybinds
     private Vector2 _frameVelocity;                         //current velocity
     private bool _cachedQueryStartInColliders;
     private ColorState _color;
+    private float _cooldownDuration = 2f; //standard cooldown for switching between colors
+    private float lastAttackTime = -1f; //time when last attack occured, -1f to start
+
 
     #region Interface
 
@@ -50,6 +54,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
         GatherInput();
     }
 
+
+
+
     private void GatherInput() {
         //Can add inputs through Project Input Manager OR manually in here
         _frameInput = new FrameInput
@@ -75,15 +82,35 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _timeJumpWasPressed = _time;
         }
 
-        if (Input.GetKeyDown("1")) //idk if this will be how we really implement this but it can be
-            _color.colorShift(1);
-        else if (Input.GetKeyDown("2"))
-            _color.colorShift(2);
-        else if (Input.GetKeyDown("3"))
-            _color.colorShift(3);
-
         if (_frameInput.melee)
+        {
             _color.melee(_frameInput.Move);
+            lastAttackTime = _time;
+        }
+
+
+        if (_time - lastAttackTime >= _cooldownDuration)
+        {
+            if (Input.GetKeyDown("1"))
+            {
+                _color.colorShift(1);
+                Debug.Log("Current State: Cyan");
+            }
+
+            else if (Input.GetKeyDown("2"))
+            {
+                _color.colorShift(2);
+                Debug.Log("Current State: Yellow");
+            }
+
+            else if (Input.GetKeyDown("3"))
+            {
+                _color.colorShift(3);
+                Debug.Log("Current State: Magenta");
+            }
+
+        }
+
         if (_frameInput.color)
             _color.colorAttack(_frameInput.Move);
     }
@@ -102,6 +129,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
         
         ApplyMovement();
         Flip();
+
+ 
     }
 
     #region Collisions

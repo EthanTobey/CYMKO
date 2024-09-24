@@ -24,4 +24,8 @@ public class ScriptablePlayerAttackStats : ScriptableObject
     [Header("AOE")]
     [Tooltip("The radius of the AOE attack")]
     public float aoeRadius = 2f;
+
+    [Header("RANGED")]
+    [Tooltip("the bullet flying speed")]
+    public float projectileSpeed = 5f;
 }

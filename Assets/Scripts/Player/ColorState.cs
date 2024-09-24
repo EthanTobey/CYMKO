@@ -10,6 +10,7 @@ public class ColorState : MonoBehaviour {
     [SerializeField] LayerMask enemiesLayer;  //currently unassigned - what is the purpose of this?
 
     [SerializeField] public ScriptablePlayerAttackStats _atkStats;    //stat values for attack
+    [SerializeField] private GameObject projectilePrefab;
    // [SerializeField] int[] damage; //array of damages for each color attack  //NOTE - if we want to make color ENUM and not Int, we can make this a HashTable<enum, int>
     //NOTE - moving damage into ScriptableMoveStats
     private Rigidbody2D _rb;                                //rigidbody component for movement
@@ -64,8 +65,17 @@ public class ColorState : MonoBehaviour {
     
     public void colorAttack(Vector2 moveDir) {
         switch (color) {
-            case 1: break; // a projectile attack, which should call another script to operate the projectile
+            case 1: // a projectile attack, which should call another script to operate the projectile
+                if (moveDir == Vector2.zero)
+                    moveDir = new Vector2(transform.localScale.x, 0);
 
+                GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+
+                PlayerBulletController bulletController = projectile.GetComponent<PlayerBulletController>();
+                if (bulletController != null)
+                    bulletController.Initialize(moveDir, _atkStats.projectileSpeed, _atkStats.damage[color]);
+
+                break;
             case 2: //dash
                 if (_canDash) {
                     //NOTE - would be good to abstract this to a method
@@ -152,20 +162,16 @@ public class ColorState : MonoBehaviour {
         _canDash = true;                                            // set candash to true after cooldown finish
     }
 
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.gameObject.CompareTag("Enemy"))
-        {
-            Rigidbody2D enemy = other.GetComponent<Rigidbody2D>();
-            Debug.Log("collided with enemy");
-            if (enemy != null)
-            {
-                EnemyHealth EnemyHealth = enemy.GetComponent<CapsuleCollider2D>().GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
-                Debug.Log("dash attack");
-                EnemyHealth.takeDamage(_atkStats.damage[color]); // change this to yellow?
-
-
+    private void OnTriggerEnter2D(Collider2D other) {
+        if (!_canDash)
+            if (other.gameObject.CompareTag("Enemy")) {
+                Rigidbody2D enemy = other.GetComponent<Rigidbody2D>();
+                Debug.Log("collided with enemy");
+                if (enemy != null) {
+                    EnemyHealth EnemyHealth = enemy.GetComponent<CapsuleCollider2D>().GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
+                    Debug.Log("dash attack");
+                    EnemyHealth.takeDamage(_atkStats.damage[color]); // change this to yellow?
+                }
             }
-        }
     }
 }

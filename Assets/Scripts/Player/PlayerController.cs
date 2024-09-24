@@ -118,6 +118,10 @@ public class PlayerController : MonoBehaviour, IPlayerController
             lastAttackTime = _time;
         }
        
+        if (_frameInput.color) {
+            _color.colorAttack(_frameInput.Move);
+            lastAttackTime = _time;
+        }
     }
 
 

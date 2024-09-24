@@ -33,23 +33,15 @@ public class PlayerBulletController : MonoBehaviour
     }
 
     //requires enemy has enemy tag
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        if (collision.CompareTag("Enemy"))
-        {    
+    private void OnTriggerEnter2D(Collider2D collision) {
+        if (collision.CompareTag("Enemy")) {    
             Debug.Log("enemy hit");
-            // Need EnemyHealth to work
             EnemyHealth enemyHealth = collision.GetComponent<EnemyHealth>();
-
-            if (enemyHealth != null)
-            {
+            if (enemyHealth != null) {
                 enemyHealth.takeDamage(damage);
                 Destroy(gameObject);
             } 
-
-        }
-        else if (collision.transform.parent != null && collision.transform.parent.name == environmentParentName)
-        {
+        } else if (collision.transform.parent != null && collision.transform.parent.name == environmentParentName) {
             Debug.Log("hit wall");
             Destroy(gameObject);
         }

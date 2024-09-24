@@ -9,15 +9,14 @@ public class ColorState : MonoBehaviour {
     private int color;
     [SerializeField] LayerMask enemiesLayer;  //currently unassigned - what is the purpose of this?
     [SerializeField] public ScriptablePlayerAttackStats _atkStats;    //stat values for attack
-    [SerializeField] private GameObject projectilePrefab;
-   // [SerializeField] int[] damage; //array of damages for each color attack  //NOTE - if we want to make color ENUM and not Int, we can make this a HashTable<enum, int>
+    [SerializeField] private TrailRenderer tr; // trail renderer to visualize dash mechanic
+    // [SerializeField] int[] damage; //array of damages for each color attack  //NOTE - if we want to make color ENUM and not Int, we can make this a HashTable<enum, int>
     //NOTE - moving damage into ScriptableMoveStats
     private Rigidbody2D _rb;                                //rigidbody component for movement
     private CapsuleCollider2D _col;                         //collider
     private PlayerController pC;
 
     //dashing variables
-    [SerializeField] private TrailRenderer tr; // trail renderer to visualize dash mechanic
     private bool _canDash = true;
     private Vector2 _dashingDir;
 
@@ -68,7 +67,7 @@ public class ColorState : MonoBehaviour {
                 if (moveDir == Vector2.zero)
                     moveDir = new Vector2(transform.localScale.x, 0);
 
-                GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+                GameObject projectile = Instantiate(_atkStats.projectilePrefab, transform.position, Quaternion.identity);
 
                 PlayerBulletController bulletController = projectile.GetComponent<PlayerBulletController>();
                 if (bulletController != null)

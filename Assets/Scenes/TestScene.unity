@@ -1272,7 +1272,6 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   _atkStats: {fileID: 11400000, guid: f08a36addc0d21b4596a088eca890a91, type: 2}
-  projectilePrefab: {fileID: 8874404444765057285, guid: 0273a82507e782248bb592c5e6ebf7c0, type: 3}
   tr: {fileID: 2071314573}
 --- !u!96 &2071314573 stripped
 TrailRenderer:

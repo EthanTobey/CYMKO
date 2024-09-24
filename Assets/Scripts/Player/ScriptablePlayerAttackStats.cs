@@ -28,4 +28,5 @@ public class ScriptablePlayerAttackStats : ScriptableObject
     [Header("RANGED")]
     [Tooltip("the bullet flying speed")]
     public float projectileSpeed = 5f;
+    public GameObject projectilePrefab;
 }

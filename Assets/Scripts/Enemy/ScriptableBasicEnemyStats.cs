@@ -13,4 +13,8 @@ public class ScriptableBasicEnemyStats : ScriptableObject
 
     [Tooltip("Cooldown between melee attacks")]
     public float AttackCooldown = 2f;
+
+    [Header("ENEMY HEALTH/COLOR STATE")]
+    [Tooltip("This is the color type for the enemy.")]
+    public int EnemyColor;
 }

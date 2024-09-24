@@ -15,3 +15,4 @@ MonoBehaviour:
   AttackDamage: 1
   AttackRange: 2
   AttackCooldown: 2
+  EnemyColor: 1

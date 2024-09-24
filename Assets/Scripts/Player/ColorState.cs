@@ -50,7 +50,7 @@ public class ColorState : MonoBehaviour {
         dir.Normalize();
         RaycastHit2D[] hits = Physics2D.CircleCastAll(meleePos, range, dir, 0f, attackable);
         for (int i=0; i<hits.Length; i++) {
-            AbstractHealth EnemyHealth = hits[i].collider.GetComponent<AbstractHealth>(); //this will be a non-abstract health class for enemies
+            EnemyHealth EnemyHealth = hits[i].collider.GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
             if(EnemyHealth != null) {
                 EnemyHealth.takeDamage(damage[color]); //or however we go about this
             } else { 
@@ -101,11 +101,11 @@ public class ColorState : MonoBehaviour {
             if(dashAttack) {
 
             if(enemy != null) {
-                // AbstractHealth EnemyHealth = enemy.GetComponent<Collider>().GetComponent<AbstractHealth>(); //this will be a non-abstract health class for enemies
+                EnemyHealth EnemyHealth = enemy.GetComponent<CapsuleCollider2D>().GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
                
                 Debug.Log("dash attack");
 
-                // EnemyHealth.takeDamage(damage[color]); // change this to yellow?
+                EnemyHealth.takeDamage(damage[color]); // change this to yellow?
                 
                 
                  }

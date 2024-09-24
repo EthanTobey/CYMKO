@@ -18,3 +18,4 @@ MonoBehaviour:
   dashingTime: 0.2
   dashingCooldown: 1
   aoeRadius: 2.5
+  projectileSpeed: 5

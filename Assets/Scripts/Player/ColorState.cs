@@ -8,7 +8,6 @@ public class ColorState : MonoBehaviour {
     public int colorsUnlocked;
     private int color;
     [SerializeField] LayerMask enemiesLayer;  //currently unassigned - what is the purpose of this?
-
     [SerializeField] public ScriptablePlayerAttackStats _atkStats;    //stat values for attack
     [SerializeField] private GameObject projectilePrefab;
    // [SerializeField] int[] damage; //array of damages for each color attack  //NOTE - if we want to make color ENUM and not Int, we can make this a HashTable<enum, int>

@@ -2,10 +2,8 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class HUDScript : MonoBehaviour
+public class HealthBar : MonoBehaviour
 {
-
-    [SerializeField] private PlayerHealth PlayerState;
     private RectTransform healthBar;
     static float maxWidth;
     private float currentWidth;
@@ -13,14 +11,14 @@ public class HUDScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        healthBar = this.transform.GetChild(0).gameObject.transform.GetChild(0).gameObject.GetComponent<RectTransform>();
+        healthBar = this.transform.GetChild(0).gameObject.GetComponent<RectTransform>();
         maxWidth = healthBar.sizeDelta.x;
     }
 
     // Update is called once per frame
-    void Update()
+    public void UpdateHealth(int currentHealth, int maxHealth)
     {
-        currentWidth = maxWidth * ((float)PlayerState.getCurrentHealth() / (float)PlayerState.getMaxHealth());
+        currentWidth = maxWidth * ((float)currentHealth / (float)maxHealth);
         healthBar.sizeDelta = new Vector2(currentWidth, healthBar.sizeDelta.y);
     }
 }

@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
-    [SerializeField] GameObject pauseMenu;
     private GameObject defaultMenu;
     private GameObject audioMenu;
     private GameObject controlsMenu;
@@ -16,9 +15,9 @@ public class PauseMenu : MonoBehaviour
         //get the child menu pages from the main menu container 
         //DON'T MESS WITH THE MENU ORDER!!! This will be a prefab
         //so PLEASE don't mess with it
-        defaultMenu = pauseMenu.transform.GetChild(0).gameObject;
-        audioMenu = pauseMenu.transform.GetChild(1).gameObject;
-        controlsMenu = pauseMenu.transform.GetChild(2).gameObject;
+        defaultMenu = this.transform.GetChild(0).gameObject;
+        audioMenu = this.transform.GetChild(1).gameObject;
+        controlsMenu = this.transform.GetChild(2).gameObject;
         //we want the menu to start off hidden, and the timeScale to start off at 1
         menuActive = false;
         resume();

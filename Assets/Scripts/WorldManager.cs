@@ -5,7 +5,7 @@ using UnityEngine;
 public class WorldManager : MonoBehaviour
 {
     private int colors;
-    [SerializeField] ColorState playerColor;
+    [SerializeField] PlayerColor playerColor;
 
     void Start()
     {

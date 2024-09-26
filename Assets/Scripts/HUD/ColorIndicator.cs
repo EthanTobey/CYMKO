@@ -19,22 +19,21 @@ public class ColorIndicator : MonoBehaviour
     }
 
     // Update is called once per frame
-    public void UpdateColor(int color)
-    {
+    public void UpdateColor(ColorStates color) {
         switch(color){
-            case 1:
+            case ColorStates.cyan:
                 this.cyan.SetActive(true);
                 this.yellow.SetActive(false);
                 this.magenta.SetActive(false);
                 this.black.SetActive(false);
                 break;
-            case 2:
+            case ColorStates.yellow:
                 this.cyan.SetActive(false);
                 this.yellow.SetActive(true);
                 this.magenta.SetActive(false);
                 this.black.SetActive(false);
                 break;
-            case 3:
+            case ColorStates.magenta:
                 this.cyan.SetActive(false);
                 this.yellow.SetActive(false);
                 this.magenta.SetActive(true);

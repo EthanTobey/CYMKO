@@ -9,7 +9,7 @@ public class HUDScript : MonoBehaviour
 
     [SerializeField] private GameObject player;
     private PlayerHealth playerHealth;
-    private ColorState playerColor;
+    private PlayerColor playerColor;
 
     private HealthBar healthbar;
     private ColorIndicator colorbar;
@@ -18,7 +18,7 @@ public class HUDScript : MonoBehaviour
     void Start()
     {
         this.playerHealth = this.player.GetComponent<PlayerHealth>();
-        this.playerColor = this.player.GetComponent<ColorState>();
+        this.playerColor = this.player.GetComponent<PlayerColor>();
         
         this.healthbar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();
         this.colorbar = this.transform.GetChild(1).gameObject.GetComponent<ColorIndicator>();
@@ -30,6 +30,6 @@ public class HUDScript : MonoBehaviour
         //update health
         healthbar.UpdateHealth(playerHealth.getCurrentHealth(), playerHealth.getMaxHealth());
         //update color
-        colorbar.UpdateColor(playerColor.getCurrentColor());
+        colorbar.UpdateColor(playerColor.getColor());
     }
 }

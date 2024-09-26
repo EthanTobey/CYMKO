@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: PlayerAttackStats
   m_EditorClassIdentifier: 
   damage: 01000000010000000100000001000000
+  enemiesLayer:
+    serializedVersion: 2
+    m_Bits: 64
   meleeRange: 1
   dashingPower: 24
   dashingTime: 0.2

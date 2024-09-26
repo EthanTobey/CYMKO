@@ -13,7 +13,7 @@ public class EnemyHealth : AbstractHealth
     [Tooltip ("Enable Debug.")]
     [SerializeField] private bool enemyHealthDebug; // enables damage event test
 
-    private ColorState playerColorState;    // player's color state script
+    private PlayerColor playerColorState;    // player's color state script
     private int currentPlayerColor;         // player's color
 
     /// <summary>
@@ -22,8 +22,8 @@ public class EnemyHealth : AbstractHealth
     public override void Start()
     {
         currentHealth = maxHealth;                                                          // set current health to maximum health
-        playerColorState = GameObject.FindWithTag("Player").GetComponent<ColorState>();
-        currentPlayerColor = playerColorState.getCurrentColor();                            // extract player's current color state
+        playerColorState = GameObject.FindWithTag("Player").GetComponent<PlayerColor>();
+        currentPlayerColor = (int)playerColorState.getColor();                            // extract player's current color state
         color = enemyStats.EnemyColor;                                                      // set enemy color from the scriptable stats
         alive = getCurrentHealth() > 0;                                                     // validates enemy health value
 
@@ -41,7 +41,7 @@ public class EnemyHealth : AbstractHealth
     /// </summary>
     public override void Update() 
     {
-        currentPlayerColor = playerColorState.getCurrentColor();
+        currentPlayerColor = (int)playerColorState.getColor();
         if (enemyHealthDebug && Input.GetKeyDown(KeyCode.J)) takeDamage(1);
     }
 

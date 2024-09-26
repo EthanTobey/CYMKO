@@ -30,6 +30,7 @@ public class PlayerBulletController : MonoBehaviour
     private void Start()
     {
         rb.velocity = direction * speed;
+        StartCoroutine("SelfDestruct");
     }
 
     //requires enemy has enemy tag
@@ -46,5 +47,10 @@ public class PlayerBulletController : MonoBehaviour
             Destroy(gameObject);
         }
         
+    }
+
+    private IEnumerator SelfDestruct() {
+        yield return new WaitForSeconds(3);
+        Destroy(gameObject);
     }
 }

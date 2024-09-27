@@ -3,48 +3,30 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
 
-public class PlayerColor : MonoBehaviour, IColorState {
+public class PlayerColor : AbstractColorState {
     public int colorsUnlocked;
-    private ColorStates currentColor;
     [SerializeField] public ScriptablePlayerAttackStats _atkStats;    //stat values for attack
-   // [SerializeField] int[] damage; //array of damages for each color attack  //NOTE - if we want to make color ENUM and not Int, we can make this a HashTable<enum, int>
-    //NOTE - moving damage into ScriptableMoveStats
-    private Rigidbody2D _rb;                                //rigidbody component for movement
-    private CapsuleCollider2D _col;                         //collider
     private PlayerController pC;
-    private SpriteRenderer sprite;
 
     //dashing variables
     [SerializeField] private TrailRenderer tr; // trail renderer to visualize dash mechanic
     private bool _canDash = true;
     private Vector2 _dashingDir;
+    //end dashing variables
 
     //TEMP for debugging AOE - delete later once have art
     private bool showAOEGizmo = false;
 
-    //end dashing variables
-
-
-
     //this will have access to the sprites and animator as needed
     void Start() {
-        _rb = GetComponent<Rigidbody2D>();
-        _col = GetComponent<CapsuleCollider2D>();
         pC = GetComponent<PlayerController>();
-        sprite = gameObject.transform.GetChild(0).GetComponent<SpriteRenderer>();
 
         currentColor = ColorStates.white;
-        
-        //start with black as 0
-    }
-
-    public ColorStates getColor()
-    {
-        return currentColor;
+        //start with white/greyscale as 0
     }
 
 
-    public void colorShift(ColorStates color) {
+    public override void colorShift(ColorStates color) {
         if ((int)color <= colorsUnlocked) {
             currentColor = color;
             switch(color) { //for now just switches sprite color, will switch sprite, I'm just lazy
@@ -61,23 +43,6 @@ public class PlayerColor : MonoBehaviour, IColorState {
             //update sprite, animator, and potentially health script
         }
     }
-
-
-    public bool canAttack(ColorStates enemyColor)
-    {
-        if(enemyColor != currentColor)
-            return true;
-        else return false; //else not necessary but for readability
-    }
-
-    public bool isInvincibleAgainst(ColorStates enemyColor)
-    {
-        if (enemyColor == currentColor)
-            return true;
-        else return false;
-    }
-
-
 
     public void melee(Vector2 moveDir) {
         Vector2 meleePos = new Vector2(transform.position.x + _col.size.x/2, transform.position.y);

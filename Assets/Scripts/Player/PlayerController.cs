@@ -54,9 +54,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
         GatherInput();
     }
 
-
-
-
     private void GatherInput() {
         //Can add inputs through Project Input Manager OR manually in here
         _frameInput = new FrameInput

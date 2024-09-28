@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -91,7 +92,6 @@ public class PlayerColor : AbstractColorState {
         if (bulletController != null)
         {
             bulletController.Initialize(moveDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
-
         }
 
     }
@@ -100,10 +100,12 @@ public class PlayerColor : AbstractColorState {
     {
         if (_canDash)
         {
-            //NOTE - would be good to abstract this to a method
             _canDash = false;                                                                           //sets candash to false so player cant spam
             pC._isDashing = true;                                                                          //sets current dashing state to true
             tr.emitting = true;                                                                        //enable trail renderer to visualize dash
+
+            //disable collisions with enemies while dashing
+            IgnoreEnemyCollisions(true);
 
             _dashingDir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));  //gets the dashing direction, CHANGE Y VALUE TO 0 FOR HORIZONTAL ONLY DASH
             if (_dashingDir == Vector2.zero) { //if no input detected by user, find current direction the player is facing
@@ -113,10 +115,33 @@ public class PlayerColor : AbstractColorState {
             StartCoroutine(StopDash());
             if (pC._isDashing)
             {
-                _rb.velocity = _dashingDir.normalized * _atkStats.dashingPower;
+                _rb.velocity = _dashingDir.normalized * _atkStats.dashingPower;  //continue applying dash velocity while still dashing
             }
         }
+    }
 
+    //helper method to terminate dash
+    private IEnumerator StopDash() {
+        yield return new WaitForSeconds(_atkStats.dashingTime);        //wait for dash to finish
+        IgnoreEnemyCollisions(false);                               //re-enable enemy collisions
+        tr.emitting = false;                                        //turn off trail
+        pC._isDashing = false;                                         //set current dashing state to false
+        yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
+        _canDash = true;                                            // set candash to true after cooldown finish
+    }
+
+    //helper method to disable or re-enable collisions with enemies
+    private void IgnoreEnemyCollisions(bool ignore) {
+        //collect all enemies in scene
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+        //iterate through list, editing collision with each enemy
+        foreach (GameObject enemy in enemies) {
+            Collider2D enemyCollider = enemy.GetComponent<Collider2D>();    //get collider of the enemy
+            if (enemyCollider != null) {
+                Physics2D.IgnoreCollision(_col, enemyCollider, ignore);   //set whether or not to ignore collision based on boolean input
+            }
+        }
     }
 
     public void PerformMagentaAttack(Vector2 moveDir)
@@ -162,27 +187,18 @@ public class PlayerColor : AbstractColorState {
         showAOEGizmo = false; // Hide the gizmo
     }
 
-    //NOTE: framework for moving color attacks to separate methods later
+    
 
-
-    private IEnumerator StopDash() {
-        yield return new WaitForSeconds(_atkStats.dashingTime);        //wait for dash to finish
-        tr.emitting = false;                                        //turn off trail
-        pC._isDashing = false;                                         //set current dashing state to false
-        yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
-        _canDash = true;                                            // set candash to true after cooldown finish
-    }
-
+    //If player is dashing and touches enemy, enemy takes damage
     private void OnTriggerEnter2D(Collider2D other) {
-        if (!_canDash)
-            if (other.gameObject.CompareTag("Enemy")) {
-                Rigidbody2D enemy = other.GetComponent<Rigidbody2D>();
-                Debug.Log("collided with enemy");
-                if (enemy != null) {
-                    EnemyHealth EnemyHealth = enemy.GetComponent<CapsuleCollider2D>().GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
-                    Debug.Log("dash attack");
-                    EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]); // change this to yellow?
-                }
+        //if dashing
+        if (pC._isDashing) {  
+            //if hit enemy               
+            if (other.gameObject.CompareTag("Enemy") && other != null) { 
+                EnemyHealth EnemyHealth = other.GetComponent<CapsuleCollider2D>().GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
+                EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]); // change this to yellow?
             }
+
+        }
     }
 }

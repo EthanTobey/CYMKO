@@ -21,5 +21,5 @@ MonoBehaviour:
   dashingTime: 0.2
   dashingCooldown: 1
   aoeRadius: 2.5
-  projectileSpeed: 5
+  projectileSpeed: 14
   projectilePrefab: {fileID: 8874404444765057285, guid: 0273a82507e782248bb592c5e6ebf7c0, type: 3}

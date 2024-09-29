@@ -40,6 +40,10 @@ public class PlayerHealth : AbstractHealth
         return this.stamina;
     }
 
+    public int getMaxStamina(){
+        return this.stamina;
+    }
+
     public void setStamina(int stam){
         this.stamina = stam;
     }

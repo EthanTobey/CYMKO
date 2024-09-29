@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c1ab8354fdd3053429380900498a440e, type: 3}
+  m_Name: Boss1AttackStats
+  m_EditorClassIdentifier: 
+  damage: 010000000200000004000000
+  enemiesLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  meleeRange: 1
+  dashingPower: 24
+  dashingTime: 0.2
+  dashingCooldown: 1
+  aoeRadius: 2
+  projectileSpeed: 5
+  projectilePrefab: {fileID: 0}

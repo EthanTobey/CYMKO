@@ -5,13 +5,10 @@ using UnityEngine.SceneManagement;
 
 public class Portal : MonoBehaviour
 {
-    private BoxCollider2D boxcollider;
     [SerializeField] string sceneID;
 
     // Start is called before the first frame update
-    void Start()
-    {
-        this.boxcollider = gameObject.GetComponent<BoxCollider2D>();
+    void Start(){
     }
 
     // Update is called once per frame
@@ -23,8 +20,9 @@ public class Portal : MonoBehaviour
         SceneManager.LoadScene(this.sceneID);
     }
 
-    void OnTriggerEnter(Collider other) {
-        Debug.Log("test");
-        Transfer();
+    void OnTriggerEnter2D(Collider2D other) {
+        if (other.GetComponent<PlayerController>() != null){
+            Transfer();
+        }
     }
 }

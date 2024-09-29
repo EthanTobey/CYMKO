@@ -366,6 +366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 10
+  maxStamina: 10
 --- !u!1 &8220165208491691113
 GameObject:
   m_ObjectHideFlags: 0

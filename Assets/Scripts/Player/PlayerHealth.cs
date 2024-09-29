@@ -4,9 +4,13 @@ using UnityEngine;
 
 public class PlayerHealth : AbstractHealth 
 {
+    private int stamina;
+    [SerializeField] int maxStamina;
+
     // Start is called before the first frame update
     public override void Start() {
         base.Start();
+        this.stamina = maxStamina;
     }
 
     // Update is called once per frame
@@ -30,6 +34,14 @@ public class PlayerHealth : AbstractHealth
 
     public override void Die(){
         base.Die();
+    }
+
+    public int getStamina(){
+        return this.stamina;
+    }
+
+    public void setStamina(int stam){
+        this.stamina = stam;
     }
 
 }

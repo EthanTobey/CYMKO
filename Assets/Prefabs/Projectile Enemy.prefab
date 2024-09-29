@@ -141,7 +141,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_Sprite: {fileID: 21300000, guid: ef4afb044ce87e54ab629c8a481dfe5a, type: 3}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.03778485, g: 0, b: 0.5924529, a: 1}
   m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
@@ -194,15 +194,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   patrolLeftBound: {fileID: 0}
   patrolRightBound: {fileID: 0}
-  patrolSpeed: 0
+  patrolSpeed: 0.5
   entity: {fileID: 0}
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 0
-  minimumChaseDistance: 0
-  maximumChaseDistance: 0
-  maximumHeightDifference: 0
-  chaseSpeed: 0
+  minimumChaseDistance: 1
+  maximumChaseDistance: 10
+  maximumHeightDifference: 1
+  chaseSpeed: 1.5
   canSee: 0
   currentState: 0
   distanceToEntity: 0

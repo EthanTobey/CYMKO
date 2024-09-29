@@ -1,7 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using JetBrains.Annotations;
 using UnityEngine;
 
+using static BossAI.BossNode;
+
+/// <summary>
+/// Contains attack sequences for the boss.
+/// </summary>
 public class Boss1Color : AbstractColorState {
     [SerializeField] public ScriptableBoss1AttackStats _cyanStats; //needs: damage array for each attack, melee range, spear speed, aoe range (see player attack stats for reference)
     private Boss1Controller b1C;
@@ -13,37 +19,87 @@ public class Boss1Color : AbstractColorState {
 
     // this is the only boss not to override colorShift(ColorStates bossColor) since it only has one color state (there is no color less than cyan for a boss)
 
-    public void attack(int attackType, Vector2 attackDir) { 
-        switch (attackType) {
-            case 0: Slash(attackDir);
-                break;
-            case 1: Stab(attackDir); 
-                break;
-            case 2: PushBack(attackDir);
-                break;
-            case 3: ThrowSpear(attackDir);
-                break;
-            case 4: GroundPound();
-                break;
+
+    /// <summary>
+    /// Represents the bite action performed by the boss.
+    /// The attack sequence is comprised by its handling and condition.
+    /// </summary>
+    public class BiteAction : ActionNode
+    {
+        public BiteAction(Boss1Controller bossController) : base(boss => boss.GetComponent<BiteAction>().Execute(bossController)) {}
+
+        public override bool Execute(Boss1Controller bossController)
+        {
+            return true; // Implement bite attack actions here
         }
     }
 
-    private void Slash(Vector2 slashDir) { // basic melee slash attack
-    }
+    /// <summary>
+    /// Condition to check if the boss can perform a bite attack.
+    /// </summary>
+    public class BiteCondition : ConditionNode
+    {
+        public BiteCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<BiteCondition>().Execute(bossController)) {}
 
-    private void Stab(Vector2 stabDir) { 
-    
-    }
-
-    private void PushBack(Vector2 pushDir) { // pushes player out of melee range
-    
-    }
-
-    private void ThrowSpear(Vector2 throwDir) { // launches spear/projectile in forward facing direction -- pure projectile (horizontal not lobbed/arc)
-        
-    }
-
-    private void GroundPound() { //an AOE attack (all directions no direction)
+        public override bool Execute(Boss1Controller bossController)
+        {
+            return true; // Implement condition for biting here
+        }
 
     }
+
+    /// <summary>
+    /// Represents the claw action performed by the boss.
+    /// </summary>
+    public class ClawAction : ActionNode
+    {
+        public ClawAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
+
+        public override bool Execute(Boss1Controller bossController)
+        {
+            return true; // Implement claw attack actions here
+        }
+    }
+
+    /// <summary>
+    /// Condition to check if the boss can perform a claw attack.
+    /// </summary>
+    public class ClawCondition : ConditionNode
+    {
+        public ClawCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawCondition>().Execute(bossController)) {}
+
+        public override bool Execute(Boss1Controller bossController)
+        {
+            return true; // Implement condition for clawing here
+        }
+
+    }
+
+    /// <summary>
+    /// Represents the charge action performed by the boss.
+    /// </summary>
+    public class ChargeAction : ActionNode
+    {
+        public ChargeAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
+
+        public override bool Execute(Boss1Controller bossController)
+        {
+            return true; // Implement charge attack actions here
+        }
+    }
+
+    /// <summary>
+    /// Condition to check if the boss can perform a charge attack.
+    /// </summary>
+    public class ChargeCondition : ConditionNode
+    {
+        public ChargeCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
+
+        public override bool Execute(Boss1Controller bossController)
+        {
+            return true; // Implement condition for charging here
+        }
+
+    }
+
 }

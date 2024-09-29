@@ -1,26 +1,48 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
+using BossAI;
 
-public class Boss1Controller : MonoBehaviour { //Cyan Boss AI, damage, and general movement/gravity interactions (insofar as they apply outside of attacking)
+using static BossAI.BossNode;
 
-    [SerializeField] private ScriptableBoss1Stats _stats;
-    private Boss1Color _color;
+/// <summary>
+/// Controls the behavior of the boss in the game.
+/// </summary>
+public class Boss1Controller : MonoBehaviour
+{
+    [SerializeField] private GameObject _player;                        // player reference for distance checks
+    [SerializeField] private ScriptableBoss1Stats _stats;               // boss stats data
+    [SerializeField] private ScriptableBoss1AttackStats _attackStats;   // attack stats data
 
-    private enum Attacks { // doing this as an enum for legibility hopefully
-        slash,
-        stab, //thrust? rename as desired idk
-        push,
-        throwSpear,
-        groundPound
+    private BossNode _behaviorTree;     // behavior tree for boss actions
+    private Vector3 _playerPosition;    // current position of the player
+    private Vector3 _bossPosition;      // current position of the boss
+    private float _distanceToPlayer;    // distance from the boss to the player
+
+    // returns the player game object
+    public GameObject GetPlayer() { return _player; }
+
+    /// <summary>
+    /// Initializes the behavior tree on start.
+    /// </summary>
+    void Start()
+    {
+        _behaviorTree = new SelectorNode(new List<BossNode>
+        {
+            // this is where the behavior tree will live
+        });
     }
-    
-    void Start() { 
-    }
 
-    void Update() { // Update is called once per frame
-    }
+    /// <summary>
+    /// Updates the boss state each frame.
+    /// </summary>
+    void Update()
+    {
+        // update positions and calculate distance to the player
+        _playerPosition = _player.transform.position;
+        _bossPosition = transform.position;
+        _distanceToPlayer = Vector3.Distance(_bossPosition, _playerPosition);
 
-    //to call an attack: _color.attack((int)Attacks.x, attackDir) where x is the attack desired and attackDir is a Vector2 for the direction of the attack
-    //some possible methods: Jump, ChargeJump (probably with a coroutine somewhere?),  
+        // execute the behavior tree
+        _behaviorTree.Execute(this);
+    }
 }

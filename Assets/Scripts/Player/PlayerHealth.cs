@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : AbstractHealth 
 {
@@ -34,6 +35,7 @@ public class PlayerHealth : AbstractHealth
 
     public override void Die(){
         base.Die();
+        SceneManager.LoadScene("Hub");
     }
 
     public int getStamina(){

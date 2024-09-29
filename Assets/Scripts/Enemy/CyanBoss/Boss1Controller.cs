@@ -18,9 +18,6 @@ public class Boss1Controller : MonoBehaviour
     private Vector3 _bossPosition;      // current position of the boss
     private float _distanceToPlayer;    // distance from the boss to the player
 
-    // returns the player game object
-    public GameObject GetPlayer() { return _player; }
-
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>

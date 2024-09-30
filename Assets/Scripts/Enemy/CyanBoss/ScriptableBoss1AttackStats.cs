@@ -18,6 +18,8 @@ public class ScriptableBoss1AttackStats : ScriptableObject { //use for attack re
     public float pushBack = 20f; //this will be a velocity set to the player (effectively forcing a backwards dash on the player)
 
     [Header("Charge")]
+    [Tooltip("How long the attack lasts")]
+    public float chargeAttackDuration = 2f;
     [Tooltip("Power of charge velocity")]
     public float chargingPower = 30f;
     [Tooltip("How long the charge takes to start moving")] //the puma has to "charge up" its charge

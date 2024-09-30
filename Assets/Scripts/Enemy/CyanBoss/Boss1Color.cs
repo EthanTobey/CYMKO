@@ -73,12 +73,37 @@ public class Boss1Color : AbstractColorState {
     /// </summary>
     public class ChargeAction : ActionNode
     {
+        private bool _canChargeAttack = false;
+        private Vector2 _chargeDir;
+
         public ChargeAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
 
         public override bool Execute(Boss1Controller bossController)
         {
+            
+            //StartCoroutine(ChargeDelay())
+            if(_canChargeAttack) {
+                _canChargeAttack = false;
+               
+                // can add trail renderer to visualize attack
+
+                // _chargeDir = new Vector2(boss.transform.localScale.x, 0);
+                //_bossRB.velocity = new Vector2(_chargeDir * _cyanStats.chargingPower, 0f);   
+             
+            }
             return true; // Implement charge attack actions here
+
+
         }
+
+        private IEnumerator ChargeDelay() {
+        //_bossRB.velocity = 0; // stop enemy from moving while charging
+        //yield return new WaitForSeconds(_cyanStats.chargeDelay);        //charge up attack
+        yield return new WaitForSeconds(2f);
+        _canChargeAttack = true;                                            // set candChargeAttack to true after cooldown finish
+    }
+
+     
     }
 
     /// <summary>

@@ -12,6 +12,7 @@ public class Boss1Controller : MonoBehaviour
     [SerializeField] private GameObject _player;                        // player reference for distance checks
     [SerializeField] private ScriptableBoss1Stats _stats;               // boss stats data
     [SerializeField] private ScriptableBoss1AttackStats _attackStats;   // attack stats data
+    [SerializeField] private Rigidbody2D _enemyRB;
 
     private BossNode _behaviorTree;     // behavior tree for boss actions
     private Vector3 _playerPosition;    // current position of the player

@@ -757,6 +757,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2626353055646586493, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3123116130600670030, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Materials.Array.data[0]
       value: 
@@ -5744,9 +5748,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorsUnlocked: 3
-  enemiesLayer:
-    serializedVersion: 2
-    m_Bits: 64
   _atkStats: {fileID: 11400000, guid: f08a36addc0d21b4596a088eca890a91, type: 2}
   tr: {fileID: 2071314573}
 --- !u!96 &2071314573 stripped

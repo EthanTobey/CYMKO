@@ -1,6 +1,29 @@
 using UnityEngine;
 
 [CreateAssetMenu]
-public class ScriptableBoss1AttackStats : ScriptableObject{ //use for attack related stats (damage, range, etc.)
+public class ScriptableBoss1AttackStats : ScriptableObject { //use for attack related stats (damage, range, etc.)
 
+    [Header("DAMAGE")]
+    [Tooltip("The damage of the bite, claw, and charge attacks respectively")]
+    public int[] damage = {1,2,4};
+
+    [Header("Melee")]
+    [Tooltip("The range of the bite attack")]
+    public float biteRange = 1f;
+    [Tooltip("The range of the claw swipe attack")]
+    public float clawRange = 1.5f;
+    [Tooltip("The delay (if any) of the claw swipe attack's damage")]
+    public float clawDelay = 1.5f;
+    [Tooltip("The power with which the player is pushed back by the claw attack")]
+    public float pushBack = 20f; //this will be a velocity set to the player (effectively forcing a backwards dash on the player)
+
+    [Header("Charge")]
+    [Tooltip("How long the attack lasts")]
+    public float chargeAttackDuration = 2f;
+    [Tooltip("Power of charge velocity")]
+    public float chargingPower = 30f;
+    [Tooltip("How long the charge takes to start moving")] //the puma has to "charge up" its charge
+    public float chargeDelay = 1.5f;
+    [Tooltip("The layer definition for walls to collide with in the charge attack")] //this needs to be different than the player layer
+    public LayerMask wallLayer; //can also switch to a tag system if preferred
 }

@@ -65,12 +65,12 @@ public class PlayerColor : AbstractColorState {
 
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
 
-                PerformCyanAttack(moveDir);
+                PerformCyanAttack(moveDir); //dash
                 break;
 
             case ColorStates.yellow:
 
-                PerformYellowAttack(moveDir); //dash
+                PerformYellowAttack(moveDir); //projectile
                 break;
 
             case ColorStates.magenta:

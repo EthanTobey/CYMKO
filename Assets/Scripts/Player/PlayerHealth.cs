@@ -10,8 +10,10 @@ public class PlayerHealth : AbstractHealth
     // Start is called before the first frame update
     public override void Start() {
         base.Start();
-        StaticGameState.playerStamina = maxStamina;
-        StaticGameState.playerHealth = maxHealth;
+        if (!StaticGameState.gameStarted){
+            ResetPlayerStats();
+            StaticGameState.gameStarted = true;
+        }
     }
 
     // Update is called once per frame
@@ -22,6 +24,11 @@ public class PlayerHealth : AbstractHealth
         if (Input.GetKeyDown(KeyCode.P)){
             takeDamage(1);
         }
+    }
+
+    public void ResetPlayerStats(){
+        StaticGameState.playerStamina = maxStamina;
+        StaticGameState.playerHealth = maxHealth;
     }
 
     public override void takeDamage(int damage){ //string attackColor) {

@@ -8,8 +8,8 @@ public static class StaticGameState
     public static bool gameStarted = false;
     public static float generalAudio;
 
-    public static int playerHealth;
-    public static int playerStamina;
+    public static int playerHealth = 10;
+    public static int playerStamina = 10;
 
     public static void UpdateGeneralAudio(float value){
         StaticGameState.generalAudio = value;

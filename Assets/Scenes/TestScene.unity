@@ -243,7 +243,6 @@ MonoBehaviour:
   _attackStats: {fileID: 11400000, guid: 28d138752d33f0b46adf88c2ad194310, type: 2}
   _enemyRB: {fileID: 225450294100280959}
   _distanceToPlayer: 0
-  facingDir: 0
 --- !u!1 &189491213
 GameObject:
   m_ObjectHideFlags: 0
@@ -409,6 +408,10 @@ PrefabInstance:
     - target: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_TagString

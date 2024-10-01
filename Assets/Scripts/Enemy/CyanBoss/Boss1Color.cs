@@ -11,52 +11,8 @@ namespace Boss1ColorState
     /// Contains attack sequences for the boss.
     /// </summary>
     public class Boss1Color : AbstractColorState {
-        [SerializeField] public ScriptableBoss1AttackStats _cyanStats; //contains: damage for each attack type, ranges for the melee attacks, and power/delay for charge
-        private Boss1Controller b1C;
-        public float lastBiteTime;
-        public float lastClawTime;
-
         void Start() {
-            b1C = gameObject.GetComponent<Boss1Controller>(); // will allow jump attacks to override Boss1Controller gravity definitions (see player dash attack for similar functionality)
-            currentColor = ColorStates.cyan; //starts as cyan (and stays there
-        }
-
-        public void bite() { // bite, circle casts rouhgly where mouth is and deals damage to player
-            Vector2 bitePos = new Vector2(transform.position.x + (b1C.facingDir*_col.size.x/2 + _col.offset.x)*transform.localScale.x, transform.position.y - (_col.size.y / 4 + _col.offset.x) * transform.localScale.y);// adjusts boss position for colliders
-            Vector2 dir = new Vector2(b1C.facingDir, 0);
-            dir.Normalize();
-            RaycastHit2D hit = Physics2D.CircleCast(bitePos, _cyanStats.biteRange, dir, 0f, _cyanStats.playerLayer);
-            if(hit.collider != null) {
-                PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
-                if(PlayerHealth != null)
-                    PlayerHealth.takeDamage(_cyanStats.damage[0]);
-            }
-            lastBiteTime = Time.time;
-        }
-
-        public void claw() {
-            StartCoroutine(ClawDelay()); //initialdelay
-            Vector2 clawPos = new Vector2(transform.position.x + (b1C.facingDir*_col.size.x/2 + _col.offset.x)*transform.localScale.x, transform.position.y - (_col.size.y / 4 + _col.offset.x) * transform.localScale.y);
-            Vector2 dir = new Vector2(b1C.facingDir, 0);
-            dir.Normalize();
-            RaycastHit2D hit = Physics2D.CircleCast(clawPos, _cyanStats.clawRange, dir, 0f, _cyanStats.playerLayer);
-            if(hit.collider != null) {
-                PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
-                PlayerHealth.takeDamage(_cyanStats.damage[1]);
-                hit.collider.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward
-                hit.collider.GetComponent<Rigidbody2D>().velocity = new Vector2(b1C.facingDir*_cyanStats.pushBack, 0f);
-                StartCoroutine(StopThrow(hit.collider.GetComponent<PlayerController>()));
-            }
-            lastClawTime = Time.time;
-        }
-
-        private IEnumerator ClawDelay() { 
-            yield return new WaitForSeconds(_cyanStats.clawDelay); //small delay before claw attack makes contact (will be telegraphed visually)
-        }
-
-        private IEnumerator StopThrow(PlayerController pC) {
-            yield return new WaitForSeconds(_cyanStats.flyTime);        //wait for player to stop flying backward
-            pC._isDashing = false;                     //set current dashing state to false
+            currentColor = ColorStates.cyan; //defines boss as cyan
         }
 
         /// <summary>
@@ -67,7 +23,13 @@ namespace Boss1ColorState
             public BiteAction(Boss1Controller bossController) : base(boss => boss.GetComponent<BiteAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
-                bossController.GetComponent<Boss1Color>().bite();
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.biteRange, bossController.Facing, 0f, bossController.AttackStats.playerLayer);
+                if(hit.collider != null) {
+                    PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    if(PlayerHealth != null)
+                        PlayerHealth.takeDamage(bossController.AttackStats.damage[0]);
+                }
+                bossController.LastBiteTime = Time.time;
                 return true;
             }
         }
@@ -79,7 +41,7 @@ namespace Boss1ColorState
             public BiteCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<BiteCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
-                return Time.time > bossController.GetComponent<Boss1Color>().lastBiteTime + 1f && bossController._distanceToPlayer <= bossController._attackStats.biteRange;
+                return Time.time > bossController.LastBiteTime + 1f && bossController.DistanceToPlayer <= bossController.AttackStats.biteRange;
             }
 
         }
@@ -91,7 +53,16 @@ namespace Boss1ColorState
             public ClawAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
-                bossController.GetComponent<Boss1Color>().claw();
+                bossController.GetComponent<Boss1Color>().ClawDelay(bossController.AttackStats.clawDelay); //initial delay
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.clawRange, bossController.Facing, 0f, bossController.AttackStats.playerLayer);
+                if(hit.collider != null) {
+                    PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    PlayerHealth.takeDamage(bossController.AttackStats.damage[1]);
+                    hit.collider.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward
+                    hit.collider.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing.x*bossController.AttackStats.pushBack, 0f);
+                    bossController.GetComponent<Boss1Color>().StopThrow(hit.collider.GetComponent<PlayerController>(), bossController.AttackStats.flyTime);
+                }
+                bossController.LastClawTime = Time.time;
                 return true;
             }
         }
@@ -103,7 +74,7 @@ namespace Boss1ColorState
             public ClawCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
-                return Time.time > bossController.GetComponent<Boss1Color>().lastClawTime + 2.5f && bossController._distanceToPlayer <= bossController._attackStats.clawRange;
+                return Time.time > bossController.LastClawTime + 2.5f && bossController.DistanceToPlayer <= bossController.AttackStats.clawRange;
             }
 
         }
@@ -158,6 +129,27 @@ namespace Boss1ColorState
                 return true; // Implement condition for charging here
             }
 
+        }
+
+
+        public void ClawDelay(float delay)
+        {
+            StartCoroutine(CDelay(delay));
+        }
+
+        public void StopThrow(PlayerController pC, float flyTime)
+        {
+            StartCoroutine(SThrow(pC, flyTime));
+        }
+        private IEnumerator CDelay(float delay)
+        {
+            yield return new WaitForSeconds(delay); //small delay before claw attack makes contact (will be telegraphed visually)
+        }
+
+        private IEnumerator SThrow(PlayerController pC, float flyTime)
+        {
+            yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
+            pC._isDashing = false;                     //set current dashing state to false
         }
 
     }

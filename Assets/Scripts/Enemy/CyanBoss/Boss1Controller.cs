@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 using BossAI;
 
+using static Boss1ColorState.Boss1Color;
 using static BossAI.BossNode;
 
 /// <summary>
@@ -26,7 +27,21 @@ public class Boss1Controller : MonoBehaviour
     {
         _behaviorTree = new SelectorNode(new List<BossNode>
         {
-            // this is where the behavior tree will live
+            new SequenceNode(new List<BossNode>
+            {
+                new BiteCondition(this),
+                new BiteAction(this)
+            }),
+            new SequenceNode(new List<BossNode>
+            {
+                new ClawCondition(this),
+                new ClawAction(this)
+            }),
+            new SequenceNode(new List<BossNode>
+            {
+                new ChargeCondition(this),
+                new ChargeAction(this)
+            })
         });
     }
 

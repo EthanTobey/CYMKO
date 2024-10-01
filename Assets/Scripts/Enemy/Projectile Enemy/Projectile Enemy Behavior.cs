@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class ProjectileEnemyBehavior : MonoBehaviour
 {
+    public bool CanSeePlayer;
     public ScriptableProjectileEnemyStats projectileEnemyStats; 
     private float nextAttackTime = 0f; 
     private GameObject player;  
@@ -12,6 +13,7 @@ public class ProjectileEnemyBehavior : MonoBehaviour
 
     void Start()
     {
+        CanSeePlayer = false;
         player = GameObject.FindWithTag("Player");
     }
 
@@ -52,7 +54,7 @@ public class ProjectileEnemyBehavior : MonoBehaviour
 
     void Update()
     {
-        if (PlayerInRange() && Time.time >= nextAttackTime)
+        if (PlayerInRange() && Time.time >= nextAttackTime && CanSeePlayer)
         {
             AttackPlayer();
             nextAttackTime = Time.time + projectileEnemyStats.AttackCooldown;

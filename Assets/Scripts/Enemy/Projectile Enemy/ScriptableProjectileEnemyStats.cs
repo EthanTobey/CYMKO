@@ -9,7 +9,7 @@ public class ScriptableProjectileEnemyStats : ScriptableObject
     public int AttackDamage = 1;
 
     [Tooltip("Range within which the enemy can attack the player")]
-    public float AttackRange = 100f;
+    public float AttackRange = 20f;
 
     [Tooltip("Cooldown between attacks")]
     public float AttackCooldown = 2f;

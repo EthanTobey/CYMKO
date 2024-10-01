@@ -61,10 +61,12 @@ public class ProjectileAdaptedChaser : MonoBehaviour
     private Vector3 patrolPoint2;                       // right bound of chaser's patrol as a vector
     private SpriteRenderer spriteRenderer;              // sprite renderer reference on chaser
     private enum ChaserState { Patrolling, Chasing, Attacking}    // states of the chaser
+    private ProjectileEnemyBehavior enemyBehavior;
 
     // intialize patrol + retrieve sprite renderer for turning
     void Start()
     {
+        enemyBehavior = GetComponent<ProjectileEnemyBehavior>();
         currentPatrolTarget = patrolLeftBound.transform.position;
         spriteRenderer = GetComponent<SpriteRenderer>(); 
         currentState = ChaserState.Patrolling;
@@ -79,37 +81,41 @@ public class ProjectileAdaptedChaser : MonoBehaviour
         // update distance between chaser and entity + sightline state
         distanceToEntity = Vector3.Distance(chaserPosition, entityPosition);
         canSee = CanSeeEntity();
+        if (enemyBehavior != null)
+            enemyBehavior.CanSeePlayer = canSee;
 
         // simple decision tree logic
         switch (currentState)
         {
             case ChaserState.Patrolling:
-                // conditions for if chaser should chase
-                if (ShouldChase()) { currentState = ChaserState.Chasing; }
+                if (ShouldStopAndShoot()) { currentState = ChaserState.Attacking; }
+                else if (ShouldChase()) { currentState = ChaserState.Chasing; }
                 else { Patrol(); }
                 break;
 
             case ChaserState.Chasing:
-                // conditions for if chaser should patrol
-                if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
+                if (ShouldStopAndShoot()) { currentState = ChaserState.Attacking; }
+                else if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
                 else { Chase(); }
                 break;
 
             case ChaserState.Attacking:
                 // conditions for stop and shooting
-                if (!ShouldStopAndShoot()) { currentState = ChaserState.Chasing; }
+                if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
+                else if (ShouldChase()) { currentState = ChaserState.Chasing; }
+                else{ StopAndShoot(); }
                 break;
         }
     }
 
     // determines if chaser has a sightline, if they are in range to chase, and if they are on even ground to engage in combat
-    private bool ShouldChase() { return canSee && distanceToEntity >= minimumChaseDistance && distanceToEntity <= maximumChaseDistance && Mathf.Abs(chaserPosition.y - entityPosition.y) <= maximumHeightDifference; }
+    private bool ShouldChase() { return canSee && distanceToEntity >= minimumChaseDistance && distanceToEntity <= maximumChaseDistance && Mathf.Abs(chaserPosition.y - entityPosition.y) <= maximumHeightDifference;}
 
     // determines if chaser no longer has a sightline or if they are no longer in range to chase
-    private bool ShouldPatrol() { return !canSee || distanceToEntity < minimumChaseDistance || distanceToEntity > maximumChaseDistance; }
+    private bool ShouldPatrol() { return !canSee || distanceToEntity < minimumChaseDistance || distanceToEntity > maximumChaseDistance ; }
 
     //determines if chaser should stop
-    private bool ShouldStopAndShoot(){ return distanceToEntity <= projectileEnemyStats.AttackRange && canSee;}
+    private bool ShouldStopAndShoot() { return distanceToEntity <= projectileEnemyStats.AttackRange && canSee;}
 
     /// <summary>
     /// Controls the chasing behavior of the chaser when aggro
@@ -130,7 +136,6 @@ public class ProjectileAdaptedChaser : MonoBehaviour
     private bool CanSeeEntity()
     {
         RaycastHit2D hit = Physics2D.Raycast(chaserPosition, (entityPosition - chaserPosition).normalized, Mathf.Infinity, obstacleLayer);
-
         return hit.collider == null || hit.collider.gameObject == entity;
     }
 
@@ -164,5 +169,9 @@ public class ProjectileAdaptedChaser : MonoBehaviour
         spriteRenderer.flipX = direction.x < 0;
 
         transform.position += direction * (currentState == ChaserState.Patrolling ? patrolSpeed : chaseSpeed) * Time.deltaTime;
+    }
+
+    private void StopAndShoot(){
+        transform.position = this.transform.position;
     }
 }

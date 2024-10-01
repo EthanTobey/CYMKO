@@ -178,6 +178,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 899cb33f7683bb548b6b6abeab056b2a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  CanSeePlayer: 0
   projectileEnemyStats: {fileID: 11400000, guid: 7d0bbfd77075f6641ac0bf5ebe814f63, type: 2}
   projectilePrefab: {fileID: 5295318216042315459, guid: 2ac8ea995c638784f803f1226e4d64ae, type: 3}
 --- !u!114 &-5485830292440396059
@@ -194,11 +195,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   patrolLeftBound: {fileID: 0}
   patrolRightBound: {fileID: 0}
-  patrolSpeed: 0.5
+  patrolSpeed: 1
   entity: {fileID: 0}
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   minimumChaseDistance: 1
   maximumChaseDistance: 10
   maximumHeightDifference: 1
@@ -208,4 +209,4 @@ MonoBehaviour:
   distanceToEntity: 0
   distanceToPatrolTarget: 0
   currentPatrolTarget: {x: 0, y: 0, z: 0}
-  projectileEnemyStats: {fileID: 0}
+  projectileEnemyStats: {fileID: 11400000, guid: 7d0bbfd77075f6641ac0bf5ebe814f63, type: 2}

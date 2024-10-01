@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: Boss1AttackStats
   m_EditorClassIdentifier: 
   damage: 010000000100000002000000
-  playerLayer:
+  viewableLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 8
   biteRange: 1
   clawRange: 2
   clawDelay: 1.5

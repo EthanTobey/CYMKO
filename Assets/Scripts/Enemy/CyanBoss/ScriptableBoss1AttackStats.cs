@@ -7,7 +7,7 @@ public class ScriptableBoss1AttackStats : ScriptableObject { //use for attack re
     [Tooltip("The damage of the bite, claw, and charge attacks respectively")]
     public int[] damage = {1,2,4};
     [Tooltip("The layer definition for players (the Player layer)")]
-    public LayerMask playerLayer;
+    public LayerMask viewableLayer;
 
     [Header("Melee")]
     [Tooltip("The range of the bite attack")]

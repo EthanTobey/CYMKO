@@ -223,9 +223,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45db344a9f6deef408d5399cd8d7d057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cyanStats: {fileID: 11400000, guid: 28d138752d33f0b46adf88c2ad194310, type: 2}
-  lastBiteTime: 0
-  lastClawTime: 0
 --- !u!114 &43670787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -411,7 +408,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_TagString

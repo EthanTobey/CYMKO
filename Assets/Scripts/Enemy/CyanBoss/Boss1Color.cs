@@ -23,8 +23,8 @@ namespace Boss1ColorState
             public BiteAction(Boss1Controller bossController) : base(boss => boss.GetComponent<BiteAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.biteRange, bossController.Facing, 0f, bossController.AttackStats.playerLayer);
-                if(hit.collider != null) {
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.biteRange, bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
+                if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     if(PlayerHealth != null)
                         PlayerHealth.takeDamage(bossController.AttackStats.damage[0]);
@@ -54,8 +54,8 @@ namespace Boss1ColorState
 
             public override bool Execute(Boss1Controller bossController) {
                 bossController.GetComponent<Boss1Color>().ClawDelay(bossController.AttackStats.clawDelay); //initial delay
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.clawRange, bossController.Facing, 0f, bossController.AttackStats.playerLayer);
-                if(hit.collider != null) {
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.clawRange, bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
+                if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     PlayerHealth.takeDamage(bossController.AttackStats.damage[1]);
                     hit.collider.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward

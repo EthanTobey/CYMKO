@@ -15,9 +15,9 @@ public class MainMenu : MonoBehaviour
 
     public void PlayButton()
     {
-        StaticGameState.gameStarted = true;
+        //StaticGameState.gameStarted = true;
         Debug.Log("Play");
-        SceneManager.LoadScene("TestScene");
+        SceneManager.LoadScene("Hub");
     }
 
     public void QuitButton()

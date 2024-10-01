@@ -1,12 +1,19 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerHealth : AbstractHealth 
 {
+    [SerializeField] int maxStamina;
+
     // Start is called before the first frame update
     public override void Start() {
         base.Start();
+        if (!StaticGameState.gameStarted){
+            ResetPlayerStats();
+            StaticGameState.gameStarted = true;
+        }
     }
 
     // Update is called once per frame
@@ -17,6 +24,10 @@ public class PlayerHealth : AbstractHealth
         if (Input.GetKeyDown(KeyCode.P)){
             takeDamage(1);
         }
+    }
+
+    public void ResetPlayerStats(){
+        StaticGameState.resetPlayerStats(maxHealth, maxStamina);
     }
 
     public override void takeDamage(int damage){ //string attackColor) {
@@ -30,6 +41,28 @@ public class PlayerHealth : AbstractHealth
 
     public override void Die(){
         base.Die();
+        ResetPlayerStats();
+        SceneManager.LoadScene("Hub");
+    }
+
+    public int getStamina(){
+        return StaticGameState.playerStamina;
+    }
+
+    public int getMaxStamina(){
+        return this.maxStamina;
+    }
+
+    public void setStamina(int stam){
+        StaticGameState.playerStamina = stam;
+    }
+
+    public override int getCurrentHealth(){
+        return StaticGameState.playerHealth;
+    }
+
+    public override void setCurrentHealth(int value){
+        StaticGameState.playerHealth = value;
     }
 
 }

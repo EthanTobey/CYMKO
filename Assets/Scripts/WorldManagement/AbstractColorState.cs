@@ -17,7 +17,7 @@ public abstract class AbstractColorState : MonoBehaviour { // abstract class for
     public ColorStates getColor() {
         return currentColor;
     }
-    public virtual void colorShift(ColorStates newColor) { //will be overridden by pretty much every inheritor to specify sprite transitions
+    public virtual void colorShift(ColorStates newColor) { //will be overridden by player and final boss for sprite updates
         currentColor = newColor;
     }
     public bool canAttack(ColorStates opponentColor) { //function checks entity's current color state against the opponent they are facing's

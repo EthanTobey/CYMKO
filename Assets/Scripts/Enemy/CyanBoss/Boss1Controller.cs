@@ -1,26 +1,61 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
+using System.Collections.Generic;
+using BossAI;
 
-public class Boss1Controller : MonoBehaviour { //Cyan Boss AI, damage, and general movement/gravity interactions (insofar as they apply outside of attacking)
+using static Boss1ColorState.Boss1Color;
+using static BossAI.BossNode;
 
-    [SerializeField] private ScriptableBoss1Stats _stats;
-    private Boss1Color _color;
+/// <summary>
+/// Controls the behavior of the boss in the game.
+/// </summary>
+public class Boss1Controller : MonoBehaviour
+{
+    [SerializeField] private GameObject _player;                        // player reference for distance checks
+    [SerializeField] private ScriptableBoss1Stats _stats;               // boss stats data
+    [SerializeField] private ScriptableBoss1AttackStats _attackStats;   // attack stats data
+    [SerializeField] private Rigidbody2D _enemyRB;
 
-    private enum Attacks { // doing this as an enum for legibility hopefully
-        slash,
-        stab, //thrust? rename as desired idk
-        push,
-        throwSpear,
-        groundPound
+    private BossNode _behaviorTree;     // behavior tree for boss actions
+    private Vector3 _playerPosition;    // current position of the player
+    private Vector3 _bossPosition;      // current position of the boss
+    private float _distanceToPlayer;    // distance from the boss to the player
+
+    /// <summary>
+    /// Initializes the behavior tree on start.
+    /// </summary>
+    void Start()
+    {
+        _behaviorTree = new SelectorNode(new List<BossNode>
+        {
+            new SequenceNode(new List<BossNode>
+            {
+                new BiteCondition(this),
+                new BiteAction(this)
+            }),
+            new SequenceNode(new List<BossNode>
+            {
+                new ClawCondition(this),
+                new ClawAction(this)
+            }),
+            new SequenceNode(new List<BossNode>
+            {
+                new ChargeCondition(this),
+                new ChargeAction(this)
+            })
+        });
     }
-    
-    void Start() { 
-    }
 
-    void Update() { // Update is called once per frame
-    }
+    /// <summary>
+    /// Updates the boss state each frame.
+    /// </summary>
+    void Update()
+    {
+        // update positions and calculate distance to the player
+        _playerPosition = _player.transform.position;
+        _bossPosition = transform.position;
+        _distanceToPlayer = Vector3.Distance(_bossPosition, _playerPosition);
 
-    //to call an attack: _color.attack((int)Attacks.x, attackDir) where x is the attack desired and attackDir is a Vector2 for the direction of the attack
-    //some possible methods: Jump, ChargeJump (probably with a coroutine somewhere?),  
+        // execute the behavior tree
+        _behaviorTree.Execute(this);
+    }
 }

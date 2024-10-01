@@ -65,12 +65,12 @@ public class PlayerColor : AbstractColorState {
 
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
 
-                PerformCyanAttack(moveDir);
+                PerformCyanAttack(moveDir); //dash
                 break;
 
             case ColorStates.yellow:
 
-                PerformYellowAttack(moveDir); //dash
+                PerformYellowAttack(moveDir); //projectile
                 break;
 
             case ColorStates.magenta:
@@ -82,22 +82,7 @@ public class PlayerColor : AbstractColorState {
 
     public void PerformCyanAttack(Vector2 moveDir)
     {
-        if (moveDir == Vector2.zero)
-        {
-            moveDir = new Vector2(transform.localScale.x, 0);
-        }
-        GameObject projectile = Instantiate(_atkStats.projectilePrefab, transform.position, Quaternion.identity);
-        PlayerBulletController bulletController = projectile.GetComponent<PlayerBulletController>();
-
-        if (bulletController != null)
-        {
-            bulletController.Initialize(moveDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
-        }
-
-    }
-
-    public void PerformYellowAttack(Vector2 moveDir)
-    {
+        
         if (_canDash)
         {
             _canDash = false;                                                                           //sets candash to false so player cant spam
@@ -117,6 +102,22 @@ public class PlayerColor : AbstractColorState {
             {
                 _rb.velocity = _dashingDir.normalized * _atkStats.dashingPower;  //continue applying dash velocity while still dashing
             }
+        }
+
+    }
+
+    public void PerformYellowAttack(Vector2 moveDir)
+    {
+        if (moveDir == Vector2.zero)
+        {
+            moveDir = new Vector2(transform.localScale.x, 0);
+        }
+        GameObject projectile = Instantiate(_atkStats.projectilePrefab, transform.position, Quaternion.identity);
+        PlayerBulletController bulletController = projectile.GetComponent<PlayerBulletController>();
+
+        if (bulletController != null)
+        {
+            bulletController.Initialize(moveDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
         }
     }
 

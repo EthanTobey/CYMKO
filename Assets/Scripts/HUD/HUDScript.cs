@@ -13,6 +13,7 @@ public class HUDScript : MonoBehaviour
 
     private HealthBar healthbar;
     private ColorIndicator colorbar;
+    private StaminaBar staminaBar;
 
     // Start is called before the first frame update
     void Start()
@@ -22,6 +23,7 @@ public class HUDScript : MonoBehaviour
         
         this.healthbar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();
         this.colorbar = this.transform.GetChild(1).gameObject.GetComponent<ColorIndicator>();
+        this.staminaBar = this.transform.GetChild(2).gameObject.GetComponent<StaminaBar>();
     }
 
     // Update is called once per frame
@@ -29,7 +31,8 @@ public class HUDScript : MonoBehaviour
     {
         //update health
         healthbar.UpdateHealth(playerHealth.getCurrentHealth(), playerHealth.getMaxHealth());
-        //update color
+        //update color & stamina
         colorbar.UpdateColor(playerColor.getColor());
+        staminaBar.UpdateStamina(playerHealth.getStamina(), playerHealth.getMaxStamina());
     }
 }

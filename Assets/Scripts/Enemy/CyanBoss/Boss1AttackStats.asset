@@ -12,14 +12,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c1ab8354fdd3053429380900498a440e, type: 3}
   m_Name: Boss1AttackStats
   m_EditorClassIdentifier: 
-  damage: 010000000200000004000000
-  enemiesLayer:
+  damage: 010000000100000002000000
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  biteRange: 1
+  clawRange: 2
+  clawDelay: 1.5
+  pushBack: 20
+  flyTime: 0.5
+  chargeAttackDuration: 2
+  chargingPower: 30
+  chargeDelay: 1.5
+  wallLayer:
     serializedVersion: 2
     m_Bits: 0
-  meleeRange: 1
-  dashingPower: 24
-  dashingTime: 0.2
-  dashingCooldown: 1
-  aoeRadius: 2
-  projectileSpeed: 5
-  projectilePrefab: {fileID: 0}

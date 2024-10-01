@@ -8,6 +8,8 @@ public class ScriptablePlayerAttackStats : ScriptableObject
     //should change this later this damage system is messy
     [Tooltip("The damage of attacks for different colors")]
     public int[] damage = {1, 1, 1, 1};  //4 b/c index 0 unaccounted for in this system :/
+    [Tooltip("The layer definition for enemies (the Enemies layer)")]
+    public LayerMask enemiesLayer;
 
     [Header("MELEE")]
     [Tooltip("The range of the melee attack")]

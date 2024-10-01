@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 public class CyanBoss : MonoBehaviour
+
+    //Can reference but largely deprecated I think
 /*Inherits from Abstract health
  * maxHealth and current health
  * isAlive

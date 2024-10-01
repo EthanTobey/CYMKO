@@ -90,7 +90,7 @@ GameObject:
   - component: {fileID: 6542753737071300800}
   - component: {fileID: 7434472996306818756}
   - component: {fileID: 3307245529344654028}
-  - component: {fileID: 2117425963758599675}
+  - component: {fileID: 6277487535771181309}
   - component: {fileID: 3123116130600670030}
   - component: {fileID: 8163500636155435123}
   m_Layer: 3
@@ -212,9 +212,9 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: 0}
-  m_Size: {x: 0.9, y: 1}
+  m_Size: {x: 0.6, y: 1}
   m_Direction: 0
---- !u!70 &2117425963758599675
+--- !u!70 &6277487535771181309
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -366,6 +366,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 10
+  maxStamina: 10
 --- !u!1 &8220165208491691113
 GameObject:
   m_ObjectHideFlags: 0

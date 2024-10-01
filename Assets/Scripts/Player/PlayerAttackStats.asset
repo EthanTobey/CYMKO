@@ -13,10 +13,13 @@ MonoBehaviour:
   m_Name: PlayerAttackStats
   m_EditorClassIdentifier: 
   damage: 01000000010000000100000001000000
+  enemiesLayer:
+    serializedVersion: 2
+    m_Bits: 64
   meleeRange: 1
   dashingPower: 24
   dashingTime: 0.2
   dashingCooldown: 1
   aoeRadius: 2.5
-  projectileSpeed: 5
+  projectileSpeed: 14
   projectilePrefab: {fileID: 8874404444765057285, guid: 0273a82507e782248bb592c5e6ebf7c0, type: 3}

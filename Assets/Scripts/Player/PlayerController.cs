@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using TMPro.Examples;
 using UnityEngine;
 
 /*  Description: A class to control the movement of the player. 
@@ -14,16 +15,15 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class PlayerController : MonoBehaviour, IPlayerController
 {
-    [SerializeField] public ScriptableMoveStats _stats;    //values for movement
-
+    [SerializeField] private ScriptableMoveStats _stats;    //values for movement           
     private Rigidbody2D _rb;                                //rigidbody component for movement
     private CapsuleCollider2D _col;                         //collider
     private FrameInput _frameInput;                         //gets input from keybinds
     private Vector2 _frameVelocity;                         //current velocity
     private bool _cachedQueryStartInColliders;
-    private ColorState _color;
-    private float _cooldownDuration = 2f; //standard cooldown for switching between colors
-    private float lastAttackTime = -1f; //time when last attack occured, -1f to start
+    private PlayerColor _color;
+    private float _cooldownDuration = 1f; //standard cooldown for switching between colors
+    private float lastColorAttack = -1f;
 
 
     #region Interface
@@ -41,7 +41,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     {
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<CapsuleCollider2D>();
-        _color = GetComponent<ColorState>();
+        _color = GetComponent<PlayerColor>();
 
         _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
     }
@@ -53,9 +53,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
         _time += Time.deltaTime;
         GatherInput();
     }
-
-
-
 
     private void GatherInput() {
         //Can add inputs through Project Input Manager OR manually in here
@@ -85,38 +82,30 @@ public class PlayerController : MonoBehaviour, IPlayerController
         if (_frameInput.melee)
         {
             _color.melee(_frameInput.Move);
-            lastAttackTime = _time;
-        }
-
-
-        if (_time - lastAttackTime >= _cooldownDuration)
-        {
-            if (Input.GetKeyDown("1"))
-            {
-                _color.colorShift(1);
-                Debug.Log("Current State: Cyan");
-            }
-
-            else if (Input.GetKeyDown("2"))
-            {
-                _color.colorShift(2);
-                Debug.Log("Current State: Yellow");
-            }
-
-            else if (Input.GetKeyDown("3"))
-            {
-                _color.colorShift(3);
-                Debug.Log("Current State: Magenta");
-            }
-
-
+            lastColorAttack = _time;
         }
 
         if (_frameInput.color)
         {
             _color.colorAttack(_frameInput.Move);
-            lastAttackTime = _time;
+            lastColorAttack = _time; 
         }
+
+
+
+        if (_time - lastColorAttack >= _cooldownDuration) {
+            if (Input.GetKeyDown("1"))
+                _color.colorShift(ColorStates.cyan);
+
+            else if (Input.GetKeyDown("2"))
+                _color.colorShift(ColorStates.yellow);
+
+            else if (Input.GetKeyDown("3"))
+                _color.colorShift(ColorStates.magenta);
+        }
+
+        //if (_frameInput.color)
+        //    _color.colorAttack(_frameInput.Move);
     }
 
 
@@ -199,7 +188,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private bool _coyoteUsable;
     private float _timeJumpWasPressed;
     
-    private float _bonusJumps = 0; //initialize bonus jumps -- for some reason I cant set it to _stats.bonusJumps
+    private float _bonusJumps = 1; //initialize bonus jumps -- for some reason I cant set it to _stats.bonusJumps
 
     private bool HasBufferedJump => _bufferedJumpUsable && _time < _timeJumpWasPressed + _stats.JumpBuffer;
     private bool CanUseCoyote => _coyoteUsable && !_grounded && _time < _frameLeftGrounded + _stats.CoyoteTime;

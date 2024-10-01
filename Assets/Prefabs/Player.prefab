@@ -339,6 +339,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 10
   maxStamina: 10
+  stamRefillTime: 1
 --- !u!114 &6291004355313236908
 MonoBehaviour:
   m_ObjectHideFlags: 0

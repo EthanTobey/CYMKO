@@ -27,8 +27,7 @@ public class PlayerHealth : AbstractHealth
     }
 
     public void ResetPlayerStats(){
-        StaticGameState.playerStamina = maxStamina;
-        StaticGameState.playerHealth = maxHealth;
+        StaticGameState.resetPlayerStats(maxHealth, maxStamina);
     }
 
     public override void takeDamage(int damage){ //string attackColor) {

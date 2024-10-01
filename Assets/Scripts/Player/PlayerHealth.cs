@@ -42,6 +42,7 @@ public class PlayerHealth : AbstractHealth
 
     public override void Die(){
         base.Die();
+        ResetPlayerStats();
         SceneManager.LoadScene("Hub");
     }
 

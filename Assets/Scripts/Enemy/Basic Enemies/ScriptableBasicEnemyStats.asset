@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: ScriptableBasicEnemyStats
   m_EditorClassIdentifier: 
   AttackDamage: 1
-  AttackRange: 2
+  AttackRange: 1
   AttackCooldown: 2
   EnemyColor: 4

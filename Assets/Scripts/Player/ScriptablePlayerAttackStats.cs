@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-[CreateAssetMenu]
+[CreateAssetMenu(menuName = "Player/PlayerAttackStats")]
 public class ScriptablePlayerAttackStats : ScriptableObject
 {
     [Header("DAMAGE")]
@@ -27,7 +27,8 @@ public class ScriptablePlayerAttackStats : ScriptableObject
 
     [Header("RANGED")]
     [Tooltip("the bullet flying speed")]
-    public float projectileSpeed = 5f;
+    public float projectileSpeed = 14f;
+    [Tooltip("the prefab to make the projectile from")]
     public GameObject projectilePrefab;
     [Tooltip("Amount of ink/stamina used per projectile")]
     public int projectileInk = 1;

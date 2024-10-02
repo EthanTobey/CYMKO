@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 158259673736466393}
   - component: {fileID: 2896955980363555452}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: MeleeEnemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

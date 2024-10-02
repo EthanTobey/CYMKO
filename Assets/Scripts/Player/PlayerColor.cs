@@ -1,13 +1,15 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using TMPro.Examples;
 using UnityEngine;
 using UnityEngine.Events;
 
 public class PlayerColor : AbstractColorState {
     public int colorsUnlocked;
     [SerializeField] public ScriptablePlayerAttackStats _atkStats;    //stat values for attack
-    private PlayerController pC;
+    private PlayerController controller;
+    private PlayerHealth health;
 
     private SpriteRenderer aoeSprite;  //temporary until aoe animation
 
@@ -21,7 +23,8 @@ public class PlayerColor : AbstractColorState {
 
     //this will have access to the sprites and animator as needed
     void Start() {
-        pC = GetComponent<PlayerController>();
+        controller = GetComponent<PlayerController>();
+        health = GetComponent<PlayerHealth>();
 
         currentColor = ColorStates.white;
         //start with white/greyscale as 0
@@ -66,23 +69,27 @@ public class PlayerColor : AbstractColorState {
     }
     
     public void colorAttack(Vector2 moveDir) {
+        int ink = health.getStamina();
         switch (currentColor) {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
-
-                PerformCyanAttack(moveDir); //dash
-                GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina() - _atkStats.dashInk);
+                if(ink >= _atkStats.dashInk) {
+                    PerformCyanAttack(moveDir); //dash
+                    health.setStamina(ink - _atkStats.dashInk);
+                }
                 break;
 
             case ColorStates.yellow:
-
-                PerformYellowAttack(moveDir); //projectile
-                GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina() - _atkStats.projectileInk);
+                if (ink >= _atkStats.projectileInk) {
+                    PerformYellowAttack(moveDir); //projectile
+                    health.setStamina(ink - _atkStats.projectileInk);
+                }
                 break;
 
             case ColorStates.magenta:
-
-                PerformMagentaAttack(moveDir); //aoe attack
-                GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina() - _atkStats.AOEInk);
+                if (ink >= _atkStats.AOEInk) {
+                    PerformMagentaAttack(moveDir); //aoe attack
+                    health.setStamina(health.getStamina() - _atkStats.AOEInk);
+                }
                 break;
         }
     }
@@ -93,7 +100,7 @@ public class PlayerColor : AbstractColorState {
         if (_canDash)
         {
             _canDash = false;                                                                           //sets candash to false so player cant spam
-            pC._isDashing = true;                                                                          //sets current dashing state to true
+            controller._isDashing = true;                                                                          //sets current dashing state to true
             tr.emitting = true;                                                                        //enable trail renderer to visualize dash
 
             //disable collisions with enemies while dashing
@@ -105,7 +112,7 @@ public class PlayerColor : AbstractColorState {
             }
             _rb.velocity = new Vector2(transform.localScale.x * _atkStats.dashingPower, 0f);             //dash
             StartCoroutine(StopDash());
-            if (pC._isDashing)
+            if (controller._isDashing)
             {
                 _rb.velocity = _dashingDir.normalized * _atkStats.dashingPower;  //continue applying dash velocity while still dashing
             }
@@ -133,7 +140,7 @@ public class PlayerColor : AbstractColorState {
         yield return new WaitForSeconds(_atkStats.dashingTime);        //wait for dash to finish
         IgnoreEnemyCollisions(false);                               //re-enable enemy collisions
         tr.emitting = false;                                        //turn off trail
-        pC._isDashing = false;                                         //set current dashing state to false
+        controller._isDashing = false;                                         //set current dashing state to false
         yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
         _canDash = true;                                            // set candash to true after cooldown finish
     }
@@ -183,14 +190,14 @@ public class PlayerColor : AbstractColorState {
 
     
 
-    //If player is dashing and touches enemy, enemy takes damage
+    //If player is dashing and touches enemy, enemy takes damage -- REQUIRES THE SECOND TRIGGER COLLIDER
     private void OnTriggerEnter2D(Collider2D other) {
         //if dashing
-        if (pC._isDashing) {  
-            //if hit enemy               
-            if (other.gameObject.CompareTag("Enemy") && other != null) { 
-                EnemyHealth EnemyHealth = other.GetComponent<CapsuleCollider2D>().GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
-                EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]); // change this to yellow?
+        if (controller._isDashing) {
+            //if hit enemy
+            if (other != null && other.gameObject.CompareTag("Enemy")) { 
+                EnemyHealth EnemyHealth = other.GetComponent<CapsuleCollider2D>().GetComponent<EnemyHealth>();
+                EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]);
             }
 
         }

@@ -67,7 +67,6 @@ public class PlayerColor : AbstractColorState {
     
     public void colorAttack(Vector2 moveDir) {
         switch (currentColor) {
-
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
 
                 PerformCyanAttack(moveDir); //dash
@@ -83,6 +82,7 @@ public class PlayerColor : AbstractColorState {
                 PerformMagentaAttack(moveDir); //aoe attack
                 break;
         }
+        GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina()-1);
     }
 
     public void PerformCyanAttack(Vector2 moveDir)

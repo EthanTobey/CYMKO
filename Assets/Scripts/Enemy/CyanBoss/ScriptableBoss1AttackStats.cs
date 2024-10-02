@@ -30,4 +30,8 @@ public class ScriptableBoss1AttackStats : ScriptableObject{ //use for attack rel
     public float chargeDelay = 1.5f;
     [Tooltip("The layer definition for walls to collide with in the charge attack")] //this needs to be different than the player layer
     public LayerMask wallLayer; //can also switch to a tag system if preferred
+
+    [Header("Pursuit")]
+    [Tooltip("This is the base movement speed of the boss")]
+    public float pursuitSpeed = 1.5f;
 }

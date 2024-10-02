@@ -1,6 +1,5 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
-using JetBrains.Annotations;
 using UnityEngine;
 
 using static BossAI.BossNode;
@@ -13,6 +12,12 @@ namespace Boss1ColorState
     public class Boss1Color : AbstractColorState {
         void Start() {
             currentColor = ColorStates.cyan; //defines boss as cyan
+        }
+
+        //temporary cheat kill for boss
+        void Update() {
+            if (Input.GetKeyDown(KeyCode.O))
+                GetComponent<EnemyHealth>().takeDamage(20);
         }
 
         /// <summary>
@@ -127,6 +132,55 @@ namespace Boss1ColorState
             public override bool Execute(Boss1Controller bossController)
             {
                 return true; // Implement condition for charging here
+            }
+
+        }
+
+        /// <summary>
+        /// Represents the pursuit action for the boss whenever an attack cannot be completed.
+        /// </summary>
+        public class PursuitAction : ActionNode {
+            public PursuitAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
+
+            /// <summary>
+            /// This Execute override will move the boss in the direction of the player's relative horizontal position.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
+            public override bool Execute(Boss1Controller bossController) 
+            {
+                // boss 2D position + relative horizontal position of the player
+                Vector2 bossPosition = bossController.BossPosition;
+                Vector2 horizontalPlayerPosition = new Vector2(bossController.PlayerPosition.x, bossController.BossPosition.y);
+
+                // calculates a new position for the boss and applies a vector to the RB
+                Vector2 updatedPosition = Vector2.MoveTowards(bossPosition, horizontalPlayerPosition, bossController.AttackStats.pursuitSpeed * Time.deltaTime);
+                Vector2 direction = (updatedPosition - bossPosition).normalized;
+                bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
+
+                // flips the boss to face the player
+                bossController.BossSprite.flipX = direction.x > 0;
+                if(direction.x > 0)
+                    bossController.Facing = -bossController.Facing;
+                
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can pursue the player.
+        /// </summary>
+        public class PursuitCondition : ConditionNode {
+            public PursuitCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawCondition>().Execute(bossController)) {}
+
+            /// <summary>
+            /// Returns true as a fall-through case.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns></returns>
+            public override bool Execute(Boss1Controller bossController) 
+            {
+                return true;
             }
 
         }

@@ -148,12 +148,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7121082}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: TestScene
+  sceneID: 0
 --- !u!50 &7121084
 Rigidbody2D:
   serializedVersion: 4
@@ -426,7 +426,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: TestScene
+  sceneID: 3
 --- !u!50 &315425722
 Rigidbody2D:
   serializedVersion: 4
@@ -541,12 +541,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 332425867}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: TestScene
+  sceneID: 0
 --- !u!50 &332425869
 Rigidbody2D:
   serializedVersion: 4

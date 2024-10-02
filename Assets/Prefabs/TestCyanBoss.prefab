@@ -198,8 +198,7 @@ MonoBehaviour:
   _player: {fileID: 0}
   _stats: {fileID: 11400000, guid: fa43f87bb6568aa4c818286b62feb26f, type: 2}
   _attackStats: {fileID: 11400000, guid: 28d138752d33f0b46adf88c2ad194310, type: 2}
-  _enemyRB: {fileID: 5771719867716093541}
-  _distanceToPlayer: 0
+  _bossRB: {fileID: 5771719867716093541}
 --- !u!114 &8626879792001225361
 MonoBehaviour:
   m_ObjectHideFlags: 0

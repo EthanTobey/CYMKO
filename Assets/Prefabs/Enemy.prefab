@@ -170,10 +170,10 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
-  minimumChaseDistance: 1
+  minimumChaseDistance: 0.5
   maximumChaseDistance: 6
   maximumHeightDifference: 1
-  chaseSpeed: 2.2
+  chaseSpeed: 5
   canSee: 0
   currentState: 0
   distanceToEntity: 0
@@ -204,6 +204,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94b497991bc08254d98497b7d6a0d6c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 1
+  maxHealth: 2
   enemyStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
   enemyHealthDebug: 0

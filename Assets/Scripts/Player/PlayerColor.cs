@@ -9,14 +9,15 @@ public class PlayerColor : AbstractColorState {
     [SerializeField] public ScriptablePlayerAttackStats _atkStats;    //stat values for attack
     private PlayerController pC;
 
+    private SpriteRenderer aoeSprite;  //temporary until aoe animation
+
+
     //dashing variables
     [SerializeField] private TrailRenderer tr; // trail renderer to visualize dash mechanic
     private bool _canDash = true;
     private Vector2 _dashingDir;
     //end dashing variables
 
-    //TEMP for debugging AOE - delete later once have art
-    private bool showAOEGizmo = false;
 
     //this will have access to the sprites and animator as needed
     void Start() {
@@ -24,6 +25,10 @@ public class PlayerColor : AbstractColorState {
 
         currentColor = ColorStates.white;
         //start with white/greyscale as 0
+
+        //get aoe sprite - start invisible
+        aoeSprite = transform.Find("AOE-Circle").gameObject.GetComponent<SpriteRenderer>();  //get the explosionSprite
+        aoeSprite.enabled = false;  //make sure the explosion starts hidden
     }
 
 
@@ -62,20 +67,22 @@ public class PlayerColor : AbstractColorState {
     
     public void colorAttack(Vector2 moveDir) {
         switch (currentColor) {
-
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
 
                 PerformCyanAttack(moveDir); //dash
+                GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina() - _atkStats.dashInk);
                 break;
 
             case ColorStates.yellow:
 
                 PerformYellowAttack(moveDir); //projectile
+                GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina() - _atkStats.projectileInk);
                 break;
 
             case ColorStates.magenta:
 
                 PerformMagentaAttack(moveDir); //aoe attack
+                GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina() - _atkStats.AOEInk);
                 break;
         }
     }
@@ -147,13 +154,11 @@ public class PlayerColor : AbstractColorState {
 
     public void PerformMagentaAttack(Vector2 moveDir)
     {
-        //do AOE attack
-        //Note: DrawGizmo could be used to visualize the attack sphere?
-
         //collect the colliders of everything in radius
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, _atkStats.aoeRadius, _atkStats.enemiesLayer);
-        //show AOE gizmo
-        showAOEGizmo = true;
+        
+        //show AOE sprite
+        StartCoroutine("ShowAOE");
 
         //temporary visual of the AOE attack 
         //for each enemy, get its HealthComponent --> attack/takeDamage
@@ -167,25 +172,13 @@ public class PlayerColor : AbstractColorState {
             //for proof of concept for now since enemies don't have a health class yet
             Debug.Log("AOE hit: " + enemy.gameObject.name);
         }
-        //hide AOE attack gizmo - DELETE ONCE HAVE GRAPHICS
-        StartCoroutine(ResetGizmoVisible());
     }
 
-    //NOTE - only for debug showing attack range for AOE
-    void OnDrawGizmos()
-    {
-        if (showAOEGizmo)
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, _atkStats.aoeRadius);
-        }
-    }
-
-    //NOTE - only for debug showing attack range for AOE
-    private IEnumerator ResetGizmoVisible()
-    {
-        yield return new WaitForSeconds(0.5f); // Adjust the time as needed
-        showAOEGizmo = false; // Hide the gizmo
+    //helper coroutine to show and hide aoe sprite
+    private IEnumerator ShowAOE() {
+        aoeSprite.enabled = true;  //show the explosion
+        yield return new WaitForSeconds(0.15f);
+        aoeSprite.enabled = false;  //despawn the bomb
     }
 
     

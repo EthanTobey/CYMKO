@@ -148,12 +148,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7121082}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: TestScene
+  sceneID: 3
 --- !u!50 &7121084
 Rigidbody2D:
   serializedVersion: 4
@@ -235,7 +235,7 @@ Transform:
   m_GameObject: {fileID: 7121082}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.52, y: -0.78, z: 0}
+  m_LocalPosition: {x: -3.2, y: 6, z: 0}
   m_LocalScale: {x: 1.0253, y: 2.2908, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -426,7 +426,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: TestScene
+  sceneID: 2
 --- !u!50 &315425722
 Rigidbody2D:
   serializedVersion: 4
@@ -541,12 +541,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 332425867}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: TestScene
+  sceneID: 3
 --- !u!50 &332425869
 Rigidbody2D:
   serializedVersion: 4
@@ -628,7 +628,7 @@ Transform:
   m_GameObject: {fileID: 332425867}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -7.52, y: -0.78, z: 0}
+  m_LocalPosition: {x: -3.2, y: 1.6, z: 0}
   m_LocalScale: {x: 1.0253, y: 2.2908, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1076,10 +1076,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 3809800200663977140, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 983988740}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
 --- !u!114 &983988736 stripped
 MonoBehaviour:
@@ -1092,11 +1089,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 317cfa9e85b2b344ba4f409ec3311daf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!96 &983988737 stripped
-TrailRenderer:
-  m_CorrespondingSourceObject: {fileID: 3123116130600670030, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
-  m_PrefabInstance: {fileID: 983988735}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &983988738 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8654672284030310423, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
@@ -1107,21 +1099,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
   m_PrefabInstance: {fileID: 983988735}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &983988740
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 983988739}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf935df732829f64196bc40ed1ae0509, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  colorsUnlocked: 3
-  _atkStats: {fileID: 11400000, guid: f08a36addc0d21b4596a088eca890a91, type: 2}
-  tr: {fileID: 983988737}
 --- !u!1 &1387185074
 GameObject:
   m_ObjectHideFlags: 0
@@ -1735,7 +1712,7 @@ Transform:
   m_GameObject: {fileID: 1809319054}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.02, y: 1.405, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2011,7 +1988,7 @@ Transform:
   m_GameObject: {fileID: 2039497740}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.12, y: 3.35, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

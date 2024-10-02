@@ -1,11 +1,9 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class Portal : MonoBehaviour
 {
-    [SerializeField] string sceneID;
+    [SerializeField] private int sceneID;
 
     // Start is called before the first frame update
     void Start(){
@@ -17,7 +15,7 @@ public class Portal : MonoBehaviour
     }
 
     void Transfer(){
-        SceneManager.LoadScene(this.sceneID);
+        SceneManager.LoadScene(sceneID);
     }
 
     void OnTriggerEnter2D(Collider2D other) {

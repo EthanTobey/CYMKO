@@ -7,10 +7,13 @@ public class WorldManager : MonoBehaviour
     private int colors;
     [SerializeField] PlayerColor playerColor;
 
+
     void Start()
     {
         colors = 0;
+        
     }
+
 
     public void bossDefeated(int numBoss)
     {  //called when a non-final boss is defeated (by the boss' script)

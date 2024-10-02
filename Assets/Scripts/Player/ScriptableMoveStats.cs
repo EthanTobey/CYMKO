@@ -1,7 +1,7 @@
 using UnityEngine;
 
 
-[CreateAssetMenu]
+[CreateAssetMenu(menuName = "Player/PlayerMoveStats")]
 public class ScriptableMoveStats : ScriptableObject
 {
     [Header("LAYERS")] [Tooltip("Set this to the layer your player is on")]

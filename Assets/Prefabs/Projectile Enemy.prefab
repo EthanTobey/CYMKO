@@ -165,6 +165,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 3
   enemyStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
+  sprite: {fileID: 5565666329677343503}
   enemyHealthDebug: 1
 --- !u!114 &-6918494956087865887
 MonoBehaviour:

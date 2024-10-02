@@ -7,10 +7,9 @@ Controls: Arrow Keys or WAD for movement (jump can additionally be triggered wit
 	  Perform a color attack with the 'E' button (switch colors by selecting 1,2, or 3 -- top row and numpad work)
 
 Level One Notes: Player has no colors unlocked yet (this will also be true in the hub, but for now all colors are available there)
-		Only basic melee enemies to fight
-		Reach the final boss of the level and defeat it with melee attacks to access a portal back to the hub
-			- Boss has three attacks: basic melee in front of it, a melee with knockback, and a charge that passes through the player and stuns the boss leaving it vulnerable to attacks
-		Basic Enemies do not respawn while in the level by design, if you defeat them all then congratulations (they do respawn upon returning to the Hub for now though)
+		 Only basic melee enemies to fight
+		 Reach the final boss of the level and defeat it with melee attacks to access a portal back to the hub
+			- Boss has three attacks: basic melee in front of it, a melee with knockback, and will have a charge that passes through the player and stuns the boss leaving it vulnerable to attacks
 
 
 

@@ -9,6 +9,7 @@ public class EnemyHealth : AbstractHealth
 {
     [Tooltip("Apply enemy stat configuration.")]
     [SerializeField] private ScriptableBasicEnemyStats enemyStats;  // enemy scriptable stats
+    [SerializeField] private SpriteRenderer sprite;
 
     [Tooltip ("Enable Debug.")]
     [SerializeField] private bool enemyHealthDebug; // enables damage event test
@@ -55,6 +56,7 @@ public class EnemyHealth : AbstractHealth
         if (isAlive() && color != currentPlayerColor) 
         {
             setCurrentHealth(getCurrentHealth() - damage);
+            StartCoroutine(DamageTaken());
             if (getCurrentHealth() <= 0) Die();
         }
 
@@ -65,6 +67,14 @@ public class EnemyHealth : AbstractHealth
                 "Enemy Color: " + color + "\n" +
                 "Alive: " + isAlive() + "\n"
         );
+    }
+    private IEnumerator DamageTaken() {
+        float a = 0.5f;
+        for (int i = 0; i < 2; i++) {
+            sprite.color = new Color(sprite.color.r, sprite.color.g, sprite.color.b, 1 - a);
+            a = Mathf.Abs(a - 0.5f);
+            yield return new WaitForSeconds(0.3f);
+        }
     }
 
     /// <summary>

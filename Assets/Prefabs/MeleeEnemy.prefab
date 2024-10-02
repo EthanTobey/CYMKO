@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 158259673736466393}
   - component: {fileID: 2896955980363555452}
   m_Layer: 0
-  m_Name: Enemy
+  m_Name: MeleeEnemy
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -191,7 +191,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd609c4ebed4c0b4fbc404df5015233f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  basicStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
+  meleeStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
 --- !u!114 &2896955980363555452
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -206,4 +206,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 2
   enemyStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
+  sprite: {fileID: 2613593774835682966}
   enemyHealthDebug: 0

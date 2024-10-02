@@ -70,19 +70,21 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
 
                 PerformCyanAttack(moveDir); //dash
+                GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina() - _atkStats.dashInk);
                 break;
 
             case ColorStates.yellow:
 
                 PerformYellowAttack(moveDir); //projectile
+                GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina() - _atkStats.projectileInk);
                 break;
 
             case ColorStates.magenta:
 
                 PerformMagentaAttack(moveDir); //aoe attack
+                GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina() - _atkStats.AOEInk);
                 break;
         }
-        GetComponent<PlayerHealth>().setStamina(GetComponent<PlayerHealth>().getStamina()-1);
     }
 
     public void PerformCyanAttack(Vector2 moveDir)

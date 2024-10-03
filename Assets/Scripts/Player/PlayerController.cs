@@ -81,7 +81,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
         if (_frameInput.melee)
         {
-            _color.melee(_frameInput.Move);
+            _color.melee();
             lastColorAttack = _time;
         }
 

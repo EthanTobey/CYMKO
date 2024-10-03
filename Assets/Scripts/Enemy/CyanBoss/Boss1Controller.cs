@@ -25,6 +25,7 @@ public class Boss1Controller : MonoBehaviour
     private Vector2 colliderShift;
     private float lastBiteTime = 0;
     private float lastClawTime = 0;
+     private float lastChargeTime = 0;
     private SpriteRenderer _bossSprite;
     #endregion
 
@@ -34,6 +35,7 @@ public class Boss1Controller : MonoBehaviour
     public Vector2 Facing { get { return facingDir; } set { facingDir = value; } }
     public float LastBiteTime { get { return lastBiteTime; } set { lastBiteTime = value; } }
     public float LastClawTime { get { return lastClawTime; } set { lastClawTime = value; } }
+    public float LastChargeTime { get { return lastChargeTime; } set { lastChargeTime = value; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public Vector2 PlayerPosition { get { return _playerPosition; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }

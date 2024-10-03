@@ -22,6 +22,8 @@ public class ScriptableBoss1AttackStats : ScriptableObject{ //use for attack rel
     public float flyTime = 0.1f;
 
     [Header("Charge")]
+    [Tooltip("Charge Range")]
+    public float chargeRange = 5f;
     [Tooltip("How long the attack lasts")]
     public float chargeAttackDuration = 2f;
     [Tooltip("Power of charge velocity")]

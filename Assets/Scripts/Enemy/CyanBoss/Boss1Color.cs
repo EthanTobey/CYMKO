@@ -89,35 +89,29 @@ namespace Boss1ColorState
         /// </summary>
         public class ChargeAction : ActionNode
         {
-            private bool _canChargeAttack = false;
+          
             private Vector2 _chargeDir;
 
             public ChargeAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController)
             {
+                Debug.Log("Charging");
                 
-                //StartCoroutine(ChargeDelay())
-                if(_canChargeAttack) {
-                    _canChargeAttack = false;
+                bossController.GetComponent<Boss1Color>().ChargeDelay(bossController.AttackStats.chargeDelay, bossController);
+               
                 
                     // can add trail renderer to visualize attack
 
-                    // _chargeDir = new Vector2(boss.transform.localScale.x, 0);
-                    //_bossRB.velocity = new Vector2(_chargeDir * _cyanStats.chargingPower, 0f);   
-                
-                }
+                    _chargeDir = bossController.Facing;
+                    bossController.BossRB.AddForce(_chargeDir * bossController.AttackStats.chargingPower);
+                    bossController.GetComponent<Boss1Color>().StopCharge(bossController.AttackStats.chargeAttackDuration);
+                    bossController.LastChargeTime = Time.time;
                 return true; // Implement charge attack actions here
 
 
             }
 
-            private IEnumerator ChargeDelay() {
-            //_bossRB.velocity = 0; // stop enemy from moving while charging
-            //yield return new WaitForSeconds(_cyanStats.chargeDelay);        //charge up attack
-            yield return new WaitForSeconds(2f);
-            _canChargeAttack = true;                                            // set candChargeAttack to true after cooldown finish
-        }
 
         
         }
@@ -131,7 +125,8 @@ namespace Boss1ColorState
 
             public override bool Execute(Boss1Controller bossController)
             {
-                return true; // Implement condition for charging here
+                 return Time.time > bossController.LastChargeTime + 2.5f && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
+              
             }
 
         }
@@ -186,8 +181,10 @@ namespace Boss1ColorState
         }
 
 
+
         public void ClawDelay(float delay)
         {
+
             StartCoroutine(CDelay(delay));
         }
 
@@ -204,6 +201,24 @@ namespace Boss1ColorState
         {
             yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
             pC._isDashing = false;                     //set current dashing state to false
+        }
+
+        public void ChargeDelay(float delay, Boss1Controller bossController) {
+            bossController.BossRB.velocity = Vector2.zero;
+            StartCoroutine(ChaDelay(delay));
+        }
+        public void StopCharge(float duration) {
+            StartCoroutine(SCharge(duration));
+        }
+
+        private IEnumerator ChaDelay(float delay) {
+            yield return new WaitForSeconds(delay);
+                                           
+        }
+
+        private IEnumerator SCharge(float duration) {
+            yield return new WaitForSeconds(duration);
+
         }
 
     }

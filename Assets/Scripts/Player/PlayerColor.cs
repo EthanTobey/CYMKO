@@ -1,9 +1,4 @@
-using System.Collections;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using TMPro.Examples;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class PlayerColor : AbstractColorState {
     public int colorsUnlocked;
@@ -53,9 +48,8 @@ public class PlayerColor : AbstractColorState {
         }
     }
 
-    public void melee(Vector2 moveDir) {
-        Vector2 dir = new Vector2(moveDir.x, 0); //attack direction follows player's movement, we can change this to follow the mouse or depend on different keybinds
-        dir.Normalize();
+    public void melee() {
+        Vector2 dir = new Vector2(transform.localScale.x, 0); //attack direction follows player's movement, we can change this to follow the mouse or depend on different keybinds
         Vector2 meleePos = new Vector2(transform.position.x + dir.x*_col.size.x/2, transform.position.y);
         RaycastHit2D[] hits = Physics2D.CircleCastAll(new Vector2(meleePos.x + 2, meleePos.y), _atkStats.meleeRange, dir, 0f, _atkStats.enemiesLayer);  //NOTE - question - is our melee AOE? this seems like it hits all things in the box? - do we want to hit first enemy instead?
         

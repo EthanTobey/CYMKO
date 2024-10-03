@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu]
-public class ScriptableBoss1AttackStats : ScriptableObject { //use for attack related stats (damage, range, etc.)
+[CreateAssetMenu(menuName = "CyanBoss/AttackStats")]
+public class ScriptableBoss1AttackStats : ScriptableObject{ //use for attack related stats (damage, range, etc.)
 
     [Header("DAMAGE")]
     [Tooltip("The damage of the bite, claw, and charge attacks respectively")]

@@ -6,6 +6,8 @@ using UnityEngine.SceneManagement;
 public class PlayerHealth : AbstractHealth 
 {
     [SerializeField] int maxStamina;
+    [SerializeField] float stamRefillTime;
+    private float stamTime;
 
     // Start is called before the first frame update
     public override void Start() {
@@ -19,6 +21,11 @@ public class PlayerHealth : AbstractHealth
     // Update is called once per frame
     public override void Update() {
         base.Update();
+        stamTime += Time.deltaTime;
+        if(StaticGameState.playerStamina < maxStamina && stamTime >= stamRefillTime) {
+            stamTime = 0;
+            StaticGameState.playerStamina++;
+        }
 
         /* FOR DEBUG PURPOSES ONLY!!! */
         if (Input.GetKeyDown(KeyCode.P)){
@@ -64,5 +71,4 @@ public class PlayerHealth : AbstractHealth
     public override void setCurrentHealth(int value){
         StaticGameState.playerHealth = value;
     }
-
 }

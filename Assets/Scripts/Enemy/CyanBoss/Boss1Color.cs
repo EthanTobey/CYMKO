@@ -14,6 +14,12 @@ namespace Boss1ColorState
             currentColor = ColorStates.cyan; //defines boss as cyan
         }
 
+        //temporary cheat kill for boss
+        void Update() {
+            if (Input.GetKeyDown(KeyCode.O))
+                GetComponent<EnemyHealth>().takeDamage(20);
+        }
+
         /// <summary>
         /// Represents the bite action performed by the boss.
         /// The attack sequence is comprised by its handling and condition.
@@ -154,6 +160,8 @@ namespace Boss1ColorState
 
                 // flips the boss to face the player
                 bossController.BossSprite.flipX = direction.x > 0;
+                if(direction.x > 0)
+                    bossController.Facing = -bossController.Facing;
                 
                 return true;
             }

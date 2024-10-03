@@ -16,7 +16,6 @@ public class EnemyBulletController : MonoBehaviour
         direction = _direction.normalized;  
         speed = _speed;
         damage = _damage;
-        Debug.Log("Enemy range attack performed");
     }
 
     private void Awake()
@@ -33,8 +32,7 @@ public class EnemyBulletController : MonoBehaviour
     }
 
     private void OnTriggerEnter2D(Collider2D collision) {
-        if (collision.CompareTag("Player")) {    
-            Debug.Log("Player hit");
+        if (collision.CompareTag("Player")) {
 
             PlayerHealth playerHealth = collision.GetComponent<PlayerHealth>();
             if (playerHealth != null) {
@@ -44,7 +42,6 @@ public class EnemyBulletController : MonoBehaviour
         } 
 
         else if (collision.transform.parent != null && collision.transform.parent.name == environmentParentName) {
-            Debug.Log("Hit wall");
             Destroy(gameObject);  
         }
     }

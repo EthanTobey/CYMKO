@@ -62,7 +62,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
             JumpHeld = Input.GetButton("Jump") || Input.GetKey(KeyCode.UpArrow),
             Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")),
             melee = Input.GetButtonDown("Fire1"),
-            color = Input.GetKeyDown(KeyCode.LeftShift)
+            color = Input.GetButtonDown("Fire2")
         };
 
         //if SnapInput is true, inputs from controller will be rounded to nearest integer
@@ -94,13 +94,13 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
 
         if (_time - lastColorAttack >= _cooldownDuration) {
-            if (Input.GetKeyDown("1"))
+            if (Input.GetButtonDown("Cyan"))
                 _color.colorShift(ColorStates.cyan);
 
-            else if (Input.GetKeyDown("2"))
+            else if (Input.GetButtonDown("Yellow"))
                 _color.colorShift(ColorStates.yellow);
 
-            else if (Input.GetKeyDown("3"))
+            else if (Input.GetButtonDown("Magenta"))
                 _color.colorShift(ColorStates.magenta);
         }
 

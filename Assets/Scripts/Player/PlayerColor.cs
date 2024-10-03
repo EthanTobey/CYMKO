@@ -57,7 +57,8 @@ public class PlayerColor : AbstractColorState {
         Vector2 dir = new Vector2(moveDir.x, 0); //attack direction follows player's movement, we can change this to follow the mouse or depend on different keybinds
         dir.Normalize();
         Vector2 meleePos = new Vector2(transform.position.x + dir.x*_col.size.x/2, transform.position.y);
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(meleePos, _atkStats.meleeRange, dir, 0f, _atkStats.enemiesLayer);  //NOTE - question - is our melee AOE? this seems like it hits all things in the box? - do we want to hit first enemy instead?
+        RaycastHit2D[] hits = Physics2D.CircleCastAll(new Vector2(meleePos.x + 2, meleePos.y), _atkStats.meleeRange, dir, 0f, _atkStats.enemiesLayer);  //NOTE - question - is our melee AOE? this seems like it hits all things in the box? - do we want to hit first enemy instead?
+        
         for (int i=0; i<hits.Length; i++) {
             EnemyHealth EnemyHealth = hits[i].collider.GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
             if(EnemyHealth != null) {
@@ -73,28 +74,28 @@ public class PlayerColor : AbstractColorState {
         switch (currentColor) {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
                 if(ink >= _atkStats.dashInk) {
-                    PerformCyanAttack(moveDir); //dash
+                    PerformCyanAttack(); //dash
                     health.setStamina(ink - _atkStats.dashInk);
                 }
                 break;
 
             case ColorStates.yellow:
                 if (ink >= _atkStats.projectileInk) {
-                    PerformYellowAttack(moveDir); //projectile
+                    PerformYellowAttack(); //projectile
                     health.setStamina(ink - _atkStats.projectileInk);
                 }
                 break;
 
             case ColorStates.magenta:
                 if (ink >= _atkStats.AOEInk) {
-                    PerformMagentaAttack(moveDir); //aoe attack
+                    PerformMagentaAttack(); //aoe attack
                     health.setStamina(health.getStamina() - _atkStats.AOEInk);
                 }
                 break;
         }
     }
 
-    public void PerformCyanAttack(Vector2 moveDir)
+    public void PerformCyanAttack()
     {
         
         if (_canDash)
@@ -105,11 +106,7 @@ public class PlayerColor : AbstractColorState {
 
             //disable collisions with enemies while dashing
             IgnoreEnemyCollisions(true);
-
-            _dashingDir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));  //gets the dashing direction, CHANGE Y VALUE TO 0 FOR HORIZONTAL ONLY DASH
-            if (_dashingDir == Vector2.zero) { //if no input detected by user, find current direction the player is facing
-                _dashingDir = new Vector2(transform.localScale.x, 0);
-            }
+            _dashingDir = new Vector2(transform.localScale.x, 0);  //no need to collect inputs
             _rb.velocity = new Vector2(transform.localScale.x * _atkStats.dashingPower, 0f);             //dash
             StartCoroutine(StopDash());
             if (controller._isDashing)
@@ -120,18 +117,15 @@ public class PlayerColor : AbstractColorState {
 
     }
 
-    public void PerformYellowAttack(Vector2 moveDir)
+    public void PerformYellowAttack()
     {
-        if (moveDir == Vector2.zero)
-        {
-            moveDir = new Vector2(transform.localScale.x, 0);
-        }
+        Vector2 shootDir = new Vector2(transform.localScale.x, 0);  //direction we should shoot in
         GameObject projectile = Instantiate(_atkStats.projectilePrefab, transform.position, Quaternion.identity);
         PlayerBulletController bulletController = projectile.GetComponent<PlayerBulletController>();
 
         if (bulletController != null)
         {
-            bulletController.Initialize(moveDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
+            bulletController.Initialize(shootDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
         }
     }
 
@@ -159,7 +153,7 @@ public class PlayerColor : AbstractColorState {
         }
     }
 
-    public void PerformMagentaAttack(Vector2 moveDir)
+    public void PerformMagentaAttack()
     {
         //collect the colliders of everything in radius
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, _atkStats.aoeRadius, _atkStats.enemiesLayer);

@@ -52,7 +52,6 @@ public class FlyingEnemyChaser : MonoBehaviour
         // update distance between chaser and entity + sightline state
         horizDistanceToEntity = Mathf.Abs(chaserPosition.x - entityPosition.x);
         vertDistanceToEntity = Mathf.Abs(chaserPosition.y - entityPosition.y);
-        //canSee = CanSeeEntity();
 
         // simple decision tree logic
         switch (currentState)

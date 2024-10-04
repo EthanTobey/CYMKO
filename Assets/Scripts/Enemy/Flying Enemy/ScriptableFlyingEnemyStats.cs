@@ -5,7 +5,7 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
 {
     //inherits stats of basic enemy for health, color, melee attack damage and range
 
-    [Header("Flying ATTACK ATTRIBUTES")]
+    [Header("FLYING ATTACK ATTRIBUTES")]
     [Tooltip("Enemy's bomb attack damage")]
     public int bombDamage = 2;
 

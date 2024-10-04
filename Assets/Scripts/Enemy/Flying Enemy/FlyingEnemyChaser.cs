@@ -24,18 +24,25 @@ public class FlyingEnemyChaser : MonoBehaviour
     [Tooltip("Layer mask for detecting obstacles between the chaser and the target entity.")]
     [SerializeField] private LayerMask obstacleLayer;
 
-    [Tooltip("Minimum distance at which the chaser will stop chasing the entity.")]
-    [SerializeField] private float minimumChaseDistance;
+    [Tooltip("Minimum horizontal distance at which the chaser will stop chasing the entity.")]
+    [SerializeField] private float minimumChaseHorizDistance;
 
-    [Tooltip("Maximum distance at which the chaser will start chasing the entity.")]
-    [SerializeField] private float maximumChaseDistance;
+    [Tooltip("Maximum horizontal distance at which the chaser will start chasing the entity.")]
+    [SerializeField] private float maximumChaseHorizDistance;
+
+    [Tooltip("Minimum vertical distance at which the chaser will stop chasing the entity.")]
+    [SerializeField] private float minimumChaseVertDistance;
+
+    [Tooltip("Maximum vertical distance at which the chaser will start chasing the entity.")]
+    [SerializeField] private float maximumChaseVertDistance;
 
     [Tooltip("Speed at which the chaser moves while chasing the entity.")]
     [SerializeField] private float chaseSpeed;
     
     private bool canSee = false;         //if the enemy can see the player
     private ChaserState currentState;    //current Enum state
-    private float distanceToEntity;      //the distance to an entity (the player)
+    private float horizDistanceToEntity;      //the distance to an entity (the player) horizontally 
+    private float vertDistanceToEntity;        //the distance to an entitity (the player) vertically 
     private float distanceToPatrolTarget;   //distance to the patrol marker
     private Vector2 currentPatrolTarget;     //current patrol marker to go to
 
@@ -62,7 +69,8 @@ public class FlyingEnemyChaser : MonoBehaviour
         entityPosition = entity.transform.position;
 
         // update distance between chaser and entity + sightline state
-        distanceToEntity = Mathf.Abs(chaserPosition.x - entityPosition.x);
+        horizDistanceToEntity = Mathf.Abs(chaserPosition.x - entityPosition.x);
+        vertDistanceToEntity = Mathf.Abs(chaserPosition.y - entityPosition.y);
         canSee = CanSeeEntity();
 
         // simple decision tree logic
@@ -83,18 +91,20 @@ public class FlyingEnemyChaser : MonoBehaviour
     }
 
     // determines if chaser has a sightline, if they are in range to chase,
-    private bool ShouldChase() { return canSee && distanceToEntity >= minimumChaseDistance && distanceToEntity <= maximumChaseDistance; }
+    private bool ShouldChase() { return canSee && horizDistanceToEntity >= minimumChaseHorizDistance && horizDistanceToEntity <= maximumChaseHorizDistance && 
+                                                   vertDistanceToEntity >= minimumChaseVertDistance && vertDistanceToEntity <= maximumChaseVertDistance; }
 
     // determines if chaser no longer has a sightline or if they are no longer in range to chase
-    private bool ShouldPatrol() { return !canSee || distanceToEntity < minimumChaseDistance || distanceToEntity > maximumChaseDistance; }
+    private bool ShouldPatrol() { return !canSee || horizDistanceToEntity < minimumChaseHorizDistance || horizDistanceToEntity > maximumChaseHorizDistance||
+                                                    vertDistanceToEntity < minimumChaseVertDistance || vertDistanceToEntity > maximumChaseVertDistance; }
 
     /// <summary>
     /// Controls the chasing behavior of the chaser when aggro
     /// </summary>
     private void Chase() 
     {
-        if (Mathf.Abs(distanceToEntity - minimumChaseDistance) <= 0.5f) return;
-        horizontalDirectionToEntity = new Vector2(entityPosition.x, chaserPosition.y);
+        if (Mathf.Abs(horizDistanceToEntity - minimumChaseHorizDistance) <= 0.5f) return;
+        horizontalDirectionToEntity = new Vector2(entityPosition.x, entityPosition.y);
         MoveTowards(horizontalDirectionToEntity);
     }
 
@@ -136,11 +146,12 @@ public class FlyingEnemyChaser : MonoBehaviour
     ///</param>
     private void MoveTowards(Vector2 target)
     {
-        Vector2 direction = new Vector2((target.x - chaserPosition.x), 0).normalized;
+        Vector2 direction = new Vector2(target.x - chaserPosition.x, target.y - chaserPosition.y).normalized;
 
         spriteRenderer.flipX = direction.x < 0;
 
         Vector2 moveAmount = direction * (currentState == ChaserState.Patrolling ? patrolSpeed : chaseSpeed) * Time.deltaTime;
+        Debug.Log("Moving in: " + currentState + moveAmount.x + ", " + moveAmount.y);
 
         transform.position = new Vector2(transform.position.x + moveAmount.x, transform.position.y + moveAmount.y); 
     }

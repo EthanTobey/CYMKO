@@ -18,7 +18,7 @@ MonoBehaviour:
   EnemyColor: 4
   bombDamage: 2
   bombCooldown: 2
-  maxBombHeight: 10
+  maxBombHeight: 6
   minBombHeight: 1
   bombFlySpeed: 10
   bombHorizError: 1

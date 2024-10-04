@@ -735,6 +735,22 @@ PrefabInstance:
       propertyPath: minimumChaseDistance
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: maximumChaseVertDistance
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: minimumChaseVertDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: maximumChaseHorizDistance
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: minimumChaseHorizDistance
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6838662451586696373, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
       propertyPath: m_LocalPosition.x
       value: -12.42

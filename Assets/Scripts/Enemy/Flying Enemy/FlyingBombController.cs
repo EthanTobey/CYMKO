@@ -42,7 +42,6 @@ public class FlyingBombController : MonoBehaviour
     {
         //if hit anything other than enemy - currently coded to pass through other enemies
         if (!collision.CompareTag("Enemy")) {
-            Debug.Log("Bomb collided");
             Explode();
         }
     }
@@ -72,7 +71,6 @@ public class FlyingBombController : MonoBehaviour
     private IEnumerator ShowExplosion() {
         explosionSprite.enabled = true;  //show the explosion
         rb.velocity = Vector2.zero;
-        Debug.Log("Showed explosion");
         yield return new WaitForSeconds(0.15f);
         Destroy(gameObject);  //despawn the bomb
     }

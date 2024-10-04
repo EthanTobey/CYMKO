@@ -36,6 +36,7 @@ public class ProjectileAdaptedChaser : MonoBehaviour
     [Tooltip("Speed at which the chaser moves while chasing the entity.")]
     [SerializeField] private float chaseSpeed;
     
+    //Question: why is this all SerializedFields?
     [Header("Movement Information")]
     [Tooltip("Indicates whether the chaser can see the entity.")]
     [SerializeField] private bool canSee = false;
@@ -172,6 +173,6 @@ public class ProjectileAdaptedChaser : MonoBehaviour
     }
 
     private void StopAndShoot(){
-        transform.position = this.transform.position;
+        transform.position = this.transform.position;  //stops movement
     }
 }

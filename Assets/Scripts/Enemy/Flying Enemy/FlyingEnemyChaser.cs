@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -7,62 +8,43 @@ using UnityEngine;
 /// </summary>
 public class FlyingEnemyChaser : MonoBehaviour
 {
-    [Header("Patrol Settings")]
+    [Tooltip("The scriptable stats for the flying enemy")]
+    public ScriptableFlyingEnemyStats flyStats;
+
     [Tooltip("Horizontal left bound of the chaser's patrol area.")]
-    [SerializeField] private GameObject patrolLeftBound;
+    public GameObject patrolLeftBound;
 
     [Tooltip("Horizontal right bound of the chaser's patrol area.")]
-    [SerializeField] private GameObject patrolRightBound;
+    public GameObject patrolRightBound;
 
-    [Tooltip("Speed at which the chaser moves during patrolling.")]
-    [SerializeField] private float patrolSpeed;
-    
-    [Header("Chase Settings")]
     [Tooltip("The entity that will be chased by the chaser.")]
-    [SerializeField] private GameObject entity;
-
-    [Tooltip("Layer mask for detecting obstacles between the chaser and the target entity.")]
-    [SerializeField] private LayerMask obstacleLayer;
-
-    [Tooltip("Minimum horizontal distance at which the chaser will stop chasing the entity.")]
-    [SerializeField] private float minimumChaseHorizDistance;
-
-    [Tooltip("Maximum horizontal distance at which the chaser will start chasing the entity.")]
-    [SerializeField] private float maximumChaseHorizDistance;
-
-    [Tooltip("Minimum vertical distance at which the chaser will stop chasing the entity.")]
-    [SerializeField] private float minimumChaseVertDistance;
-
-    [Tooltip("Maximum vertical distance at which the chaser will start chasing the entity.")]
-    [SerializeField] private float maximumChaseVertDistance;
-
-    [Tooltip("Speed at which the chaser moves while chasing the entity.")]
-    [SerializeField] private float chaseSpeed;
+    public GameObject entity;
     
-    private bool canSee = false;         //if the enemy can see the player
+    private Rigidbody2D chaserRb;                       //chaser's Rigidbody - for moving
+    private SpriteRenderer spriteRenderer;              // sprite renderer reference on chaser
     private ChaserState currentState;    //current Enum state
     private float horizDistanceToEntity;      //the distance to an entity (the player) horizontally 
     private float vertDistanceToEntity;        //the distance to an entitity (the player) vertically 
     private float distanceToPatrolTarget;   //distance to the patrol marker
     private Vector2 currentPatrolTarget;     //current patrol marker to go to
-
     private Vector2 chaserPosition;                     // chaser's transform.position
     private Vector2 entityPosition;                     // entity's transform.position
     private Vector2 horizontalDirectionToEntity;        // horizontal direction to entity relative to chaser
     private Vector2 patrolPoint1;                       // left bound of chaser's patrol as a vector
     private Vector2 patrolPoint2;                       // right bound of chaser's patrol as a vector
-    private SpriteRenderer spriteRenderer;              // sprite renderer reference on chaser
     private enum ChaserState { Patrolling, Chasing }    // states of the chaser
 
     // intialize patrol + retrieve sprite renderer for turning
     void Start()
     {
         currentPatrolTarget = patrolLeftBound.transform.position;
+        chaserRb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>(); 
         currentState = ChaserState.Patrolling;
     }
 
-    void Update()
+    //use FixedUpdate for things like movement
+    void FixedUpdate()
     {
         // update chaser and entity positions        
         chaserPosition = this.transform.position;
@@ -71,7 +53,7 @@ public class FlyingEnemyChaser : MonoBehaviour
         // update distance between chaser and entity + sightline state
         horizDistanceToEntity = Mathf.Abs(chaserPosition.x - entityPosition.x);
         vertDistanceToEntity = Mathf.Abs(chaserPosition.y - entityPosition.y);
-        canSee = CanSeeEntity();
+        //canSee = CanSeeEntity();
 
         // simple decision tree logic
         switch (currentState)
@@ -91,20 +73,21 @@ public class FlyingEnemyChaser : MonoBehaviour
     }
 
     // determines if chaser has a sightline, if they are in range to chase,
-    private bool ShouldChase() { return canSee && horizDistanceToEntity >= minimumChaseHorizDistance && horizDistanceToEntity <= maximumChaseHorizDistance && 
-                                                   vertDistanceToEntity >= minimumChaseVertDistance && vertDistanceToEntity <= maximumChaseVertDistance; }
+    private bool ShouldChase() { return CanSeeEntity() && horizDistanceToEntity >= flyStats.minHorizChaseDist && horizDistanceToEntity <= flyStats.maxHorizChaseDist && 
+                                                   vertDistanceToEntity <= flyStats.maxVertChaseDist; }
 
     // determines if chaser no longer has a sightline or if they are no longer in range to chase
-    private bool ShouldPatrol() { return !canSee || horizDistanceToEntity < minimumChaseHorizDistance || horizDistanceToEntity > maximumChaseHorizDistance||
-                                                    vertDistanceToEntity < minimumChaseVertDistance || vertDistanceToEntity > maximumChaseVertDistance; }
+    private bool ShouldPatrol() { Debug.Log("Chase height" + vertDistanceToEntity);
+    return !CanSeeEntity() || horizDistanceToEntity < flyStats.minHorizChaseDist || horizDistanceToEntity > flyStats.maxHorizChaseDist||
+                                                     vertDistanceToEntity > flyStats.maxVertChaseDist; }
 
     /// <summary>
     /// Controls the chasing behavior of the chaser when aggro
     /// </summary>
     private void Chase() 
     {
-        if (Mathf.Abs(horizDistanceToEntity - minimumChaseHorizDistance) <= 0.5f) return;
-        horizontalDirectionToEntity = new Vector2(entityPosition.x, entityPosition.y);
+        if (Mathf.Abs(horizDistanceToEntity - flyStats.minHorizChaseDist) <= 0.25f && Math.Abs(vertDistanceToEntity) <= flyStats.maxBombHeight) return;
+        horizontalDirectionToEntity = new Vector2(entityPosition.x, entityPosition.y + flyStats.maxBombHeight);  //move towards maxBombHeight above player
         MoveTowards(horizontalDirectionToEntity);
     }
 
@@ -116,7 +99,7 @@ public class FlyingEnemyChaser : MonoBehaviour
     /// </returns>
     private bool CanSeeEntity()
     {
-        RaycastHit2D hit = Physics2D.Raycast(chaserPosition, (entityPosition - chaserPosition).normalized, Mathf.Infinity, obstacleLayer);
+        RaycastHit2D hit = Physics2D.Raycast(chaserPosition, (entityPosition - chaserPosition).normalized, Mathf.Infinity, flyStats.obstacleLayer);
 
         return hit.collider == null || hit.collider.gameObject == entity;
     }
@@ -146,13 +129,13 @@ public class FlyingEnemyChaser : MonoBehaviour
     ///</param>
     private void MoveTowards(Vector2 target)
     {
+        Debug.Log("Moving State: " + currentState);
         Vector2 direction = new Vector2(target.x - chaserPosition.x, target.y - chaserPosition.y).normalized;
 
         spriteRenderer.flipX = direction.x < 0;
 
-        Vector2 moveAmount = direction * (currentState == ChaserState.Patrolling ? patrolSpeed : chaseSpeed) * Time.deltaTime;
-        Debug.Log("Moving in: " + currentState + moveAmount.x + ", " + moveAmount.y);
+        Vector2 moveAmount = direction * (currentState == ChaserState.Patrolling ? flyStats.patrolSpeed : flyStats.chaseSpeed) * Time.deltaTime;
 
-        transform.position = new Vector2(transform.position.x + moveAmount.x, transform.position.y + moveAmount.y); 
+        chaserRb.MovePosition(chaserRb.position + moveAmount);   //move with RigidBody - physics likes to handle this way
     }
 }

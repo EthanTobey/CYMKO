@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "Enemy/ProjectileStats")]
 public class ScriptableProjectileEnemyStats : ScriptableObject
 {
-    [Header("MELEE ATTACK ATTRIBUTES")]
+    [Header("RANGE ATTACK ATTRIBUTES")]
     
     [Tooltip("Enemy's attack damage")]
     public int AttackDamage = 1;

@@ -17,9 +17,7 @@ public class FlyingEnemyChaser : MonoBehaviour
     [Tooltip("Horizontal right bound of the chaser's patrol area.")]
     public GameObject patrolRightBound;
 
-    [Tooltip("The entity that will be chased by the chaser.")]
-    public GameObject entity;
-    
+    private GameObject player;      //the player reference
     private Rigidbody2D chaserRb;                       //chaser's Rigidbody - for moving
     private SpriteRenderer spriteRenderer;              // sprite renderer reference on chaser
     private ChaserState currentState;    //current Enum state
@@ -37,6 +35,7 @@ public class FlyingEnemyChaser : MonoBehaviour
     // intialize patrol + retrieve sprite renderer for turning
     void Start()
     {
+        player = GameObject.FindWithTag("Player");
         currentPatrolTarget = patrolLeftBound.transform.position;
         chaserRb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>(); 
@@ -48,7 +47,7 @@ public class FlyingEnemyChaser : MonoBehaviour
     {
         // update chaser and entity positions        
         chaserPosition = this.transform.position;
-        entityPosition = entity.transform.position;
+        entityPosition = player.transform.position;
 
         // update distance between chaser and entity + sightline state
         horizDistanceToEntity = Mathf.Abs(chaserPosition.x - entityPosition.x);
@@ -101,7 +100,7 @@ public class FlyingEnemyChaser : MonoBehaviour
     {
         RaycastHit2D hit = Physics2D.Raycast(chaserPosition, (entityPosition - chaserPosition).normalized, Mathf.Infinity, flyStats.obstacleLayer);
 
-        return hit.collider == null || hit.collider.gameObject == entity;
+        return hit.collider == null || hit.collider.gameObject == player;
     }
 
     /// <summary>

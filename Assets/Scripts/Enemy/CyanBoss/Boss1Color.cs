@@ -28,6 +28,7 @@ namespace Boss1ColorState
             public BiteAction(Boss1Controller bossController) : base(boss => boss.GetComponent<BiteAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
+                Debug.Log("Bite");
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.biteRange, bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
@@ -58,6 +59,7 @@ namespace Boss1ColorState
             public ClawAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
+                Debug.Log("Claw");
                 bossController.GetComponent<Boss1Color>().ClawDelay(bossController.AttackStats.clawDelay); //initial delay
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.clawRange, bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
@@ -98,14 +100,9 @@ namespace Boss1ColorState
             {
                 Debug.Log("Charging");
                 
-                bossController.GetComponent<Boss1Color>().ChargeDelay(bossController.AttackStats.chargeDelay, bossController);
-               
-                
-                    // can add trail renderer to visualize attack
+                bossController.GetComponent<Boss1Color>().ExecuteCharge(bossController.AttackStats.chargeDelay, bossController);
 
-                    _chargeDir = bossController.Facing;
-                    bossController.BossRB.AddForce(_chargeDir * bossController.AttackStats.chargingPower);
-                    bossController.GetComponent<Boss1Color>().StopCharge(bossController.AttackStats.chargeAttackDuration);
+                    bossController.GetComponent<Boss1Color>().StopCharge(bossController.AttackStats.chargeAttackDuration, bossController);
                     bossController.LastChargeTime = Time.time;
                 return true; // Implement charge attack actions here
 
@@ -125,7 +122,7 @@ namespace Boss1ColorState
 
             public override bool Execute(Boss1Controller bossController)
             {
-                 return Time.time > bossController.LastChargeTime + 2.5f && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
+                 return Time.time > bossController.LastChargeTime + 10f && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
               
             }
 
@@ -175,7 +172,7 @@ namespace Boss1ColorState
             /// <returns></returns>
             public override bool Execute(Boss1Controller bossController) 
             {
-                return true;
+                return bossController.isCharging == false;
             }
 
         }
@@ -203,22 +200,33 @@ namespace Boss1ColorState
             pC._isDashing = false;                     //set current dashing state to false
         }
 
-        public void ChargeDelay(float delay, Boss1Controller bossController) {
+     
+
+        public void ExecuteCharge(float delay, Boss1Controller bossController) {
+            
+           
+            StartCoroutine(ChaDelay(delay, bossController));
+            
+        }
+        public void StopCharge(float duration, Boss1Controller bossController) {
+            StartCoroutine(SCharge(duration, bossController));
+        }
+
+        private IEnumerator ChaDelay(float delay, Boss1Controller bossController) {
+            bossController.isCharging = true;
             bossController.BossRB.velocity = Vector2.zero;
-            StartCoroutine(ChaDelay(delay));
-        }
-        public void StopCharge(float duration) {
-            StartCoroutine(SCharge(duration));
-        }
-
-        private IEnumerator ChaDelay(float delay) {
             yield return new WaitForSeconds(delay);
-                                           
+           
+            bossController.BossRB.velocity = bossController.Facing * bossController.AttackStats.chargingPower;
+            Debug.Log("Charge");
+            
         }
 
-        private IEnumerator SCharge(float duration) {
+        private IEnumerator SCharge(float duration, Boss1Controller bossController) {
+            
             yield return new WaitForSeconds(duration);
-
+            bossController.isCharging = false;
+            bossController.BossRB.velocity = Vector2.zero;
         }
 
     }

@@ -23,13 +23,13 @@ public class ScriptableBoss1AttackStats : ScriptableObject{ //use for attack rel
 
     [Header("Charge")]
     [Tooltip("Charge Range")]
-    public float chargeRange = 5f;
+    public float chargeRange = 10f;
     [Tooltip("How long the attack lasts")]
-    public float chargeAttackDuration = 2f;
+    public float chargeAttackDuration = 0.5f;
     [Tooltip("Power of charge velocity")]
     public float chargingPower = 30f;
     [Tooltip("How long the charge takes to start moving")] //the puma has to "charge up" its charge
-    public float chargeDelay = 1.5f;
+    public float chargeDelay = 5f;
     [Tooltip("The layer definition for walls to collide with in the charge attack")] //this needs to be different than the player layer
     public LayerMask wallLayer; //can also switch to a tag system if preferred
 

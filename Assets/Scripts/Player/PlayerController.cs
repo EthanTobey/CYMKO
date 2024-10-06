@@ -33,17 +33,33 @@ public class PlayerController : MonoBehaviour, IPlayerController
     public event Action Jumped;
 
     #endregion
-   
+
+    #region _movementControls
+    private string HorzAxis;
+    private KeyCode AimVert;
+    #endregion
+
     private float _time;
     public bool _isDashing = false;
 
-    private void Awake()
+    private void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<CapsuleCollider2D>();
         _color = GetComponent<PlayerColor>();
 
         _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
+
+        switch(_stats.ControlScheme) {
+            case ScriptableMoveStats.controlSchemes.WAD:
+                HorzAxis = "HorizontalAD";
+                AimVert = KeyCode.W;
+                break;
+            case ScriptableMoveStats.controlSchemes.ArrowKeys:
+                HorzAxis = "HorizontalArrows";
+                AimVert = KeyCode.UpArrow;
+                break;
+        }
     }
 
     private void Update() {
@@ -58,50 +74,55 @@ public class PlayerController : MonoBehaviour, IPlayerController
         //Can add inputs through Project Input Manager OR manually in here
         _frameInput = new FrameInput
         {
-            JumpDown = Input.GetButtonDown("Jump") || Input.GetKeyDown(KeyCode.UpArrow),
-            JumpHeld = Input.GetButton("Jump") || Input.GetKey(KeyCode.UpArrow),
-            Move = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")),
-            melee = Input.GetButtonDown("Fire1"),
-            color = Input.GetButtonDown("Fire2")
+            JumpDown = Input.GetKeyDown(_stats.JumpKey),
+            JumpHeld = Input.GetKey(_stats.JumpKey),
+            Move = new Vector2(Input.GetAxisRaw(HorzAxis),0),
+            Melee = Input.GetKeyDown(_stats.MeleeKey),
+            Color = Input.GetKeyDown(_stats.ColorKey),
+            AimUp = Input.GetKey(AimVert)
         };
 
         //if SnapInput is true, inputs from controller will be rounded to nearest integer
         // - this prevents varying movement speeds on controller
-        if (_stats.SnapInput)   
-        {
+        if (_stats.SnapInput) 
             _frameInput.Move.x = Mathf.Abs(_frameInput.Move.x) < _stats.HorizontalDeadZoneThreshold ? 0 : Mathf.Sign(_frameInput.Move.x);
-            _frameInput.Move.y = Mathf.Abs(_frameInput.Move.y) < _stats.VerticalDeadZoneThreshold ? 0 : Mathf.Sign(_frameInput.Move.y);
-        }
 
-        if (_frameInput.JumpDown)
-        {
+        if (_frameInput.JumpDown) {
             _jumpToConsume = true;
             _timeJumpWasPressed = _time;
         }
 
-        if (_frameInput.melee)
-        {
+        if (_frameInput.Melee) {
             _color.melee();
             lastColorAttack = _time;
         }
 
-        if (_frameInput.color)
-        {
-            _color.colorAttack(_frameInput.Move);
+        if (_frameInput.Color) {
+            _color.colorAttack(_frameInput.AimUp);
             lastColorAttack = _time; 
         }
 
 
-
-        if (_time - lastColorAttack >= _cooldownDuration) {
-            if (Input.GetButtonDown("Cyan"))
+        if (!_stats.SingleColorSwitch && _time - lastColorAttack >= _cooldownDuration) {
+            if (Input.GetKeyDown(_stats.CyanKey))
                 _color.colorShift(ColorStates.cyan);
 
-            else if (Input.GetButtonDown("Yellow"))
+            else if (Input.GetKeyDown(_stats.YellowKey))
                 _color.colorShift(ColorStates.yellow);
 
-            else if (Input.GetButtonDown("Magenta"))
+            else if (Input.GetKeyDown(_stats.MagentaKey))
                 _color.colorShift(ColorStates.magenta);
+        } else if (_time - lastColorAttack >= _cooldownDuration && Input.GetKeyDown(_stats.ColorCycleKey)) {
+            switch (_color.getColor()) {
+                case ColorStates.cyan:
+                        _color.colorShift(ColorStates.yellow); break;
+
+                case ColorStates.yellow:
+                        _color.colorShift(ColorStates.magenta); break;
+
+                case ColorStates.magenta:
+                        _color.colorShift(ColorStates.cyan); break;
+            }
         }
 
         //if (_frameInput.color)
@@ -170,7 +191,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
    //flip player direction helper function
 
    private void Flip() {
-    if(_isFacingRight && Input.GetAxisRaw("Horizontal") < 0f || !_isFacingRight && Input.GetAxisRaw("Horizontal") > 0f) {
+    if(_isFacingRight && Input.GetAxisRaw(HorzAxis) < 0f || !_isFacingRight && Input.GetAxisRaw(HorzAxis) > 0f) {
         Vector3 localScale = transform.localScale;
         _isFacingRight = !_isFacingRight;
         localScale.x *= -1f;
@@ -283,8 +304,9 @@ public struct FrameInput
     public bool JumpDown;
     public bool JumpHeld;
     public Vector2 Move;
-    public bool melee;
-    public bool color;
+    public bool Melee;
+    public bool Color;
+    public bool AimUp;
 }
 
 

@@ -31,11 +31,6 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
     public GameObject bombPrefab;
 
     [Header("PATROL AND CHASE SETTINGS")]
-    [Tooltip("Speed at which the chaser moves during patrolling.")]
-    public float patrolSpeed = 1;
-
-    [Tooltip("Speed at which the chaser moves while chasing the entity.")]
-    public float chaseSpeed = 5;
 
     [Tooltip("Minimum horizontal distance at which the chaser will stop chasing the entity.")]
     public float minHorizChaseDist = 0.5f;
@@ -45,9 +40,6 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
 
     [Tooltip("Maximum vertical distance at which the chaser will start chasing the entity.")]
     public float maxVertChaseDist = 8;
-
-    [Tooltip("Layer mask for detecting obstacles between the chaser and the target entity.")]
-    public LayerMask obstacleLayer;
 
     
 

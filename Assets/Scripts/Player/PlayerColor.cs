@@ -63,7 +63,7 @@ public class PlayerColor : AbstractColorState {
         }
     }
     
-    public void colorAttack(Vector2 moveDir) {
+    public void colorAttack(bool AimingUp) {
         int ink = health.getStamina();
         switch (currentColor) {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
@@ -75,7 +75,7 @@ public class PlayerColor : AbstractColorState {
 
             case ColorStates.yellow:
                 if (ink >= _atkStats.projectileInk) {
-                    PerformYellowAttack(); //projectile
+                    PerformYellowAttack(AimingUp); //projectile
                     health.setStamina(ink - _atkStats.projectileInk);
                 }
                 break;
@@ -111,16 +111,17 @@ public class PlayerColor : AbstractColorState {
 
     }
 
-    public void PerformYellowAttack()
-    {
-        Vector2 shootDir = new Vector2(transform.localScale.x, 0);  //direction we should shoot in
+    public void PerformYellowAttack(bool ShootUp) {
+        Vector2 shootDir; // vector to aim the projectile
+        if (ShootUp)
+            shootDir = Vector2.up; //shoot up if player is aiming up
+        else
+            shootDir = new Vector2(transform.localScale.x, 0);  //shoot in horizontal direction player is facing if not aiming up
         GameObject projectile = Instantiate(_atkStats.projectilePrefab, transform.position, Quaternion.identity);
         PlayerBulletController bulletController = projectile.GetComponent<PlayerBulletController>();
 
         if (bulletController != null)
-        {
             bulletController.Initialize(shootDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
-        }
     }
 
     //helper method to terminate dash

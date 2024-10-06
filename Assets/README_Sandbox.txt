@@ -24,3 +24,7 @@ The player can switch their "color state/form" by selecting a number key between
 There is a functional pause menu which can be triggered by pressing the escape key
 	- This menu has three buttons, Audio and Controls cannot change any settings yet, but can be interacted with
 	- The return to main menu button will switch the player to the Title Screen scene
+
+
+Placeholder Resources Source:
+https://pirg.org/edfund/resources/how-printers-keep-us-hooked-on-expensive-ink/

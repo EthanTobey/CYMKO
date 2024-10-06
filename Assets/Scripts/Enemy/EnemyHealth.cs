@@ -9,7 +9,7 @@ public class EnemyHealth : AbstractHealth
 {
     [Tooltip("Apply enemy stat configuration.")]
     [SerializeField] private ScriptableBasicEnemyStats enemyStats;  // enemy scriptable stats
-    [SerializeField] private SpriteRenderer sprite;
+    [SerializeField] public SpriteRenderer sprite;
 
     [Tooltip ("Enable Debug.")]
     [SerializeField] private bool enemyHealthDebug; // enables damage event test

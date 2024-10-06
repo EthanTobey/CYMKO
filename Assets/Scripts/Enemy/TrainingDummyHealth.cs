@@ -5,6 +5,7 @@ using UnityEngine;
 public class TrainingDummyHealth : EnemyHealth
 {
     [SerializeField] GameObject dummyPrefab;
+    
     //SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
     
     public override void Die(){

@@ -24,6 +24,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private PlayerColor _color;
     private float _cooldownDuration = 1f; //standard cooldown for switching between colors
     private float lastColorAttack = -1f;
+    private float lastMeleeAttack = -1f;
+    private float _meleeInterval = 0.5f;
 
 
     #region Interface
@@ -92,9 +94,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _timeJumpWasPressed = _time;
         }
 
-        if (_frameInput.Melee) {
+        if (_frameInput.Melee && _time - lastMeleeAttack >= _meleeInterval) {
             _color.melee();
-            lastColorAttack = _time;
+            lastMeleeAttack = _time;
         }
 
         if (_frameInput.Color) {
@@ -112,7 +114,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
             else if (Input.GetKeyDown(_stats.MagentaKey))
                 _color.colorShift(ColorStates.magenta);
-        } else if (_time - lastColorAttack >= _cooldownDuration && Input.GetKeyDown(_stats.ColorCycleKey)) {
+        } else if (Input.GetKeyDown(_stats.ColorCycleKey) && _time - lastColorAttack >= _cooldownDuration) {
             switch (_color.getColor()) {
                 case ColorStates.cyan:
                         _color.colorShift(ColorStates.yellow); break;

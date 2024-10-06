@@ -18,7 +18,7 @@ MonoBehaviour:
   EnemyColor: 4
   patrolSpeed: 1
   chaseSpeed: 5
-  minimumChaseDistance: 0.5
+  minimumChaseDistance: 0.4
   maximumChaseDistance: 6
   maximumHeightDifference: 1
   obstacleLayer:

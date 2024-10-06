@@ -40,13 +40,13 @@ public class ScriptableMoveStats : ScriptableObject {
     public KeyCode ColorCycleKey = KeyCode.T;
 
     [Tooltip("Button to select the first color (Cyan)")]
-    public KeyCode CyanKey = KeyCode.Alpha1;
+    public KeyCode CyanKey = KeyCode.Alpha8;
 
     [Tooltip("Button to select the second color (Yellow)")]
-    public KeyCode YellowKey = KeyCode.Alpha2;
+    public KeyCode YellowKey = KeyCode.Alpha9;
 
     [Tooltip("Button to select the first color (Magenta)")]
-    public KeyCode MagentaKey = KeyCode.Alpha3;
+    public KeyCode MagentaKey = KeyCode.Alpha0;
     #endregion
 
     #region Movement

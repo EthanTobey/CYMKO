@@ -8,6 +8,7 @@ public class PlayerColor : AbstractColorState {
     private PlayerHealth health;
 
     private SpriteRenderer aoeSprite;  //temporary until aoe animation
+    private SpriteRenderer meleeWeapon;
 
 
     //dashing variables
@@ -24,6 +25,10 @@ public class PlayerColor : AbstractColorState {
 
         currentColor = ColorStates.white;
         //start with white/greyscale as 0
+
+        //get gameobject for meleeWeapon sprite
+        meleeWeapon = transform.Find("MeleeWeapon").gameObject.GetComponent<SpriteRenderer>();  //
+        meleeWeapon.enabled = false;
 
         //get aoe sprite - start invisible
         aoeSprite = transform.Find("AOE-Circle").gameObject.GetComponent<SpriteRenderer>();  //get the explosionSprite
@@ -52,9 +57,10 @@ public class PlayerColor : AbstractColorState {
     public void melee() {
         Vector2 dir = new Vector2(transform.localScale.x, 0); //attack direction follows player's movement, we can change this to follow the mouse or depend on different keybinds
         Vector2 meleePos = new Vector2(transform.position.x + dir.x*_col.size.x/2, transform.position.y);
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(meleePos, _atkStats.meleeRange, dir, 0f, _atkStats.enemiesLayer);  //NOTE - question - is our melee AOE? this seems like it hits all things in the box? - do we want to hit first enemy instead?
-        for (int i=0; i<hits.Length; i++) {
-            EnemyHealth EnemyHealth = hits[i].collider.GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
+        StartCoroutine(ShowMelee()); //will replace with an animator call
+        RaycastHit2D hit = Physics2D.CircleCast(meleePos, _atkStats.meleeRange, dir, 0f, _atkStats.enemiesLayer);  //hits first enemy in the range
+        if(hit.collider != null) {    
+            EnemyHealth EnemyHealth = hit.collider.GetComponent<EnemyHealth>(); //get EnemyHealth from hit collider
             if(EnemyHealth != null) {
                 EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]); //or however we go about this
             } else { 
@@ -62,7 +68,19 @@ public class PlayerColor : AbstractColorState {
             }
         }
     }
-    
+    private IEnumerator ShowMelee() {
+        Vector2 meleePos;
+        meleeWeapon.enabled = true;
+        while (meleeWeapon.transform.localRotation.z > 0) {
+            meleePos = new Vector2(transform.position.x, transform.position.y-0.17f);
+            meleeWeapon.transform.RotateAround(meleePos, transform.localScale.x*Vector3.forward, -120*Time.deltaTime*4);
+            yield return null;
+        }
+        meleeWeapon.transform.localEulerAngles = new Vector3 (0,0,120);
+        meleeWeapon.transform.localPosition = new Vector2(0.165f, -0.075f);
+        meleeWeapon.enabled = false;
+    }
+
     public void colorAttack(bool AimingUp) {
         int ink = health.getStamina();
         switch (currentColor) {

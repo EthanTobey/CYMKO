@@ -1,13 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
-using BossAI;
+using Boss1AI;
 
 using static Boss1ColorState.Boss1Color;
-using static BossAI.BossNode;
+using static Boss1AI.Boss1Node;
 using System;
 
 /// <summary>
-/// Controls the behavior of the boss in the game.
+/// Controls the behavior of the cyan boss in the game.
 /// </summary>
 public class Boss1Controller : MonoBehaviour
 {
@@ -17,7 +17,7 @@ public class Boss1Controller : MonoBehaviour
     [SerializeField] private Rigidbody2D _bossRB;
 
     # region State Info
-    private BossNode _behaviorTree;     // behavior tree for boss actions
+    private Boss1Node _behaviorTree;     // behavior tree for boss actions
     private Vector2 _playerPosition;    // current position of the player
     private Vector2 _bossPosition;      // current position of the boss
     private float _distanceToPlayer;    // distance from the boss to the player
@@ -53,24 +53,24 @@ public class Boss1Controller : MonoBehaviour
         facingDir = new Vector2(-1,0);
         CapsuleCollider2D _col = GetComponent<CapsuleCollider2D>();
         colliderShift = new Vector2((facingDir.x * _col.size.x / 2 + _col.offset.x) * transform.localScale.x, (_col.offset.y - _col.size.y/4)*transform.localScale.y);
-        _behaviorTree = new SelectorNode(new List<BossNode>
+        _behaviorTree = new SelectorNode(new List<Boss1Node>
         {
-            new SequenceNode(new List<BossNode> //claw (i.e. knockback attack) prioritized above basic attack where possible)
+            new SequenceNode(new List<Boss1Node> //claw (i.e. knockback attack) prioritized above basic attack where possible)
             {
                 new ClawCondition(this),
                 new ClawAction(this)
             }),
-            new SequenceNode(new List<BossNode>
+            new SequenceNode(new List<Boss1Node>
             {
                 new BiteCondition(this),
                 new BiteAction(this)
             }),
-            new SequenceNode(new List<BossNode>
+            new SequenceNode(new List<Boss1Node>
             {
                new ChargeCondition(this),
                new ChargeAction(this)
             }),
-            new SequenceNode(new List<BossNode>
+            new SequenceNode(new List<Boss1Node>
             {
                 new PursuitCondition(this),
                 new PursuitAction(this)

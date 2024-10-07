@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-using static BossAI.BossNode;
+using static Boss1AI.Boss1Node;
 
 namespace Boss1ColorState
 {
@@ -132,7 +132,7 @@ namespace Boss1ColorState
         /// Represents the pursuit action for the boss whenever an attack cannot be completed.
         /// </summary>
         public class PursuitAction : ActionNode {
-            public PursuitAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
+            public PursuitAction(Boss1Controller bossController) : base(boss => boss.GetComponent<PursuitAction>().Execute(bossController)) {}
 
             /// <summary>
             /// This Execute override will move the boss in the direction of the player's relative horizontal position.
@@ -163,7 +163,7 @@ namespace Boss1ColorState
         /// Condition to check if the boss can pursue the player.
         /// </summary>
         public class PursuitCondition : ConditionNode {
-            public PursuitCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawCondition>().Execute(bossController)) {}
+            public PursuitCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<PursuitCondition>().Execute(bossController)) {}
 
             /// <summary>
             /// Returns true as a fall-through case.

@@ -1,9 +1,5 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Runtime.CompilerServices;
-using TMPro.Examples;
 using UnityEngine;
-using UnityEngine.Events;
 
 public class PlayerColor : AbstractColorState {
     public int colorsUnlocked;
@@ -12,6 +8,7 @@ public class PlayerColor : AbstractColorState {
     private PlayerHealth health;
 
     private SpriteRenderer aoeSprite;  //temporary until aoe animation
+    private SpriteRenderer meleeWeapon;
 
 
     //dashing variables
@@ -28,6 +25,10 @@ public class PlayerColor : AbstractColorState {
 
         currentColor = ColorStates.white;
         //start with white/greyscale as 0
+
+        //get gameobject for meleeWeapon sprite
+        meleeWeapon = transform.Find("MeleeWeapon").gameObject.GetComponent<SpriteRenderer>();  //
+        meleeWeapon.enabled = false;
 
         //get aoe sprite - start invisible
         aoeSprite = transform.Find("AOE-Circle").gameObject.GetComponent<SpriteRenderer>();  //get the explosionSprite
@@ -53,13 +54,13 @@ public class PlayerColor : AbstractColorState {
         }
     }
 
-    public void melee(Vector2 moveDir) {
-        Vector2 dir = new Vector2(moveDir.x, 0); //attack direction follows player's movement, we can change this to follow the mouse or depend on different keybinds
-        dir.Normalize();
+    public void melee() {
+        Vector2 dir = new Vector2(transform.localScale.x, 0); //attack direction follows player's movement, we can change this to follow the mouse or depend on different keybinds
         Vector2 meleePos = new Vector2(transform.position.x + dir.x*_col.size.x/2, transform.position.y);
-        RaycastHit2D[] hits = Physics2D.CircleCastAll(meleePos, _atkStats.meleeRange, dir, 0f, _atkStats.enemiesLayer);  //NOTE - question - is our melee AOE? this seems like it hits all things in the box? - do we want to hit first enemy instead?
-        for (int i=0; i<hits.Length; i++) {
-            EnemyHealth EnemyHealth = hits[i].collider.GetComponent<EnemyHealth>(); //this will be a non-abstract health class for enemies
+        StartCoroutine(ShowMelee()); //will replace with an animator call
+        RaycastHit2D hit = Physics2D.CircleCast(meleePos, _atkStats.meleeRange, dir, 0f, _atkStats.enemiesLayer);  //hits first enemy in the range
+        if(hit.collider != null) {    
+            EnemyHealth EnemyHealth = hit.collider.GetComponent<EnemyHealth>(); //get EnemyHealth from hit collider
             if(EnemyHealth != null) {
                 EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]); //or however we go about this
             } else { 
@@ -67,34 +68,46 @@ public class PlayerColor : AbstractColorState {
             }
         }
     }
-    
-    public void colorAttack(Vector2 moveDir) {
+    private IEnumerator ShowMelee() {
+        Vector2 meleePos;
+        meleeWeapon.enabled = true;
+        while (meleeWeapon.transform.localRotation.z > 0) {
+            meleePos = new Vector2(transform.position.x, transform.position.y-0.17f);
+            meleeWeapon.transform.RotateAround(meleePos, transform.localScale.x*Vector3.forward, -120*Time.deltaTime*4);
+            yield return null;
+        }
+        meleeWeapon.transform.localEulerAngles = new Vector3 (0,0,120);
+        meleeWeapon.transform.localPosition = new Vector2(0.165f, -0.075f);
+        meleeWeapon.enabled = false;
+    }
+
+    public void colorAttack(bool AimingUp) {
         int ink = health.getStamina();
         switch (currentColor) {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
                 if(ink >= _atkStats.dashInk) {
-                    PerformCyanAttack(moveDir); //dash
+                    PerformCyanAttack(); //dash
                     health.setStamina(ink - _atkStats.dashInk);
                 }
                 break;
 
             case ColorStates.yellow:
                 if (ink >= _atkStats.projectileInk) {
-                    PerformYellowAttack(moveDir); //projectile
+                    PerformYellowAttack(AimingUp); //projectile
                     health.setStamina(ink - _atkStats.projectileInk);
                 }
                 break;
 
             case ColorStates.magenta:
                 if (ink >= _atkStats.AOEInk) {
-                    PerformMagentaAttack(moveDir); //aoe attack
+                    PerformMagentaAttack(); //aoe attack
                     health.setStamina(health.getStamina() - _atkStats.AOEInk);
                 }
                 break;
         }
     }
 
-    public void PerformCyanAttack(Vector2 moveDir)
+    public void PerformCyanAttack()
     {
         
         if (_canDash)
@@ -105,11 +118,7 @@ public class PlayerColor : AbstractColorState {
 
             //disable collisions with enemies while dashing
             IgnoreEnemyCollisions(true);
-
-            _dashingDir = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));  //gets the dashing direction, CHANGE Y VALUE TO 0 FOR HORIZONTAL ONLY DASH
-            if (_dashingDir == Vector2.zero) { //if no input detected by user, find current direction the player is facing
-                _dashingDir = new Vector2(transform.localScale.x, 0);
-            }
+            _dashingDir = new Vector2(transform.localScale.x, 0);  //no need to collect inputs
             _rb.velocity = new Vector2(transform.localScale.x * _atkStats.dashingPower, 0f);             //dash
             StartCoroutine(StopDash());
             if (controller._isDashing)
@@ -120,19 +129,17 @@ public class PlayerColor : AbstractColorState {
 
     }
 
-    public void PerformYellowAttack(Vector2 moveDir)
-    {
-        if (moveDir == Vector2.zero)
-        {
-            moveDir = new Vector2(transform.localScale.x, 0);
-        }
+    public void PerformYellowAttack(bool ShootUp) {
+        Vector2 shootDir; // vector to aim the projectile
+        if (ShootUp)
+            shootDir = Vector2.up; //shoot up if player is aiming up
+        else
+            shootDir = new Vector2(transform.localScale.x, 0);  //shoot in horizontal direction player is facing if not aiming up
         GameObject projectile = Instantiate(_atkStats.projectilePrefab, transform.position, Quaternion.identity);
         PlayerBulletController bulletController = projectile.GetComponent<PlayerBulletController>();
 
         if (bulletController != null)
-        {
-            bulletController.Initialize(moveDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
-        }
+            bulletController.Initialize(shootDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
     }
 
     //helper method to terminate dash
@@ -159,7 +166,7 @@ public class PlayerColor : AbstractColorState {
         }
     }
 
-    public void PerformMagentaAttack(Vector2 moveDir)
+    public void PerformMagentaAttack()
     {
         //collect the colliders of everything in radius
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, _atkStats.aoeRadius, _atkStats.enemiesLayer);

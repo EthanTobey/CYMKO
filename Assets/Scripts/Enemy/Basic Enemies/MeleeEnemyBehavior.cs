@@ -8,12 +8,14 @@ public class MeleeEnemyBehavior : MonoBehaviour
     public ScriptableBasicEnemyStats meleeStats;
     private float nextAttackTime = 0f;
     private GameObject player;
+    private SpriteRenderer meleeWeapon;
 
 
     // Start is called before the first frame update
     void Start()
     {
         player = GameObject.FindWithTag("Player");
+        meleeWeapon = transform.Find("MeleeWeapon").GetComponent<SpriteRenderer>();
     }
 
     // Update is called once per frame
@@ -33,11 +35,26 @@ public class MeleeEnemyBehavior : MonoBehaviour
         PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
         //check if can melee attack player
         if (PlayerInMeleeRange() && Time.time >= nextAttackTime) {
+            StartCoroutine(ShowMelee());
             if (playerHealth != null)
             {
                 playerHealth.takeDamage(meleeStats.AttackDamage);
             }
             nextAttackTime = Time.time + meleeStats.AttackCooldown;
         }
+    }
+
+    
+    private IEnumerator ShowMelee() {
+        Vector2 meleePos;
+        meleeWeapon.enabled = true;
+        while (meleeWeapon.transform.localRotation.z > 0) {
+            meleePos = new Vector2(transform.position.x, transform.position.y-0.17f);
+            meleeWeapon.transform.RotateAround(meleePos, transform.localScale.x*Vector3.forward, 120*Time.deltaTime*6);
+            yield return null;
+        }
+        meleeWeapon.transform.localEulerAngles = new Vector3 (0,0,240);
+        meleeWeapon.transform.localPosition = new Vector2(-0.165f, -0.075f);
+        meleeWeapon.enabled = false;
     }
 }

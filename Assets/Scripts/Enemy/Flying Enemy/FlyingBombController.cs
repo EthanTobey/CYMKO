@@ -9,6 +9,9 @@ public class FlyingBombController : MonoBehaviour
     private int damage;
     private float explosionRadius;
 
+    //tracks if the player has already been hit so that bomb can't damage twice
+    private bool playerHit = false;
+
     private SpriteRenderer explosionSprite;
 
     //initialize the bomb with inputs
@@ -39,7 +42,6 @@ public class FlyingBombController : MonoBehaviour
     {
         //if hit anything other than enemy - currently coded to pass through other enemies
         if (!collision.CompareTag("Enemy")) {
-            Debug.Log("Bomb collided");
             Explode();
         }
     }
@@ -49,12 +51,14 @@ public class FlyingBombController : MonoBehaviour
     {
         //collect all colliders in AOE radius
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
+
         //for each collider, check if it is the player
         foreach (Collider2D collider in colliders) {
-            if (collider.CompareTag("Player")) {  //if hit player
+            if (collider.CompareTag("Player") && !playerHit) {  //if hit player
                 PlayerHealth playerHealth = collider.GetComponent<PlayerHealth>();  //get player's health
                 if (playerHealth != null) {
                     playerHealth.takeDamage(damage);   //damage the player
+                    playerHit = true;
                 }
             }
         }
@@ -67,7 +71,6 @@ public class FlyingBombController : MonoBehaviour
     private IEnumerator ShowExplosion() {
         explosionSprite.enabled = true;  //show the explosion
         rb.velocity = Vector2.zero;
-        Debug.Log("Showed explosion");
         yield return new WaitForSeconds(0.15f);
         Destroy(gameObject);  //despawn the bomb
     }

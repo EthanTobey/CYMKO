@@ -17,3 +17,11 @@ MonoBehaviour:
   AttackCooldown: 2
   ProjectileSpeed: 7
   EnemyColor: 0
+  patrolSpeed: 1
+  chaseSpeed: 1.5
+  minimumChaseDistance: 1
+  maximumChaseDistance: 10
+  maximumHeightDifference: 1
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 8

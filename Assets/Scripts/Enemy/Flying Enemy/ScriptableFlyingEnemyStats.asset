@@ -16,11 +16,27 @@ MonoBehaviour:
   AttackRange: 1.35
   AttackCooldown: 2
   EnemyColor: 4
+  patrolSpeed: 1
+  chaseSpeed: 5
+  minimumChaseDistance: 0.5
+  maximumChaseDistance: 6
+  maximumHeightDifference: 1
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 8
   bombDamage: 2
   bombCooldown: 2
-  maxBombHeight: 10
+  maxBombHeight: 4
   minBombHeight: 1
-  bombFlySpeed: 10
+  bombFlySpeed: 6
   bombHorizError: 1
   bombExplosionRadius: 1
   bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
+  patrolSpeed: 1
+  chaseSpeed: 5
+  minHorizChaseDist: 0.5
+  maxHorizChaseDist: 6
+  maxVertChaseDist: 8
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 8

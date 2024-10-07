@@ -9,7 +9,7 @@ public class EnemyHealth : AbstractHealth
 {
     [Tooltip("Apply enemy stat configuration.")]
     [SerializeField] private ScriptableBasicEnemyStats enemyStats;  // enemy scriptable stats
-    [SerializeField] private SpriteRenderer sprite;
+    protected SpriteRenderer sprite;
 
     [Tooltip ("Enable Debug.")]
     [SerializeField] private bool enemyHealthDebug; // enables damage event test
@@ -22,6 +22,7 @@ public class EnemyHealth : AbstractHealth
     /// </summary>
     public override void Start()
     {
+        sprite = GetComponent<SpriteRenderer>();
         currentHealth = maxHealth;                                                          // set current health to maximum health
         playerColorState = GameObject.FindWithTag("Player").GetComponent<PlayerColor>();
         currentPlayerColor = (int)playerColorState.getColor();                            // extract player's current color state

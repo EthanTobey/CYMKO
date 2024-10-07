@@ -9,9 +9,7 @@ Controls: Arrow Keys or WAD for movement (jump can additionally be triggered wit
 Level One Notes: Player has no colors unlocked yet (this will also be true in the hub, but for now all colors are available there)
 		 Only basic melee enemies to fight
 		 Reach the final boss of the level and defeat it with melee attacks to access a portal back to the hub
-			- Boss has three attacks: basic melee in front of it, a melee with knockback, and will have a charge that passes through the player and stuns the boss leaving it vulnerable to attacks
-			- Given the missing charge, it is currently extremely difficult to beat this boss, but possible by standing carefully around the boss's head to deal damage to it where it cannot reach
-				- While possible, please don't spend time trying too hard on this, we have given the temporary kill button 'O' for the boss in Level One
+			- Boss has three attacks: basic melee in front of it, a melee with knockback, and a charge that passes through the player and stuns the boss leaving it vulnerable to attacks
 
 
 

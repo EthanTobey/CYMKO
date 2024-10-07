@@ -25,9 +25,9 @@ public class Boss1Controller : MonoBehaviour
     private Vector2 colliderShift;
     private float lastBiteTime = 0;
     private float lastClawTime = 0;
-     private float lastChargeTime = 0;
-     private bool charging = false;
     private SpriteRenderer _bossSprite;
+    private float lastChargeTime;
+    private bool charging;
     #endregion
 
     # region Accessors
@@ -65,11 +65,11 @@ public class Boss1Controller : MonoBehaviour
                 new BiteCondition(this),
                 new BiteAction(this)
             }),
-            new SequenceNode(new List<Boss1Node>
-            {
-               new ChargeCondition(this),
-               new ChargeAction(this)
-            }),
+            //new SequenceNode(new List<Boss1Node>
+            //{
+            //    new ChargeCondition(this),
+            //    new ChargeAction(this)
+            //}),
             new SequenceNode(new List<Boss1Node>
             {
                 new PursuitCondition(this),

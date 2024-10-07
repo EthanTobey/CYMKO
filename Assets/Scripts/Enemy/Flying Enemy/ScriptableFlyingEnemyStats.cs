@@ -5,7 +5,7 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
 {
     //inherits stats of basic enemy for health, color, melee attack damage and range
 
-    [Header("Flying ATTACK ATTRIBUTES")]
+    [Header("FLYING ATTACK ATTRIBUTES")]
     [Tooltip("Enemy's bomb attack damage")]
     public int bombDamage = 2;
 
@@ -13,7 +13,7 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
     public float bombCooldown = 5;
 
     [Tooltip("Enemy's bomb attack max drop height")]
-    public float maxBombHeight = 10;
+    public float maxBombHeight = 4;
 
     [Tooltip("Enemy's bomb attack min drop height")]
     public float minBombHeight = 1f;
@@ -29,4 +29,18 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
 
     [Tooltip("The prefab to make the bomb from")]
     public GameObject bombPrefab;
+
+    [Header("PATROL AND CHASE SETTINGS")]
+
+    [Tooltip("Minimum horizontal distance at which the chaser will stop chasing the entity.")]
+    public float minHorizChaseDist = 0.5f;
+
+    [Tooltip("Maximum horizontal distance at which the chaser will start chasing the entity.")]
+    public float maxHorizChaseDist = 6;
+
+    [Tooltip("Maximum vertical distance at which the chaser will start chasing the entity.")]
+    public float maxVertChaseDist = 8;
+
+    
+
 }

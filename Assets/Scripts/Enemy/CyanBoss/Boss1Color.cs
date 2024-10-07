@@ -177,8 +177,7 @@ namespace Boss1ColorState
 
         }
 
-
-
+        
         public void ClawDelay(float delay)
         {
 

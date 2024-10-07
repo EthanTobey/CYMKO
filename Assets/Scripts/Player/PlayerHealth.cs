@@ -28,7 +28,7 @@ public class PlayerHealth : AbstractHealth
         }
 
         /* FOR DEBUG PURPOSES ONLY!!! */
-        if (Input.GetKeyDown(KeyCode.P)){
+        if (Input.GetKeyDown(KeyCode.J)){
             takeDamage(1);
         }
     }

@@ -7,76 +7,48 @@ using UnityEngine;
 /// </summary>
 public class EntityChaser : MonoBehaviour
 {
-    [Header("Patrol Settings")]
+    [Tooltip("The scriptable stats for the flying enemy")]
+    public ScriptableBasicEnemyStats enemyStats;
+
     [Tooltip("Horizontal left bound of the chaser's patrol area.")]
-    [SerializeField] private GameObject patrolLeftBound;
+    public GameObject patrolLeftBound;
 
     [Tooltip("Horizontal right bound of the chaser's patrol area.")]
-    [SerializeField] private GameObject patrolRightBound;
-
-    [Tooltip("Speed at which the chaser moves during patrolling.")]
-    [SerializeField] private float patrolSpeed;
+    public GameObject patrolRightBound;
     
-    [Header("Chase Settings")]
-    [Tooltip("The entity that will be chased by the chaser.")]
-    [SerializeField] private GameObject entity;
 
-    [Tooltip("Layer mask for detecting obstacles between the chaser and the target entity.")]
-    [SerializeField] private LayerMask obstacleLayer;
-
-    [Tooltip("Minimum distance at which the chaser will stop chasing the entity.")]
-    [SerializeField] private float minimumChaseDistance;
-
-    [Tooltip("Maximum distance at which the chaser will start chasing the entity.")]
-    [SerializeField] private float maximumChaseDistance;
-
-    [Tooltip("Maximum height difference between entity and chaser that will cause the chaser to start patrolling.")]
-    [SerializeField] private float maximumHeightDifference;
-
-    [Tooltip("Speed at which the chaser moves while chasing the entity.")]
-    [SerializeField] private float chaseSpeed;
-    
-    [Header("Movement Information")]
-    [Tooltip("Indicates whether the chaser can see the entity.")]
-    [SerializeField] private bool canSee = false;
-
-    [Tooltip("Indicates the state of the chaser.")]
-    [SerializeField] private ChaserState currentState;
-
-    [Tooltip("Current distance between the chaser and the entity.")]
-    [SerializeField] private float distanceToEntity;
-
-    [Tooltip("Distance to the current patrol target.")]
-    [SerializeField] private float distanceToPatrolTarget;
-
-    [Tooltip("Current target position for patrolling.")]
-    [SerializeField] private Vector3 currentPatrolTarget;
-
+    private GameObject player;                             //ref to the player
+    private Rigidbody2D chaserRb;                        //chaser's rigidBody
+    private SpriteRenderer spriteRenderer;              // sprite renderer reference on chaser
+    private ChaserState currentState;
+    private float distanceToEntity;
+    private float distanceToPatrolTarget;
+    private Vector3 currentPatrolTarget;
     private Vector3 chaserPosition;                     // chaser's transform.position
     private Vector3 entityPosition;                     // entity's transform.position
     private Vector3 horizontalDirectionToEntity;        // horizontal direction to entity relative to chaser
     private Vector3 patrolPoint1;                       // left bound of chaser's patrol as a vector
     private Vector3 patrolPoint2;                       // right bound of chaser's patrol as a vector
-    private SpriteRenderer spriteRenderer;              // sprite renderer reference on chaser
     private enum ChaserState { Patrolling, Chasing }    // states of the chaser
 
     // intialize patrol + retrieve sprite renderer for turning
     void Start()
     {
+        player = GameObject.FindWithTag("Player");
         currentPatrolTarget = patrolLeftBound.transform.position;
+        chaserRb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>(); 
         currentState = ChaserState.Patrolling;
     }
 
-    void Update()
+    void FixedUpdate()
     {
         // update chaser and entity positions        
         chaserPosition = this.transform.position;
-        entityPosition = entity.transform.position;
+        entityPosition = player.transform.position;
 
         // update distance between chaser and entity + sightline state
         distanceToEntity = Vector3.Distance(chaserPosition, entityPosition);
-        canSee = CanSeeEntity();
 
         // simple decision tree logic
         switch (currentState)
@@ -96,17 +68,18 @@ public class EntityChaser : MonoBehaviour
     }
 
     // determines if chaser has a sightline, if they are in range to chase, and if they are on even ground to engage in combat
-    private bool ShouldChase() { return canSee && distanceToEntity >= minimumChaseDistance && distanceToEntity <= maximumChaseDistance && Mathf.Abs(chaserPosition.y - entityPosition.y) <= maximumHeightDifference; }
+    private bool ShouldChase() { return CanSeeEntity() && distanceToEntity >= enemyStats.minimumChaseDistance && distanceToEntity <= enemyStats.maximumChaseDistance 
+                                && Mathf.Abs(chaserPosition.y - entityPosition.y) <= enemyStats.maximumHeightDifference; }
 
     // determines if chaser no longer has a sightline or if they are no longer in range to chase
-    private bool ShouldPatrol() { return !canSee || distanceToEntity < minimumChaseDistance || distanceToEntity > maximumChaseDistance; }
+    private bool ShouldPatrol() { return !CanSeeEntity() || distanceToEntity < enemyStats.minimumChaseDistance || distanceToEntity > enemyStats.maximumChaseDistance; }
 
     /// <summary>
     /// Controls the chasing behavior of the chaser when aggro
     /// </summary>
     private void Chase() 
     {
-        if (Mathf.Abs(distanceToEntity - minimumChaseDistance) <= 0.5f) return;
+        if (Mathf.Abs(entityPosition.x - chaserPosition.x) <= enemyStats.minimumChaseDistance) return;
         horizontalDirectionToEntity = new Vector3(entityPosition.x, chaserPosition.y, chaserPosition.z);
         MoveTowards(horizontalDirectionToEntity);
     }
@@ -119,9 +92,9 @@ public class EntityChaser : MonoBehaviour
     /// </returns>
     private bool CanSeeEntity()
     {
-        RaycastHit2D hit = Physics2D.Raycast(chaserPosition, (entityPosition - chaserPosition).normalized, Mathf.Infinity, obstacleLayer);
+        RaycastHit2D hit = Physics2D.Raycast(chaserPosition, (entityPosition - chaserPosition).normalized, Mathf.Infinity, enemyStats.obstacleLayer);
 
-        return hit.collider == null || hit.collider.gameObject == entity;
+        return hit.collider == null || hit.collider.gameObject == player;
     }
 
     /// <summary>
@@ -151,8 +124,10 @@ public class EntityChaser : MonoBehaviour
     {
         Vector3 direction = new Vector3((target.x - chaserPosition.x), 0, 0).normalized;
 
-        spriteRenderer.flipX = direction.x < 0;
+        transform.localScale = new Vector2(-direction.x,1);
 
-        transform.position += direction * (currentState == ChaserState.Patrolling ? patrolSpeed : chaseSpeed) * Time.deltaTime;
+        Vector2 moveAmount = direction * (currentState == ChaserState.Patrolling ? enemyStats.patrolSpeed : enemyStats.chaseSpeed) * Time.deltaTime;
+
+        chaserRb.MovePosition(chaserRb.position + moveAmount);   //move with RigidBody - physics likes to handle this way
     }
 }

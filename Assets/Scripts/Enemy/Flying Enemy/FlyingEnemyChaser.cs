@@ -133,6 +133,7 @@ public class FlyingEnemyChaser : MonoBehaviour
         spriteRenderer.flipX = direction.x < 0;
         Debug.Log(spriteRenderer.flipX);
 
+        //the normal amount to move based on move speed
         Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? flyStats.patrolSpeed : flyStats.chaseSpeed) * Time.deltaTime;  //move full distance
 
         //move full distance only if we are at least that far away

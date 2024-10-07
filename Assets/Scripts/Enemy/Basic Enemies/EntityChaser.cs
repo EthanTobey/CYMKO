@@ -122,11 +122,16 @@ public class EntityChaser : MonoBehaviour
     ///</param>
     private void MoveTowards(Vector3 target)
     {
-        Vector3 direction = new Vector3((target.x - chaserPosition.x), 0, 0).normalized;
+        Vector2 distToTarget = new Vector2(target.x - chaserPosition.x, 0);
+        Vector2 direction = distToTarget.normalized;
 
         transform.localScale = new Vector2(-direction.x,1);
-
-        Vector2 moveAmount = direction * (currentState == ChaserState.Patrolling ? enemyStats.patrolSpeed : enemyStats.chaseSpeed) * Time.deltaTime;
+        
+        //the normal amount to move based on move speed
+        Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? enemyStats.patrolSpeed : enemyStats.chaseSpeed) * Time.deltaTime;
+        
+        //move full distance only if we are at least that far away
+        Vector2 moveAmount = distToTarget.magnitude >= maxMoveAmount.magnitude ? maxMoveAmount : distToTarget;
 
         chaserRb.MovePosition(chaserRb.position + moveAmount);   //move with RigidBody - physics likes to handle this way
     }

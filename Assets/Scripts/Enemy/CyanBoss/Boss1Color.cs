@@ -16,7 +16,7 @@ namespace Boss1ColorState
 
         //temporary cheat kill for boss
         void Update() {
-            if (Input.GetKeyDown(KeyCode.O))
+            if (Input.GetKeyDown(KeyCode.Y))      //changed to Y
                 GetComponent<EnemyHealth>().takeDamage(20);
         }
 

@@ -23,14 +23,18 @@ public class Boss2Controller : MonoBehaviour
     private Vector2 facingDir;          // the direction the boss is facing along the x axis (-1 is left, +1 is right)
     private Vector2 colliderShift;
     private SpriteRenderer _bossSprite;
+
+    private float lastBiteTime = 0;
     # endregion
 
     # region Accessors
     public Vector2 PlayerPosition { get { return _playerPosition; } }
     public Vector2 BossPosition { get { return _bossPosition ; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
+    public ScriptableBoss2AttackStats AttackStats { get { return _attackStats; } }
     public Vector2 Facing { get { return facingDir; } set { facingDir = value; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
+    public float LastBiteTime { get { return lastBiteTime; } set { lastBiteTime = value;}}
     # endregion
 
 

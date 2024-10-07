@@ -22,7 +22,17 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController) 
             {
-                return true; // Implement bite attack handling here
+                Debug.Log("Snake Bite");
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.biteRange, 
+                                                        bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
+                //if we hit the player
+                if (hit.collider != null && hit.collider.tag =="Player") {
+                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    if (playerHealth != null)
+                        playerHealth.takeDamage(bossController.AttackStats.biteDamage);
+                }
+                bossController.LastBiteTime = Time.time;
+                return true;
             }
         }
 
@@ -35,7 +45,8 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController) 
             {
-                return true; // Implement bite attack condition here
+                return Time.time > bossController.LastBiteTime + bossController.AttackStats.biteCooldown &&
+                       bossController.DistanceToPlayer <= bossController.AttackStats.biteRange;
             }
         }
 

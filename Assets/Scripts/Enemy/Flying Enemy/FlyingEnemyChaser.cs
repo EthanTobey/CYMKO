@@ -71,12 +71,11 @@ public class FlyingEnemyChaser : MonoBehaviour
     }
 
     // determines if chaser has a sightline, if they are in range to chase,
-    private bool ShouldChase() { return CanSeeEntity() && horizDistanceToEntity >= flyStats.minHorizChaseDist && horizDistanceToEntity <= flyStats.maxHorizChaseDist && 
+    private bool ShouldChase() { return CanSeeEntity() && horizDistanceToEntity <= flyStats.maxHorizChaseDist && 
                                                    vertDistanceToEntity <= flyStats.maxVertChaseDist; }
 
     // determines if chaser no longer has a sightline or if they are no longer in range to chase
-    private bool ShouldPatrol() { Debug.Log("Chase height" + vertDistanceToEntity);
-    return !CanSeeEntity() || horizDistanceToEntity < flyStats.minHorizChaseDist || horizDistanceToEntity > flyStats.maxHorizChaseDist||
+    private bool ShouldPatrol() { return !CanSeeEntity() || horizDistanceToEntity > flyStats.maxHorizChaseDist||
                                                      vertDistanceToEntity > flyStats.maxVertChaseDist; }
 
     /// <summary>
@@ -128,11 +127,16 @@ public class FlyingEnemyChaser : MonoBehaviour
     private void MoveTowards(Vector2 target)
     {
         Debug.Log("Moving State: " + currentState);
-        Vector2 direction = new Vector2(target.x - chaserPosition.x, target.y - chaserPosition.y).normalized;
+        Vector2 distToTarget = new Vector2(target.x - chaserPosition.x, target.y - chaserPosition.y);
+        Vector2 direction = distToTarget.normalized;
 
         spriteRenderer.flipX = direction.x < 0;
+        Debug.Log(spriteRenderer.flipX);
 
-        Vector2 moveAmount = direction * (currentState == ChaserState.Patrolling ? flyStats.patrolSpeed : flyStats.chaseSpeed) * Time.deltaTime;
+        Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? flyStats.patrolSpeed : flyStats.chaseSpeed) * Time.deltaTime;  //move full distance
+
+        //move full distance only if we are at least that far away
+        Vector2 moveAmount = distToTarget.magnitude >= maxMoveAmount.magnitude ? maxMoveAmount : distToTarget;
 
         chaserRb.MovePosition(chaserRb.position + moveAmount);   //move with RigidBody - physics likes to handle this way
     }

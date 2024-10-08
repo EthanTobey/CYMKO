@@ -38,7 +38,7 @@ public class Boss2Controller : MonoBehaviour
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
     public float LastBiteTime { get { return lastBiteTime; } set { lastBiteTime = value;}}
     public float LastSpitTime { get { return lastSpitTime; } set { lastSpitTime = value;}}
-    public float lastWhipTime { get { return lastWhipTime; } set { lastWhipTime = value;}}
+    public float LastWhipTime { get { return lastWhipTime; } set { lastWhipTime = value;}}
     # endregion
 
 

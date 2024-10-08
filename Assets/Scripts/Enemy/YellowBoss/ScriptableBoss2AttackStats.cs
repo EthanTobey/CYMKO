@@ -47,6 +47,9 @@ public class ScriptableBoss2AttackStats : ScriptableObject
   [Tooltip("Spit puddle duration")]
   public float spitDuration = 3f;
 
+  [Tooltip("Spit time per tick")]
+  public int spitTimePerTick = 1;   //NOTE must be int rn b/c playerhealth is ints
+
   [Tooltip("Spit puddle splash radius")]
   public float spitSplashRadius = 1.5f;
 

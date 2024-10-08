@@ -6,10 +6,14 @@ public class TrainingDummyHealth : EnemyHealth
 {
     [SerializeField] GameObject dummyPrefab;
     private HealthBar healthBar;
+    private Vector3 startingPos;
 
     public override void Start(){
-        this.healthBar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();
+        this.startingPos = this.transform.position;
         base.Start();
+        this.healthBar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();
+        //this.reset();
+        //healthBar.UpdateHealth(currentHealth, maxHealth);
     }
     
     //SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
@@ -22,7 +26,7 @@ public class TrainingDummyHealth : EnemyHealth
     public override void Die(){
         //SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
         Debug.Log("died");
-        Instantiate(dummyPrefab, new Vector3(0, 0, 0), Quaternion.identity);
+        Instantiate(dummyPrefab, startingPos, Quaternion.identity);
         //StartCoroutine(DeathWait());
         base.Die();
         //sprite.color = new Color(Random.Range(0, 255),Random.Range(0, 255), Random.Range(0, 255), 1);

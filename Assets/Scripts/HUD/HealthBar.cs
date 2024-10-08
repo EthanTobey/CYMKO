@@ -12,7 +12,8 @@ public class HealthBar : MonoBehaviour
     void Start()
     {
         healthBar = this.transform.GetChild(0).gameObject.GetComponent<RectTransform>();
-        maxWidth = healthBar.sizeDelta.x;
+        maxWidth = this.GetComponent<RectTransform>().sizeDelta.x;
+        healthBar.sizeDelta = new Vector2(maxWidth, healthBar.sizeDelta.y);
     }
 
     // Update is called once per frame

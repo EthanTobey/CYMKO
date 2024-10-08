@@ -1,10 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.Callbacks;
 using UnityEngine;
 
 public class SpitPuddleController : MonoBehaviour
 {
+    private Rigidbody2D rb;
     private ScriptableBoss2AttackStats AttackStats;
 
     private Boolean playerInPuddle = false;   //whether the player is currently in puddle
@@ -12,6 +14,16 @@ public class SpitPuddleController : MonoBehaviour
     //initialize the spit puddle with inputs
     public void Initialize(ScriptableBoss2AttackStats _stats) {
         this.AttackStats = _stats;
+    }
+
+    //initialization that happens automatically on instantiation
+    private void Awake() {
+        rb = GetComponent<Rigidbody2D>();
+        StartCoroutine("Disappear");
+    }
+
+    private void Start() {
+        rb.velocity = Vector2.down * 5;  //make sure puddle moves down
     }
 
     //check if player is stepping in puddle
@@ -41,5 +53,10 @@ public class SpitPuddleController : MonoBehaviour
             playerHealth.takeDamage(AttackStats.spitTickDamage);
             yield return new WaitForSeconds(AttackStats.spitTimePerTick);  //wait tick time before dealing damage again
         }
+    }
+
+    private IEnumerator Disappear() {
+        yield return new WaitForSeconds(AttackStats.spitDuration);
+        Destroy(gameObject);
     }
 }

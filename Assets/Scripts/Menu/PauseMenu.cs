@@ -7,8 +7,7 @@ public class PauseMenu : MonoBehaviour
 {
     private GameObject defaultMenu;
     private GameObject audioMenu;
-    private GameObject controlsMenu;
-    
+    private GameObject controlsMenu;    
     private bool menuActive;
 
     void Start(){

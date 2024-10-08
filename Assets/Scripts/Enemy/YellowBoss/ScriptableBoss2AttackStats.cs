@@ -5,21 +5,52 @@ using UnityEngine;
 [CreateAssetMenu(menuName = "YellowBoss/AttackStats")]
 public class ScriptableBoss2AttackStats : ScriptableObject
 {
-    [Header("GENERAL")]
+  [Header("GENERAL")]
 
-    [Tooltip("The layer definition for players (the Player layer)")]
-    public LayerMask viewableLayer;
+  [Tooltip("The layer definition for players (the Player layer)")]
+  public LayerMask viewableLayer;
 
 
-    [Header("Bite")]
-    [Tooltip("The attack range of the bite attack")]
-    public float biteRange = 1.5f;     //a bit longer than the player's default 
-    [Tooltip("The damage of the bite attack")]
-    public int biteDamage = 1;
-    [Tooltip("Cooldown of bite attack")]
-    public float biteCooldown = 1f;
+  [Header("Bite")]
+  [Tooltip("The attack range of the bite attack")]
+  public float biteRange = 1.5f;     //a bit longer than the player's default 
+  [Tooltip("The damage of the bite attack")]
+  public int biteDamage = 1;
+  [Tooltip("Cooldown of bite attack")]
+  public float biteCooldown = 1f;
 
-   // [Header("Tail Whip")]    fill in tail whip stats here
+  // [Header("Tail Whip")]    fill in tail whip stats here
 
-  //  [Header("Ink Spit")]     fill in ink spit stats here
+  [Header("Ink Spit")]    
+
+  [Tooltip("Prefab for the spit projectile")]
+  public GameObject spitProjectilePrefab;
+
+  [Tooltip("Prefab for the spit projectile")]
+  public GameObject spitPuddlePrefab;
+
+  [Tooltip("Prefab for the spit projectile")]
+  public float spitSpeed = 7f;
+
+  [Tooltip("Min attack range for spit attack")]
+  public float minSpitRange = 3.5f;
+
+  [Tooltip("Max attack range for spit attack")]
+  public float maxSpitRange = 20f;
+
+  [Tooltip("Impact damage of spit attack")]
+  public int spitImpactDamage = 3;
+
+  [Tooltip("Impact damage of spit attack")]
+  public int spitTickDamage = 1;  //idea is to do 1 dps persistent for a few seconds
+
+  [Tooltip("Spit puddle duration")]
+  public float spitDuration = 3f;
+
+  [Tooltip("Spit puddle splash radius")]
+  public float spitSplashRadius = 1.5f;
+
+  [Tooltip("Cooldown of spit attack")]
+  public float spitCooldown = 4f;
+
 }

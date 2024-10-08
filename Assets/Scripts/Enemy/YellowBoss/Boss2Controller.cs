@@ -25,6 +25,7 @@ public class Boss2Controller : MonoBehaviour
     private SpriteRenderer _bossSprite;
 
     private float lastBiteTime = 0;
+    private float lastSpitTime = 0;
     # endregion
 
     # region Accessors
@@ -35,6 +36,7 @@ public class Boss2Controller : MonoBehaviour
     public Vector2 Facing { get { return facingDir; } set { facingDir = value; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
     public float LastBiteTime { get { return lastBiteTime; } set { lastBiteTime = value;}}
+    public float LastSpitTime { get { return lastSpitTime; } set { lastSpitTime = value;}}
     # endregion
 
 

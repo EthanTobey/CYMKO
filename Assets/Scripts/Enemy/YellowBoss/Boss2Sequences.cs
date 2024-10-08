@@ -85,7 +85,25 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController)
             {
-                return true; // Implement ink spit attack handling here
+                //create the inkSpit
+                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.transform.position, Quaternion.identity);
+                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+                //run the Initialize method for the ink spit
+                if (spitController != null) {
+                    spitController.Initialize(CalculateSpitVelocity(bossController), bossController.AttackStats);
+                }
+                bossController.LastSpitTime = Time.time;
+                return true; 
+            }
+
+            //helper method to calculate initial velocity for spit projectile
+            private Vector2 CalculateSpitVelocity(Boss2Controller bossController) {
+                Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.BossPosition.x,
+                                    bossController.PlayerPosition.y - bossController.BossPosition.y).normalized;
+                Vector2 velocity = direction * bossController.AttackStats.spitSpeed;
+
+                return velocity;
             }
         }
 
@@ -98,7 +116,9 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController)
             {
-                return true; // Implement ink spit attack condition here
+                return Time.time > bossController.LastSpitTime + bossController.AttackStats.spitCooldown &&
+                       bossController.DistanceToPlayer >= bossController.AttackStats.minSpitRange &&
+                       bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange;
             }
         }
 

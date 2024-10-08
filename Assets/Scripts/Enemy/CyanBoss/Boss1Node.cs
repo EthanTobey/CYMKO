@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace BossAI
+namespace Boss1AI
 {
     /// <summary>
-    /// Base class for nodes in the boss behavior tree.
+    /// Base class for nodes in the first boss behavior tree.
     /// </summary>
-    public abstract class BossNode
+    public abstract class Boss1Node
     {
         /// <summary>
         /// Executes the node.
@@ -19,7 +19,7 @@ namespace BossAI
         /// <summary>
         /// Represents an action node in the behavior tree.
         /// </summary>
-        public class ActionNode : BossNode
+        public class ActionNode : Boss1Node
         {
             private Func<Boss1Controller, bool> _action;
 
@@ -33,7 +33,7 @@ namespace BossAI
         /// <summary>
         /// Represents a condition node in the behavior tree.
         /// </summary>
-        public class ConditionNode : BossNode
+        public class ConditionNode : Boss1Node
         {
             private Func<Boss1Controller, bool> _condition;
 
@@ -47,12 +47,12 @@ namespace BossAI
         /// <summary>
         /// Represents a selector node that executes child nodes until one succeeds.
         /// </summary>
-        public class SelectorNode : BossNode
+        public class SelectorNode : Boss1Node
         {
-            private List<BossNode> _children;
+            private List<Boss1Node> _children;
 
             // stores children
-            public SelectorNode(List<BossNode> children) { _children = children; }
+            public SelectorNode(List<Boss1Node> children) { _children = children; }
 
             public override bool Execute(Boss1Controller boss)
             {
@@ -65,12 +65,12 @@ namespace BossAI
         /// <summary>
         /// Represents a sequence node that executes child nodes in order.
         /// </summary>
-        public class SequenceNode : BossNode
+        public class SequenceNode : Boss1Node
         {
-            private List<BossNode> _children;
+            private List<Boss1Node> _children;
 
             // stores children
-            public SequenceNode(List<BossNode> children) { _children = children; }
+            public SequenceNode(List<Boss1Node> children) { _children = children; }
 
             public override bool Execute(Boss1Controller boss)
             {

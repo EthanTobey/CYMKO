@@ -1,9 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
-using BossAI;
+using Boss1AI;
 
 using static Boss1ColorState.Boss1Color;
-using static BossAI.BossNode;
+using static Boss1AI.Boss1Node;
 using System;
 
 /// <summary>
@@ -19,7 +19,7 @@ public class Boss1Controller : MonoBehaviour
     private Collider2D _col;
 
     # region State Info
-    private BossNode _behaviorTree;     // behavior tree for boss actions
+    private Boss1Node _behaviorTree;     // behavior tree for boss actions
     private Vector2 _playerPosition;    // current position of the player
     private Vector2 _mouthPosition;     // current position of the boss's mouth (i.e. where it attacks from)
     private float _distanceToPlayer;    // distance from the boss to the player
@@ -63,23 +63,23 @@ public class Boss1Controller : MonoBehaviour
         _lastSlamTime = 0;
         _lastChargeTime = 0;
 
-        _behaviorTree = new SelectorNode(new List<BossNode> {
-            new SequenceNode(new List<BossNode> //claw (i.e. knockback attack) prioritized above basic attack where possible)
+        _behaviorTree = new SelectorNode(new List<Boss1Node> {
+            new SequenceNode(new List<Boss1Node> //claw (i.e. knockback attack) prioritized above basic attack where possible)
             {
                 new SlamCondition(this),
                 new SlamAction(this)
             }),
-            new SequenceNode(new List<BossNode>
+            new SequenceNode(new List<Boss1Node>
             {
                 new BiteCondition(this),
                 new BiteAction(this)
             }),
-            new SequenceNode(new List<BossNode>
+            new SequenceNode(new List<Boss1Node>
             {
                new ChargeCondition(this),
                new ChargeAction(this)
             }),
-            new SequenceNode(new List<BossNode>
+            new SequenceNode(new List<Boss1Node>
             {
                 new PursuitCondition(this),
                 new PursuitAction(this)

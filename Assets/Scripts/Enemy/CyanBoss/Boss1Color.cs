@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-using static BossAI.BossNode;
+using static Boss1AI.Boss1Node;
 
 namespace Boss1ColorState
 {
@@ -15,7 +15,7 @@ namespace Boss1ColorState
         }
         
         void Update() {
-            if (Input.GetKeyDown(KeyCode.G)) //temporary cheat kill for boss
+            if (Input.GetKeyDown(KeyCode.Y)) //temporary cheat kill for boss
                 GetComponent<EnemyHealth>().takeDamage(20);
         }
 

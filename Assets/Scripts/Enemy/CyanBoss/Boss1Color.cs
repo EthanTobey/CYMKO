@@ -14,6 +14,12 @@ namespace Boss1ColorState
             currentColor = ColorStates.cyan; //defines boss as cyan
         }
 
+        //temporary cheat kill for boss
+        void Update() {
+            if (Input.GetKeyDown(KeyCode.O))
+                GetComponent<EnemyHealth>().takeDamage(20);
+        }
+
         /// <summary>
         /// Represents the bite action performed by the boss.
         /// The attack sequence is comprised by its handling and condition.

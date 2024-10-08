@@ -8,6 +8,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
+<<<<<<<< HEAD:Assets/Prefabs/Enemies/FlyingEnemy.prefab
   - component: {fileID: 6838662451586696373}
   - component: {fileID: 4960404521723506154}
   - component: {fileID: 8353980715808582359}
@@ -17,6 +18,17 @@ GameObject:
   - component: {fileID: 5772876404478109155}
   m_Layer: 6
   m_Name: FlyingEnemy
+========
+  - component: {fileID: 1915250331092832092}
+  - component: {fileID: 225450294373997140}
+  - component: {fileID: 568395549878821039}
+  - component: {fileID: 2613593774835682966}
+  - component: {fileID: 9148659270967112999}
+  - component: {fileID: 158259673736466393}
+  - component: {fileID: 2896955980363555452}
+  m_Layer: 0
+  m_Name: MeleeEnemy
+>>>>>>>> main:Assets/Prefabs/MeleeEnemy.prefab
   m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -109,6 +121,7 @@ Rigidbody2D:
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 8
+<<<<<<<< HEAD:Assets/Prefabs/Enemies/FlyingEnemy.prefab
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -118,12 +131,26 @@ Rigidbody2D:
   m_Constraints: 4
 --- !u!70 &5851293968214286957
 CapsuleCollider2D:
+========
+  minimumChaseDistance: 0.5
+  maximumChaseDistance: 6
+  maximumHeightDifference: 1
+  chaseSpeed: 5
+  canSee: 0
+  currentState: 0
+  distanceToEntity: 0
+  distanceToPatrolTarget: 0
+  currentPatrolTarget: {x: 0, y: 0, z: 0}
+--- !u!114 &158259673736466393
+MonoBehaviour:
+>>>>>>>> main:Assets/Prefabs/MeleeEnemy.prefab
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 144797626931299202}
   m_Enabled: 1
+<<<<<<<< HEAD:Assets/Prefabs/Enemies/FlyingEnemy.prefab
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -152,6 +179,14 @@ CapsuleCollider2D:
   m_Size: {x: 1.38, y: 0.61}
   m_Direction: 1
 --- !u!114 &6504090605903351615
+========
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bd609c4ebed4c0b4fbc404df5015233f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  meleeStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
+--- !u!114 &2896955980363555452
+>>>>>>>> main:Assets/Prefabs/MeleeEnemy.prefab
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -163,9 +198,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94b497991bc08254d98497b7d6a0d6c8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+<<<<<<<< HEAD:Assets/Prefabs/Enemies/FlyingEnemy.prefab
   maxHealth: 3
   enemyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
   sprite: {fileID: 4960404521723506154}
+========
+  maxHealth: 2
+  enemyStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
+  sprite: {fileID: 2613593774835682966}
+>>>>>>>> main:Assets/Prefabs/MeleeEnemy.prefab
   enemyHealthDebug: 0
 --- !u!114 &7595573667170827851
 MonoBehaviour:

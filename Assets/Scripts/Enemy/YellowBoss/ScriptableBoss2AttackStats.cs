@@ -19,9 +19,21 @@ public class ScriptableBoss2AttackStats : ScriptableObject
   [Tooltip("Cooldown of bite attack")]
   public float biteCooldown = 1f;
 
-  // [Header("Tail Whip")]    fill in tail whip stats here
+  [Header("Tail Whip")]   
+  [Tooltip("The attack range of the tail whip attack (back-facing)")]
+  public float tailWhipRange = 2f; 
 
-  [Header("Ink Spit")]    
+  [Tooltip("Damage of the tail whip attack")]
+  public int tailWhipDamage = 2;
+
+  [Tooltip("Knockback force applied to player")]
+  public float knockbackForce = 5f;
+
+  [Tooltip("Cooldown of tail whip attack")]
+  public float tailWhipCooldown = 3f;
+
+
+  [Header("Ink Spit")]   
 
   [Tooltip("Prefab for the spit projectile")]
   public GameObject spitProjectilePrefab;

@@ -59,7 +59,25 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController) 
             {
-                return true; // Implement tail whip attack handling here
+                Debug.Log("SnakeTail Whip");
+                Vector2 tailWhipDirection = new Vector2(-bossController.Facing.x, 0);
+        
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.tailWhipRange, 
+                tailWhipDirection, 0f, bossController.AttackStats.viewableLayer);
+        
+                if (hit.collider != null && hit.collider.tag == "Player") {
+
+                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    if (playerHealth != null)
+                        playerHealth.takeDamage(bossController.AttackStats.tailWhipDamage); 
+                        
+                    Rigidbody2D playerRB = hit.collider.GetComponent<Rigidbody2D>();
+                    if (playerRB != null)
+                        playerRB.AddForce(new Vector2(bossController.Facing.x * -1, 0) * bossController.AttackStats.knockbackForce, ForceMode2D.Impulse);
+                }
+
+                bossController.LastWhipTime = Time.time;
+                return true;   
             }
         }
 
@@ -72,7 +90,15 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController) 
             {
-                return true; // Implement tail whip attack condition here
+                if (Time.time <= bossController.LastWhipTime + bossController.AttackStats.tailWhipCooldown)
+                    return false;
+
+                bool isPlayerBehind = bossController.PlayerPosition.x < bossController.BossPosition.x && bossController.Facing.x > 0 ||
+                                      bossController.PlayerPosition.x > bossController.BossPosition.x && bossController.Facing.x < 0;
+        
+                bool isPlayerInRange = bossController.DistanceToPlayer <= bossController.AttackStats.tailWhipRange;
+
+                return isPlayerBehind && isPlayerInRange;
             }
         }
 

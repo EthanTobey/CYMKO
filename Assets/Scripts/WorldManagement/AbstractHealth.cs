@@ -21,6 +21,12 @@ public abstract class AbstractHealth : MonoBehaviour
 
     public virtual void Update(){}
 
+    public virtual void reset(){
+        currentHealth = maxHealth;
+        color = 0;
+        alive = true;
+    }
+
     public virtual void setColor(int hue){
         this.color = hue;
     }

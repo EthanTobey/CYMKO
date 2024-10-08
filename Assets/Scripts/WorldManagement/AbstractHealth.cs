@@ -12,14 +12,14 @@ public abstract class AbstractHealth : MonoBehaviour
     protected bool alive;
     protected int color;
 
-    public virtual void Start()
+    protected virtual void Start()
     {
         currentHealth = maxHealth;
         color = 0;
         alive = true;
     }
 
-    public virtual void Update(){}
+    protected virtual void Update(){}
 
     public virtual void reset(){
         currentHealth = maxHealth;

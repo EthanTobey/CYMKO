@@ -4023,7 +4023,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Player: {fileID: 2071314555}
-  CyanBoss: {fileID: 0}
+  CyanBoss: {fileID: 2033595961}
   VictoryChamber: {fileID: 1244225509}
   BossDoor: {fileID: 0}
   portal: {fileID: 175922019}
@@ -7410,7 +7410,7 @@ MonoBehaviour:
   speed: 4
   waitTime: 1
   Player: {fileID: 2071314555}
-  CyanBoss: {fileID: 0}
+  CyanBoss: {fileID: 2033595961}
 --- !u!61 &1720719082
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8482,6 +8482,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7168549541002812341, guid: 1b30d8b851d34d64190e8a73ca98a351, type: 3}
   m_PrefabInstance: {fileID: 2031996799}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2033595961 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3744965022977908306, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+  m_PrefabInstance: {fileID: 3793692403879007745}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &2057064708
 GameObject:
   m_ObjectHideFlags: 0
@@ -8957,6 +8962,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1469931971}
     m_Modifications:
+    - target: {fileID: 3409761754448223121, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: _player
+      value: 
+      objectReference: {fileID: 2071314555}
     - target: {fileID: 3744965022977908306, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: m_Name
       value: TestCyanBoss

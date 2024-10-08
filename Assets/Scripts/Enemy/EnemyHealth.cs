@@ -8,19 +8,19 @@ using UnityEngine;
 public class EnemyHealth : AbstractHealth
 {
     [Tooltip("Apply enemy stat configuration.")]
-    [SerializeField] private ScriptableBasicEnemyStats enemyStats;  // enemy scriptable stats
+    [SerializeField] protected ScriptableBasicEnemyStats enemyStats;  // enemy scriptable stats
     protected SpriteRenderer sprite;
 
     [Tooltip ("Enable Debug.")]
-    [SerializeField] private bool enemyHealthDebug; // enables damage event test
+    [SerializeField] protected bool enemyHealthDebug; // enables damage event test
 
-    private PlayerColor playerColorState;    // player's color state script
-    private int currentPlayerColor;         // player's color
+    protected PlayerColor playerColorState;    // player's color state script
+    protected int currentPlayerColor;         // player's color
 
     /// <summary>
     /// Initializes relevant player and enemy health/color information
     /// </summary>
-    public override void Start()
+    protected override void Start()
     {
         sprite = GetComponent<SpriteRenderer>();
         currentHealth = maxHealth;                                                          // set current health to maximum health
@@ -41,7 +41,7 @@ public class EnemyHealth : AbstractHealth
     /// <summary>
     /// Tracks player's color state and initiaties a test damage event
     /// </summary>
-    public override void Update() 
+    protected override void Update() 
     {
         currentPlayerColor = (int)playerColorState.getColor();
         if (enemyHealthDebug && Input.GetKeyDown(KeyCode.J)) takeDamage(1);
@@ -69,7 +69,7 @@ public class EnemyHealth : AbstractHealth
                 "Alive: " + isAlive() + "\n"
         );
     }
-    private IEnumerator DamageTaken() {
+    protected IEnumerator DamageTaken() {
         float a = 0.5f;
         for (int i = 0; i < 2; i++) {
             sprite.color = new Color(sprite.color.r, sprite.color.g, sprite.color.b, 1 - a);

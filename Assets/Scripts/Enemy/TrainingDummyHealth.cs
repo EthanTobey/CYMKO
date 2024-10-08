@@ -8,7 +8,7 @@ public class TrainingDummyHealth : EnemyHealth
     private HealthBar healthBar;
     private Vector3 startingPos;
 
-    public override void Start(){
+    protected override void Start(){
         this.startingPos = this.transform.position;
         base.Start();
         this.healthBar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();

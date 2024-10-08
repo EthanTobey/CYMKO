@@ -13,13 +13,15 @@ namespace Boss1ColorState
         void Start() {
             currentColor = ColorStates.cyan; //defines boss as cyan
         }
-
-        //temporary cheat kill for boss
+        
         void Update() {
-            if (Input.GetKeyDown(KeyCode.O))
+            if (Input.GetKeyDown(KeyCode.G)) //temporary cheat kill for boss
                 GetComponent<EnemyHealth>().takeDamage(20);
         }
 
+        #region ActionNodes
+
+        #region Bite Attack
         /// <summary>
         /// Represents the bite action performed by the boss.
         /// The attack sequence is comprised by its handling and condition.
@@ -28,7 +30,10 @@ namespace Boss1ColorState
             public BiteAction(Boss1Controller bossController) : base(boss => boss.GetComponent<BiteAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.biteRange, bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
+                Debug.Log("Bite");
+                SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
+                bossController.GetComponent<Boss1Color>().BiteVisual(biteSprite);
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.viewableLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     if(PlayerHealth != null)
@@ -46,80 +51,72 @@ namespace Boss1ColorState
             public BiteCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<BiteCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
-                return Time.time > bossController.LastBiteTime + 1f && bossController.DistanceToPlayer <= bossController.AttackStats.biteRange;
+                return Time.time > bossController.LastBiteTime + bossController.AttackStats.biteCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.biteRange;
             }
-
         }
+        #endregion
 
+        #region Slam Attack
         /// <summary>
         /// Represents the claw action performed by the boss.
         /// </summary>
-        public class ClawAction : ActionNode {
-            public ClawAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
+        public class SlamAction : ActionNode {
+            public SlamAction(Boss1Controller bossController) : base(boss => boss.GetComponent<SlamAction>().Execute(bossController)) {}
+
+            private Boss1Controller bossController;
 
             public override bool Execute(Boss1Controller bossController) {
-                bossController.GetComponent<Boss1Color>().ClawDelay(bossController.AttackStats.clawDelay); //initial delay
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.clawRange, bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
+                Debug.Log("Slam");
+                this.bossController = bossController; //for the CompleteExecution, instead of passing it through a chain of method inputs
+                bossController.Slamming = true;
+                bossController.GetComponent<Boss1Color>().SlamDelay(bossController, this); //initial delay
+                return true;
+            }
+
+            public void CompleteExecution() { 
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.slamRange, Vector2.down, 1, bossController.AttackStats.viewableLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     PlayerHealth.takeDamage(bossController.AttackStats.damage[1]);
                     hit.collider.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward
-                    hit.collider.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing.x*bossController.AttackStats.pushBack, 0f);
+                    hit.collider.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing*bossController.AttackStats.pushBack, 0f);
                     bossController.GetComponent<Boss1Color>().StopThrow(hit.collider.GetComponent<PlayerController>(), bossController.AttackStats.flyTime);
                 }
-                bossController.LastClawTime = Time.time;
-                return true;
+                bossController.LastSlamTime = Time.time;
+                bossController.Slamming = false;
             }
         }
 
         /// <summary>
         /// Condition to check if the boss can perform a claw attack.
         /// </summary>
-        public class ClawCondition : ConditionNode {
-            public ClawCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawCondition>().Execute(bossController)) {}
+        public class SlamCondition : ConditionNode {
+            public SlamCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<SlamCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
-                return Time.time > bossController.LastClawTime + 2.5f && bossController.DistanceToPlayer <= bossController.AttackStats.clawRange;
+                return Time.time > bossController.LastSlamTime + bossController.AttackStats.slamCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.slamRange - 1;
             }
 
         }
+        #endregion
 
+        #region Charge Attack
         /// <summary>
         /// Represents the charge action performed by the boss.
         /// </summary>
         public class ChargeAction : ActionNode
         {
-            private bool _canChargeAttack = false;
             private Vector2 _chargeDir;
 
             public ChargeAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
 
-            public override bool Execute(Boss1Controller bossController)
-            {
-                
-                //StartCoroutine(ChargeDelay())
-                if(_canChargeAttack) {
-                    _canChargeAttack = false;
-                
-                    // can add trail renderer to visualize attack
+            public override bool Execute(Boss1Controller bossController) {
+                Debug.Log("Charging");
 
-                    // _chargeDir = new Vector2(boss.transform.localScale.x, 0);
-                    //_bossRB.velocity = new Vector2(_chargeDir * _cyanStats.chargingPower, 0f);   
-                
-                }
-                return true; // Implement charge attack actions here
-
-
+                bossController.Charging = true;
+                bossController.GetComponent<Boss1Color>().ExecuteCharge(bossController);
+                return true;
             }
-
-            private IEnumerator ChargeDelay() {
-            //_bossRB.velocity = 0; // stop enemy from moving while charging
-            //yield return new WaitForSeconds(_cyanStats.chargeDelay);        //charge up attack
-            yield return new WaitForSeconds(2f);
-            _canChargeAttack = true;                                            // set candChargeAttack to true after cooldown finish
-        }
-
-        
         }
 
         /// <summary>
@@ -129,18 +126,18 @@ namespace Boss1ColorState
         {
             public ChargeCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
 
-            public override bool Execute(Boss1Controller bossController)
-            {
-                return true; // Implement condition for charging here
+            public override bool Execute(Boss1Controller bossController) {
+                 return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
             }
-
         }
+        #endregion
 
+        #region Pursuit
         /// <summary>
         /// Represents the pursuit action for the boss whenever an attack cannot be completed.
         /// </summary>
         public class PursuitAction : ActionNode {
-            public PursuitAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
+            public PursuitAction(Boss1Controller bossController) : base(boss => boss.GetComponent<SlamAction>().Execute(bossController)) {}
 
             /// <summary>
             /// This Execute override will move the boss in the direction of the player's relative horizontal position.
@@ -150,17 +147,18 @@ namespace Boss1ColorState
             public override bool Execute(Boss1Controller bossController) 
             {
                 // boss 2D position + relative horizontal position of the player
-                Vector2 bossPosition = bossController.BossPosition;
-                Vector2 horizontalPlayerPosition = new Vector2(bossController.PlayerPosition.x, bossController.BossPosition.y);
+                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 
-                // calculates a new position for the boss and applies a vector to the RB
-                Vector2 updatedPosition = Vector2.MoveTowards(bossPosition, horizontalPlayerPosition, bossController.AttackStats.pursuitSpeed * Time.deltaTime);
-                Vector2 direction = (updatedPosition - bossPosition).normalized;
-                bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
+                if(Math.Abs(horizontalPlayerDistance) > bossController.AttackStats.biteRange) { //tolerance to prevent over-pursuing
+                    // calculates a new position for the boss and applies a vector to the RB
+                    Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
+                    bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
 
-                // flips the boss to face the player
-                bossController.BossSprite.flipX = direction.x > 0;
-                
+                    if(direction.x != bossController.Facing) { // if the player has moved behind the boss
+                        bossController.transform.localScale = new Vector2(direction.x,1); // flips the boss to face the player
+                        bossController.Facing *= -1;
+                    }
+                }
                 return true;
             }
         }
@@ -169,40 +167,90 @@ namespace Boss1ColorState
         /// Condition to check if the boss can pursue the player.
         /// </summary>
         public class PursuitCondition : ConditionNode {
-            public PursuitCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<ClawCondition>().Execute(bossController)) {}
+            public PursuitCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<SlamCondition>().Execute(bossController)) {}
 
             /// <summary>
             /// Returns true as a fall-through case.
             /// </summary>
             /// <param name="bossController">Reference to the boss' controller script.</param>
             /// <returns></returns>
-            public override bool Execute(Boss1Controller bossController) 
-            {
-                return true;
+            public override bool Execute(Boss1Controller bossController) {
+                return bossController.Charging == false;
             }
+        }
+        #endregion
 
+        #endregion
+
+        #region Coroutine Callers
+        public void BiteVisual(SpriteRenderer biteSprite) { // shows a "bite sprite" to visualize the attack
+            biteSprite.enabled = true;
+            StartCoroutine(DisplayBite(biteSprite));
+        }
+        
+        public void SlamDelay(Boss1Controller bossController, SlamAction SlamNode) {
+            StartCoroutine(SDelay(bossController, SlamNode));
         }
 
-
-        public void ClawDelay(float delay)
-        {
-            StartCoroutine(CDelay(delay));
-        }
-
-        public void StopThrow(PlayerController pC, float flyTime)
-        {
+        public void StopThrow(PlayerController pC, float flyTime) {
             StartCoroutine(SThrow(pC, flyTime));
         }
-        private IEnumerator CDelay(float delay)
-        {
-            yield return new WaitForSeconds(delay); //small delay before claw attack makes contact (will be telegraphed visually)
+
+        public void ExecuteCharge(Boss1Controller bossController) {
+            StartCoroutine(Charge(bossController));
+        }
+        #endregion
+
+        #region Coroutines
+        private IEnumerator DisplayBite(SpriteRenderer biteSprite) { //hides the bite sprite after a short time
+            yield return new WaitForSeconds(0.25f);
+            biteSprite.enabled = false;
         }
 
-        private IEnumerator SThrow(PlayerController pC, float flyTime)
-        {
+        private IEnumerator SDelay(Boss1Controller bossController, SlamAction SlamNode) {
+            float delay = bossController.AttackStats.slamDelay;
+            int facingDir = bossController.Facing;
+            Vector2 backFoot = (Vector2)transform.position + new Vector2(-1.34f*facingDir, -1.41f); //vector position of the current sprite's back foot to rotate about
+            transform.RotateAround(backFoot, Vector3.forward, facingDir*20 * Time.deltaTime/delay); //rotates from 0 around to just under 360 for facingDir = -1
+            while ((facingDir == -1 && transform.localEulerAngles.z > 340) || (facingDir == 1 && transform.localEulerAngles.z < 20)) { //rotates until at 20 above horizontal
+                backFoot = (Vector2)transform.position + new Vector2(-1.34f*facingDir, -1.41f);
+                transform.RotateAround(backFoot, Vector3.forward, facingDir*20 * Time.deltaTime/delay); //rotates for the delay time
+                yield return null;
+            }
+            transform.localEulerAngles = Vector3.zero; //resets to normal rotation
+            SlamNode.CompleteExecution(); //executes the slam attack damage/knockback
+        }
+
+        private IEnumerator SThrow(PlayerController pC, float flyTime) {
             yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
             pC._isDashing = false;                     //set current dashing state to false
         }
+
+        private IEnumerator Charge(Boss1Controller bossController) {
+            float delay = bossController.AttackStats.chargeDelay;
+            bossController.BossRB.velocity = Vector2.zero;
+            for (int i=0; i<delay*2; i++) { //flashes the boss white a few times to telegraph the charge
+                bossController.BossSprite.color = Color.white;
+                yield return new WaitForSeconds(delay/4);
+                bossController.BossSprite.color = Color.cyan;
+                yield return new WaitForSeconds(delay/4);
+            }
+            bossController.NewCharge = true; //can now deal damage
+            bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
+
+            yield return new WaitForSeconds(bossController.AttackStats.chargeAttackDuration);
+            bossController.BossSprite.color = Color.gray;
+            bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
+            yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
+            bossController.BossRB.velocity = Vector2.zero;
+
+            yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
+            bossController.BossSprite.color = Color.cyan;
+            bossController.NewCharge = false;
+            bossController.Charging = false;
+            bossController.LastChargeTime = Time.time;
+        }
+        #endregion
 
     }
 }

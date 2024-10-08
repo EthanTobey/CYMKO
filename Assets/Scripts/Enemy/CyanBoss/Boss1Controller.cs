@@ -14,58 +14,71 @@ public class Boss1Controller : MonoBehaviour
     [SerializeField] private GameObject _player;                        // player reference for distance checks
     [SerializeField] private ScriptableBoss1Stats _stats;               // boss stats data
     [SerializeField] private ScriptableBoss1AttackStats _attackStats;   // attack stats data
-    [SerializeField] private Rigidbody2D _bossRB;
+    private Rigidbody2D _bossRB;
+    private SpriteRenderer _bossSprite;
+    private Collider2D _col;
 
     # region State Info
     private BossNode _behaviorTree;     // behavior tree for boss actions
     private Vector2 _playerPosition;    // current position of the player
-    private Vector2 _bossPosition;      // current position of the boss
+    private Vector2 _mouthPosition;     // current position of the boss's mouth (i.e. where it attacks from)
     private float _distanceToPlayer;    // distance from the boss to the player
-    private Vector2 facingDir; // the direction the boss is facing along the x axis (-1 is left, +1 is right)
-    private Vector2 colliderShift;
-    private float lastBiteTime = 0;
-    private float lastClawTime = 0;
-    private SpriteRenderer _bossSprite;
+    private Vector2 _localScale;        // the local scale of the boss transform
+    private float _colliderShift;
+    private float _lastBiteTime;
+    private float _lastSlamTime;
+    private bool _slamming = false;
+    private float _lastChargeTime;
+    private bool _charging = false;
+    private bool _animating = false;
+    private bool _chargeCanDamage = true;
     #endregion
 
     # region Accessors
-    public Vector2 BossPosition { get { return _bossPosition ; } }
+    public Vector2 HeadPosition { get { return _mouthPosition ; } }
     public ScriptableBoss1AttackStats AttackStats { get { return _attackStats; } }
-    public Vector2 Facing { get { return facingDir; } set { facingDir = value; } }
-    public float LastBiteTime { get { return lastBiteTime; } set { lastBiteTime = value; } }
-    public float LastClawTime { get { return lastClawTime; } set { lastClawTime = value; } }
+    public int Facing { get { return (int)_localScale.x; } set { _localScale.x = value; } }
+    public float LastBiteTime { get { return _lastBiteTime; } set { _lastBiteTime = value; } }
+    public float LastSlamTime { get { return _lastSlamTime; } set { _lastSlamTime = value; } }
+    public bool Slamming { get { return _slamming; } set { _slamming = value; } }
+    public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
+    public bool Charging { get { return _charging; } set { _charging = value; }}
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public Vector2 PlayerPosition { get { return _playerPosition; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
+    public bool NewCharge { set { _chargeCanDamage = value; } }
     # endregion
     
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    void Start()
-    {
-        _bossSprite = GetComponentInChildren<SpriteRenderer>();
-        facingDir = new Vector2(-1,0);
-        CapsuleCollider2D _col = GetComponent<CapsuleCollider2D>();
-        colliderShift = new Vector2((facingDir.x * _col.size.x / 2 + _col.offset.x) * transform.localScale.x, (_col.offset.y - _col.size.y/4)*transform.localScale.y);
-        _behaviorTree = new SelectorNode(new List<BossNode>
-        {
+    void Start() {
+        _bossRB = GetComponent<Rigidbody2D>();
+        _bossSprite = transform.Find("Sprite").GetComponent<SpriteRenderer>();
+        _col = GetComponent<Collider2D>();
+        _localScale = transform.localScale;
+        _colliderShift = _col.bounds.size.x/2;
+        _lastBiteTime = 0;
+        _lastSlamTime = 0;
+        _lastChargeTime = 0;
+
+        _behaviorTree = new SelectorNode(new List<BossNode> {
             new SequenceNode(new List<BossNode> //claw (i.e. knockback attack) prioritized above basic attack where possible)
             {
-                new ClawCondition(this),
-                new ClawAction(this)
+                new SlamCondition(this),
+                new SlamAction(this)
             }),
             new SequenceNode(new List<BossNode>
             {
                 new BiteCondition(this),
                 new BiteAction(this)
             }),
-            //new SequenceNode(new List<BossNode>
-            //{
-            //    new ChargeCondition(this),
-            //    new ChargeAction(this)
-            //}),
+            new SequenceNode(new List<BossNode>
+            {
+               new ChargeCondition(this),
+               new ChargeAction(this)
+            }),
             new SequenceNode(new List<BossNode>
             {
                 new PursuitCondition(this),
@@ -77,14 +90,20 @@ public class Boss1Controller : MonoBehaviour
     /// <summary>
     /// Updates the boss state each frame.
     /// </summary>
-    void Update()
-    {
+    void Update() {
+        _animating = _slamming || _charging;
+
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
-        _bossPosition = (Vector2)transform.position + colliderShift;
-        _distanceToPlayer = Vector2.Distance(_bossPosition, _playerPosition);
+        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);
+        _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
 
-        // execute the behavior tree
-        _behaviorTree.Execute(this);
+        if (!_animating)
+            _behaviorTree.Execute(this); // execute the behavior tree if not currently executing slam or charge
+
+        else if (_charging && _chargeCanDamage && _distanceToPlayer < 1 && _col.IsTouching(_player.GetComponent<Collider2D>())) {
+            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.damage[2]); //deals damage to player if in contact during the charge
+            _chargeCanDamage = false;
+        }
     }
 }

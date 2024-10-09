@@ -34,8 +34,7 @@ public class Boss2Controller : MonoBehaviour
     public Vector2 HeadPosition { get { return _mouthPosition ; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public ScriptableBoss2AttackStats AttackStats { get { return _attackStats; } }
-    public int FacingX { get { return (int) (-1*_localScale.x); } set { _localScale.x = value; } }
-    public int FacingY { get { return (int)_localScale.y; } set { _localScale.y = value; } }
+    public int Facing { get { return (int) (_localScale.x); } set { _localScale.x = value; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
     public float LastBiteTime { get { return _lastBiteTime; } set { _lastBiteTime = value;}}
     public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value;}}

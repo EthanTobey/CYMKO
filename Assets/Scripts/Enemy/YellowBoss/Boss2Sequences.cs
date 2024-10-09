@@ -24,7 +24,7 @@ namespace Boss2SequenceManager
             {
                 Debug.Log("Snake Bite");
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
-                                                        new Vector2(bossController.FacingX, bossController.FacingY), 0f, bossController.AttackStats.viewableLayer);
+                                                        new Vector2(bossController.Facing, bossController.HeadPosition.y), 0f, bossController.AttackStats.viewableLayer);
                 //if we hit the player
                 if (hit.collider != null && hit.collider.tag =="Player") {
                     PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
@@ -60,7 +60,7 @@ namespace Boss2SequenceManager
             public override bool Execute(Boss2Controller bossController) 
             {
                 Debug.Log("SnakeTail Whip");
-                Vector2 tailWhipDirection = new Vector2(-bossController.FacingX, 0);
+                Vector2 tailWhipDirection = new Vector2(-bossController.Facing, 0);
         
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.tailWhipRange, 
                 tailWhipDirection, 0f, bossController.AttackStats.viewableLayer);
@@ -73,7 +73,7 @@ namespace Boss2SequenceManager
                         
                     Rigidbody2D playerRB = hit.collider.GetComponent<Rigidbody2D>();
                     if (playerRB != null)
-                        playerRB.AddForce(new Vector2(bossController.FacingX * -1, 0) * bossController.AttackStats.knockbackForce, ForceMode2D.Impulse);
+                        playerRB.AddForce(new Vector2(bossController.Facing * -1, 0) * bossController.AttackStats.knockbackForce, ForceMode2D.Impulse);
                 }
 
                 bossController.LastWhipTime = Time.time;
@@ -93,8 +93,8 @@ namespace Boss2SequenceManager
                 if (Time.time <= bossController.LastWhipTime + bossController.AttackStats.tailWhipCooldown)
                     return false;
 
-                bool isPlayerBehind = bossController.PlayerPosition.x < bossController.HeadPosition.x && bossController.FacingX > 0 ||
-                                      bossController.PlayerPosition.x > bossController.HeadPosition.x && bossController.FacingX < 0;
+                bool isPlayerBehind = bossController.PlayerPosition.x < bossController.HeadPosition.x && bossController.Facing > 0 ||
+                                      bossController.PlayerPosition.x > bossController.HeadPosition.x && bossController.Facing < 0;
         
                 bool isPlayerInRange = bossController.DistanceToPlayer <= bossController.AttackStats.tailWhipRange;
 
@@ -161,9 +161,9 @@ namespace Boss2SequenceManager
                     Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
                     bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
 
-                    if(direction.x != bossController.FacingX) { // if the player has moved behind the boss
+                    if(direction.x != bossController.Facing) { // if the player has moved behind the boss
                         bossController.transform.localScale = new Vector2(-1.4f * direction.x, 1.75f); // flips the boss to face the player
-                        bossController.FacingX *= -1;
+                        bossController.Facing *= -1;
                     }
                 }
                 return true;

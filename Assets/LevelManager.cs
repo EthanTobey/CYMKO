@@ -30,6 +30,7 @@ public class LevelManager : MonoBehaviour
             VictoryChamber.SetActive(true);
             arrow.SetActive(true);
             WorldManager.beatLevel(1);
+            Player.GetComponent<PlayerColor>().colorsUnlocked = 1;
         }
     }
 

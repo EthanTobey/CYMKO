@@ -509,6 +509,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: FlyingEnemy (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 66641580}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 1497629916}
     - target: {fileID: 6838662451586696373, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 285.1
@@ -560,16 +568,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2088249896}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
---- !u!1 &203811127 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-  m_PrefabInstance: {fileID: 501625787}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &259184717
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -774,7 +774,7 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: bb99da005bf0d7b478254d3daaaf6d11, type: 2}
     - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: colorsUnlocked
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6542753737071300800, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Enabled
@@ -1058,6 +1058,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: FlyingEnemy (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 1644010743}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 2106466511}
     - target: {fileID: 6838662451586696373, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 248.92
@@ -1109,10 +1117,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1359034053}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
 --- !u!1001 &548588275
 PrefabInstance:
@@ -1610,6 +1615,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: FlyingEnemy
       objectReference: {fileID: 0}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 5984918}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 317341025}
     - target: {fileID: 6838662451586696373, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 202.56
@@ -1661,31 +1674,8 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 849474227}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
---- !u!1 &849474226 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-  m_PrefabInstance: {fileID: 849474225}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &849474227
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 849474226}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 055f7740e9588cd41841d5d34d07ad33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  flyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
-  patrolLeftBound: {fileID: 5984918}
-  patrolRightBound: {fileID: 317341025}
 --- !u!1001 &880841758
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2130,26 +2120,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8929934285703776832, guid: 1b30d8b851d34d64190e8a73ca98a351, type: 3}
   m_PrefabInstance: {fileID: 1027187256}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1055709738 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-  m_PrefabInstance: {fileID: 1443633875}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1055709740
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1055709738}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 055f7740e9588cd41841d5d34d07ad33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  flyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
-  patrolLeftBound: {fileID: 94726582}
-  patrolRightBound: {fileID: 1857589636}
 --- !u!1 &1087184326
 GameObject:
   m_ObjectHideFlags: 0
@@ -2269,6 +2239,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: FlyingEnemy (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 1791039295}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 1088397872}
     - target: {fileID: 6838662451586696373, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 229.73
@@ -2320,10 +2298,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2042169296}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
 --- !u!1001 &1162393932
 PrefabInstance:
@@ -2529,6 +2504,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: FlyingEnemy (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 615332803}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 892477961}
     - target: {fileID: 6838662451586696373, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 267.73
@@ -2580,10 +2563,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1413501985}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
 --- !u!1001 &1327004011
 PrefabInstance:
@@ -2771,21 +2751,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8929934285703776832, guid: 1b30d8b851d34d64190e8a73ca98a351, type: 3}
   m_PrefabInstance: {fileID: 1356879424}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1359034053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 203811127}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 055f7740e9588cd41841d5d34d07ad33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  flyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
-  patrolLeftBound: {fileID: 1644010743}
-  patrolRightBound: {fileID: 2106466511}
 --- !u!1001 &1362544966
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2848,26 +2813,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8929934285703776832, guid: 1b30d8b851d34d64190e8a73ca98a351, type: 3}
   m_PrefabInstance: {fileID: 1362544966}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1413501983 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-  m_PrefabInstance: {fileID: 1295944152}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1413501985
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1413501983}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 055f7740e9588cd41841d5d34d07ad33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  flyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
-  patrolLeftBound: {fileID: 615332803}
-  patrolRightBound: {fileID: 892477961}
 --- !u!1001 &1443633875
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2880,6 +2825,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: FlyingEnemy (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 94726582}
+    - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 1857589636}
     - target: {fileID: 6838662451586696373, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_LocalPosition.x
       value: 276.27
@@ -2931,10 +2884,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1055709740}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
 --- !u!1001 &1497629915
 PrefabInstance:
@@ -8715,6 +8665,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 134207842393387112, guid: 9a716990dffa987408092b089f0fb0b9, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 134207842393387112, guid: 9a716990dffa987408092b089f0fb0b9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 134207842393387112, guid: 9a716990dffa987408092b089f0fb0b9, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1540905433541481247, guid: 9a716990dffa987408092b089f0fb0b9, type: 3}
       propertyPath: m_Name
       value: PauseMenu
@@ -9259,31 +9221,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 33aee998f398b9649904ed2d53aac284, type: 3}
---- !u!1 &1984715463 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-  m_PrefabInstance: {fileID: 181239780}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &2042169294 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
-  m_PrefabInstance: {fileID: 1149711122}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &2042169296
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2042169294}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 055f7740e9588cd41841d5d34d07ad33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  flyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
-  patrolLeftBound: {fileID: 1791039295}
-  patrolRightBound: {fileID: 1088397872}
 --- !u!1001 &2042384996
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9346,21 +9283,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8929934285703776832, guid: 1b30d8b851d34d64190e8a73ca98a351, type: 3}
   m_PrefabInstance: {fileID: 2042384996}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2088249896
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1984715463}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 055f7740e9588cd41841d5d34d07ad33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  flyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
-  patrolLeftBound: {fileID: 66641580}
-  patrolRightBound: {fileID: 1497629916}
 --- !u!1001 &2106466510
 PrefabInstance:
   m_ObjectHideFlags: 0

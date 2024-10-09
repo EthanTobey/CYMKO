@@ -12,7 +12,7 @@ public abstract class AbstractColorState : MonoBehaviour { // abstract class for
     public void Awake() { //used Awake so Start can be used in derived without overriding/duplicating -- check in builds to make sure this doesn't break anything
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<CapsuleCollider2D>();
-        sprite = GameObject.Find("Sprite").GetComponent<SpriteRenderer>(); //this assumes all sprite renderers exist in a sprite child object (so we should make them that way, or override this)
+        sprite = transform.Find("Sprite").GetComponent<SpriteRenderer>(); //this assumes all sprite renderers exist in a sprite child object (so we should make them that way, or override this)
     }
     public ColorStates getColor() {
         return currentColor;

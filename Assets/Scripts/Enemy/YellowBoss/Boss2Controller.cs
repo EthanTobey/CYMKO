@@ -11,34 +11,36 @@ using static Boss2AI.Boss2Node;
 public class Boss2Controller : MonoBehaviour
 {
     [SerializeField] private GameObject _player;                            // player reference for distance checks
-    [SerializeField] private ScriptableBoss2Stats _stats;                   // boss stats data
     [SerializeField] private ScriptableBoss2AttackStats _attackStats;       // attack stats data
     [SerializeField] private Boss2SegmentController _segmentController;     // reference ot the segment controller for grabbing body state info
+    private Rigidbody2D _bossRB;
+    private SpriteRenderer _bossSprite;
+    private Collider2D _col;
 
     # region State Info
     private Boss2Node _behaviorTree;    // behavior tree for boss actions
     private Vector2 _playerPosition;    // current position of the player
-    private Vector2 _bossPosition;      // current position of the boss
+    private Vector2 _mouthPosition;     // current position of the boss's mouth (i.e. where it attacks from)
     private float _distanceToPlayer;    // distance from the boss to the player
-    private Vector2 facingDir;          // the direction the boss is facing along the x axis (-1 is left, +1 is right)
-    private Vector2 colliderShift;
-    private SpriteRenderer _bossSprite;
-
-    private float lastBiteTime = 0;
-    private float lastSpitTime = 0;
-    private float lastWhipTime = 0;
+    private Vector2 _localScale;        // the local scale of the boss transform
+    private float _colliderShift;
+    private float _lastBiteTime;
+    private float _lastSpitTime;
+    private float _lastWhipTime;
     # endregion
 
     # region Accessors
     public Vector2 PlayerPosition { get { return _playerPosition; } }
-    public Vector2 BossPosition { get { return _bossPosition ; } }
+    public Vector2 HeadPosition { get { return _mouthPosition ; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public ScriptableBoss2AttackStats AttackStats { get { return _attackStats; } }
-    public Vector2 Facing { get { return facingDir; } set { facingDir = value; } }
+    public int FacingX { get { return (int) (-1*_localScale.x); } set { _localScale.x = value; } }
+    public int FacingY { get { return (int)_localScale.y; } set { _localScale.y = value; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
-    public float LastBiteTime { get { return lastBiteTime; } set { lastBiteTime = value;}}
-    public float LastSpitTime { get { return lastSpitTime; } set { lastSpitTime = value;}}
-    public float LastWhipTime { get { return lastWhipTime; } set { lastWhipTime = value;}}
+    public float LastBiteTime { get { return _lastBiteTime; } set { _lastBiteTime = value;}}
+    public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value;}}
+    public float LastWhipTime { get { return _lastWhipTime; } set { _lastWhipTime = value;}}
+    public Rigidbody2D BossRB { get { return _bossRB; } }
     # endregion
 
 
@@ -47,10 +49,15 @@ public class Boss2Controller : MonoBehaviour
     /// </summary>
     void Start()
     {
+        _bossRB = GetComponent<Rigidbody2D>();
         _bossSprite = GetComponentInChildren<SpriteRenderer>();
-        facingDir = new Vector2(-1,0);
-        CapsuleCollider2D _col = GetComponent<CapsuleCollider2D>();
-        colliderShift = new Vector2((facingDir.x * _col.size.x / 2 + _col.offset.x) * transform.localScale.x, (_col.offset.y - _col.size.y/4)*transform.localScale.y);
+        _col = GetComponent<Collider2D>();
+        _localScale = transform.localScale;
+        _colliderShift = _col.bounds.size.x/2;
+        _lastBiteTime = 0;
+        _lastSpitTime = 0;
+        _lastWhipTime = 0;
+
         _behaviorTree = new SelectorNode(new List<Boss2Node>
         {
             new SequenceNode(new List<Boss2Node>
@@ -83,8 +90,8 @@ public class Boss2Controller : MonoBehaviour
     {
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
-        _bossPosition = (Vector2) transform.position + colliderShift;
-        _distanceToPlayer = Vector2.Distance(_bossPosition, _playerPosition);
+        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);
+        _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
 
         // execute the behavior tree
         _behaviorTree.Execute(this);

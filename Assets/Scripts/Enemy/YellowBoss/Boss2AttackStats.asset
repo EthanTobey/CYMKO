@@ -33,3 +33,4 @@ MonoBehaviour:
   spitTimePerTick: 1
   spitSplashRadius: 1.5
   spitCooldown: 4
+  pursuitSpeed: 5

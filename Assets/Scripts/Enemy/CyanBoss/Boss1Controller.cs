@@ -7,7 +7,7 @@ using static Boss1AI.Boss1Node;
 using System;
 
 /// <summary>
-/// Controls the behavior of the boss in the game.
+/// Controls the behavior of the cyan boss in the game.
 /// </summary>
 public class Boss1Controller : MonoBehaviour
 {

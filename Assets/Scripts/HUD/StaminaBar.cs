@@ -39,7 +39,7 @@ public class StaminaBar : MonoBehaviour
                 staminaColor.color = new Color(255, 0, 255);
                 break;
             default:
-                staminaColor.color = new Color(0, 0, 0);
+                staminaColor.color = new Color(255, 255, 255); //base in cymk is white
                 break;
         }
     }

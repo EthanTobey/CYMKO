@@ -22,8 +22,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private Vector2 _frameVelocity;                         //current velocity
     private bool _cachedQueryStartInColliders;
     private PlayerColor _color;
-    private float _cooldownDuration = 1f; //standard cooldown for switching between colors
-    private float lastColorAttack = -1f;
+    private float _scrollCooldown = 0.05f; //could prevent uncontrollable scroll (for mouse scroll wheels without clear detents or trackpads)
+    private float _lastScrollRead = -1f; //with the above -- this is annoying with detented scroll wheels though, so maybe those people just can't use the scroll wheel
     private float lastMeleeAttack = -1f;
     private float _meleeInterval = 0.5f;
 
@@ -101,11 +101,11 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
         if (_frameInput.Color) {
             _color.colorAttack(_frameInput.AimUp);
-            lastColorAttack = _time; 
+            _lastScrollRead = _time; 
         }
 
 
-        if (!_stats.SingleColorSwitch && _time - lastColorAttack >= _cooldownDuration) {
+        if (!_stats.SingleColorSwitch) {
             if (Input.GetKeyDown(_stats.CyanKey))
                 _color.colorShift(ColorStates.cyan);
 
@@ -115,7 +115,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
             else if (Input.GetKeyDown(_stats.MagentaKey))
                 _color.colorShift(ColorStates.magenta);
         } else if ( (_stats.SingleColorSwitch && !_stats.ScrollWheel)
-            && Input.GetKeyDown(_stats.ColorCycleKey) && _time - lastColorAttack >= _cooldownDuration) {
+            && Input.GetKeyDown(_stats.ColorCycleKey)) {
 
             switch (_color.getColor()) {
                 case ColorStates.cyan:
@@ -128,7 +128,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
                         _color.colorShift(ColorStates.cyan); break;
             }
         } else if ((_stats.SingleColorSwitch && _stats.ScrollWheel)
-            && _time - lastColorAttack >= _cooldownDuration
             && Time.timeScale != 0f) {
                 //scroll wheel for color shifting
                 float scroll = Input.GetAxis("Mouse ScrollWheel");
@@ -136,6 +135,13 @@ public class PlayerController : MonoBehaviour, IPlayerController
                     _color.colorShift(NextEnumValue(_color.getColor()));
                 } else if (scroll < 0) {
                     _color.colorShift(PreviousEnumValue(_color.getColor()));
+                }
+                 if (_color.getColor() == ColorStates.white) { //player cannot return to white state so just go one further
+                     if (scroll > 0) {
+                        _color.colorShift(NextEnumValue(_color.getColor()));
+                    } else if (scroll < 0) {
+                        _color.colorShift(PreviousEnumValue(_color.getColor()));
+                    }
                 }
             }
 

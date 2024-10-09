@@ -90,7 +90,7 @@ public class Boss2Controller : MonoBehaviour
     {
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
-        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);
+        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);  //for debug
         _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
 
         // execute the behavior tree

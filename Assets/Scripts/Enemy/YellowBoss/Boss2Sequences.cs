@@ -112,37 +112,15 @@ namespace Boss2SequenceManager
             public override bool Execute(Boss2Controller bossController)
             {
                 //create the inkSpit
-                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.transform.position, Quaternion.identity);
+                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
                 SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
 
                 //run the Initialize method for the ink spit
                 if (spitController != null) {
-                    spitController.Initialize(CalculateSpitVelocity(bossController), bossController.AttackStats);
+                    spitController.Initialize(bossController);
                 }
                 bossController.LastSpitTime = Time.time;
                 return true; 
-            }
-
-            //helper method to calculate initial velocity for spit projectile
-            private Vector2 CalculateSpitVelocity(Boss2Controller bossController) {
-                Vector2 direction = (bossController.PlayerPosition - bossController.HeadPosition).normalized;
-                Vector2 velocity = direction * bossController.AttackStats.spitSpeed;
-
-                return velocity; 
-
-             /*  code to maybe make projectile track gravity - not working may pursue later with more time   
-             
-             Vector2 distToPlayer = bossController.PlayerPosition - bossController.BossPosition;
-
-                // calc  time of flight to reach the player horizontally
-                float flightTime = distToPlayer.x / bossController.AttackStats.spitSpeed;
-                // calc vert velo adjusted for gravity w/ formula verticalVelocity = (verticalDistance + 0.5 * gravity * time^2) / time
-                float verticalVelocity = (distToPlayer.y + 0.5f * bossController.AttackStats.spitGravityScale * flightTime * flightTime) / flightTime;
-
-                // final velocity vector adjusted for gravity
-                Vector2 velocity = new Vector2(bossController.AttackStats.spitSpeed, verticalVelocity);
-
-                return velocity;  */
             }
         }
 

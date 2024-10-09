@@ -71,4 +71,7 @@ public class ScriptableBoss2AttackStats : ScriptableObject
   [Tooltip("Cooldown of spit attack")]
   public float spitCooldown = 4f;
 
+    [Header("Pursuit")]
+    [Tooltip("This is the base movement speed of the boss")]
+    public float pursuitSpeed = 5f;
 }

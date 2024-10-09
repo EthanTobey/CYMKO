@@ -23,8 +23,8 @@ namespace Boss2SequenceManager
             public override bool Execute(Boss2Controller bossController) 
             {
                 Debug.Log("Snake Bite");
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.biteRange, 
-                                                        bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
+                                                        new Vector2(bossController.FacingX, bossController.FacingY), 0f, bossController.AttackStats.viewableLayer);
                 //if we hit the player
                 if (hit.collider != null && hit.collider.tag =="Player") {
                     PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
@@ -60,9 +60,9 @@ namespace Boss2SequenceManager
             public override bool Execute(Boss2Controller bossController) 
             {
                 Debug.Log("SnakeTail Whip");
-                Vector2 tailWhipDirection = new Vector2(-bossController.Facing.x, 0);
+                Vector2 tailWhipDirection = new Vector2(-bossController.FacingX, 0);
         
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.BossPosition, bossController.AttackStats.tailWhipRange, 
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.tailWhipRange, 
                 tailWhipDirection, 0f, bossController.AttackStats.viewableLayer);
         
                 if (hit.collider != null && hit.collider.tag == "Player") {
@@ -73,7 +73,7 @@ namespace Boss2SequenceManager
                         
                     Rigidbody2D playerRB = hit.collider.GetComponent<Rigidbody2D>();
                     if (playerRB != null)
-                        playerRB.AddForce(new Vector2(bossController.Facing.x * -1, 0) * bossController.AttackStats.knockbackForce, ForceMode2D.Impulse);
+                        playerRB.AddForce(new Vector2(bossController.FacingX * -1, 0) * bossController.AttackStats.knockbackForce, ForceMode2D.Impulse);
                 }
 
                 bossController.LastWhipTime = Time.time;
@@ -93,8 +93,8 @@ namespace Boss2SequenceManager
                 if (Time.time <= bossController.LastWhipTime + bossController.AttackStats.tailWhipCooldown)
                     return false;
 
-                bool isPlayerBehind = bossController.PlayerPosition.x < bossController.BossPosition.x && bossController.Facing.x > 0 ||
-                                      bossController.PlayerPosition.x > bossController.BossPosition.x && bossController.Facing.x < 0;
+                bool isPlayerBehind = bossController.PlayerPosition.x < bossController.HeadPosition.x && bossController.FacingX > 0 ||
+                                      bossController.PlayerPosition.x > bossController.HeadPosition.x && bossController.FacingX < 0;
         
                 bool isPlayerInRange = bossController.DistanceToPlayer <= bossController.AttackStats.tailWhipRange;
 
@@ -125,7 +125,7 @@ namespace Boss2SequenceManager
 
             //helper method to calculate initial velocity for spit projectile
             private Vector2 CalculateSpitVelocity(Boss2Controller bossController) {
-                Vector2 direction = (bossController.PlayerPosition - bossController.BossPosition).normalized;
+                Vector2 direction = (bossController.PlayerPosition - bossController.HeadPosition).normalized;
                 Vector2 velocity = direction * bossController.AttackStats.spitSpeed;
 
                 return velocity; 
@@ -161,15 +161,34 @@ namespace Boss2SequenceManager
             }
         }
 
+        #region Pursuit
         /// <summary>
         /// Represents the pursuit action for the boss whenever an attack cannot be completed.
         /// </summary>
         public class PursuitAction : ActionNode {
             public PursuitAction(Boss2Controller bossController) : base(boss => boss.GetComponent<PursuitAction>().Execute(bossController)) {}
 
+            /// <summary>
+            /// This Execute override will move the boss in the direction of the player's relative horizontal position.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
             public override bool Execute(Boss2Controller bossController) 
             {
-                return true; // Implement pursuit condition here
+                // boss 2D position + relative horizontal position of the player
+                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
+
+                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.biteRange) { //tolerance to prevent over-pursuing
+                    // calculates a new position for the boss and applies a vector to the RB
+                    Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
+                    bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
+
+                    if(direction.x != bossController.FacingX) { // if the player has moved behind the boss
+                        bossController.transform.localScale = new Vector2(-1.4f * direction.x, 1.75f); // flips the boss to face the player
+                        bossController.FacingX *= -1;
+                    }
+                }
+                return true;
             }
         }
 
@@ -179,10 +198,16 @@ namespace Boss2SequenceManager
         public class PursuitCondition : ConditionNode {
             public PursuitCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<PursuitCondition>().Execute(bossController)) {}
 
+            /// <summary>
+            /// Returns true as a fall-through case.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns></returns>
             public override bool Execute(Boss2Controller bossController) 
             {
-                return true; // Implement pursuit handling here
+                return true;
             }
         }
+        #endregion
     }
 }

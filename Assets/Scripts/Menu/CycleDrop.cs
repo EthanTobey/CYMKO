@@ -24,15 +24,19 @@ public class CycleDrop : MonoBehaviour
         switch (val){
             case 0: //cycle off, hotkeys on
                 moveStats.SingleColorSwitch = false;
+                moveStats.ScrollWheel = false;
                 break;
             case 1: //cycle on, hotkeys off
                 moveStats.SingleColorSwitch = true;
+                moveStats.ScrollWheel = false;
                 break;
             case 2: //cycle on, hotkeys off, scroll wheel
                 moveStats.SingleColorSwitch = true;
+                moveStats.ScrollWheel = true;
                 break;
             default:
                 moveStats.SingleColorSwitch = false;
+                moveStats.ScrollWheel = false;
                 break;
         }
     }

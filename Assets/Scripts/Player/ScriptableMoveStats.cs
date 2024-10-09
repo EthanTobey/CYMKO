@@ -35,6 +35,7 @@ public class ScriptableMoveStats : ScriptableObject {
 
     [Tooltip("Whether the color switch mechanic cycles on a single key or individual keys for each color")]
     public bool SingleColorSwitch = false;
+    public bool ScrollWheel = false;
 
     [Tooltip("Single color switch button (If Single Color Switch is true)")]
     public KeyCode ColorCycleKey = KeyCode.Space;

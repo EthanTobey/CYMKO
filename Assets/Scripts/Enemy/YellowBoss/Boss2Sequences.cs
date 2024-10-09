@@ -183,7 +183,7 @@ namespace Boss2SequenceManager
             /// <returns></returns>
             public override bool Execute(Boss2Controller bossController) 
             {
-                return false/*true*/;
+                return true;
             }
         }
         #endregion

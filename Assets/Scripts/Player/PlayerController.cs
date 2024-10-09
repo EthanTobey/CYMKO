@@ -128,7 +128,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
                         _color.colorShift(ColorStates.cyan); break;
             }
         } else if ((_stats.SingleColorSwitch && _stats.ScrollWheel)
-            && _time - lastColorAttack >= _cooldownDuration) {
+            && _time - lastColorAttack >= _cooldownDuration
+            && Time.timeScale != 0f) {
                 //scroll wheel for color shifting
                 float scroll = Input.GetAxis("Mouse ScrollWheel");
                  if (scroll > 0) {

@@ -9,10 +9,10 @@ public class Kill : MonoBehaviour
 
     void Update(){
        
-        if(Player.transform.position.y <= gameObject.transform.position.y + 2){
-            if(Player.transform.position.y >= gameObject.transform.position.y - 2){
-                if(Player.transform.position.x >= gameObject.transform.position.x - 2){
-                    if(Player.transform.position.x <= gameObject.transform.position.x + 2){
+        if(Player.transform.position.y <= gameObject.transform.position.y + 1){
+            if(Player.transform.position.y >= gameObject.transform.position.y - 1){
+                if(Player.transform.position.x >= gameObject.transform.position.x - 3){
+                    if(Player.transform.position.x <= gameObject.transform.position.x + 3.5f){
                         Player.GetComponent<PlayerHealth>().Die();
                     }
             }

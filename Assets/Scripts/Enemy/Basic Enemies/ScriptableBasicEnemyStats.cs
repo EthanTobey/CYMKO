@@ -38,4 +38,13 @@ public class ScriptableBasicEnemyStats : ScriptableObject
 
     [Tooltip("Layer mask for detecting obstacles between the chaser and the target entity.")]
     public LayerMask obstacleLayer;
+
+
+    [Header("PHYSICS SETTINGS")]
+
+    [Tooltip("The rate at which the enemy accelerates downward in the air (in game units/s^2)")]
+    public float fallAcceleration = 5;
+
+    [Tooltip("The max fall speed the enemy can reach")]
+    public float maxFallSpeed = 20;
 }

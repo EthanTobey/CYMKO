@@ -14,11 +14,16 @@ public class BossPlatformController : MonoBehaviour
 
     public GameObject Player;
     public GameObject CyanBoss;
+    public GameObject bossPlatBar;
+
 
     private bool triggeredCoroutine = false;
 
     void Start(){
         CyanBoss.SetActive(false);
+        bossPlatBar.SetActive(false);
+        
+
     }
  
 
@@ -43,6 +48,7 @@ public class BossPlatformController : MonoBehaviour
 
     private IEnumerator MovePlatform()
     {
+        bossPlatBar.SetActive(true);
         while (true)
         {
             while (Vector3.Distance(transform.position, pointB.position) > 0.1f)

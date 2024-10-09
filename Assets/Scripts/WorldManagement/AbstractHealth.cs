@@ -62,7 +62,7 @@ public abstract class AbstractHealth : MonoBehaviour
 
     public virtual void Die(){
         this.alive = false;
-        Debug.Log("The entity is dead.");
+        Debug.Log("An entity is dead.");
     }
 
 }

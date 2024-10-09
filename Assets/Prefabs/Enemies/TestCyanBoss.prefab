@@ -72,7 +72,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 8943fddbd6feb124fbd718cb3d55b124, type: 3}
   m_Color: {r: 0, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -284,7 +284,6 @@ MonoBehaviour:
   _player: {fileID: 0}
   _stats: {fileID: 11400000, guid: fa43f87bb6568aa4c818286b62feb26f, type: 2}
   _attackStats: {fileID: 11400000, guid: 28d138752d33f0b46adf88c2ad194310, type: 2}
-  _distanceToPlayer: 0
 --- !u!114 &379768688666450197
 MonoBehaviour:
   m_ObjectHideFlags: 0

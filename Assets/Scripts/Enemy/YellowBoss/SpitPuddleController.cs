@@ -7,24 +7,27 @@ using UnityEngine;
 public class SpitPuddleController : MonoBehaviour
 {
     private Rigidbody2D rb;
-    [SerializeField] private ScriptableBoss2AttackStats AttackStats; //Serialized for now
+    private BoxCollider2D physColider;   //note there are two colliders. This one prevents it from falling through floor
+    private ScriptableBoss2AttackStats AttackStats; 
 
     private Boolean playerInPuddle = false;   //whether the player is currently in puddle
 
-    /* //initialize the spit puddle with inputs
+     //initialize the spit puddle with inputs
     public void Initialize(ScriptableBoss2AttackStats _stats) {
         this.AttackStats = _stats;
     }
-    */
+    
 
     //initialization that happens automatically on instantiation
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
-        StartCoroutine("Disappear");
+        physColider = GetComponent<BoxCollider2D>();   
     }
 
     private void Start() {
-        rb.velocity = Vector2.down * 5;  //make sure puddle moves down
+        //rb.velocity = Vector2.down * 5;  //make sure puddle moves down
+        IgnorePlayerCollision();
+        StartCoroutine("Disappear");   //must be in start so that all fields are initialized first
     }
 
     //check if player is stepping in puddle
@@ -32,7 +35,7 @@ public class SpitPuddleController : MonoBehaviour
         //check if is the player is the collision object
         if (enteringObject.CompareTag("Player")) {
             PlayerHealth playerHealth = enteringObject.GetComponent<PlayerHealth>();
-            if (playerHealth != null) {
+            if (playerHealth != null && !playerInPuddle) {   //make sure not double trigerring on two colliders
                 playerInPuddle = true; //player is currently in the puddle
                 StartCoroutine(DealPuddleDamage(playerHealth));
             }
@@ -44,6 +47,15 @@ public class SpitPuddleController : MonoBehaviour
         //check if player is the leaving object
         if (exitingObject.CompareTag("Player")) {
             playerInPuddle = false;
+        }
+    }
+
+    //set to let player pass through
+    private void IgnorePlayerCollision() {
+        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        Collider2D playerCollider = player.GetComponent<Collider2D>();
+        if (playerCollider != null) {
+            Physics2D.IgnoreCollision(physColider, playerCollider, true);
         }
     }
 

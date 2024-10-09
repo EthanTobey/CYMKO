@@ -114,7 +114,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
             else if (Input.GetKeyDown(_stats.MagentaKey))
                 _color.colorShift(ColorStates.magenta);
-        } else if (Input.GetKeyDown(_stats.ColorCycleKey) && _time - lastColorAttack >= _cooldownDuration) {
+        } else if ( (_stats.SingleColorSwitch && !_stats.ScrollWheel)
+            && Input.GetKeyDown(_stats.ColorCycleKey) && _time - lastColorAttack >= _cooldownDuration) {
+
             switch (_color.getColor()) {
                 case ColorStates.cyan:
                         _color.colorShift(ColorStates.yellow); break;
@@ -125,10 +127,32 @@ public class PlayerController : MonoBehaviour, IPlayerController
                 case ColorStates.magenta:
                         _color.colorShift(ColorStates.cyan); break;
             }
-        }
+        } else if ((_stats.SingleColorSwitch && _stats.ScrollWheel)
+            && _time - lastColorAttack >= _cooldownDuration
+            && Time.timeScale != 0f) {
+                //scroll wheel for color shifting
+                float scroll = Input.GetAxis("Mouse ScrollWheel");
+                 if (scroll > 0) {
+                    _color.colorShift(NextEnumValue(_color.getColor()));
+                } else if (scroll < 0) {
+                    _color.colorShift(PreviousEnumValue(_color.getColor()));
+                }
+            }
 
         //if (_frameInput.color)
         //    _color.colorAttack(_frameInput.Move);
+    }
+
+    // Method to get the next enum value, wrapping around if needed
+    private ColorStates NextEnumValue(ColorStates current){
+        int next = ((int)current + 1) % System.Enum.GetValues(typeof(ColorStates)).Length;
+        return (ColorStates)next;
+    }
+
+    // Method to get the previous enum value, wrapping around if needed
+    private ColorStates PreviousEnumValue(ColorStates current){
+        int prev = ((int)current - 1 + System.Enum.GetValues(typeof(ColorStates)).Length) % System.Enum.GetValues(typeof(ColorStates)).Length;
+        return (ColorStates)prev;
     }
 
 

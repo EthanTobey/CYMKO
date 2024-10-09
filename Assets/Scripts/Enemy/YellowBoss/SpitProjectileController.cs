@@ -42,11 +42,11 @@ public class SpitProjectileController : MonoBehaviour
         else if (!collision.CompareTag("Enemy")) {  
             //instantiate the spit puddle
             GameObject spitPuddle = Instantiate(AttackStats.spitPuddlePrefab, transform.position, Quaternion.identity);
-            SpitPuddleController puddleController = spitPuddle.GetComponent<SpitPuddleController>();
+            SpitPuddleController puddleController = null; //spitPuddle.GetComponent<SpitPuddleController>();
 
             //run the Initialize method for the spit puddle
             if (puddleController != null) {
-                puddleController.Initialize(AttackStats);
+                //puddleController.Initialize(constructorInfo)
             }
             Destroy(gameObject);
         }

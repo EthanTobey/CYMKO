@@ -203,7 +203,7 @@ public class PlayerColor : AbstractColorState {
         if (controller._isDashing) {
             //if hit enemy
             if (other != null && other.gameObject.CompareTag("Enemy")) { 
-                EnemyHealth EnemyHealth = other.GetComponent<CapsuleCollider2D>().GetComponent<EnemyHealth>();
+                EnemyHealth EnemyHealth = other.GetComponent<Collider2D>().GetComponent<EnemyHealth>();
                 EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]);
             }
 

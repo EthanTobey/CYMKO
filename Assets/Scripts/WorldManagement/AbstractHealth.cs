@@ -12,14 +12,20 @@ public abstract class AbstractHealth : MonoBehaviour
     protected bool alive;
     protected int color;
 
-    public virtual void Start()
+    protected virtual void Start()
     {
         currentHealth = maxHealth;
         color = 0;
         alive = true;
     }
 
-    public virtual void Update(){}
+    protected virtual void Update(){}
+
+    public virtual void reset(){
+        currentHealth = maxHealth;
+        color = 0;
+        alive = true;
+    }
 
     public virtual void setColor(int hue){
         this.color = hue;
@@ -56,7 +62,7 @@ public abstract class AbstractHealth : MonoBehaviour
 
     public virtual void Die(){
         this.alive = false;
-        Debug.Log("The entity is dead.");
+        Debug.Log("An entity is dead.");
     }
 
 }

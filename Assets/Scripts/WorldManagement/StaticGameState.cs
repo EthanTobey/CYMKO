@@ -10,6 +10,7 @@ public static class StaticGameState
 
     public static int playerHealth;
     public static int playerStamina;
+    public static int colorsUnlocked = 0;
 
     public static void UpdateGeneralAudio(float value){
         StaticGameState.generalAudio = value;

@@ -24,3 +24,5 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
+  fallAcceleration: 5
+  maxFallSpeed: 20

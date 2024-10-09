@@ -7,30 +7,30 @@ using UnityEngine;
 public class SpitPuddleController : MonoBehaviour
 {
     private Rigidbody2D rb;
-    private ScriptableBoss2AttackStats AttackStats;
+    [SerializeField] private ScriptableBoss2AttackStats AttackStats; //Serialized for now
 
     private Boolean playerInPuddle = false;   //whether the player is currently in puddle
 
-    //initialize the spit puddle with inputs
+    /* //initialize the spit puddle with inputs
     public void Initialize(ScriptableBoss2AttackStats _stats) {
         this.AttackStats = _stats;
     }
+    */
 
     //initialization that happens automatically on instantiation
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
+        StartCoroutine("Disappear");
     }
 
     private void Start() {
         rb.velocity = Vector2.down * 5;  //make sure puddle moves down
-        StartCoroutine("Disappear");
     }
 
     //check if player is stepping in puddle
     private void OnTriggerEnter2D(Collider2D enteringObject) {
         //check if is the player is the collision object
         if (enteringObject.CompareTag("Player")) {
-            Debug.Log("Collision");
             PlayerHealth playerHealth = enteringObject.GetComponent<PlayerHealth>();
             if (playerHealth != null) {
                 playerInPuddle = true; //player is currently in the puddle

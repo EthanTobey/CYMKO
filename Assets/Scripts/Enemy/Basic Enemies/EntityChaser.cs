@@ -7,7 +7,7 @@ using UnityEngine;
 /// </summary>
 public class EntityChaser : MonoBehaviour
 {
-    [Tooltip("The scriptable stats for the flying enemy")]
+    [Tooltip("The scriptable stats for the enemy")]
     public ScriptableBasicEnemyStats enemyStats;
 
     [Tooltip("Horizontal left bound of the chaser's patrol area.")]
@@ -29,41 +29,42 @@ public class EntityChaser : MonoBehaviour
     private Vector3 horizontalDirectionToEntity;        // horizontal direction to entity relative to chaser
     private Vector3 patrolPoint1;                       // left bound of chaser's patrol as a vector
     private Vector3 patrolPoint2;                       // right bound of chaser's patrol as a vector
+    private float colliderSize;
     private enum ChaserState { Patrolling, Chasing }    // states of the chaser
 
     // intialize patrol + retrieve sprite renderer for turning
-    void Start()
-    {
+    void Start() {
         player = GameObject.FindWithTag("Player");
         currentPatrolTarget = patrolLeftBound.transform.position;
         chaserRb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>(); 
         currentState = ChaserState.Patrolling;
+        colliderSize = GetComponent<CapsuleCollider2D>().size.x/2; //radius of capsule collider
     }
 
-    void FixedUpdate()
-    {
-        // update chaser and entity positions        
+    void FixedUpdate() {
+        // update chaser positions
         chaserPosition = this.transform.position;
-        entityPosition = player.transform.position;
+        if (CheckGravity()) { //doesn't try to move if falling
+            entityPosition = player.transform.position;
 
-        // update distance between chaser and entity + sightline state
-        distanceToEntity = Vector3.Distance(chaserPosition, entityPosition);
+            // update distance between chaser and entity + sightline state
+            distanceToEntity = Vector3.Distance(chaserPosition, entityPosition);
 
-        // simple decision tree logic
-        switch (currentState)
-        {
-            case ChaserState.Patrolling:
-                // conditions for if chaser should chase
-                if (ShouldChase()) { currentState = ChaserState.Chasing; }
-                else { Patrol(); }
-                break;
+            // simple decision tree logic
+            switch (currentState) {
+                case ChaserState.Patrolling:
+                    // conditions for if chaser should chase
+                    if (ShouldChase()) { currentState = ChaserState.Chasing; }
+                    else { Patrol(); }
+                    break;
 
-            case ChaserState.Chasing:
-                // conditions for if chaser should patrol
-                if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
-                else { Chase(); }
-                break;
+                case ChaserState.Chasing:
+                    // conditions for if chaser should patrol
+                    if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
+                    else { Chase(); }
+                    break;
+            }
         }
     }
 
@@ -122,12 +123,26 @@ public class EntityChaser : MonoBehaviour
     ///</param>
     private void MoveTowards(Vector3 target)
     {
-        Vector3 direction = new Vector3((target.x - chaserPosition.x), 0, 0).normalized;
+        Vector2 distToTarget = new Vector2(target.x - chaserPosition.x, 0);
+        Vector2 direction = distToTarget.normalized;
 
         transform.localScale = new Vector2(-direction.x,1);
-
-        Vector2 moveAmount = direction * (currentState == ChaserState.Patrolling ? enemyStats.patrolSpeed : enemyStats.chaseSpeed) * Time.deltaTime;
+        
+        //the normal amount to move based on move speed
+        Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? enemyStats.patrolSpeed : enemyStats.chaseSpeed) * Time.deltaTime;
+        
+        //move full distance only if we are at least that far away
+        Vector2 moveAmount = distToTarget.magnitude >= maxMoveAmount.magnitude ? maxMoveAmount : distToTarget;
 
         chaserRb.MovePosition(chaserRb.position + moveAmount);   //move with RigidBody - physics likes to handle this way
+    }
+
+    private bool CheckGravity()
+    {
+        bool grounded = Physics2D.CircleCast(chaserPosition, colliderSize*0.75f,Vector2.down, 0.4f, enemyStats.obstacleLayer).collider != null;
+        if (!grounded && chaserRb.velocity.y > enemyStats.maxFallSpeed) {
+            chaserRb.velocity += Vector2.down*enemyStats.fallAcceleration*Time.deltaTime;
+        }
+        return grounded;
     }
 }

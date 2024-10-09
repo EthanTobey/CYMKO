@@ -17,14 +17,16 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 8
   biteRange: 1
-  clawRange: 1.5
-  clawDelay: 1.5
-  pushBack: 20
+  biteCooldown: 1
+  slamRange: 2.5
+  slamDelay: 1
+  pushBack: 15
   flyTime: 0.5
-  chargeAttackDuration: 2
-  chargingPower: 30
-  chargeDelay: 1.5
-  wallLayer:
-    serializedVersion: 2
-    m_Bits: 0
-  pursuitSpeed: 1.5
+  slamCooldown: 4
+  chargeRange: 10
+  chargeAttackDuration: 1
+  chargingPower: 35
+  chargeDelay: 1
+  stunDuration: 1.5
+  chargeCooldown: 8
+  pursuitSpeed: 5

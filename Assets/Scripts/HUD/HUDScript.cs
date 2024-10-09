@@ -22,8 +22,8 @@ public class HUDScript : MonoBehaviour
         this.playerColor = this.player.GetComponent<PlayerColor>();
         
         this.healthbar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();
-        this.colorbar = this.transform.GetChild(1).gameObject.GetComponent<ColorIndicator>();
-        this.staminaBar = this.transform.GetChild(2).gameObject.GetComponent<StaminaBar>();
+        //this.colorbar = this.transform.GetChild(1).gameObject.GetComponent<ColorIndicator>();
+        this.staminaBar = this.transform.GetChild(1).gameObject.GetComponent<StaminaBar>();
     }
 
     // Update is called once per frame
@@ -32,7 +32,7 @@ public class HUDScript : MonoBehaviour
         //update health
         healthbar.UpdateHealth(playerHealth.getCurrentHealth(), playerHealth.getMaxHealth());
         //update color & stamina
-        colorbar.UpdateColor(playerColor.getColor());
+        staminaBar.UpdateColor(playerColor.getColor());
         staminaBar.UpdateStamina(playerHealth.getStamina(), playerHealth.getMaxStamina());
     }
 }

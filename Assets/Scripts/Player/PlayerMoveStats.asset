@@ -24,9 +24,9 @@ MonoBehaviour:
   JumpKey: 32
   SingleColorSwitch: 0
   ColorCycleKey: 116
-  CyanKey: 49
-  YellowKey: 50
-  MagentaKey: 51
+  CyanKey: 56
+  YellowKey: 57
+  MagentaKey: 48
   MaxSpeed: 8
   Acceleration: 80
   GroundDeceleration: 60

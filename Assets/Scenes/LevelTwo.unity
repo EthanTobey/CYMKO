@@ -505,14 +505,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolLeftBound
-      value: 
-      objectReference: {fileID: 66641580}
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolRightBound
-      value: 
-      objectReference: {fileID: 1497629916}
     - target: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_Name
       value: FlyingEnemy (3)
@@ -557,6 +549,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 66641580}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 1497629916}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -893,7 +893,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1863334165260007765, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: orthographic size
-      value: 16
+      value: 5.8203254
       objectReference: {fileID: 0}
     - target: {fileID: 1863334165260007765, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_BackGroundColor.b
@@ -967,10 +967,6 @@ PrefabInstance:
       propertyPath: m_Follow
       value: 
       objectReference: {fileID: 458807241}
-    - target: {fileID: 7941324314043416273, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
-      propertyPath: m_Lens.OrthographicSize
-      value: 16
-      objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.77
@@ -1058,14 +1054,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolLeftBound
-      value: 
-      objectReference: {fileID: 1644010743}
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolRightBound
-      value: 
-      objectReference: {fileID: 2106466511}
     - target: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_Name
       value: FlyingEnemy (1)
@@ -1110,6 +1098,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 1644010743}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 2106466511}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1504,14 +1500,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolLeftBound
-      value: 
-      objectReference: {fileID: 5984918}
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolRightBound
-      value: 
-      objectReference: {fileID: 317341025}
     - target: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_Name
       value: FlyingEnemy
@@ -1556,6 +1544,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 5984918}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 317341025}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2163,14 +2159,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolLeftBound
-      value: 
-      objectReference: {fileID: 1791039295}
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolRightBound
-      value: 
-      objectReference: {fileID: 1088397872}
     - target: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_Name
       value: FlyingEnemy (4)
@@ -2215,6 +2203,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 1791039295}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 1088397872}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2423,14 +2419,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolLeftBound
-      value: 
-      objectReference: {fileID: 615332803}
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolRightBound
-      value: 
-      objectReference: {fileID: 892477961}
     - target: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_Name
       value: FlyingEnemy (2)
@@ -2475,6 +2463,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 615332803}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 892477961}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2774,14 +2770,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolLeftBound
-      value: 
-      objectReference: {fileID: 94726582}
-    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
-      propertyPath: patrolRightBound
-      value: 
-      objectReference: {fileID: 1857589636}
     - target: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_Name
       value: FlyingEnemy (5)
@@ -2826,6 +2814,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolLeftBound
+      value: 
+      objectReference: {fileID: 94726582}
+    - target: {fileID: 5772876404478109155, guid: c893e3f0da9db5d408458f70190d0f1d, type: 3}
+      propertyPath: patrolRightBound
+      value: 
+      objectReference: {fileID: 1857589636}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

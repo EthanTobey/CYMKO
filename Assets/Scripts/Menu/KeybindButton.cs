@@ -13,7 +13,8 @@ public class KeybindButton : MonoBehaviour
     
     void Start() {
         keyText = this.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>();
-        keyText.text = moveStats.GetType().GetField(stat).GetValue(moveStats).ToString().ToUpper();
+        KeyCode keyCode = (KeyCode)moveStats.GetType().GetField(stat).GetValue(moveStats);
+        keyText.text = checkForSpecialKeys(keyCode, keyCode.ToString()).ToUpper();
     }
 
     public void changeKeyBinding(){
@@ -96,15 +97,15 @@ public class KeybindButton : MonoBehaviour
     }
 
     private bool validateKey(KeyCode pressedkey){
-        return !(pressedkey == KeyCode.Return && 
-            pressedkey == KeyCode.Tab &&
-            pressedkey == KeyCode.Backspace &&
-            pressedkey == KeyCode.Delete &&
-            pressedkey == KeyCode.CapsLock &&
-            pressedkey == KeyCode.Insert &&
-            pressedkey == KeyCode.LeftControl &&
-            pressedkey == KeyCode.RightControl &&
-            pressedkey == KeyCode.LeftAlt &&
+        return !(pressedkey == KeyCode.Return ||
+            pressedkey == KeyCode.Tab ||
+            pressedkey == KeyCode.Backspace ||
+            pressedkey == KeyCode.Delete ||
+            pressedkey == KeyCode.CapsLock ||
+            pressedkey == KeyCode.Insert ||
+            pressedkey == KeyCode.LeftControl ||
+            pressedkey == KeyCode.RightControl ||
+            pressedkey == KeyCode.LeftAlt ||
             pressedkey == KeyCode.RightAlt);
     }
 }

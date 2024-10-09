@@ -22,8 +22,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private Vector2 _frameVelocity;                         //current velocity
     private bool _cachedQueryStartInColliders;
     private PlayerColor _color;
-    private float _scrollCooldown = 0.05f; //could prevent uncontrollable scroll (for mouse scroll wheels without clear detents or trackpads)
-    private float _lastScrollRead = -1f; //with the above -- this is annoying with detented scroll wheels though, so maybe those people just can't use the scroll wheel
+    //private float _scrollCooldown = 0.05f; //could prevent uncontrollable scroll (for mouse scroll wheels without clear detents or trackpads)
+    //private float _lastScrollRead = -1f; //with the above -- this is annoying with detented scroll wheels though, so maybe those people just can't use the scroll wheel
     private float lastMeleeAttack = -1f;
     private float _meleeInterval = 0.5f;
 

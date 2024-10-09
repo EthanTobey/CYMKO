@@ -127,7 +127,7 @@ MonoBehaviour:
       - m_Target: {fileID: 5233263572843847823}
         m_TargetAssemblyTypeName: KeybindButton, Assembly-CSharp
         m_MethodName: changeKeyBinding
-        m_Mode: 5
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -149,6 +149,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveStats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
+  stat: MagentaKey
 --- !u!223 &6910600868330255021
 Canvas:
   m_ObjectHideFlags: 0
@@ -316,7 +317,7 @@ MonoBehaviour:
       - m_Target: {fileID: 4809734084292302213}
         m_TargetAssemblyTypeName: KeybindButton, Assembly-CSharp
         m_MethodName: changeKeyBinding
-        m_Mode: 5
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -338,6 +339,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveStats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
+  stat: MeleeKey
 --- !u!223 &869402391584164711
 Canvas:
   m_ObjectHideFlags: 0
@@ -3974,7 +3976,7 @@ MonoBehaviour:
       - m_Target: {fileID: 2499795814197050141}
         m_TargetAssemblyTypeName: KeybindButton, Assembly-CSharp
         m_MethodName: changeKeyBinding
-        m_Mode: 5
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -3996,6 +3998,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveStats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
+  stat: CyanKey
 --- !u!223 &8655172195736776035
 Canvas:
   m_ObjectHideFlags: 0
@@ -4163,7 +4166,7 @@ MonoBehaviour:
       - m_Target: {fileID: 1549132585300030513}
         m_TargetAssemblyTypeName: KeybindButton, Assembly-CSharp
         m_MethodName: changeKeyBinding
-        m_Mode: 5
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4185,6 +4188,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveStats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
+  stat: ColorKey
 --- !u!223 &1213448013406703092
 Canvas:
   m_ObjectHideFlags: 0
@@ -4352,7 +4356,7 @@ MonoBehaviour:
       - m_Target: {fileID: 1944480919228463379}
         m_TargetAssemblyTypeName: KeybindButton, Assembly-CSharp
         m_MethodName: changeKeyBinding
-        m_Mode: 5
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -4374,6 +4378,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveStats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
+  stat: ColorCycleKey
 --- !u!223 &7746752184690375482
 Canvas:
   m_ObjectHideFlags: 0
@@ -5878,7 +5883,7 @@ MonoBehaviour:
       - m_Target: {fileID: 8619135031740497467}
         m_TargetAssemblyTypeName: KeybindButton, Assembly-CSharp
         m_MethodName: changeKeyBinding
-        m_Mode: 5
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5900,6 +5905,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveStats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
+  stat: YellowKey
 --- !u!223 &6006616436093335733
 Canvas:
   m_ObjectHideFlags: 0
@@ -6603,7 +6609,7 @@ MonoBehaviour:
       - m_Target: {fileID: 8096990740566454883}
         m_TargetAssemblyTypeName: KeybindButton, Assembly-CSharp
         m_MethodName: changeKeyBinding
-        m_Mode: 5
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -6625,6 +6631,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveStats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
+  stat: JumpKey
 --- !u!223 &4074351725697468961
 Canvas:
   m_ObjectHideFlags: 0

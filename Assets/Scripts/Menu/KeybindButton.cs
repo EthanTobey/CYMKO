@@ -8,18 +8,20 @@ using TMPro;
 public class KeybindButton : MonoBehaviour
 {
     [SerializeField] private ScriptableMoveStats moveStats;
+    [SerializeField] private string stat;
     private TextMeshProUGUI keyText;
     
-    void Start(){
+    void Start() {
         keyText = this.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>();
+        keyText.text = moveStats.GetType().GetField(stat).GetValue(moveStats).ToString().ToUpper();
     }
 
-    public void changeKeyBinding(string stat){
-        StartCoroutine(waitforkey(stat));
+    public void changeKeyBinding(){
+        StartCoroutine(waitforkey());
         //Input.GetKey()
     }
 
-    IEnumerator waitforkey(string stat){
+    IEnumerator waitforkey(){
         while(!Input.anyKeyDown) {
             yield return null;
         }

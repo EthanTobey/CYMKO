@@ -101,7 +101,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
         if (_frameInput.Color) {
             _color.colorAttack(_frameInput.AimUp);
-            _lastScrollRead = _time; 
         }
 
 

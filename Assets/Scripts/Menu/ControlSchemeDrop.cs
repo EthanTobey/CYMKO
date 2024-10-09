@@ -23,7 +23,7 @@ public class ControlSchemeDrop : MonoBehaviour
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;
                 break;
             default:
-                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;
+                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.WAD;
                 break;
         }
     }

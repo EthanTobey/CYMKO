@@ -68,5 +68,12 @@ public class CycleDrop : MonoBehaviour
                 letterKey.interactable = false;
                 break;
         }
+        /* I want to point out this could be done with:
+            cyanKey.interactable = !moveStats.SingleColorSwitch;
+            yellow.interactable = !moveStats.SingleColorSwitch;
+            magenta.interactable = !moveStats.SingleColorSwitch;
+            letterKey.interactable = !moveStats.ScrollWheel;
+        // but I guess this would be less readable? So I relegate it to a comment :)
+         */
     }
 }

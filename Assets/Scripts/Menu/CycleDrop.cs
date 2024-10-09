@@ -35,8 +35,8 @@ public class CycleDrop : MonoBehaviour
                 moveStats.ScrollWheel = true;
                 break;
             default:
-                moveStats.SingleColorSwitch = false;
-                moveStats.ScrollWheel = false;
+                moveStats.SingleColorSwitch = true;
+                moveStats.ScrollWheel = true;
                 break;
         }
     }
@@ -61,10 +61,10 @@ public class CycleDrop : MonoBehaviour
                 magentaKey.interactable = false;
                 letterKey.interactable = false;
                 break;
-            default: //cycle off, hotkeys on
-                cyanKey.interactable = true;
-                yellowKey.interactable = true;
-                magentaKey.interactable = true;
+            default: //cycle on, hotkeys off, scroll wheel
+                cyanKey.interactable = false;
+                yellowKey.interactable = false;
+                magentaKey.interactable = false;
                 letterKey.interactable = false;
                 break;
         }

@@ -25,20 +25,20 @@ public class ScriptableMoveStats : ScriptableObject {
     public controlSchemes ControlScheme = controlSchemes.ArrowKeys;
 
     [Tooltip("Melee attack button")]
-    public KeyCode MeleeKey = KeyCode.Q;
+    public KeyCode MeleeKey = KeyCode.Mouse0;
 
     [Tooltip("Color/Special attack button")]
-    public KeyCode ColorKey = KeyCode.E;
+    public KeyCode ColorKey = KeyCode.Mouse1;
 
     [Tooltip("Jump button, in addition to W or Up Arrow depending on control scheme")]
-    public KeyCode JumpKey = KeyCode.UpArrow;
+    public KeyCode JumpKey = KeyCode.Space;
 
     [Tooltip("Whether the color switch mechanic cycles on a single key or individual keys for each color")]
-    public bool SingleColorSwitch = false;
-    public bool ScrollWheel = false;
+    public bool SingleColorSwitch = true;
+    public bool ScrollWheel = true;
 
     [Tooltip("Single color switch button (If Single Color Switch is true)")]
-    public KeyCode ColorCycleKey = KeyCode.Space;
+    public KeyCode ColorCycleKey = KeyCode.T;
 
     [Tooltip("Button to select the first color (Cyan)")]
     public KeyCode CyanKey = KeyCode.Alpha1;

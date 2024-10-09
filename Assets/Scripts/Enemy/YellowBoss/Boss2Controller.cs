@@ -34,8 +34,7 @@ public class Boss2Controller : MonoBehaviour
     public Vector2 HeadPosition { get { return _mouthPosition ; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public ScriptableBoss2AttackStats AttackStats { get { return _attackStats; } }
-    public int FacingX { get { return (int) (-1*_localScale.x); } set { _localScale.x = value; } }
-    public int FacingY { get { return (int)_localScale.y; } set { _localScale.y = value; } }
+    public int Facing { get { return (int) (_localScale.x); } set { _localScale.x = value; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
     public float LastBiteTime { get { return _lastBiteTime; } set { _lastBiteTime = value;}}
     public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value;}}
@@ -90,7 +89,7 @@ public class Boss2Controller : MonoBehaviour
     {
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
-        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);
+        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);  //for debug
         _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
 
         // execute the behavior tree

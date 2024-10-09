@@ -44,6 +44,9 @@ public class ScriptableBoss2AttackStats : ScriptableObject
   [Tooltip("Prefab for the spit projectile")]
   public float spitSpeed = 7f;
 
+  // [Tooltip("Gravity level applied to spit projectile")]
+  // public float spitGravityScale = 2f;
+
   [Tooltip("Min attack range for spit attack")]
   public float minSpitRange = 3.5f;
 

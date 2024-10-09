@@ -128,7 +128,21 @@ namespace Boss2SequenceManager
                 Vector2 direction = (bossController.PlayerPosition - bossController.BossPosition).normalized;
                 Vector2 velocity = direction * bossController.AttackStats.spitSpeed;
 
-                return velocity;
+                return velocity; 
+
+             /*  code to maybe make projectile track gravity - not working may pursue later with more time   
+             
+             Vector2 distToPlayer = bossController.PlayerPosition - bossController.BossPosition;
+
+                // calc  time of flight to reach the player horizontally
+                float flightTime = distToPlayer.x / bossController.AttackStats.spitSpeed;
+                // calc vert velo adjusted for gravity w/ formula verticalVelocity = (verticalDistance + 0.5 * gravity * time^2) / time
+                float verticalVelocity = (distToPlayer.y + 0.5f * bossController.AttackStats.spitGravityScale * flightTime * flightTime) / flightTime;
+
+                // final velocity vector adjusted for gravity
+                Vector2 velocity = new Vector2(bossController.AttackStats.spitSpeed, verticalVelocity);
+
+                return velocity;  */
             }
         }
 

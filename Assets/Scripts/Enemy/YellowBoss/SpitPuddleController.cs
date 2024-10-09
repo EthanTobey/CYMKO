@@ -14,28 +14,25 @@ public class SpitPuddleController : MonoBehaviour
     //initialize the spit puddle with inputs
     public void Initialize(ScriptableBoss2AttackStats _stats) {
         this.AttackStats = _stats;
-        Debug.Log(_stats.spitDuration);
     }
 
     //initialization that happens automatically on instantiation
     private void Awake() {
         rb = GetComponent<Rigidbody2D>();
-        StartCoroutine("Disappear");
     }
 
     private void Start() {
         rb.velocity = Vector2.down * 5;  //make sure puddle moves down
+        StartCoroutine("Disappear");
     }
 
     //check if player is stepping in puddle
     private void OnTriggerEnter2D(Collider2D enteringObject) {
-        Debug.Log("Collided");
         //check if is the player is the collision object
         if (enteringObject.CompareTag("Player")) {
-            Debug.Log("Was player");
+            Debug.Log("Collision");
             PlayerHealth playerHealth = enteringObject.GetComponent<PlayerHealth>();
             if (playerHealth != null) {
-                Debug.Log("Dealing damage");
                 playerInPuddle = true; //player is currently in the puddle
                 StartCoroutine(DealPuddleDamage(playerHealth));
             }
@@ -60,7 +57,7 @@ public class SpitPuddleController : MonoBehaviour
     }
 
     private IEnumerator Disappear() {
-        yield return new WaitForSeconds(3/*AttackStats.spitDuration*/);
+        yield return new WaitForSeconds(AttackStats.spitDuration);
         Destroy(gameObject);
     }
 }

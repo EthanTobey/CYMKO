@@ -19,14 +19,15 @@ MonoBehaviour:
   VerticalDeadZoneThreshold: 0.3
   HorizontalDeadZoneThreshold: 0.1
   ControlScheme: 0
-  MeleeKey: 111
-  ColorKey: 112
+  MeleeKey: 323
+  ColorKey: 324
   JumpKey: 32
-  SingleColorSwitch: 0
+  SingleColorSwitch: 1
+  ScrollWheel: 1
   ColorCycleKey: 116
-  CyanKey: 56
-  YellowKey: 57
-  MagentaKey: 48
+  CyanKey: 49
+  YellowKey: 50
+  MagentaKey: 51
   MaxSpeed: 8
   Acceleration: 80
   GroundDeceleration: 60

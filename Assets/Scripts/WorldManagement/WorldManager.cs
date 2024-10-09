@@ -6,12 +6,18 @@ public class WorldManager : MonoBehaviour
 {
     private int colors;
     [SerializeField] PlayerColor playerColor;
+    [SerializeField] GameObject Level;
+    private SpriteRenderer[] sprites;
 
 
-    void Start()
-    {
-        colors = 0;
-        
+    void Start() {
+        colors = StaticGameState.colorsUnlocked;
+        sprites = Level.GetComponentsInChildren<SpriteRenderer>();
+        if (colors == 0) {
+            foreach (SpriteRenderer s in sprites) {
+                s.color = Color.white;
+            }
+        }
     }
 
 
@@ -21,5 +27,13 @@ public class WorldManager : MonoBehaviour
         playerColor.colorsUnlocked = colors;
         //should also broadcast to world assets -- if it makes more sense, could make colors a public int all assets read
         //I'm sure there's an obvious and efficient way of doing this that I'm just blanking on
+    }
+
+    public void beatLevel(int level) { 
+        StaticGameState.colorsUnlocked = level;
+        sprites = Level.GetComponentsInChildren<SpriteRenderer>(); //Victory Chamber was not previously active
+        foreach (SpriteRenderer s in sprites) {
+            s.color = Color.cyan;
+        }
     }
 }

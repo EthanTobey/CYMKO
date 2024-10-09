@@ -12,6 +12,7 @@ public class LevelManager : MonoBehaviour
 
     public GameObject bottomGround;
     public GameObject midGround;
+    [SerializeField] private WorldManager WorldManager;
 
     // Start is called before the first frame update
     void Start() {
@@ -28,6 +29,7 @@ public class LevelManager : MonoBehaviour
             midGround.SetActive(false);
             VictoryChamber.SetActive(true);
             arrow.SetActive(true);
+            WorldManager.beatLevel(1);
         }
     }
 

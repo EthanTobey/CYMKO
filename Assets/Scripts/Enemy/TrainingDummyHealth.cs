@@ -26,6 +26,7 @@ public class TrainingDummyHealth : EnemyHealth
     public override void Die(){
         //SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
         Debug.Log("died");
+        this.healthBar.UpdateHealth(maxHealth, maxHealth); //so maxHealth doesn't have to be static for HealthBar
         Instantiate(dummyPrefab, startingPos, Quaternion.identity);
         //StartCoroutine(DeathWait());
         base.Die();

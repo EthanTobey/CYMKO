@@ -125,8 +125,7 @@ namespace Boss2SequenceManager
 
             //helper method to calculate initial velocity for spit projectile
             private Vector2 CalculateSpitVelocity(Boss2Controller bossController) {
-                Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.BossPosition.x,
-                                    bossController.PlayerPosition.y - bossController.BossPosition.y).normalized;
+                Vector2 direction = (bossController.PlayerPosition - bossController.BossPosition).normalized;
                 Vector2 velocity = direction * bossController.AttackStats.spitSpeed;
 
                 return velocity;

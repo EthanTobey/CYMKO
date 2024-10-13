@@ -22,20 +22,20 @@ public class ScriptableMoveStats : ScriptableObject {
 
     [Tooltip("Primary movement controls, the option not chosen will be the aim controls")]
     public enum controlSchemes { WAD, ArrowKeys };
-    public controlSchemes ControlScheme = controlSchemes.WAD;
+    public controlSchemes ControlScheme = controlSchemes.ArrowKeys;
 
     [Tooltip("Melee attack button")]
-    public KeyCode MeleeKey = KeyCode.Mouse0;
+    public KeyCode MeleeKey = KeyCode.Q;
 
     [Tooltip("Color/Special attack button")]
-    public KeyCode ColorKey = KeyCode.Mouse1;
+    public KeyCode ColorKey = KeyCode.E;
 
     [Tooltip("Jump button")]
     public KeyCode JumpKey = KeyCode.Space;
 
     [Tooltip("Whether the color switch mechanic cycles on a single key or individual keys for each color")]
     public bool SingleColorSwitch = true;
-    public bool ScrollWheel = true;
+    public bool ScrollWheel = false;
 
     [Tooltip("Single color switch button (If Single Color Switch is true)")]
     public KeyCode ColorCycleKey = KeyCode.T;

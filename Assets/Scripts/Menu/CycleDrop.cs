@@ -36,7 +36,7 @@ public class CycleDrop : MonoBehaviour
                 break;
             default:
                 moveStats.SingleColorSwitch = true;
-                moveStats.ScrollWheel = true;
+                moveStats.ScrollWheel = false;
                 break;
         }
     }

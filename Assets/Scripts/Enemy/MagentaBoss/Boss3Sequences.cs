@@ -1,0 +1,146 @@
+using System.Collections;
+using UnityEngine;
+
+using static Boss3AI.Boss3Node;
+
+namespace Boss3SequenceManager
+{
+    /// <summary>
+    /// Contains attack sequences for the boss.
+    /// </summary>
+    public class Boss3Sequences : MonoBehaviour
+    {
+        // damage event trigger for debugging
+        void Update() { if (Input.GetKeyDown(KeyCode.F)) GetComponent<EnemyHealth>().takeDamage(20); }
+
+        /// <summary>
+        /// Represents the claw action performed by the boss.
+        /// </summary>
+        public class ClawAction : ActionNode 
+        {
+            public ClawAction(Boss3Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
+
+            public override bool Execute(Boss3Controller bossController) 
+            {
+                Debug.Log("Claw");
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a claw attack.
+        /// </summary>
+        public class ClawCondition : ConditionNode 
+        {
+            public ClawCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<ClawCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss3Controller bossController) 
+            {
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Represents the beak action performed by the boss.
+        /// </summary>
+        public class BeakAction : ActionNode 
+        {
+            public BeakAction(Boss3Controller bossController) : base(boss => boss.GetComponent<BeakAction>().Execute(bossController)) {}
+
+            public override bool Execute(Boss3Controller bossController) 
+            {
+                Debug.Log("Beak");
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a beak attack.
+        /// </summary>
+        public class BeakCondition : ConditionNode 
+        {
+            public BeakCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<BeakCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss3Controller bossController) 
+            {
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Represents the ink bomb action performed by the boss.
+        /// </summary>
+        public class InkBombAction : ActionNode
+        {
+            public InkBombAction(Boss3Controller bossController) : base(boss => boss.GetComponent<InkBombAction>().Execute(bossController)) {}
+
+            public override bool Execute(Boss3Controller bossController)
+            {
+                Debug.Log("Ink Bomb");
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform an ink bomb attack.
+        /// </summary>
+        public class InkBombCondition : ConditionNode
+        {
+            public InkBombCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<InkBombCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss3Controller bossController)
+            {
+                return true;
+            }
+        }
+
+        #region Pursuit
+        /// <summary>
+        /// Represents the pursuit action for the boss whenever an attack cannot be completed.
+        /// </summary>
+        public class PursuitAction : ActionNode {
+            public PursuitAction(Boss3Controller bossController) : base(boss => boss.GetComponent<PursuitAction>().Execute(bossController)) {}
+
+            /// <summary>
+            /// This Execute override will move the boss in the direction of the player's relative horizontal position.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
+            public override bool Execute(Boss3Controller bossController) 
+            {
+                // boss 2D position + relative horizontal position of the player
+                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
+
+                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.clawRange) { //tolerance to prevent over-pursuing
+                    // calculates a new position for the boss and applies a vector to the RB
+                    Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
+                    bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
+
+                    if(direction.x != bossController.Facing) { // if the player has moved behind the boss
+                        bossController.transform.localScale = new Vector2(-1.4f * direction.x, 1.75f); // flips the boss to face the player
+                        bossController.Facing *= -1;
+                    }
+                }
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can pursue the player.
+        /// </summary>
+        public class PursuitCondition : ConditionNode {
+            public PursuitCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<PursuitCondition>().Execute(bossController)) {}
+
+            /// <summary>
+            /// Returns true as a fall-through case.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns></returns>
+            public override bool Execute(Boss3Controller bossController) 
+            {
+                return true;
+            }
+        }
+        #endregion
+    }
+}

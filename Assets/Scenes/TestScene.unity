@@ -211,7 +211,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c078d891c572a4a46b8c86d6cc98429a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  playerColor: {fileID: 2071314577}
+  playerColor: {fileID: 0}
   Level: {fileID: 512809650}
 --- !u!4 &40431571 stripped
 Transform:
@@ -564,17 +564,6 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2071314575}
   m_SourcePrefab: {fileID: 100100000, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
---- !u!114 &304013169 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
-  m_PrefabInstance: {fileID: 304013168}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071314555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf935df732829f64196bc40ed1ae0509, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &512809650
 GameObject:
   m_ObjectHideFlags: 0
@@ -2091,17 +2080,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1060a1ea4d20e394bb1e9a1f6b2a82b2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &2071314577 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
-  m_PrefabInstance: {fileID: 304013168}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071314555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cf935df732829f64196bc40ed1ae0509, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &2139848668

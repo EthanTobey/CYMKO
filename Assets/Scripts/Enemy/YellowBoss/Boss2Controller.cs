@@ -117,8 +117,5 @@ public class Boss2Controller : MonoBehaviour
             _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.chargeDamage, _attackStats.chargeColor); //deals damage to player if in contact during the charge
             _chargeCanDamage = false;
         }
-        else {
-            //Debug.Log("Charge preconditions failed. Charging: " + _charging + ", CanDamage: " + _chargeCanDamage + ", In Range: "  + (_distanceToPlayer) + ", Is Touching: " + _col.IsTouching(_player.GetComponent<Collider2D>()));
-        }
     }
 }

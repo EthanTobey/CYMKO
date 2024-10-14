@@ -77,6 +77,15 @@ namespace Boss3SequenceManager
             public override bool Execute(Boss3Controller bossController)
             {
                 Debug.Log("Ink Bomb");
+                 GameObject bomb = Instantiate(bossController._attackStats.bombPrefab, transform.position, Quaternion.identity);  //create a bomb
+            FlyingBombController bombController = bomb.GetComponent<FlyingBombController>();  //get the bomb controller
+
+            //run the Initialize method for the bomb
+            if (bombController != null) {
+                bombController.Initialize(bossController._attackStats.bombFlySpeed, bossController._attackStats.bombDamage, bossController._attackStats.bombExplosionRadius);
+            }
+            nextBombAttackTime = Time.time + bossController._attackStats.bombCooldown;
+            //set bomb attack on cooldown
                 return true;
             }
         }
@@ -90,7 +99,7 @@ namespace Boss3SequenceManager
 
             public override bool Execute(Boss3Controller bossController)
             {
-                return true;
+                return PlayerInBombRange() && Time.time >= nextBombAttackTime;
             }
         }
 
@@ -142,5 +151,23 @@ namespace Boss3SequenceManager
             }
         }
         #endregion
+
+        //helper functions
+     private bool PlayerInBombRange(Boss3Controller bossController) {
+        bool abovePlayer = transform.position.y > player.transform.position.y + bossController._attackStats.minBombHeight;
+        float horizontalDistance = Vector2.Distance(new Vector2(transform.position.x, 0), 
+                                                    new Vector2(player.transform.position.x, 0));
+        float verticalDistance = Vector2.Distance(new Vector2(0, transform.position.y), 
+                                                    new Vector2(0, player.transform.position.y));
+
+        //if horizontally above player and in vertical range
+        if (horizontalDistance <= bossController._attackStats.bombHorizError && verticalDistance <= bossController._attackStats.maxBombHeight && abovePlayer) {
+            return true;
+        }
+        else {
+            return false;
+        }
     }
+    }
+    
 }

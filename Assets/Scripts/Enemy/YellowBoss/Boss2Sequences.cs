@@ -23,6 +23,8 @@ namespace Boss2SequenceManager
             public override bool Execute(Boss2Controller bossController) 
             {
                 Debug.Log("Snake Bite");
+                SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
+                bossController.GetComponent<Boss2Sequences>().BiteVisual(biteSprite);
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
                                                         new Vector2(bossController.Facing, bossController.HeadPosition.y), 0f, bossController.AttackStats.viewableLayer);
                 //if we hit the player
@@ -139,6 +141,41 @@ namespace Boss2SequenceManager
             }
         }
 
+
+        //CYAN CHARGE ATTACK - imported from boss 1
+        #region Charge Attack
+        /// <summary>
+        /// Represents the charge action performed by the boss.
+        /// COLORED Attack - Cyan
+        /// </summary>
+        public class ChargeAction : ActionNode
+        {
+            private Vector2 _chargeDir;
+
+            public ChargeAction(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController) {
+                Debug.Log("Charging");
+
+                bossController.Charging = true;
+                bossController.GetComponent<Boss2Sequences>().ExecuteCharge(bossController);
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a charge attack.
+        /// </summary>
+        public class ChargeCondition : ConditionNode
+        {
+            public ChargeCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController) {
+                 return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
+            }
+        }
+        #endregion
+
         #region Pursuit
         /// <summary>
         /// Represents the pursuit action for the boss whenever an attack cannot be completed.
@@ -185,6 +222,49 @@ namespace Boss2SequenceManager
             {
                 return true;
             }
+        }
+        #endregion
+
+        #region Coroutine Callers
+        public void BiteVisual(SpriteRenderer biteSprite) { // shows a "bite sprite" to visualize the attack
+            biteSprite.enabled = true;
+            StartCoroutine(DisplayBite(biteSprite));
+        }
+
+        public void ExecuteCharge(Boss2Controller bossController) {
+            StartCoroutine(Charge(bossController));
+        }
+        #endregion
+
+        #region Coroutines
+        private IEnumerator DisplayBite(SpriteRenderer biteSprite) { //hides the bite sprite after a short time
+            yield return new WaitForSeconds(0.25f);
+            biteSprite.enabled = false;
+        }
+
+        private IEnumerator Charge(Boss2Controller bossController) {
+            float delay = bossController.AttackStats.chargeDelay;
+            bossController.BossRB.velocity = Vector2.zero;
+            for (int i=0; i<delay*2; i++) { //flashes the boss white a few times to telegraph the charge
+                bossController.BossSprite.color = Color.cyan;
+                yield return new WaitForSeconds(delay/4);
+                bossController.BossSprite.color = Color.yellow;   //for the snake, do yellow
+                yield return new WaitForSeconds(delay/4);
+            }
+            bossController.NewCharge = true; //can now deal damage
+            bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
+
+            yield return new WaitForSeconds(bossController.AttackStats.chargeAttackDuration);
+            bossController.BossSprite.color = Color.gray;
+            bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
+            yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
+            bossController.BossRB.velocity = Vector2.zero;
+
+            yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
+            bossController.BossSprite.color = Color.yellow;
+            bossController.NewCharge = false;
+            bossController.Charging = false;
+            bossController.LastChargeTime = Time.time;
         }
         #endregion
     }

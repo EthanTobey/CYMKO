@@ -70,7 +70,34 @@ public class ScriptableBoss2AttackStats : ScriptableObject
   [Tooltip("Cooldown of spit attack")]
   public float spitCooldown = 4f;
 
-    [Header("Pursuit")]
-    [Tooltip("This is the base movement speed of the boss")]
-    public float pursuitSpeed = 5f;
+
+  [Header("Charge")]
+
+  [Tooltip("Charge Attack Color")]
+  public ColorStates chargeColor = ColorStates.cyan;
+
+  [Tooltip("Charge Attack Damage")]
+  public int chargeDamage = 2;
+
+  [Tooltip("Charge Range")]
+  public float chargeRange = 10f;
+
+  [Tooltip("How long the attack lasts")]
+  public float chargeAttackDuration = 1f;
+
+  [Tooltip("Power of charge velocity")]
+  public float chargingPower = 35f;
+
+  [Tooltip("How long the charge takes to start moving")] //the puma has to "charge up" its charge
+  public float chargeDelay = 1f;
+
+  [Tooltip("How long the boss is stunned after completing the charge")]
+  public float stunDuration = 1.5f;
+
+  [Tooltip("The cooldown for the charge attack to be useable again")]
+  public float chargeCooldown = 8f;
+
+  [Header("Pursuit")]
+  [Tooltip("This is the base movement speed of the boss")]
+  public float pursuitSpeed = 5f;
 }

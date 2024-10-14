@@ -33,4 +33,12 @@ MonoBehaviour:
   spitTimePerTick: 1
   spitSplashRadius: 1.5
   spitCooldown: 4
+  chargeColor: 1
+  chargeDamage: 2
+  chargeRange: 10
+  chargeAttackDuration: 1
+  chargingPower: 35
+  chargeDelay: 1
+  stunDuration: 1.5
+  chargeCooldown: 8
   pursuitSpeed: 5

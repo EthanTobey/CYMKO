@@ -26,6 +26,8 @@ public class ScriptableBoss1AttackStats : ScriptableObject{ //use for attack rel
     public float slamCooldown = 4f;
 
     [Header("Charge")]
+    [Tooltip("Charge Attack Color")]
+    public ColorStates chargeColor = ColorStates.cyan;
     [Tooltip("Charge Range")]
     public float chargeRange = 10f;
     [Tooltip("How long the attack lasts")]

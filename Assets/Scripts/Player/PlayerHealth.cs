@@ -8,6 +8,7 @@ public class PlayerHealth : AbstractHealth
     [SerializeField] int maxStamina;
     [SerializeField] float stamRefillTime;
     private float stamTime;
+    private PlayerColor playerColor;
 
     // Start is called before the first frame update
     protected override void Start() {
@@ -16,6 +17,7 @@ public class PlayerHealth : AbstractHealth
             ResetPlayerStats();
             StaticGameState.gameStarted = true;
         }
+        playerColor = GetComponent<PlayerColor>();   //get the player color component
     }
 
     // Update is called once per frame
@@ -37,12 +39,24 @@ public class PlayerHealth : AbstractHealth
         StaticGameState.resetPlayerStats(maxHealth, maxStamina);
     }
 
-    public override void takeDamage(int damage){ //string attackColor) {
-        //if (attackColor != this.getColor()) // where color is the enemy's color
-            this.setCurrentHealth(this.getCurrentHealth() - damage);
+    //take damage method call for greyscale attacks
+    public override void takeDamage(int damage) { 
+        this.setCurrentHealth(this.getCurrentHealth() - damage);
             //animations and sound fx here
         if (this.getCurrentHealth() <= 0){
             this.Die();
+        }
+    }
+
+    //take damage overloaded method call for color attacks
+    public void takeDamage(int damage, ColorStates color) {
+        //only take damage if colors don't match
+        if (playerColor.getColor() != color) {
+            Debug.Log("Taking damage from color: " + color); 
+            takeDamage(damage);  //deal the damage the normal way
+        }
+        else {
+            Debug.Log("No damage taken - color blocked!");
         }
     }
 

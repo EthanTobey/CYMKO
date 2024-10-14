@@ -103,6 +103,7 @@ namespace Boss1ColorState
         #region Charge Attack
         /// <summary>
         /// Represents the charge action performed by the boss.
+        /// COLORED Attack - Cyan
         /// </summary>
         public class ChargeAction : ActionNode
         {
@@ -207,6 +208,7 @@ namespace Boss1ColorState
             biteSprite.enabled = false;
         }
 
+        //magic number warning - what are all these floating point numbers?? - where do they come from?? 
         private IEnumerator SDelay(Boss1Controller bossController, SlamAction SlamNode) {
             float delay = bossController.AttackStats.slamDelay;
             int facingDir = bossController.Facing;

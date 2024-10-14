@@ -27,6 +27,11 @@ public class Boss2Controller : MonoBehaviour
     private float _lastBiteTime;
     private float _lastSpitTime;
     private float _lastWhipTime;
+    //cyan charge variable
+    private float _lastChargeTime;
+    private bool _charging = false;
+    private bool _animating = false;
+    private bool _chargeCanDamage = true;
     # endregion
 
     # region Accessors
@@ -39,6 +44,9 @@ public class Boss2Controller : MonoBehaviour
     public float LastBiteTime { get { return _lastBiteTime; } set { _lastBiteTime = value;}}
     public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value;}}
     public float LastWhipTime { get { return _lastWhipTime; } set { _lastWhipTime = value;}}
+    public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
+    public bool Charging { get { return _charging; } set { _charging = value; }}
+    public bool NewCharge { set { _chargeCanDamage = value; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
     # endregion
 
@@ -76,6 +84,11 @@ public class Boss2Controller : MonoBehaviour
             }),
             new SequenceNode(new List<Boss2Node>
             {
+               new ChargeCondition(this),
+               new ChargeAction(this)
+            }),
+            new SequenceNode(new List<Boss2Node>
+            {
                 new PursuitCondition(this),
                 new PursuitAction(this)
             })
@@ -87,12 +100,25 @@ public class Boss2Controller : MonoBehaviour
     /// </summary>
     void Update()
     {
+        _animating = _charging;
+
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
         _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);  //for debug
         _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
 
-        // execute the behavior tree
-        _behaviorTree.Execute(this);
+        if (!_animating) {
+            // execute the behavior tree
+            _behaviorTree.Execute(this);
+        }
+        //if animating, check if we are charging and should deal charge damage
+        else if (_charging && _chargeCanDamage && _distanceToPlayer < 1.5 && _col.IsTouching(_player.GetComponent<Collider2D>())) {
+            Debug.Log("dealing color damage");
+            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.chargeDamage, _attackStats.chargeColor); //deals damage to player if in contact during the charge
+            _chargeCanDamage = false;
+        }
+        else {
+            //Debug.Log("Charge preconditions failed. Charging: " + _charging + ", CanDamage: " + _chargeCanDamage + ", In Range: "  + (_distanceToPlayer) + ", Is Touching: " + _col.IsTouching(_player.GetComponent<Collider2D>()));
+        }
     }
 }

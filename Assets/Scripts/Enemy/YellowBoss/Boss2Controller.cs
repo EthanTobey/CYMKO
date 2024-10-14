@@ -6,7 +6,7 @@ using static Boss2SequenceManager.Boss2Sequences;
 using static Boss2AI.Boss2Node;
 
 /// <summary>
-/// Controls the behavior of the cyan boss in the game.
+/// Controls the behavior of the yellow boss in the game.
 /// </summary>
 public class Boss2Controller : MonoBehaviour
 {

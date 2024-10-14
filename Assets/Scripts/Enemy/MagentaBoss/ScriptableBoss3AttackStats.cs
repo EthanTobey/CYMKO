@@ -10,10 +10,25 @@ public class ScriptableBoss3AttackStats : ScriptableObject
 
 
     [Header("Claw")]
+
     [Tooltip("The attack range of the claw attack")]
     public float clawRange = 1.5f;  
+    [Tooltip("Damage dealt by the claw attack")]
+    public int clawDamage = 10;
+    [Tooltip("Cooldown for the claw attack")]
+    public float clawCooldown = 2.0f;
+    [Tooltip("Speed at which the boss swoops down during the claw attack")]
+    public float swoopSpeed = 8f;
+
 
     [Header("Beak")]   
+
+    [Tooltip("The attack range of the beak attack")]
+    public float beakRange = 2.0f;
+    [Tooltip("The damage of the beak attack")]
+    public int beakDamage = 1;
+    [Tooltip("Cooldown of beak attack")]
+    public float beakCooldown = 1.5f;
 
 
     [Header("Ink Bomb")]   

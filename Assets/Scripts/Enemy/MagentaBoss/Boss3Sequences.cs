@@ -22,7 +22,31 @@ namespace Boss3SequenceManager
 
             public override bool Execute(Boss3Controller bossController) 
             {
-                Debug.Log("Claw");
+                bool isGrounded = IsGrounded(bossController);
+
+                if (!isGrounded)
+                {
+                    Debug.Log("Swoop Claw Attack");
+                    // Swoop down towards the player
+                    Vector2 swoopDirection = (bossController.PlayerPosition - bossController.BossPosition).normalized;
+                    bossController.BossRB.velocity = swoopDirection * bossController.AttackStats.swoopSpeed;             
+                }
+                else
+                {
+                    Debug.Log("Ground Claw Attack");
+                }
+                // Attack
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.clawRange, Vector2.right * bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
+
+                if (hit.collider != null && hit.collider.tag == "Player") 
+                {
+                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    if (playerHealth != null)
+                        playerHealth.takeDamage(bossController.AttackStats.clawDamage);
+                }
+
+                // Update last attack time
+                bossController.LastClawTime = Time.time;
                 return true;
             }
         }
@@ -36,8 +60,25 @@ namespace Boss3SequenceManager
 
             public override bool Execute(Boss3Controller bossController) 
             {
-                return true;
+                if (Time.time <= bossController.LastClawTime + bossController.AttackStats.clawCooldown)
+                return false;
+
+                if (bossController.DistanceToPlayer <= bossController.AttackStats.clawRange)
+                {
+                    return true;
+                }
+
+                return false;
             }
+        }
+
+        // If the boss is on ground
+        public static bool IsGrounded(Boss3Controller bossController)
+        {
+            Vector2 rayOrigin = (Vector2)bossController.transform.position + new Vector2(0f, -bossController.GetComponent<Collider2D>().bounds.extents.y);
+            RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, 0.1f, LayerMask.GetMask("Default"));
+
+            return hit.collider != null;
         }
 
         /// <summary>
@@ -49,7 +90,23 @@ namespace Boss3SequenceManager
 
             public override bool Execute(Boss3Controller bossController) 
             {
-                Debug.Log("Beak");
+                Debug.Log("Beak Attack");
+
+                if (bossController.PlayerPosition.x < bossController.BossPosition.x)
+                    bossController.Facing = -1;  // Face left
+                else
+                    bossController.Facing = 1;   // Face right
+
+                RaycastHit2D hit = Physics2D.Raycast(bossController.HeadPosition, Vector2.right * bossController.Facing, bossController.AttackStats.beakRange, bossController.AttackStats.viewableLayer);
+
+                if (hit.collider != null && hit.collider.tag == "Player") 
+                {
+                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    if (playerHealth != null)
+                        playerHealth.takeDamage(bossController.AttackStats.beakDamage);
+                }
+
+                bossController.LastBeakTime = Time.time;
                 return true;
             }
         }
@@ -63,7 +120,17 @@ namespace Boss3SequenceManager
 
             public override bool Execute(Boss3Controller bossController) 
             {
-                return true;
+                if (!Boss3Sequences.IsGrounded(bossController)) return false;
+
+                if (Time.time <= bossController.LastBeakTime + bossController.AttackStats.beakCooldown)
+                    return false;
+
+                if (Mathf.Abs(bossController.PlayerPosition.x - bossController.BossPosition.x) <= bossController.AttackStats.beakRange)
+                {
+                    return true;
+                }
+
+                return false;
             }
         }
 

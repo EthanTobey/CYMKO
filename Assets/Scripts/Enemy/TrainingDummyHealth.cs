@@ -23,6 +23,10 @@ public class TrainingDummyHealth : EnemyHealth
         healthBar.UpdateHealth(currentHealth, maxHealth);
     }
 
+    new public void takeDamage(int damage, ColorStates attackColor) { //training dummies have no color check
+        takeDamage(damage);
+    }
+
     public override void Die(){
         //SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
         Debug.Log("died");

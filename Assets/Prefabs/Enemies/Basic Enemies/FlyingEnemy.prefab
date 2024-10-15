@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6504090605903351615}
   - component: {fileID: 7595573667170827851}
   - component: {fileID: 1129659160881750823}
+  - component: {fileID: 3064433400199336439}
   m_Layer: 6
   m_Name: FlyingEnemy
   m_TagString: Enemy
@@ -194,3 +195,15 @@ MonoBehaviour:
   flyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
   patrolLeftBound: {fileID: 0}
   patrolRightBound: {fileID: 0}
+--- !u!114 &3064433400199336439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144797626931299202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2dac8ef7906212d4a95f062f7348ba1f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

@@ -292,6 +292,7 @@ GameObject:
   - component: {fileID: 3423564792484631254}
   - component: {fileID: 8472256981324255263}
   - component: {fileID: 8741453907055483466}
+  - component: {fileID: 5155464050501822671}
   m_Layer: 6
   m_Name: TestYellowBoss
   m_TagString: Enemy
@@ -442,6 +443,19 @@ MonoBehaviour:
   maxHealth: 20
   enemyStats: {fileID: 11400000, guid: 899f969e5ad183d47b4039673559ec44, type: 2}
   enemyHealthDebug: 0
+--- !u!114 &5155464050501822671
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1536159681371284588}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 483272d1779663c4d806366028221350, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bossColor: 2
 --- !u!1 &3029098316953617247
 GameObject:
   m_ObjectHideFlags: 0

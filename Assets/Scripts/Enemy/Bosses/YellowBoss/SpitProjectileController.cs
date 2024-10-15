@@ -1,11 +1,8 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class SpitProjectileController : MonoBehaviour
-{
-    private Rigidbody2D rb;
+public class SpitProjectileController : AbstractProjectileController {
     private Boss2Controller bossController;
     Boolean playerHit = false;  //check if the player has already been hit in case of multiple colliders
 
@@ -15,30 +12,27 @@ public class SpitProjectileController : MonoBehaviour
 
     //initialize the spit projectile with inputs
     public void Initialize(Boss2Controller _bossController) {
+        _speed = _bossController.AttackStats.spitSpeed;
+        _damage = _bossController.AttackStats.spitImpactDamage;
         this.bossController = _bossController;
     }
 
-    //initialization that happens automatically on instantiation
-    private void Awake() 
-    {
-        rb = GetComponent<Rigidbody2D>(); 
+    //set initial velocity with direction to player
+    protected override void Start() {
+        _rb.velocity = CalculateLaunchVelocity();
+        _selfDestructTime = 10;
         StartCoroutine("SelfDestruct");    //make the spit automatically disappear after a time if hits nothing
     }
 
-    //set initial velocity with direction to player
-    private void Start() {
-        rb.velocity = CalculateLaunchVelocity(); 
-    }
-
     ///handles collision
-    private void OnTriggerEnter2D(Collider2D collision) {
+    protected override void OnTriggerEnter2D(Collider2D collision) {
         //get player's health component
-         PlayerHealth playerHealth = collision.GetComponent<PlayerHealth>();
+        PlayerHealth playerHealth = collision.GetComponent<PlayerHealth>();
 
         //if hit player, do damage
         if (collision.CompareTag("Player")) {       //CURRENTLY works where gives no puddle if direct hit
             if (playerHealth != null  && !playerHit) {
-                playerHealth.takeDamage(bossController.AttackStats.spitImpactDamage);
+                playerHealth.takeDamage(_damage, ColorStates.yellow); //deals yellow color-type damage
                 playerHit = true;
                 Destroy(gameObject); 
             } 
@@ -63,19 +57,13 @@ public class SpitProjectileController : MonoBehaviour
         float xDist = bossController.PlayerPosition.x - bossController.HeadPosition.x;  
         float yDist = bossController.PlayerPosition.y - bossController.HeadPosition.y;
         //calculate t - //Note - spit speed is being used as horizontal speed
-        float timeToTarget = Mathf.Abs(xDist) / bossController.AttackStats.spitSpeed;  
+        float timeToTarget = Mathf.Abs(xDist) / _speed;  
         //calculate xVelo
-        float xVelo = xDist / Mathf.Abs(xDist) * bossController.AttackStats.spitSpeed;  //xDist / abs(xDist) targets left or right
+        float xVelo = xDist / Mathf.Abs(xDist) * _speed;  //xDist / abs(xDist) targets left or right
         //calculate yVelo: Vy = (dy + 0.5gt^2) / t
-        float yVelo = (yDist + -0.5f * Physics2D.gravity.y * rb.gravityScale * Mathf.Pow(timeToTarget, 2)) / timeToTarget;
+        float yVelo = (yDist + -0.5f * Physics2D.gravity.y * _rb.gravityScale * Mathf.Pow(timeToTarget, 2)) / timeToTarget;
 
         //return the launch vector
         return new Vector2(xVelo, yVelo);
-    }
-
-    //automatically destroy the projectile if not triggered in 3 seconds
-    private IEnumerator SelfDestruct() {
-        yield return new WaitForSeconds(10);
-        Destroy(gameObject);
     }
 }

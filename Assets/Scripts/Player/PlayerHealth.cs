@@ -8,7 +8,8 @@ public class PlayerHealth : AbstractHealth
     [SerializeField] int maxStamina;
     [SerializeField] float stamRefillTime;
     private float stamTime;
-    private PlayerColor playerColor;
+
+    private bool invulnerable; //cheat check
 
     // Start is called before the first frame update
     protected override void Start() {
@@ -17,47 +18,36 @@ public class PlayerHealth : AbstractHealth
             ResetPlayerStats();
             StaticGameState.gameStarted = true;
         }
-        playerColor = GetComponent<PlayerColor>();   //get the player color component
     }
 
     // Update is called once per frame
-    protected override void Update() {
-        base.Update();
+    protected void Update() {
         stamTime += Time.deltaTime;
         if(StaticGameState.playerStamina < maxStamina && stamTime >= stamRefillTime) {
             stamTime = 0;
             StaticGameState.playerStamina++;
         }
 
-        /* FOR DEBUG PURPOSES ONLY!!! */
+        /* FOR DEBUG (or demo) PURPOSES ONLY!!! */
         if (Input.GetKeyDown(KeyCode.J)){
             takeDamage(1);
-        }
+        } else if (Input.GetKeyDown(KeyCode.N)) //toggle invincibility
+            invulnerable = !invulnerable; //to be clear, kill box/insta-kill still works, this only prevents direct damage
+
     }
 
     public void ResetPlayerStats(){
         StaticGameState.resetPlayerStats(maxHealth, maxStamina);
     }
 
-    //take damage method call for greyscale attacks
-    public override void takeDamage(int damage) { 
+    public override void takeDamage(int damage) {
+        if (invulnerable)
+            return;
         this.setCurrentHealth(this.getCurrentHealth() - damage);
-            //animations and sound fx here
-        if (this.getCurrentHealth() <= 0){
-            this.Die();
-        }
-    }
+        //animations and sound fx here
 
-    //take damage overloaded method call for color attacks
-    public void takeDamage(int damage, ColorStates color) {
-        //only take damage if colors don't match
-        if (playerColor.getColor() != color) {
-            Debug.Log("Taking damage from color: " + color); 
-            takeDamage(damage);  //deal the damage the normal way
-        }
-        else {
-            Debug.Log("No damage taken - color blocked!");
-        }
+        if (this.getCurrentHealth() <= 0)
+            this.Die();
     }
 
     public override void Die(){

@@ -2,12 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class FlyingBombController : MonoBehaviour
-{
+//not derived from abstractprojectile because, while ostensibly very similar, it's different enough to override pretty much every method
+public class FlyingBombController : MonoBehaviour { 
     private Rigidbody2D rb;
     private float speed;   //the speed of the bomb
     private int damage;
     private float explosionRadius;
+    private ColorStates color;
 
     //tracks if the player has already been hit so that bomb can't damage twice
     private bool playerHit = false;
@@ -15,31 +16,28 @@ public class FlyingBombController : MonoBehaviour
     private SpriteRenderer explosionSprite;
 
     //initialize the bomb with inputs
-    public void Initialize(float _speed, int _damage, float _radius) 
-    {
+    public void Initialize(float _speed, int _damage, float _radius, ColorStates _color)  {
         speed = _speed;
         damage = _damage;
         explosionRadius = _radius;
+        color = _color;
     } 
 
     //initialization that happens automatically on instantiation
-    private void Awake() 
-    {
+    private void Awake() {
         rb = GetComponent<Rigidbody2D>();
         explosionSprite = transform.Find("Explosion").gameObject.GetComponent<SpriteRenderer>();  //get the explosionSprite
         explosionSprite.enabled = false;  //make sure the explosion starts hidden
     }
 
     //set initial velocity, bomb lifecycle
-    private void Start() 
-    {
+    private void Start() {
         rb.velocity = Vector2.down * speed;  //make the bomb move down
         StartCoroutine("SelfDestruct");    //make the bomb automatically explode after a time if hits nothing
     }
 
     //handles collision
-    private void OnTriggerEnter2D(Collider2D collision) 
-    {
+    private void OnTriggerEnter2D(Collider2D collision) {
         //if hit anything other than enemy - currently coded to pass through other enemies
         if (!collision.CompareTag("Enemy")) {
             Explode();
@@ -47,8 +45,7 @@ public class FlyingBombController : MonoBehaviour
     }
 
     //makes bomb explode - note to deal damage, player must have "Player" tag
-    private void Explode()
-    {
+    private void Explode() {
         //collect all colliders in AOE radius
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, explosionRadius);
 
@@ -57,7 +54,7 @@ public class FlyingBombController : MonoBehaviour
             if (collider.CompareTag("Player") && !playerHit) {  //if hit player
                 PlayerHealth playerHealth = collider.GetComponent<PlayerHealth>();  //get player's health
                 if (playerHealth != null) {
-                    playerHealth.takeDamage(damage);   //damage the player
+                    playerHealth.takeDamage(damage, color);   //damage the player with color check
                     playerHit = true;
                 }
             }

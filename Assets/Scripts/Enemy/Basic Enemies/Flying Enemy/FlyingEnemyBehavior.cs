@@ -9,21 +9,20 @@ public class FlyingEnemyBehavior : MonoBehaviour
     private float nextMeleeAttackTime = 0f;
     private float nextBombAttackTime = 0f;
     private GameObject player;
+    private EnemyColor color;
 
-    void Start() 
-    {
+    void Start()  {
         player = GameObject.FindWithTag("Player");
+        color = GetComponent<EnemyColor>();
     }
     
-    void Update() 
-    {
+    void Update()  {
         MeleeAttackPlayer();  //check if can melee attack
         BombAttackPlayer();   //check if can bomb attack
     }
 
     //do bomb attack - NOTE player must have "Player" tag
-    private void BombAttackPlayer() 
-    {
+    private void BombAttackPlayer() {
         //check if player is in range && bomb attack not on cooldown
         if (PlayerInBombRange() && Time.time >= nextBombAttackTime) {
             GameObject bomb = Instantiate(flyingStats.bombPrefab, transform.position, Quaternion.identity);  //create a bomb
@@ -31,7 +30,7 @@ public class FlyingEnemyBehavior : MonoBehaviour
 
             //run the Initialize method for the bomb
             if (bombController != null) {
-                bombController.Initialize(flyingStats.bombFlySpeed, flyingStats.bombDamage, flyingStats.bombExplosionRadius);
+                bombController.Initialize(flyingStats.bombFlySpeed, flyingStats.bombDamage, flyingStats.bombExplosionRadius, color.getColor());
             }
             nextBombAttackTime = Time.time + flyingStats.bombCooldown;
             //set bomb attack on cooldown

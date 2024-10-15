@@ -96,10 +96,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 8874404444765057285}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8be45edabb7f7a040a0ec8f4b47368b4, type: 3}
+  m_Script: {fileID: 11500000, guid: d4f0efcc55eec4e48a27d42e452e0c49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  environmentParentName: Environment
 --- !u!50 &-6265184032685209943
 Rigidbody2D:
   serializedVersion: 4

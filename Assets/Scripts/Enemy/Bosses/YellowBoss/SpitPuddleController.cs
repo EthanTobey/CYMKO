@@ -62,7 +62,7 @@ public class SpitPuddleController : MonoBehaviour
     private IEnumerator DealPuddleDamage(PlayerHealth playerHealth) {
         //deal damage as long as player is still in puddle
         while (playerInPuddle) {
-            playerHealth.takeDamage(AttackStats.spitTickDamage);
+            playerHealth.takeDamage(AttackStats.spitTickDamage, ColorStates.yellow);
             yield return new WaitForSeconds(AttackStats.spitTimePerTick);  //wait tick time before dealing damage again
         }
     }

@@ -101,9 +101,8 @@ public class Boss1Controller : MonoBehaviour
         if (!_animating)
             _behaviorTree.Execute(this); // execute the behavior tree if not currently executing slam or charge
 
-        //NOTE: this is where the charge attack deals its damage - FIX LATER?
         else if (_charging && _chargeCanDamage && _distanceToPlayer < 1 && _col.IsTouching(_player.GetComponent<Collider2D>())) {
-            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.damage[2], _attackStats.chargeColor); //deals damage to player if in contact during the charge
+            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.damage[2], _attackStats.chargeColor); //deals color damage to player if in contact during the charge
             _chargeCanDamage = false;
         }
     }

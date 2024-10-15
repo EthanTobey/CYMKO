@@ -2,19 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class ProjectileEnemyBehavior : MonoBehaviour
-{
+public class ProjectileEnemyBehavior : MonoBehaviour {
     public bool CanSeePlayer;
     public ScriptableProjectileEnemyStats projectileEnemyStats; 
     private float nextAttackTime = 0f; 
     private GameObject player;  
     private bool isFacingLeft = true;  
     [SerializeField] private GameObject projectilePrefab; 
+    private EnemyColor enemyColor;
 
-    void Start()
-    {
+    void Start() {
         CanSeePlayer = false;
         player = GameObject.FindWithTag("Player");
+        enemyColor = GetComponent<EnemyColor>();
     }
 
     private bool PlayerInRange()
@@ -32,11 +32,9 @@ public class ProjectileEnemyBehavior : MonoBehaviour
 
         GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
 
-        EnemyBulletController bulletController = projectile.GetComponent<EnemyBulletController>();
+        EnemyProjectileController bulletController = projectile.GetComponent<EnemyProjectileController>();
         if (bulletController != null)
-        {
-            bulletController.Initialize(direction, projectileEnemyStats.ProjectileSpeed, projectileEnemyStats.AttackDamage);
-        }       
+            bulletController.Initialize(direction, projectileEnemyStats.ProjectileSpeed, projectileEnemyStats.AttackDamage, enemyColor.getColor());
     }
 
 

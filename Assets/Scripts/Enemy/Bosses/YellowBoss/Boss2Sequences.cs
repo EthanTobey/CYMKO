@@ -13,12 +13,6 @@ namespace Boss2SequenceManager
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
-        void OnDrawGizmos()
-        {
-            Boss2Controller bossController = GetComponent<Boss2Controller>();
-            Gizmos.DrawWireSphere(bossController.HeadPosition, bossController.AttackStats.biteRange);
-        }
-
         /// <summary>
         /// Represents the bite action performed by the boss.
         /// </summary>

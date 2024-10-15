@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b5ab43ded4e514c952f2a9383cdbb1, type: 3}
+  m_Name: Boss2AttackStats
+  m_EditorClassIdentifier: 
+  viewableLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  biteRange: 1.5
+  biteDamage: 1
+  biteCooldown: 1
+  tailWhipRange: 2
+  tailWhipDamage: 2
+  knockbackForce: 5
+  tailWhipCooldown: 3
+  spitProjectilePrefab: {fileID: 5295318216042315459, guid: c4a3de226d2767d49af1ed09c7f781da, type: 3}
+  spitPuddlePrefab: {fileID: 5466084046217942158, guid: 84666522d42d34e44b60f1ad54301169, type: 3}
+  spitSpeed: 9
+  minSpitRange: 3.5
+  maxSpitRange: 20
+  spitImpactDamage: 3
+  spitTickDamage: 1
+  spitDuration: 3
+  spitTimePerTick: 1
+  spitSplashRadius: 1.5
+  spitCooldown: 4
+  chargeColor: 1
+  chargeDamage: 2
+  chargeRange: 10
+  chargeAttackDuration: 1
+  chargingPower: 35
+  chargeDelay: 1
+  stunDuration: 1.5
+  chargeCooldown: 8
+  pursuitSpeed: 5

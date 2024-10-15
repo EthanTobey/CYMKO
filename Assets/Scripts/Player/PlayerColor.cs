@@ -19,7 +19,7 @@ public class PlayerColor : AbstractColorState {
 
 
     //this will have access to the sprites and animator as needed
-    void Start() {
+    private void Start() {
         controller = GetComponent<PlayerController>();
         health = GetComponent<PlayerHealth>();
 
@@ -136,7 +136,7 @@ public class PlayerColor : AbstractColorState {
         else
             shootDir = new Vector2(transform.localScale.x, 0);  //shoot in horizontal direction player is facing if not aiming up
         GameObject projectile = Instantiate(_atkStats.projectilePrefab, transform.position, Quaternion.identity);
-        PlayerBulletController bulletController = projectile.GetComponent<PlayerBulletController>();
+        PlayerProjectileController bulletController = projectile.GetComponent<PlayerProjectileController>();
 
         if (bulletController != null)
             bulletController.Initialize(shootDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
@@ -181,7 +181,7 @@ public class PlayerColor : AbstractColorState {
             EnemyHealth EnemyHealth = enemy.GetComponent<EnemyHealth>();
             if (EnemyHealth != null)
             {     //check that it is a health that isn't PlayerHealth --> later just check that it is an EnemyHealth once that exists
-                EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]);   //take damage from the current color
+                EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor], currentColor);   //deals color damage
             }
             //for proof of concept for now since enemies don't have a health class yet
             Debug.Log("AOE hit: " + enemy.gameObject.name);
@@ -204,7 +204,7 @@ public class PlayerColor : AbstractColorState {
             //if hit enemy
             if (other != null && other.gameObject.CompareTag("Enemy")) { 
                 EnemyHealth EnemyHealth = other.GetComponent<Collider2D>().GetComponent<EnemyHealth>();
-                EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]);
+                EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor], currentColor); //deals color damage (cyan type)
             }
 
         }

@@ -9,6 +9,8 @@ public class PlayerHealth : AbstractHealth
     [SerializeField] float stamRefillTime;
     private float stamTime;
 
+    private bool invulnerable; //cheat check
+
     // Start is called before the first frame update
     protected override void Start() {
         base.Start();
@@ -19,31 +21,33 @@ public class PlayerHealth : AbstractHealth
     }
 
     // Update is called once per frame
-    protected override void Update() {
-        base.Update();
+    protected void Update() {
         stamTime += Time.deltaTime;
         if(StaticGameState.playerStamina < maxStamina && stamTime >= stamRefillTime) {
             stamTime = 0;
             StaticGameState.playerStamina++;
         }
 
-        /* FOR DEBUG PURPOSES ONLY!!! */
+        /* FOR DEBUG (or demo) PURPOSES ONLY!!! */
         if (Input.GetKeyDown(KeyCode.J)){
             takeDamage(1);
-        }
+        } else if (Input.GetKeyDown(KeyCode.N)) //toggle invincibility
+            invulnerable = !invulnerable; //to be clear, kill box/insta-kill still works, this only prevents direct damage
+
     }
 
     public void ResetPlayerStats(){
         StaticGameState.resetPlayerStats(maxHealth, maxStamina);
     }
 
-    public override void takeDamage(int damage){ //string attackColor) {
-        //if (attackColor != this.getColor()) // where color is the enemy's color
-            this.setCurrentHealth(this.getCurrentHealth() - damage);
-            //animations and sound fx here
-        if (this.getCurrentHealth() <= 0){
+    public override void takeDamage(int damage) {
+        if (invulnerable)
+            return;
+        this.setCurrentHealth(this.getCurrentHealth() - damage);
+        //animations and sound fx here
+
+        if (this.getCurrentHealth() <= 0)
             this.Die();
-        }
     }
 
     public override void Die(){

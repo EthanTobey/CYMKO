@@ -2142,7 +2142,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1087184328}
   - component: {fileID: 1087184327}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Grid
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3152,7 +3152,7 @@ GameObject:
   - component: {fileID: 1531554461}
   - component: {fileID: 1531554460}
   - component: {fileID: 1531554462}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}

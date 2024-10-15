@@ -13,6 +13,12 @@ namespace Boss2SequenceManager
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
+        void OnDrawGizmos()
+        {
+            Boss2Controller bossController = GetComponent<Boss2Controller>();
+            Gizmos.DrawWireSphere(bossController.HeadPosition, bossController.AttackStats.biteRange);
+        }
+
         /// <summary>
         /// Represents the bite action performed by the boss.
         /// </summary>
@@ -26,7 +32,7 @@ namespace Boss2SequenceManager
                 SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
                 bossController.GetComponent<Boss2Sequences>().BiteVisual(biteSprite);
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
-                                                        new Vector2(bossController.Facing, bossController.HeadPosition.y), 0f, bossController.AttackStats.viewableLayer);
+                                                        Vector2.right, 0f, bossController.AttackStats.viewableLayer); //direction vector is irrelevant since it goes 0f distance
                 //if we hit the player
                 if (hit.collider != null && hit.collider.tag =="Player") {
                     PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
@@ -199,7 +205,7 @@ namespace Boss2SequenceManager
                     bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
 
                     if(direction.x != bossController.Facing) { // if the player has moved behind the boss
-                        bossController.transform.localScale = new Vector2(-1.4f * direction.x, 1.75f); // flips the boss to face the player
+                        bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                         bossController.Facing *= -1;
                     }
                 }

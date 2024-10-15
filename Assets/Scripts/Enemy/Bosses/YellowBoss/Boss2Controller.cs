@@ -26,12 +26,12 @@ public class Boss2Controller : MonoBehaviour
     private float _colliderShift;
     private float _lastBiteTime;
     private float _lastSpitTime;
+    private bool _spitting = false;             //to stop the snake while spitting for a rearing animation
     private float _lastWhipTime;
-    //cyan charge variable
     private float _lastChargeTime;
     private bool _charging = false;
     private bool _animating = false;
-    private bool _chargeCanDamage = true;
+    private bool _chargeCanDamage = false;  //charge will set this to true once started
     # endregion
 
     # region Accessors
@@ -100,11 +100,11 @@ public class Boss2Controller : MonoBehaviour
     /// </summary>
     void Update()
     {
-        _animating = _charging;
+        _animating = _charging || _spitting;
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
-        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);  //for debug
+        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.09f);
         _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
 
         if (!_animating) {

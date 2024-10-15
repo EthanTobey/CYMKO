@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   viewableLayer:
     serializedVersion: 2
-    m_Bits: 0
-  biteRange: 1.5
+    m_Bits: 8
+  biteRange: 1
   biteDamage: 1
   biteCooldown: 1
   tailWhipRange: 2

@@ -31,7 +31,7 @@ public class Boss1Controller : MonoBehaviour
     private float _lastChargeTime;
     private bool _charging = false;
     private bool _animating = false;
-    private bool _chargeCanDamage = true;
+    private bool _chargeCanDamage = false;
     #endregion
 
     # region Accessors

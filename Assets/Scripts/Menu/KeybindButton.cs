@@ -13,8 +13,8 @@ public class KeybindButton : MonoBehaviour
     
     void Start() {
         keyText = this.transform.GetChild(0).gameObject.GetComponent<TextMeshProUGUI>();
-        //KeyCode keyCode = (KeyCode)moveStats.GetType().GetField(stat).GetValue(moveStats);
-        //keyText.text = checkForSpecialKeys(keyCode, keyCode.ToString()).ToUpper();
+        KeyCode keyCode = (KeyCode)moveStats.GetType().GetField(stat).GetValue(moveStats);
+        keyText.text = checkForSpecialKeys(keyCode, keyCode.ToString()).ToUpper();
     }
 
     public void changeKeyBinding(){

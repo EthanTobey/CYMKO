@@ -47,6 +47,7 @@ public class Boss2Controller : MonoBehaviour
     public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
     public bool Charging { get { return _charging; } set { _charging = value; }}
     public bool NewCharge { set { _chargeCanDamage = value; } }
+    public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public Rigidbody2D BossRB { get { return _bossRB; } }
     # endregion
 
@@ -100,7 +101,7 @@ public class Boss2Controller : MonoBehaviour
     /// </summary>
     void Update()
     {
-        _animating = _charging || _spitting;
+        _animating = _charging || _spitting;   //if we are animating charge or spit, don't do next action
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;

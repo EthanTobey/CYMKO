@@ -113,15 +113,8 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController)
             {
-                //create the inkSpit
-                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
-                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
-
-                //run the Initialize method for the ink spit
-                if (spitController != null) {
-                    spitController.Initialize(bossController);
-                }
-                bossController.LastSpitTime = Time.time;
+                bossController.Spitting = true;
+                bossController.GetComponent<Boss2Sequences>().ExecuteSpit(bossController);
                 return true; 
             }
         }
@@ -234,6 +227,10 @@ namespace Boss2SequenceManager
         public void ExecuteCharge(Boss2Controller bossController) {
             StartCoroutine(Charge(bossController));
         }
+
+        public void ExecuteSpit(Boss2Controller bossController) {
+            StartCoroutine(Spit(bossController));
+        }
         #endregion
 
         #region Coroutines
@@ -265,6 +262,29 @@ namespace Boss2SequenceManager
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.LastChargeTime = Time.time;
+        }
+
+        //spit abstracted to coroutine to support movement stopping during spit
+        private IEnumerator Spit(Boss2Controller bossController) {
+            //stop moving - remove all momentum
+            bossController.BossRB.velocity = Vector2.zero;
+
+            //wait one third of delay time before shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
+
+            //create the inkSpit
+            GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
+            SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+            //run the Initialize method for the ink spit
+            if (spitController != null) {
+                spitController.Initialize(bossController);
+            }
+            bossController.LastSpitTime = Time.time;
+
+            //stand still for remaining 2/3 delay time after shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
+            bossController.Spitting = false;  //spit action done --> allow movement again
         }
         #endregion
     }

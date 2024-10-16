@@ -69,6 +69,8 @@ public class ScriptableBoss2AttackStats : ScriptableObject
 
   [Tooltip("Cooldown of spit attack")]
   public float spitCooldown = 4f;
+  [Tooltip("How long the boss stands still while spitting")]
+  public float spitStopMoveDuration = 1f;
 
 
   [Header("Charge")]

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   viewableLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   clawRange: 1.5
   clawDamage: 10
   clawCooldown: 2
@@ -22,4 +22,12 @@ MonoBehaviour:
   beakRange: 2
   beakDamage: 1
   beakCooldown: 1.5
+  bombDamage: 2
+  bombCooldown: 5
+  maxBombHeight: 10
+  minBombHeight: 1
+  bombFlySpeed: 10
+  bombHorizError: 0.5
+  bombExplosionRadius: 0.5
+  bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
   pursuitSpeed: 5

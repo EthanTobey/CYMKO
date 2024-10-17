@@ -12,7 +12,7 @@ public class ScriptableBoss2AttackStats : ScriptableObject
 
   [Header("Bite")]
   [Tooltip("The attack range of the bite attack")]
-  public float biteRange = 1.5f;     //a bit longer than the player's default 
+  public float biteRange = 1;     //a bit longer than the player's default 
   [Tooltip("The damage of the bite attack")]
   public int biteDamage = 1;
   [Tooltip("Cooldown of bite attack")]
@@ -41,7 +41,7 @@ public class ScriptableBoss2AttackStats : ScriptableObject
   public GameObject spitPuddlePrefab;
 
   [Tooltip("Prefab for the spit projectile")]
-  public float spitSpeed = 7f;
+  public float spitSpeed = 9;
 
    [Tooltip("Gravity level applied to spit projectile")]
    public float spitGravityScale = 1f;

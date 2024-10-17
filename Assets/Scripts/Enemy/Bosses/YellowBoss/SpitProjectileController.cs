@@ -57,16 +57,12 @@ public class SpitProjectileController : AbstractProjectileController {
         //use kinematics: xDist = xVelo * time  | yDist = yVelo*time - 0.5g*t^2
         float xDist = bossController.PlayerPosition.x - bossController.HeadPosition.x;  
         float yDist = bossController.PlayerPosition.y - bossController.HeadPosition.y;
-        Debug.Log("Distances: " + xDist + ", " + yDist);
         //calculate t - //Note - spit speed is being used as horizontal speed
-        float timeToTarget = Mathf.Abs(xDist) / _speed;  
-        Debug.Log("Time to Target: " + timeToTarget);
+        float timeToTarget = Mathf.Abs(xDist) / _speed; 
         //calculate xVelo
         float xVelo = xDist / Mathf.Abs(xDist) * _speed;  //xDist / abs(xDist) targets left or right
         //calculate yVelo: Vy = (dy + 0.5gt^2) / t
         float yVelo = (yDist + -0.5f * Physics2D.gravity.y * _rb.gravityScale * Mathf.Pow(timeToTarget, 2)) / timeToTarget;
-        Debug.Log("Gravity: G = " + Physics2D.gravity.y + ", gravScale = " + _rb.gravityScale + "combined = " + (Physics2D.gravity.y * _rb.gravityScale));
-        Debug.Log("Launch velos: " + xVelo + ", " + yVelo);
 
         //return the launch vector
         return new Vector2(xVelo, yVelo);

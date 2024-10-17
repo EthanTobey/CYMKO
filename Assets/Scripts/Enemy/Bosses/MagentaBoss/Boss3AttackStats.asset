@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 21967b1f3dc077749b51e01838150e29, type: 3}
-  m_Name: AttackStats
+  m_Name: Boss3AttackStats
   m_EditorClassIdentifier: 
   viewableLayer:
     serializedVersion: 2

@@ -149,7 +149,7 @@ namespace Boss3SequenceManager
 
             //run the Initialize method for the bomb
             if (bombController != null) {
-                bombController.Initialize(bossController.AttackStats.bombFlySpeed, bossController.AttackStats.bombDamage, bossController.AttackStats.bombExplosionRadius);
+                bombController.Initialize(bossController.AttackStats.bombFlySpeed, bossController.AttackStats.bombDamage, bossController.AttackStats.bombExplosionRadius, ColorStates.magenta); //magenta bomb
             }
             bossController.LastInkBombTime = Time.time;
             //set bomb attack on cooldown
@@ -187,13 +187,13 @@ namespace Boss3SequenceManager
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 
-                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.clawRange) { //tolerance to prevent over-pursuing
+                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.beakRange) { //tolerance to prevent over-pursuing
                     // calculates a new position for the boss and applies a vector to the RB
                     Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
                     bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
 
                     if(direction.x != bossController.Facing) { // if the player has moved behind the boss
-                        bossController.transform.localScale = new Vector2(-1.4f * direction.x, 1.75f); // flips the boss to face the player
+                        bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                         bossController.Facing *= -1;
                     }
                 }

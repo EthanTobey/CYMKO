@@ -1,0 +1,291 @@
+using System.Collections;
+using UnityEngine;
+
+using static Boss2AI.Boss2Node;
+
+namespace Boss2SequenceManager
+{
+    /// <summary>
+    /// Contains attack sequences for the boss.
+    /// </summary>
+    public class Boss2Sequences : MonoBehaviour
+    {
+        // damage event trigger for debugging
+        void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
+
+        /// <summary>
+        /// Represents the bite action performed by the boss.
+        /// </summary>
+        public class BiteAction : ActionNode 
+        {
+            public BiteAction(Boss2Controller bossController) : base(boss => boss.GetComponent<BiteAction>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController) 
+            {
+                Debug.Log("Snake Bite");
+                SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
+                bossController.GetComponent<Boss2Sequences>().BiteVisual(biteSprite);
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
+                                                        Vector2.right, 0f, bossController.AttackStats.viewableLayer); //direction vector is irrelevant since it goes 0f distance
+                //if we hit the player
+                if (hit.collider != null && hit.collider.tag =="Player") {
+                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    if (playerHealth != null)
+                        playerHealth.takeDamage(bossController.AttackStats.biteDamage);
+                }
+                bossController.LastBiteTime = Time.time;
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a bite attack.
+        /// </summary>
+        public class BiteCondition : ConditionNode 
+        {
+            public BiteCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<BiteCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController) 
+            {
+                return Time.time > bossController.LastBiteTime + bossController.AttackStats.biteCooldown &&
+                       bossController.DistanceToPlayer <= bossController.AttackStats.biteRange;
+            }
+        }
+
+        /// <summary>
+        /// Represents the tail whip action performed by the boss.
+        /// </summary>
+        public class TailWhipAction : ActionNode 
+        {
+            public TailWhipAction(Boss2Controller bossController) : base(boss => boss.GetComponent<TailWhipAction>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController) 
+            {
+                Debug.Log("SnakeTail Whip");
+                Vector2 tailWhipDirection = new Vector2(-bossController.Facing, 0);
+        
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.tailWhipRange, 
+                tailWhipDirection, 0f, bossController.AttackStats.viewableLayer);
+        
+                if (hit.collider != null && hit.collider.tag == "Player") {
+
+                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    if (playerHealth != null)
+                        playerHealth.takeDamage(bossController.AttackStats.tailWhipDamage); 
+                        
+                    Rigidbody2D playerRB = hit.collider.GetComponent<Rigidbody2D>();
+                    if (playerRB != null)
+                        playerRB.AddForce(new Vector2(bossController.Facing * -1, 0) * bossController.AttackStats.knockbackForce, ForceMode2D.Impulse);
+                }
+
+                bossController.LastWhipTime = Time.time;
+                return true;   
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a tail whip attack.
+        /// </summary>
+        public class TailWhipCondition : ConditionNode 
+        {
+            public TailWhipCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<TailWhipCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController) 
+            {
+                if (Time.time <= bossController.LastWhipTime + bossController.AttackStats.tailWhipCooldown)
+                    return false;
+
+                bool isPlayerBehind = bossController.PlayerPosition.x < bossController.HeadPosition.x && bossController.Facing > 0 ||
+                                      bossController.PlayerPosition.x > bossController.HeadPosition.x && bossController.Facing < 0;
+        
+                bool isPlayerInRange = bossController.DistanceToPlayer <= bossController.AttackStats.tailWhipRange;
+
+                return isPlayerBehind && isPlayerInRange;
+            }
+        }
+
+        /// <summary>
+        /// Represents the ink spit action performed by the boss.
+        /// </summary>
+        public class InkSpitAction : ActionNode
+        {
+            public InkSpitAction(Boss2Controller bossController) : base(boss => boss.GetComponent<InkSpitAction>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController)
+            {
+                bossController.Spitting = true;
+                bossController.GetComponent<Boss2Sequences>().ExecuteSpit(bossController);
+                return true; 
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform an ink spit attack.
+        /// </summary>
+        public class InkSpitCondition : ConditionNode
+        {
+            public InkSpitCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<InkSpitCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController)
+            {
+                return Time.time > bossController.LastSpitTime + bossController.AttackStats.spitCooldown &&
+                       bossController.DistanceToPlayer >= bossController.AttackStats.minSpitRange &&
+                       bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange;
+            }
+        }
+
+
+        //CYAN CHARGE ATTACK - imported from boss 1
+        #region Charge Attack
+        /// <summary>
+        /// Represents the charge action performed by the boss.
+        /// COLORED Attack - Cyan
+        /// </summary>
+        public class ChargeAction : ActionNode
+        {
+            private Vector2 _chargeDir;
+
+            public ChargeAction(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController) {
+                Debug.Log("Charging");
+
+                bossController.Charging = true;
+                bossController.GetComponent<Boss2Sequences>().ExecuteCharge(bossController);
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a charge attack.
+        /// </summary>
+        public class ChargeCondition : ConditionNode
+        {
+            public ChargeCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss2Controller bossController) {
+                 return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
+            }
+        }
+        #endregion
+
+        #region Pursuit
+        /// <summary>
+        /// Represents the pursuit action for the boss whenever an attack cannot be completed.
+        /// </summary>
+        public class PursuitAction : ActionNode {
+            public PursuitAction(Boss2Controller bossController) : base(boss => boss.GetComponent<PursuitAction>().Execute(bossController)) {}
+
+            /// <summary>
+            /// This Execute override will move the boss in the direction of the player's relative horizontal position.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
+            public override bool Execute(Boss2Controller bossController) 
+            {
+                // boss 2D position + relative horizontal position of the player
+                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
+
+                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.biteRange) { //tolerance to prevent over-pursuing
+                    // calculates a new position for the boss and applies a vector to the RB
+                    Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
+                    bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
+
+                    if(direction.x != bossController.Facing) { // if the player has moved behind the boss
+                        bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
+                        bossController.Facing *= -1;
+                    }
+                }
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can pursue the player.
+        /// </summary>
+        public class PursuitCondition : ConditionNode {
+            public PursuitCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<PursuitCondition>().Execute(bossController)) {}
+
+            /// <summary>
+            /// Returns true as a fall-through case.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns></returns>
+            public override bool Execute(Boss2Controller bossController) 
+            {
+                return true;
+            }
+        }
+        #endregion
+
+        #region Coroutine Callers
+        public void BiteVisual(SpriteRenderer biteSprite) { // shows a "bite sprite" to visualize the attack
+            biteSprite.enabled = true;
+            StartCoroutine(DisplayBite(biteSprite));
+        }
+
+        public void ExecuteCharge(Boss2Controller bossController) {
+            StartCoroutine(Charge(bossController));
+        }
+
+        public void ExecuteSpit(Boss2Controller bossController) {
+            StartCoroutine(Spit(bossController));
+        }
+        #endregion
+
+        #region Coroutines
+        private IEnumerator DisplayBite(SpriteRenderer biteSprite) { //hides the bite sprite after a short time
+            yield return new WaitForSeconds(0.25f);
+            biteSprite.enabled = false;
+        }
+
+        private IEnumerator Charge(Boss2Controller bossController) {
+            float delay = bossController.AttackStats.chargeDelay;
+            bossController.BossRB.velocity = Vector2.zero;
+            for (int i=0; i<delay*2; i++) { //flashes the boss white a few times to telegraph the charge
+                bossController.BossSprite.color = Color.cyan;
+                yield return new WaitForSeconds(delay/4);
+                bossController.BossSprite.color = Color.yellow;   //for the snake, do yellow
+                yield return new WaitForSeconds(delay/4);
+            }
+            bossController.NewCharge = true; //can now deal damage
+            bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
+
+            yield return new WaitForSeconds(bossController.AttackStats.chargeAttackDuration);
+            bossController.BossSprite.color = Color.gray;
+            bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
+            yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
+            bossController.BossRB.velocity = Vector2.zero;
+
+            yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
+            bossController.BossSprite.color = Color.yellow;
+            bossController.NewCharge = false;
+            bossController.Charging = false;
+            bossController.LastChargeTime = Time.time;
+        }
+
+        //spit abstracted to coroutine to support movement stopping during spit
+        private IEnumerator Spit(Boss2Controller bossController) {
+            //stop moving - remove all momentum
+            bossController.BossRB.velocity = Vector2.zero;
+
+            //wait one third of delay time before shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
+
+            //create the inkSpit
+            GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
+            SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+            //run the Initialize method for the ink spit
+            if (spitController != null) {
+                spitController.Initialize(bossController);
+            }
+            bossController.LastSpitTime = Time.time;
+
+            //stand still for remaining 2/3 delay time after shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
+            bossController.Spitting = false;  //spit action done --> allow movement again
+        }
+        #endregion
+    }
+}

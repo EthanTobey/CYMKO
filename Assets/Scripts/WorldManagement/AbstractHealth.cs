@@ -1,38 +1,24 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class AbstractHealth : MonoBehaviour
+public abstract class AbstractHealth : MonoBehaviour {
     //class to be utilized when making enemies/player character hp
     //fields maxHealth, currentHealth, and isAlive. Also has takeDamage and Die functions.
-{
+
     [SerializeField] protected int maxHealth;
     protected int currentHealth;
     protected bool alive;
-    protected int color;
+    protected AbstractColorState color;
 
-    protected virtual void Start()
-    {
-        currentHealth = maxHealth;
-        color = 0;
+    protected virtual void Start() {
+        color = GetComponent<AbstractColorState>();
+        setCurrentHealth(maxHealth);                                                         // set current health to maximum health
+        alive = getCurrentHealth() > 0;                                                     // validates health value
+    }
+
+    public virtual void reset() {
+        setCurrentHealth(maxHealth); //to preserve override functionality in PlayerHealth
         alive = true;
-    }
-
-    protected virtual void Update(){}
-
-    public virtual void reset(){
-        currentHealth = maxHealth;
-        color = 0;
-        alive = true;
-    }
-
-    public virtual void setColor(int hue){
-        this.color = hue;
-    }
-
-    public virtual int getColor(){
-        return this.color;
     }
 
     public virtual bool isAlive(){
@@ -50,15 +36,16 @@ public abstract class AbstractHealth : MonoBehaviour
     public virtual int getMaxHealth(){
         return this.maxHealth;
     }
-    
 
-    public abstract void takeDamage(int damage); //, string attackColor); //could add, int color arg here
-        /* take damage could look like:   
-        takeDamage(int damage, int attackColor) {
-            if (attackColor != color) // where color is the enemy's color
-                currentHealth -= damage;
-                //animations and sound fx here
-        } */
+    public abstract void takeDamage(int damage); //for simple colorless attacks or cheats
+
+    public void takeDamage(int damage, ColorStates attackColor) { //does a damage check for color attacks
+        if(!color.isInvincibleAgainst(attackColor)) {
+            Debug.Log("Taking damage from color: " + attackColor);
+            takeDamage(damage);  //deal the damage the normal way
+        } else
+            Debug.Log("No damage taken - color blocked!");
+    }
 
     public virtual void Die(){
         this.alive = false;

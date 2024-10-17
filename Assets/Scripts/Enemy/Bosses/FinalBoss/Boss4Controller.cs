@@ -1,0 +1,119 @@
+using UnityEngine;
+using System.Collections.Generic;
+using Boss4AI;
+
+using static Boss4SequenceManager.Boss4Sequences;
+using static Boss4AI.Boss4Node;
+
+/// <summary>
+/// Controls the behavior of the yellow boss in the game.
+/// </summary>
+public class Boss4Controller : MonoBehaviour {
+    [SerializeField] private GameObject _player;                            // player reference for distance checks
+    [SerializeField] private ScriptableBoss4AttackStats _attackStats;       // attack stats data
+    private Rigidbody2D _bossRB;
+    private SpriteRenderer _bossSprite;
+    private Collider2D _col;
+
+    # region State Info
+    private Boss4Node _behaviorTree;    // behavior tree for boss actions
+    private BossColor _colorState;
+    private Vector2 _playerPosition;    // current position of the player
+    private Vector2 _blasterPosition;     // current position of the boss's mouth (i.e. where it attacks from)
+    private float _distanceToPlayer;    // distance from the boss to the player
+    private Vector2 _localScale;        // the local scale of the boss transform
+    private float _colliderShift;
+    private float _lastSlashTime;
+    private float _lastSpitTime;
+    private float _lastChargeTime;
+    private bool _charging = false;
+    private bool _animating = false;
+    private bool _chargeCanDamage = false;  //charge will set this to true once started
+    private float _lastBombTime;
+    # endregion
+
+    # region Accessors
+    public Vector2 PlayerPosition { get { return _playerPosition; } }
+    public Vector2 HeadPosition { get { return _blasterPosition; } }
+    public float DistanceToPlayer { get { return _distanceToPlayer; } }
+    public ScriptableBoss4AttackStats AttackStats { get { return _attackStats; } }
+    public int Facing { get { return (int)(_localScale.x); } set { _localScale.x = value; } }
+    public SpriteRenderer BossSprite { get { return _bossSprite; } }
+    public float LastSlashTime { get { return _lastSlashTime; } set { _lastSlashTime = value; } }
+    public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value; } }
+    public float LastBombTime { get { return _lastBombTime; } set { _lastBombTime = value; } }
+    public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
+    public bool Charging { get { return _charging; } set { _charging = value; } }
+    public bool NewCharge { set { _chargeCanDamage = value; } }
+    public Rigidbody2D BossRB { get { return _bossRB; } }
+    # endregion
+
+
+    /// <summary>
+    /// Initializes the behavior tree on start.
+    /// </summary>
+    void Start()
+    {
+        _bossRB = GetComponent<Rigidbody2D>();
+        _bossSprite = GetComponentInChildren<SpriteRenderer>();
+        _col = GetComponent<Collider2D>();
+        _localScale = transform.localScale;
+        _colliderShift = _col.bounds.size.x / 2;
+        _lastSlashTime = 0;
+        _lastSpitTime = 0;
+        _lastBombTime = 0;
+
+        _behaviorTree = new SelectorNode(new List<Boss4Node> {
+            new SequenceNode(new List<Boss4Node> {
+                new SlashCondition(this),
+                new SlashAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node> {
+               new InkSpitCondition(this),
+               new InkSpitAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node> {
+                new BombLobConition(this),
+                new BombLobAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node> {
+               new ChargeCondition(this),
+               new ChargeAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node> {
+                new SummoningCondition(this),
+                new SummonningAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node> {
+                new SkyBeamCondition(this),
+                new SkyBeamAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node>  {
+                new PursuitCondition(this),
+                new PursuitAction(this)
+            })
+        });
+    }
+
+    /// <summary>
+    /// Updates the boss' state.
+    /// </summary>
+    void Update() {
+        _animating = _charging;   //if we are animating charge, don't do next action
+
+        // update positions and calculate distance to the player
+        _playerPosition = _player.transform.position;
+        _blasterPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.09f);
+        _distanceToPlayer = Vector2.Distance(_blasterPosition, _playerPosition);
+
+        if (!_animating) {
+            // execute the behavior tree
+            _behaviorTree.Execute(this);
+        }
+        //if animating, check if we are charging and should deal charge damage
+        else if (_charging && _chargeCanDamage && _distanceToPlayer < 1.5 && _col.IsTouching(_player.GetComponent<Collider2D>())) {
+            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.chargeDamage, _colorState.getColor()); //deals damage to player if in contact during the charge
+            _chargeCanDamage = false;
+        }
+    }
+}

@@ -277,8 +277,13 @@ namespace Boss2SequenceManager
             SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
 
             //run the Initialize method for the ink spit
-            if (spitController != null) {
-                spitController.Initialize(bossController);
+            if (spitController != null) {       
+                //this may not be the best way to do this.... used to pass BossController to get the scriptablestats - if we want the projectile to be class independent
+                //we either do this, or we abstract the scriptable stats for bosses. Abstracting may be the better option which I may adjust to later
+                //for now just testing with this though
+                spitController.Initialize(bossController.AttackStats.spitSpeed, bossController.AttackStats.spitImpactDamage, bossController.PlayerPosition, 
+                bossController.HeadPosition, bossController.AttackStats.spitGravityScale, bossController.AttackStats.spitPuddlePrefab, bossController.AttackStats.spitTickDamage, 
+                bossController.AttackStats.spitTimePerTick, bossController.AttackStats.spitDuration);
             }
             bossController.LastSpitTime = Time.time;
 

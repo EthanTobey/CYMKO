@@ -281,9 +281,7 @@ namespace Boss2SequenceManager
                 //this may not be the best way to do this.... used to pass BossController to get the scriptablestats - if we want the projectile to be class independent
                 //we either do this, or we abstract the scriptable stats for bosses. Abstracting may be the better option which I may adjust to later
                 //for now just testing with this though
-                spitController.Initialize(bossController.AttackStats.spitSpeed, bossController.AttackStats.spitImpactDamage, bossController.PlayerPosition, 
-                bossController.HeadPosition, bossController.AttackStats.spitGravityScale, bossController.AttackStats.spitPuddlePrefab, bossController.AttackStats.spitTickDamage, 
-                bossController.AttackStats.spitTimePerTick, bossController.AttackStats.spitDuration);
+                spitController.Initialize(bossController.AttackStats, bossController.HeadPosition, bossController.PlayerPosition);
             }
             bossController.LastSpitTime = Time.time;
 

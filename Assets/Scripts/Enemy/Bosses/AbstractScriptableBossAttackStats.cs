@@ -1,0 +1,79 @@
+using UnityEngine;
+
+// use for attack related stats
+//defines stats for all shared colored attacks and other attack properties between bosses
+public abstract class AbstractScriptableBossAttackStats : ScriptableObject
+{
+    [Header("GENERAL")]
+
+    [Tooltip("The layer definition for players (the Player layer)")]
+    public LayerMask viewableLayer;
+
+    [Header("Pursuit")]
+    [Tooltip("This is the base movement speed of the boss")]
+    public float pursuitSpeed = 5f;
+
+
+    [Header("Charge")]
+
+    [Tooltip("Charge Attack Color")]
+    public ColorStates chargeColor = ColorStates.cyan;
+
+    [Tooltip("Charge Attack Damage")]
+    public int chargeDamage = 2;
+
+    [Tooltip("Charge Range")]
+    public float chargeRange = 10f;
+
+    [Tooltip("How long the attack lasts")]
+    public float chargeAttackDuration = 1f;
+
+    [Tooltip("Power of charge velocity")]
+    public float chargingPower = 35f;
+
+    [Tooltip("How long the charge takes to start moving")] //the puma has to "charge up" its charge
+    public float chargeDelay = 1f;
+
+    [Tooltip("How long the boss is stunned after completing the charge")]
+    public float stunDuration = 1.5f;
+
+    [Tooltip("The cooldown for the charge attack to be useable again")]
+    public float chargeCooldown = 8f;
+
+    [Header("Ink Spit")]   
+
+    [Tooltip("Prefab for the spit projectile")]
+    public GameObject spitProjectilePrefab;
+
+    [Tooltip("Prefab for the spit projectile")]
+    public GameObject spitPuddlePrefab;
+
+    [Tooltip("Prefab for the spit projectile")]
+    public float spitSpeed = 9;
+
+    [Tooltip("Gravity level applied to spit projectile")]
+    public float spitGravityScale = 1f;
+
+    [Tooltip("Min attack range for spit attack")]
+    public float minSpitRange = 3.5f;
+
+    [Tooltip("Max attack range for spit attack")]
+    public float maxSpitRange = 20f;
+
+    [Tooltip("Impact damage of spit attack")]
+    public int spitImpactDamage = 3;
+
+    [Tooltip("Impact damage of spit attack")]
+    public int spitTickDamage = 1;  //idea is to do 1 dps persistent for a few seconds
+
+    [Tooltip("Spit puddle duration")]
+    public float spitDuration = 3f;
+
+    [Tooltip("Spit time per tick")]
+    public int spitTimePerTick = 1;   //NOTE must be int rn b/c playerhealth is ints
+
+    [Tooltip("Cooldown of spit attack")]
+    public float spitCooldown = 4f;
+    [Tooltip("How long the boss stands still while spitting")]
+    public float spitStopMoveDuration = 1f;
+}

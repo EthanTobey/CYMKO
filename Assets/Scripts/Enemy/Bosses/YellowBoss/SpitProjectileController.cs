@@ -5,12 +5,8 @@ using UnityEngine;
 public class SpitProjectileController : AbstractProjectileController {
 
     Vector2 _playerPos;
-    Vector2 _headPos;
-    private float _spitGravScale;
-    private GameObject _spitPuddlePrefab;
-    private int _spitTickDamage;
-    private int _spitTimePerTick;
-    private float _spitDuration;
+    Vector2 _launchPos;
+    AbstractScriptableBossAttackStats _attackStats;
 
 
     Boolean playerHit = false;  //check if the player has already been hit in case of multiple colliders
@@ -20,21 +16,18 @@ public class SpitProjectileController : AbstractProjectileController {
 
 
     //initialize the spit projectile with inputs
-    public void Initialize(float speed, int damage, Vector2 playerPos, Vector2 headPos, float spitGravScale, GameObject spitPuddlePrefab, int spitTickDamage, int spitTimePerTick, float spitDuration) {  //pass in speed, damage, spitGravScale, spitPuddlePrefab, spitTickDamage, spitTimePerTick, spitDuration
-        _speed = speed;
-        _damage = damage;
+    public void Initialize(AbstractScriptableBossAttackStats attackStats, Vector2 launchPos, Vector2 playerPos) {  //pass in speed, damage, spitGravScale, spitPuddlePrefab, spitTickDamage, spitTimePerTick, spitDuration
+        _speed = attackStats.spitSpeed;
+        _damage = attackStats.spitImpactDamage;
+        _attackStats = attackStats;
+        _launchPos = launchPos;
         _playerPos = playerPos;
-        _headPos = headPos;
-        _spitGravScale = spitGravScale;
-        _spitPuddlePrefab = spitPuddlePrefab;
-        _spitTickDamage = spitTickDamage;
-        _spitTimePerTick = spitTimePerTick;
-        _spitDuration = spitDuration;
     }
 
     //set initial velocity with direction to player
     protected override void Start() {
-        _rb.gravityScale = _spitGravScale;  //NOTE - must be called before CalculateLaunchVelocity!!!
+        _rb.gravityScale = _attackStats.spitGravityScale;  //NOTE - must be called before CalculateLaunchVelocity!!!
+        Debug.Log("Gravity scale set to: " + _rb.gravityScale);
         _rb.velocity = CalculateLaunchVelocity();
         _selfDestructTime = 10;
         StartCoroutine("SelfDestruct");    //make the spit automatically disappear after a time if hits nothing
@@ -56,12 +49,12 @@ public class SpitProjectileController : AbstractProjectileController {
         //if hit anything else that is not enemy
         else if (!collision.CompareTag("Enemy")) {  
             //instantiate the spit puddle
-            GameObject spitPuddle = Instantiate(_spitPuddlePrefab, transform.position, Quaternion.identity);
+            GameObject spitPuddle = Instantiate(_attackStats.spitPuddlePrefab, transform.position, Quaternion.identity);
             SpitPuddleController puddleController = spitPuddle.GetComponent<SpitPuddleController>();
 
             //run the Initialize method for the spit puddle
             if (puddleController != null) {
-                puddleController.Initialize(_spitTickDamage, _spitTimePerTick, _spitDuration);
+                puddleController.Initialize(_attackStats.spitTickDamage, _attackStats.spitTimePerTick, _attackStats.spitDuration);
             }
             Destroy(gameObject);
         }
@@ -70,16 +63,19 @@ public class SpitProjectileController : AbstractProjectileController {
     //helper method to calculate initial velocity for spit projectile
     private Vector2 CalculateLaunchVelocity() {
         //use kinematics: xDist = xVelo * time  | yDist = yVelo*time - 0.5g*t^2
-        float xDist = _playerPos.x - _headPos.x;  
-        float yDist = _playerPos.y - _headPos.y;
+        float xDist = _playerPos.x - _launchPos.x;  
+        float yDist = _playerPos.y - _launchPos.y;
+        Debug.Log("Xdist: " + xDist + "YDist: " + yDist);
         //calculate t - //Note - spit speed is being used as horizontal speed
         float timeToTarget = Mathf.Abs(xDist) / _speed; 
+        Debug.Log("Time to target: " + timeToTarget);
         //calculate xVelo
         float xVelo = xDist / Mathf.Abs(xDist) * _speed;  //xDist / abs(xDist) targets left or right
         //calculate yVelo: Vy = (dy + 0.5gt^2) / t
         float yVelo = (yDist + -0.5f * Physics2D.gravity.y * _rb.gravityScale * Mathf.Pow(timeToTarget, 2)) / timeToTarget;
 
         //return the launch vector
+        Debug.Log("Output velo: " + xVelo + ", " + yVelo);
         return new Vector2(xVelo, yVelo);
     }
 }

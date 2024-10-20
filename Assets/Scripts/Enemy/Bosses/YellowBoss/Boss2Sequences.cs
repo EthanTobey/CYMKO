@@ -272,16 +272,24 @@ namespace Boss2SequenceManager
             //wait one third of delay time before shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
 
-            //create the inkSpit
-            GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
-            SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+            //create three vectors for inkspit targets adjusted by error margin
+            Vector2[] targets = new Vector2[] { 
+                new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x, bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x * (1 + bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y)
+            };
 
-            //run the Initialize method for the ink spit
-            if (spitController != null) {       
-                //this may not be the best way to do this.... used to pass BossController to get the scriptablestats - if we want the projectile to be class independent
-                //we either do this, or we abstract the scriptable stats for bosses. Abstracting may be the better option which I may adjust to later
-                //for now just testing with this though
-                spitController.Initialize(bossController.AttackStats, bossController.HeadPosition, bossController.PlayerPosition);
+            //create three inkSpits at slightly diff targets
+            for (int i = 0; i < 3; i++) {
+                //create an inkspit object
+                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
+                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+                //run the Initialize method for the ink spit
+                if (spitController != null) {
+                    spitController.Initialize(bossController.AttackStats, bossController.HeadPosition, targets[i]);  //shoot projectile at player adjusted for error margin from targets[]
+                }
+                yield return new WaitForSeconds(0.1f);
             }
             bossController.LastSpitTime = Time.time;
 

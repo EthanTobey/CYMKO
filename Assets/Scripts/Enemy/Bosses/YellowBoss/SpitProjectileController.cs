@@ -27,7 +27,6 @@ public class SpitProjectileController : AbstractProjectileController {
     //set initial velocity with direction to player
     protected override void Start() {
         _rb.gravityScale = _attackStats.spitGravityScale;  //NOTE - must be called before CalculateLaunchVelocity!!!
-        Debug.Log("Gravity scale set to: " + _rb.gravityScale);
         _rb.velocity = CalculateLaunchVelocity();
         _selfDestructTime = 10;
         StartCoroutine("SelfDestruct");    //make the spit automatically disappear after a time if hits nothing
@@ -51,7 +50,7 @@ public class SpitProjectileController : AbstractProjectileController {
             //instantiate the spit puddle
             GameObject spitPuddle = Instantiate(_attackStats.spitPuddlePrefab, transform.position, Quaternion.identity);
             SpitPuddleController puddleController = spitPuddle.GetComponent<SpitPuddleController>();
-
+ 
             //run the Initialize method for the spit puddle
             if (puddleController != null) {
                 puddleController.Initialize(_attackStats.spitTickDamage, _attackStats.spitTimePerTick, _attackStats.spitDuration);
@@ -65,17 +64,14 @@ public class SpitProjectileController : AbstractProjectileController {
         //use kinematics: xDist = xVelo * time  | yDist = yVelo*time - 0.5g*t^2
         float xDist = _playerPos.x - _launchPos.x;  
         float yDist = _playerPos.y - _launchPos.y;
-        Debug.Log("Xdist: " + xDist + "YDist: " + yDist);
         //calculate t - //Note - spit speed is being used as horizontal speed
         float timeToTarget = Mathf.Abs(xDist) / _speed; 
-        Debug.Log("Time to target: " + timeToTarget);
         //calculate xVelo
         float xVelo = xDist / Mathf.Abs(xDist) * _speed;  //xDist / abs(xDist) targets left or right
         //calculate yVelo: Vy = (dy + 0.5gt^2) / t
         float yVelo = (yDist + -0.5f * Physics2D.gravity.y * _rb.gravityScale * Mathf.Pow(timeToTarget, 2)) / timeToTarget;
 
         //return the launch vector
-        Debug.Log("Output velo: " + xVelo + ", " + yVelo);
         return new Vector2(xVelo, yVelo);
     }
 }

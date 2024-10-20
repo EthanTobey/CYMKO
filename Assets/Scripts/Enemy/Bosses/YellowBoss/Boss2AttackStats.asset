@@ -15,26 +15,7 @@ MonoBehaviour:
   viewableLayer:
     serializedVersion: 2
     m_Bits: 0
-  biteRange: 1
-  biteDamage: 1
-  biteCooldown: 1
-  tailWhipRange: 2
-  tailWhipDamage: 2
-  knockbackForce: 5
-  tailWhipCooldown: 3
-  spitProjectilePrefab: {fileID: 5295318216042315459, guid: c4a3de226d2767d49af1ed09c7f781da, type: 3}
-  spitPuddlePrefab: {fileID: 5466084046217942158, guid: 84666522d42d34e44b60f1ad54301169, type: 3}
-  spitSpeed: 9
-  spitGravityScale: 1
-  minSpitRange: 3.5
-  maxSpitRange: 20
-  spitImpactDamage: 3
-  spitTickDamage: 1
-  spitDuration: 3
-  spitTimePerTick: 1
-  spitSplashRadius: 1.5
-  spitCooldown: 4
-  spitStopMoveDuration: 1
+  pursuitSpeed: 5
   chargeColor: 1
   chargeDamage: 2
   chargeRange: 10
@@ -43,4 +24,23 @@ MonoBehaviour:
   chargeDelay: 1
   stunDuration: 1.5
   chargeCooldown: 8
-  pursuitSpeed: 5
+  spitProjectilePrefab: {fileID: 5295318216042315459, guid: c4a3de226d2767d49af1ed09c7f781da, type: 3}
+  spitPuddlePrefab: {fileID: 5466084046217942158, guid: 84666522d42d34e44b60f1ad54301169, type: 3}
+  spitSpeed: 7
+  spitErrorMargin: 0.15
+  spitGravityScale: 1
+  minSpitRange: 3.5
+  maxSpitRange: 20
+  spitImpactDamage: 3
+  spitTickDamage: 1
+  spitDuration: 3
+  spitTimePerTick: 1
+  spitCooldown: 4
+  spitStopMoveDuration: 1
+  biteRange: 1
+  biteDamage: 1
+  biteCooldown: 1
+  tailWhipRange: 2
+  tailWhipDamage: 2
+  knockbackForce: 5
+  tailWhipCooldown: 3

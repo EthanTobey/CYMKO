@@ -49,7 +49,10 @@ public abstract class AbstractScriptableBossAttackStats : ScriptableObject
     public GameObject spitPuddlePrefab;
 
     [Tooltip("Prefab for the spit projectile")]
-    public float spitSpeed = 9;
+    public float spitSpeed = 7;
+
+    [Tooltip("Error margin betweenspits in the volley")]
+    public float spitErrorMargin = 0.15f;
 
     [Tooltip("Gravity level applied to spit projectile")]
     public float spitGravityScale = 1f;

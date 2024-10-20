@@ -28,7 +28,7 @@ MonoBehaviour:
   CyanKey: 49
   YellowKey: 50
   MagentaKey: 51
-  MaxSpeed: 8
+  MaxSpeed: 9.05
   Acceleration: 80
   GroundDeceleration: 60
   AirDeceleration: 30

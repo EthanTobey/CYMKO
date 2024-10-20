@@ -1,0 +1,283 @@
+using System.Collections;
+using UnityEngine;
+
+using static Boss4AI.Boss4Node;
+
+namespace Boss4SequenceManager {
+    /// <summary>
+    /// Contains attack sequences for the boss.
+    /// </summary>
+    public class Boss4Sequences : MonoBehaviour {
+        // damage event trigger for debugging
+        void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
+
+        #region Action Nodes
+
+        #region Slash
+        /// <summary>
+        /// Represents the slash action performed by the boss.
+        /// </summary>
+        public class SlashAction : ActionNode {
+            public SlashAction(Boss4Controller bossController) : base(boss => boss.GetComponent<SlashAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                Debug.Log("Slashing");
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.slashRange,
+                                                        Vector2.right, 0f, bossController.AttackStats.viewableLayer); //direction vector is irrelevant since it goes 0f distance
+                //if we hit the player
+                if (hit.collider != null && hit.collider.tag == "Player") {
+                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    if (playerHealth != null)
+                        playerHealth.takeDamage(bossController.AttackStats.slashDamage);
+                }
+                bossController.LastSlashTime = Time.time;
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a slash attack.
+        /// </summary>
+        public class SlashCondition : ConditionNode {
+            public SlashCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<SlashCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return Time.time > bossController.LastSlashTime + bossController.AttackStats.slashCooldown &&
+                       bossController.DistanceToPlayer <= bossController.AttackStats.slashRange;
+            }
+        }
+        #endregion
+
+        //CYAN CHARGE ATTACK - imported from boss 1
+        #region Charge Attack
+        /// <summary>
+        /// Represents the charge action performed by the boss.
+        /// COLORED Attack - Cyan
+        /// </summary>
+        public class ChargeAction : ActionNode {
+            private Vector2 _chargeDir;
+
+            public ChargeAction(Boss4Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                Debug.Log("Charging");
+
+                bossController.Charging = true;
+                bossController.GetComponent<Boss4Sequences>().ExecuteCharge(bossController);
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a charge attack.
+        /// </summary>
+        public class ChargeCondition : ConditionNode {
+            public ChargeCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
+            }
+        }
+        #endregion
+
+        #region Fire Spit
+        /// <summary>
+        /// Represents the ink spit action performed by the boss.
+        /// </summary>
+        public class InkSpitAction : ActionNode {
+            public InkSpitAction(Boss4Controller bossController) : base(boss => boss.GetComponent<InkSpitAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                //current implementation needs adjusting to work with non-boss2controllers
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform an ink spit attack.
+        /// </summary>
+        public class InkSpitCondition : ConditionNode {
+            public InkSpitCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<InkSpitCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return Time.time > bossController.LastSpitTime + bossController.AttackStats.spitCooldown &&
+                       bossController.DistanceToPlayer >= bossController.AttackStats.minSpitRange &&
+                       bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange;
+            }
+        }
+        #endregion
+
+        #region Fire Bomb
+        public class BombLobAction : ActionNode {
+            public BombLobAction(Boss4Controller bossController) : base(boss => boss.GetComponent<BombLobAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                // fire bomb
+                return true;
+            }
+        }
+
+        public class BombLobConition : ConditionNode {
+            public BombLobConition(Boss4Controller bossController) : base(boss => boss.GetComponent<BombLobConition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return Time.time > bossController.LastBombTime + bossController.AttackStats.bombCooldown &&
+                       bossController.DistanceToPlayer >= bossController.AttackStats.minBombRange &&
+                       bossController.DistanceToPlayer <= bossController.AttackStats.maxBombRange;
+            }
+        }
+        #endregion
+
+        #region Projectile Rain
+        public class ProjectileRainAction : ActionNode {
+            public ProjectileRainAction(Boss4Controller bossController) : base(boss => boss.GetComponent<ProjectileRainAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return true;
+            }
+        }
+
+        public class ProjectileRainCondition : ConditionNode {
+            public ProjectileRainCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<ProjectileRainCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return false;
+            }
+        }
+        #endregion
+
+        #region Summon Minions
+        public class SummonningAction : ActionNode {
+            public SummonningAction(Boss4Controller bossController) : base(boss => boss.GetComponent<SummonningAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return true;
+            }
+        }
+
+        public class SummoningCondition : ConditionNode {
+            public SummoningCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<SummoningCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return false;
+            }
+        }
+        #endregion
+
+        #region Sky Beam
+        public class SkyBeamAction : ActionNode {
+            public SkyBeamAction(Boss4Controller bossController) : base(boss => boss.GetComponent<SkyBeamAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                // take to the skies, fire multicolor beam downward
+                return true;
+            }
+        }
+
+        public class SkyBeamCondition : ConditionNode {
+            public SkyBeamCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<SkyBeamCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return false;
+            }
+        }
+        #endregion
+
+        #region Pursuit
+        /// <summary>
+        /// Represents the pursuit action for the boss whenever an attack cannot be completed.
+        /// </summary>
+        public class PursuitAction : ActionNode {
+            public PursuitAction(Boss4Controller bossController) : base(boss => boss.GetComponent<PursuitAction>().Execute(bossController)) { }
+
+            /// <summary>
+            /// This Execute override will move the boss in the direction of the player's relative horizontal position.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
+            public override bool Execute(Boss4Controller bossController) {
+                // boss 2D position + relative horizontal position of the player
+                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
+
+                if (Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.slashRange)
+                { //tolerance to prevent over-pursuing
+                    // calculates a new position for the boss and applies a vector to the RB
+                    Vector2 direction = new Vector2(horizontalPlayerDistance, 0).normalized;
+                    bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
+
+                    if (direction.x != bossController.Facing)
+                    { // if the player has moved behind the boss
+                        bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
+                        bossController.Facing *= -1;
+                    }
+                }
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can pursue the player.
+        /// </summary>
+        public class PursuitCondition : ConditionNode
+        {
+            public PursuitCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<PursuitCondition>().Execute(bossController)) { }
+
+            /// <summary>
+            /// Returns true as a fall-through case.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns></returns>
+            public override bool Execute(Boss4Controller bossController)
+            {
+                return true;
+            }
+        }
+        #endregion
+
+        #endregion
+
+        #region Coroutine Callers
+        public void SlashVisual(SpriteRenderer slashSprite)
+        { // shows a "slash sprite" to visualize the attack
+            slashSprite.enabled = true;
+            StartCoroutine(DisplaySlash(slashSprite));
+        }
+
+        public void ExecuteCharge(Boss4Controller bossController)
+        {
+            StartCoroutine(Charge(bossController));
+        }
+        #endregion
+
+        #region Coroutines
+        private IEnumerator DisplaySlash(SpriteRenderer slashSprite)
+        { //hides the slash sprite after a short time
+            yield return new WaitForSeconds(0.25f);
+            slashSprite.enabled = false;
+        }
+
+        private IEnumerator Charge(Boss4Controller bossController)
+        {
+            float delay = bossController.AttackStats.chargeDelay;
+            bossController.BossRB.velocity = Vector2.zero;
+            for (int i = 0; i < delay * 2; i++) { //flashes the boss white a few times to telegraph the charge
+                bossController.BossSprite.color = Color.cyan;
+                yield return new WaitForSeconds(delay / 4);
+                bossController.BossSprite.color = Color.white;   
+                yield return new WaitForSeconds(delay / 4);
+            }
+            bossController.NewCharge = true; //can now deal damage
+            bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower, 0);
+
+            yield return new WaitForSeconds(bossController.AttackStats.chargeAttackDuration);
+            bossController.BossRB.velocity = Vector2.left * bossController.Facing * 3.5f; //slight bounce back to stop player from getting pinned
+            yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
+            bossController.BossRB.velocity = Vector2.zero;
+
+            bossController.NewCharge = false;
+            bossController.Charging = false;
+            bossController.LastChargeTime = Time.time;
+        }
+        #endregion
+    }
+}

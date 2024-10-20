@@ -7,13 +7,16 @@ public class SpitPuddleController : MonoBehaviour
 {
     private Rigidbody2D rb;
     private BoxCollider2D physColider;   //note there are two colliders. This one prevents it from falling through floor
-    private ScriptableBoss2AttackStats AttackStats; 
-
+    private int _spitTickDamage;
+    private int _spitTimePerTick;
+    private float _spitDuration;
     private Boolean playerInPuddle = false;   //whether the player is currently in puddle
 
      //initialize the spit puddle with inputs
-    public void Initialize(ScriptableBoss2AttackStats _stats) {
-        this.AttackStats = _stats;
+    public void Initialize(int spitTickDamage, int spitTimePerTick, float spitDuration) {  //pass in spitTickDamage, spitTimePerTick, spitDuration
+        _spitTickDamage = spitTickDamage;
+        _spitTimePerTick = spitTimePerTick;
+        _spitDuration = spitDuration;
     }
     
 
@@ -62,13 +65,13 @@ public class SpitPuddleController : MonoBehaviour
     private IEnumerator DealPuddleDamage(PlayerHealth playerHealth) {
         //deal damage as long as player is still in puddle
         while (playerInPuddle) {
-            playerHealth.takeDamage(AttackStats.spitTickDamage, ColorStates.yellow);
-            yield return new WaitForSeconds(AttackStats.spitTimePerTick);  //wait tick time before dealing damage again
+            playerHealth.takeDamage(_spitTickDamage, ColorStates.yellow);
+            yield return new WaitForSeconds(_spitTimePerTick);  //wait tick time before dealing damage again
         }
     }
 
     private IEnumerator Disappear() {
-        yield return new WaitForSeconds(AttackStats.spitDuration);
+        yield return new WaitForSeconds(_spitDuration);
         Destroy(gameObject);
     }
 }

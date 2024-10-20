@@ -26,7 +26,7 @@ namespace Boss2SequenceManager
                 SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
                 bossController.GetComponent<Boss2Sequences>().BiteVisual(biteSprite);
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
-                                                        new Vector2(bossController.Facing, bossController.HeadPosition.y), 0f, bossController.AttackStats.viewableLayer);
+                                                        Vector2.right, 0f, bossController.AttackStats.viewableLayer); //direction vector is irrelevant since it goes 0f distance
                 //if we hit the player
                 if (hit.collider != null && hit.collider.tag =="Player") {
                     PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
@@ -113,15 +113,8 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController)
             {
-                //create the inkSpit
-                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
-                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
-
-                //run the Initialize method for the ink spit
-                if (spitController != null) {
-                    spitController.Initialize(bossController);
-                }
-                bossController.LastSpitTime = Time.time;
+                bossController.Spitting = true;
+                bossController.GetComponent<Boss2Sequences>().ExecuteSpit(bossController);
                 return true; 
             }
         }
@@ -199,7 +192,7 @@ namespace Boss2SequenceManager
                     bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
 
                     if(direction.x != bossController.Facing) { // if the player has moved behind the boss
-                        bossController.transform.localScale = new Vector2(-1.4f * direction.x, 1.75f); // flips the boss to face the player
+                        bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                         bossController.Facing *= -1;
                     }
                 }
@@ -234,6 +227,10 @@ namespace Boss2SequenceManager
         public void ExecuteCharge(Boss2Controller bossController) {
             StartCoroutine(Charge(bossController));
         }
+
+        public void ExecuteSpit(Boss2Controller bossController) {
+            StartCoroutine(Spit(bossController));
+        }
         #endregion
 
         #region Coroutines
@@ -265,6 +262,40 @@ namespace Boss2SequenceManager
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.LastChargeTime = Time.time;
+        }
+
+        //spit abstracted to coroutine to support movement stopping during spit
+        private IEnumerator Spit(Boss2Controller bossController) {
+            //stop moving - remove all momentum
+            bossController.BossRB.velocity = Vector2.zero;
+
+            //wait one third of delay time before shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
+
+            //create three vectors for inkspit targets adjusted by error margin
+            Vector2[] targets = new Vector2[] { 
+                new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x, bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x * (1 + bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y)
+            };
+
+            //create three inkSpits at slightly diff targets
+            for (int i = 0; i < 3; i++) {
+                //create an inkspit object
+                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
+                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+                //run the Initialize method for the ink spit
+                if (spitController != null) {
+                    spitController.Initialize(bossController.AttackStats, bossController.HeadPosition, targets[i]);  //shoot projectile at player adjusted for error margin from targets[]
+                }
+                yield return new WaitForSeconds(0.1f);
+            }
+            bossController.LastSpitTime = Time.time;
+
+            //stand still for remaining 2/3 delay time after shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
+            bossController.Spitting = false;  //spit action done --> allow movement again
         }
         #endregion
     }

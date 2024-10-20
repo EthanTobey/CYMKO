@@ -19,18 +19,21 @@ public class Boss3Controller : MonoBehaviour
     # region State Info
     private Boss3Node _behaviorTree;    // behavior tree for boss actions
     private Vector2 _playerPosition;    // current position of the player
-    private Vector2 _mouthPosition;     // current position of the boss's mouth (i.e. where it attacks from)
+    private Vector2 _mouthPosition;    // current position of the boss's mouth (i.e. where it attacks from)
+    private Vector2 _bossPosition;
     private float _distanceToPlayer;    // distance from the boss to the player
     private Vector2 _localScale;        // the local scale of the boss transform
     private float _colliderShift;
     private float _lastClawTime;
     private float _lastBeakTime;
     private float _lastInkBombTime;
+    
     # endregion
 
     # region Accessors
     public Vector2 PlayerPosition { get { return _playerPosition; } }
     public Vector2 HeadPosition { get { return _mouthPosition ; } }
+    public Vector2 BossPosition { get { return _bossPosition; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public ScriptableBoss3AttackStats AttackStats { get { return _attackStats; } }
     public int Facing { get { return (int) (_localScale.x); } set { _localScale.x = value; } }
@@ -88,10 +91,13 @@ public class Boss3Controller : MonoBehaviour
     {
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
+        _bossPosition = transform.position;
         _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);
         _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
 
         // execute the behavior tree
         _behaviorTree.Execute(this);
     }
+
+
 }

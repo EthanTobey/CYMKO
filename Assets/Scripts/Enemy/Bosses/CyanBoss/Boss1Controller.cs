@@ -31,7 +31,7 @@ public class Boss1Controller : MonoBehaviour
     private float _lastChargeTime;
     private bool _charging = false;
     private bool _animating = false;
-    private bool _chargeCanDamage = true;
+    private bool _chargeCanDamage = false;
     #endregion
 
     # region Accessors
@@ -102,7 +102,7 @@ public class Boss1Controller : MonoBehaviour
             _behaviorTree.Execute(this); // execute the behavior tree if not currently executing slam or charge
 
         else if (_charging && _chargeCanDamage && _distanceToPlayer < 1 && _col.IsTouching(_player.GetComponent<Collider2D>())) {
-            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.damage[2], _attackStats.chargeColor); //deals color damage to player if in contact during the charge
+            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.chargeDamage, _attackStats.chargeColor); //deals color damage to player if in contact during the charge
             _chargeCanDamage = false;
         }
     }

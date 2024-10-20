@@ -32,6 +32,7 @@ public class Boss2Controller : MonoBehaviour
     private bool _charging = false;
     private bool _animating = false;
     private bool _chargeCanDamage = false;  //charge will set this to true once started
+    private bool _isTurning; // tracks if the boss is currently turning around
     # endregion
 
     # region Accessors
@@ -49,6 +50,7 @@ public class Boss2Controller : MonoBehaviour
     public bool NewCharge { set { _chargeCanDamage = value; } }
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public Rigidbody2D BossRB { get { return _bossRB; } }
+    public bool IsTurning { get { return _isTurning; } set { _isTurning = value; } }
     # endregion
 
 
@@ -68,6 +70,11 @@ public class Boss2Controller : MonoBehaviour
 
         _behaviorTree = new SelectorNode(new List<Boss2Node>
         {
+            new SequenceNode(new List<Boss2Node>
+            {
+               new TurnCondition(this),
+               new TurnAction(this)
+            }),
             new SequenceNode(new List<Boss2Node>
             {
                 new BiteCondition(this),

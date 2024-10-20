@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 // use for attack related stats
@@ -24,4 +25,7 @@ public class ScriptableBoss2AttackStats : AbstractScriptableBossAttackStats
 
   [Tooltip("Cooldown of tail whip attack")]
   public float tailWhipCooldown = 3f;
+
+  [Tooltip("Time to react when player jumps over the boss")]
+  public float turnReactionTime = 0.1f;
 }

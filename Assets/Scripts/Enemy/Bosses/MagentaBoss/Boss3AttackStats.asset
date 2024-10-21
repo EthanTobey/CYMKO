@@ -19,15 +19,17 @@ MonoBehaviour:
   clawDamage: 10
   clawCooldown: 2
   swoopSpeed: 8
+  yTolerance: 0.2
   beakRange: 2
   beakDamage: 1
   beakCooldown: 1.5
   bombDamage: 2
-  bombCooldown: 5
+  bombCooldown: 3
   maxBombHeight: 10
   minBombHeight: 1
   bombFlySpeed: 10
   bombHorizError: 0.5
   bombExplosionRadius: 0.5
+  bombDuration: 10
   bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
   pursuitSpeed: 5

@@ -155,7 +155,7 @@ namespace Boss3SequenceManager
 
             //run the Initialize method for the bomb
             if (bombController != null) {
-                bombController.Initialize(bossController.AttackStats.bombFlySpeed, bossController.AttackStats.bombDamage, bossController.AttackStats.bombExplosionRadius, ColorStates.magenta); //magenta bomb
+                bombController.Initialize(bossController.AttackStats.bombFlySpeed, bossController.AttackStats.bombDamage, bossController.AttackStats.bombExplosionRadius, ColorStates.magenta,bossController.AttackStats.bombDuration); //magenta bomb
             }
             bossController.LastInkBombTime = Time.time;
             //set bomb attack on cooldown

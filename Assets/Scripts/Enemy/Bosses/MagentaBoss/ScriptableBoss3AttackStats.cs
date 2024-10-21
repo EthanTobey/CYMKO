@@ -54,6 +54,9 @@ public class ScriptableBoss3AttackStats : ScriptableObject
     [Tooltip("Explosion radius of bomb attack")]
     public float bombExplosionRadius = 0.5f;
 
+    [Tooltip("Explosion radius of bomb attack")]
+    public float bombDuration = 10f;
+
     [Tooltip("The prefab to make the bomb from")]
     public GameObject bombPrefab;
 

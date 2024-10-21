@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Enemy
   - MedPack
+  - Obstacles
   layers:
   - Default
   - TransparentFX

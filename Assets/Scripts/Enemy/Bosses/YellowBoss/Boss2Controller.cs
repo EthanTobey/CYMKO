@@ -21,6 +21,7 @@ public class Boss2Controller : MonoBehaviour
     private Boss2Node _behaviorTree;    // behavior tree for boss actions
     private Vector2 _playerPosition;    // current position of the player
     private Vector2 _mouthPosition;     // current position of the boss's mouth (i.e. where it attacks from)
+    private Vector2 _tailPosition;      //current position of boss's tail tip
     private float _distanceToPlayer;    // distance from the boss to the player
     private Vector2 _localScale;        // the local scale of the boss transform
     private float _colliderShift;
@@ -38,6 +39,7 @@ public class Boss2Controller : MonoBehaviour
     # region Accessors
     public Vector2 PlayerPosition { get { return _playerPosition; } }
     public Vector2 HeadPosition { get { return _mouthPosition ; } }
+    public Vector2 TailPosition { get { return _tailPosition ; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public ScriptableBoss2AttackStats AttackStats { get { return _attackStats; } }
     public int Facing { get { return (int) (_localScale.x); } set { _localScale.x = value; } }
@@ -113,6 +115,7 @@ public class Boss2Controller : MonoBehaviour
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
         _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.09f);
+        _tailPosition = (Vector2)transform.position - new Vector2(_localScale.x * _colliderShift, -0.09f);
         _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
 
         if (!_animating) {

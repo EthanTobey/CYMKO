@@ -1,4 +1,7 @@
+using System;
 using System.Collections;
+using Unity.Collections;
+using UnityEditor;
 using UnityEngine;
 
 using static Boss2AI.Boss2Node;
@@ -65,24 +68,50 @@ namespace Boss2SequenceManager
             public override bool Execute(Boss2Controller bossController) 
             {
                 Debug.Log("Snake TailWhip");
-                Vector2 tailWhipDirection = new Vector2(-bossController.Facing, 0);
-        
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.tailWhipRange, 
-                tailWhipDirection, 0f, bossController.AttackStats.viewableLayer);
-        
-                if (hit.collider != null && hit.collider.tag == "Player") {
+                float hitboxHeight = 0.5f;     // Radius of the capsule
+                float detectionHeightOffset = 0.5f; // Vertical offset from the object's position
 
-                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    if (playerHealth != null)
-                        playerHealth.takeDamage(bossController.AttackStats.tailWhipDamage); 
-                        
-                    Rigidbody2D playerRB = hit.collider.GetComponent<Rigidbody2D>();
-                    if (playerRB != null)
-                        playerRB.AddForce(new Vector2(bossController.Facing * -1, 0) * bossController.AttackStats.knockbackForce, ForceMode2D.Impulse);
+                Vector2 endPoint1 = bossController.TailPosition + Vector2.up * detectionHeightOffset;
+                Vector2 endPoint2 = bossController.HeadPosition + Vector2.up * detectionHeightOffset;
+                Vector2 hitboxCenter = new Vector2((bossController.TailPosition.x + bossController.HeadPosition.x) / 2, bossController.HeadPosition.y + detectionHeightOffset);
+                float hitboxWidth = Vector2.Distance(endPoint1, endPoint2);
+
+                //do capsule cast above snake for hitbox on back
+                Collider2D[] backHitColliders = Physics2D.OverlapCapsuleAll(hitboxCenter, new Vector2(hitboxWidth, hitboxHeight), CapsuleDirection2D.Horizontal, 0, bossController.AttackStats.viewableLayer);
+                //do circle cast from snake's tail for hitbox behind snake
+                RaycastHit2D[] behindTailHits = Physics2D.CircleCastAll(bossController.TailPosition, bossController.AttackStats.tailWhipRange, 
+                 new Vector2(-bossController.Facing, 0), 0f, bossController.AttackStats.viewableLayer);
+
+                //check each collider from behind tail
+                foreach (RaycastHit2D hit in behindTailHits) {
+                    assessTailWhipHit(bossController, hit.collider);
                 }
+                //check each collider from back hitbox
+                foreach (var hitCollider in backHitColliders)
+                {
+                    assessTailWhipHit(bossController, hitCollider);
+                }
+
 
                 bossController.LastWhipTime = Time.time;
                 return true;   
+            }
+
+            private static void assessTailWhipHit(Boss2Controller bossController, Collider2D hitCollider)
+            {
+                Debug.Log("Hit something! " + hitCollider.gameObject.name);
+                if (hitCollider != null && hitCollider.tag == "Player")
+                {
+                    PlayerHealth playerHealth = hitCollider.GetComponent<PlayerHealth>();
+                    if (playerHealth != null)
+                    {
+                        playerHealth.takeDamage(bossController.AttackStats.tailWhipDamage);
+                        hitCollider.GetComponent<PlayerController>()._isDashing = true; //throwing player, so player is dashing
+                        hitCollider.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing * -1 * bossController.AttackStats.knockbackForce, 5f);
+                        bossController.GetComponent<Boss2Sequences>().StopTailWhip(hitCollider.GetComponent<PlayerController>(), bossController.AttackStats.flyTime);
+                        Debug.Log("Player hit by tail whip");
+                    }
+                }
             }
         }
 
@@ -98,12 +127,17 @@ namespace Boss2SequenceManager
                 if (Time.time <= bossController.LastWhipTime + bossController.AttackStats.tailWhipCooldown)
                     return false;
 
-                bool isPlayerBehind = bossController.PlayerPosition.x < bossController.HeadPosition.x && bossController.Facing > 0 ||
-                                      bossController.PlayerPosition.x > bossController.HeadPosition.x && bossController.Facing < 0;
-        
-                bool isPlayerInRange = bossController.DistanceToPlayer <= bossController.AttackStats.tailWhipRange;
+                // bool isPlayerBehind = bossController.PlayerPosition.x < bossController.HeadPosition.x && bossController.Facing > 0 ||
+                //                       bossController.PlayerPosition.x > bossController.HeadPosition.x && bossController.Facing < 0;
 
-                return isPlayerBehind && isPlayerInRange;
+                bool isPlayerBehind = (((bossController.PlayerPosition.x - bossController.transform.position.x) > 0) ? 1 : -1) != bossController.Facing;
+
+                bool isPlayerOnBack = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||     //if between head and tail
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+        
+                bool isPlayerInRange = (bossController.PlayerPosition.y - bossController.HeadPosition.y <= bossController.AttackStats.tailWhipRange) ||   //vertically above or in tail whip range behind
+                                        (Math.Abs(bossController.TailPosition.x - bossController.PlayerPosition.x) > bossController.AttackStats.tailWhipRange);
+                return (isPlayerBehind || isPlayerOnBack) && isPlayerInRange;
             }
         }
 
@@ -168,7 +202,9 @@ namespace Boss2SequenceManager
             public ChargeCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss2Controller bossController) {
-                 return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
+                bool isPlayerOnBack = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||     //if between head and tail
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+                return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange && !isPlayerOnBack;
             }
         }
         #endregion
@@ -277,12 +313,21 @@ namespace Boss2SequenceManager
         {
             StartCoroutine(Turn(bossController));
         }
+
+        public void StopTailWhip(PlayerController pC, float flyTime) {
+            StartCoroutine(STailWhip(pC, flyTime));
+        }
         #endregion
 
         #region Coroutines
         private IEnumerator DisplayBite(SpriteRenderer biteSprite) { //hides the bite sprite after a short time
             yield return new WaitForSeconds(0.25f);
             biteSprite.enabled = false;
+        }
+
+        private IEnumerator STailWhip(PlayerController pC, float flyTime) {
+            yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
+            pC._isDashing = false;                     //set current dashing state to false
         }
 
         private IEnumerator Charge(Boss2Controller bossController) 

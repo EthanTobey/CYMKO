@@ -15,17 +15,23 @@ public class ScriptableBoss2AttackStats : AbstractScriptableBossAttackStats
 
   [Header("Tail Whip")]   
   [Tooltip("The attack range of the tail whip attack (back-facing)")]
-  public float tailWhipRange = 2f; 
+  public float tailWhipRange = 3f; 
 
   [Tooltip("Damage of the tail whip attack")]
   public int tailWhipDamage = 2;
 
+  [Tooltip("Delay before doing tail whip attack")]
+  public float tailWhipDelay = 1f;
+
   [Tooltip("Knockback force applied to player")]
-  public float knockbackForce = 5f;
+  public float knockbackForce = 15f;
+
+  [Tooltip("How long the player should fly when knocked back")]
+  public float flyTime = 0.5f;
 
   [Tooltip("Cooldown of tail whip attack")]
   public float tailWhipCooldown = 3f;
 
   [Tooltip("Time to react when player jumps over the boss")]
-  public float turnReactionTime = 0.1f;
+  public float turnReactionTime = 1f;
 }

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   viewableLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   pursuitSpeed: 5
   chargeColor: 1
   chargeDamage: 2
@@ -42,5 +42,6 @@ MonoBehaviour:
   biteCooldown: 1
   tailWhipRange: 2
   tailWhipDamage: 2
-  knockbackForce: 5
+  knockbackForce: 50
   tailWhipCooldown: 3
+  turnReactionTime: 1

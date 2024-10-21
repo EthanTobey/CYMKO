@@ -22,9 +22,7 @@ namespace Boss3SequenceManager
 
             public override bool Execute(Boss3Controller bossController) 
             {
-                bool isGrounded = IsGrounded(bossController);
-
-                if (!isGrounded)
+                if (!(Vector2.Distance(bossController.BossPosition, bossController.PlayerPosition) <= 0.5f))
                 {
                     Debug.Log("Swoop Claw Attack");
                     // Swoop down towards the player
@@ -33,8 +31,9 @@ namespace Boss3SequenceManager
                 }
                 else
                 {
-                    Debug.Log("Ground Claw Attack");
+                    bossController.BossRB.velocity = Vector2.zero;
                 }
+
                 // Attack
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.clawRange, Vector2.right * bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
 
@@ -81,6 +80,13 @@ namespace Boss3SequenceManager
             return hit.collider != null;
         }
 
+        /// Checks if the player and boss are on the same platform by comparing y-axis positions with tolerance.
+        public static bool IsOnSamePlatform(Boss3Controller bossController)
+        {
+            float yTolerance = bossController.AttackStats.yTolerance; // Use the yTolerance from AttackStats
+            return Mathf.Abs(bossController.PlayerPosition.y - bossController.BossPosition.y) <= yTolerance;
+        }
+
         /// <summary>
         /// Represents the beak action performed by the boss.
         /// </summary>
@@ -120,7 +126,7 @@ namespace Boss3SequenceManager
 
             public override bool Execute(Boss3Controller bossController) 
             {
-                if (!Boss3Sequences.IsGrounded(bossController)) return false;
+                if (!Boss3Sequences.IsOnSamePlatform(bossController)) return false;
 
                 if (Time.time <= bossController.LastBeakTime + bossController.AttackStats.beakCooldown)
                     return false;
@@ -235,5 +241,4 @@ namespace Boss3SequenceManager
             }
         }
     }
-    
 }

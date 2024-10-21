@@ -19,7 +19,8 @@ public class ScriptableBoss3AttackStats : ScriptableObject
     public float clawCooldown = 2.0f;
     [Tooltip("Speed at which the boss swoops down during the claw attack")]
     public float swoopSpeed = 8f;
-
+    [Tooltip("a Tolerance on y axis between player and boss")]
+    public float yTolerance = 0.2f;
 
     [Header("Beak")]   
 

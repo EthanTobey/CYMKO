@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   viewableLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   slashRange: 1
   slashDamage: 1
   slashCooldown: 1
@@ -31,7 +31,7 @@ MonoBehaviour:
   spitSplashRadius: 1.5
   spitCooldown: 4
   spitStopMoveDuration: 1
-  bombPrefab: {fileID: 0}
+  bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
   bombSpeed: 6
   bombGravityScale: 0.75
   minBombRange: 3.5
@@ -46,3 +46,6 @@ MonoBehaviour:
   chargeDelay: 1
   chargeCooldown: 8
   pursuitSpeed: 5
+  initialColorCooldown: 10
+  minColorCooldown: 5
+  colorCooldownRange: 10

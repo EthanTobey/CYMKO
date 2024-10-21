@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -13,6 +14,34 @@ namespace Boss4SequenceManager {
 
         #region Action Nodes
 
+        #region Switch Colors
+        public class SwitchColorAction : ActionNode {
+            public SwitchColorAction(Boss4Controller bossController) : base(boss => boss.GetComponent<SwitchColorAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) { //random switches boss color to one of the two remaining
+                Debug.Log("Boss is switching colors");
+                int currentColor = (int)bossController.ColorState.getColor() - 1; //enum color as int, shifted to ignore white
+                int shiftDir = 2*UnityEngine.Random.Range(0, 2) - 1;   // returns +/- 1
+                currentColor = (currentColor + shiftDir + 3) % 3;
+                bossController.ColorState.colorShift((ColorStates)(currentColor + 1)); //changes boss color, readjusting for white
+                bossController.LastColorSwitch = Time.time;
+                bossController.ColorSwitchCooldown = bossController.AttackStats.minColorCooldown + UnityEngine.Random.value*(bossController.AttackStats.colorCooldownRange); //random cooldown in allowable range
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a slash attack.
+        /// </summary>
+        public class SwitchColorCondition : ConditionNode {
+            public SwitchColorCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<SwitchColorCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) {
+                return Time.time >= bossController.LastColorSwitch + bossController.ColorSwitchCooldown;
+            }
+        }
+        #endregion
+
         #region Slash
         /// <summary>
         /// Represents the slash action performed by the boss.
@@ -22,7 +51,7 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Slashing");
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.slashRange,
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.slashRange,
                                                         Vector2.right, 0f, bossController.AttackStats.viewableLayer); //direction vector is irrelevant since it goes 0f distance
                 //if we hit the player
                 if (hit.collider != null && hit.collider.tag == "Player") {
@@ -89,6 +118,7 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 //current implementation needs adjusting to work with non-boss2controllers
+                bossController.LastSpitTime = Time.time;
                 return true;
             }
         }
@@ -113,6 +143,7 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 // fire bomb
+                bossController.LastBombTime = Time.time;
                 return true;
             }
         }
@@ -199,14 +230,12 @@ namespace Boss4SequenceManager {
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 
-                if (Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.slashRange)
-                { //tolerance to prevent over-pursuing
+                if (Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.slashRange) { //tolerance to prevent over-pursuing
                     // calculates a new position for the boss and applies a vector to the RB
                     Vector2 direction = new Vector2(horizontalPlayerDistance, 0).normalized;
                     bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
 
-                    if (direction.x != bossController.Facing)
-                    { // if the player has moved behind the boss
+                    if (direction.x != bossController.Facing) { // if the player has moved behind the boss
                         bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                         bossController.Facing *= -1;
                     }
@@ -218,8 +247,7 @@ namespace Boss4SequenceManager {
         /// <summary>
         /// Condition to check if the boss can pursue the player.
         /// </summary>
-        public class PursuitCondition : ConditionNode
-        {
+        public class PursuitCondition : ConditionNode {
             public PursuitCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<PursuitCondition>().Execute(bossController)) { }
 
             /// <summary>
@@ -227,8 +255,7 @@ namespace Boss4SequenceManager {
             /// </summary>
             /// <param name="bossController">Reference to the boss' controller script.</param>
             /// <returns></returns>
-            public override bool Execute(Boss4Controller bossController)
-            {
+            public override bool Execute(Boss4Controller bossController) {
                 return true;
             }
         }
@@ -237,14 +264,12 @@ namespace Boss4SequenceManager {
         #endregion
 
         #region Coroutine Callers
-        public void SlashVisual(SpriteRenderer slashSprite)
-        { // shows a "slash sprite" to visualize the attack
+        public void SlashVisual(SpriteRenderer slashSprite) { // shows a "slash sprite" to visualize the attack
             slashSprite.enabled = true;
             StartCoroutine(DisplaySlash(slashSprite));
         }
 
-        public void ExecuteCharge(Boss4Controller bossController)
-        {
+        public void ExecuteCharge(Boss4Controller bossController) {
             StartCoroutine(Charge(bossController));
         }
         #endregion
@@ -256,14 +281,13 @@ namespace Boss4SequenceManager {
             slashSprite.enabled = false;
         }
 
-        private IEnumerator Charge(Boss4Controller bossController)
-        {
+        private IEnumerator Charge(Boss4Controller bossController) {
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
             for (int i = 0; i < delay * 2; i++) { //flashes the boss white a few times to telegraph the charge
-                bossController.BossSprite.color = Color.cyan;
-                yield return new WaitForSeconds(delay / 4);
                 bossController.BossSprite.color = Color.white;   
+                yield return new WaitForSeconds(delay / 4);
+                bossController.BossSprite.color = bossController.VisibleColor;
                 yield return new WaitForSeconds(delay / 4);
             }
             bossController.NewCharge = true; //can now deal damage

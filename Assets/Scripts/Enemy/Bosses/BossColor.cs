@@ -5,7 +5,7 @@ using UnityEngine;
 public class BossColor : AbstractColorState {
     [SerializeField] private ColorStates bossColor;
 
-    private void Start() { 
+    protected virtual void Start() { 
         currentColor = bossColor;
     }
 }

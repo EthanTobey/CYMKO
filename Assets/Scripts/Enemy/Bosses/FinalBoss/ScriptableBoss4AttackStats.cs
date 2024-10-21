@@ -88,4 +88,14 @@ public class ScriptableBoss4AttackStats : ScriptableObject {
 
     [Tooltip("This is the base movement speed of the boss")]
     public float pursuitSpeed = 5f; //right now I hadn't thought about pursuit for final boss, it might not need to move?
+
+
+    [Header("Color Switching")]
+
+    [Tooltip("The initial cooldown for the first color switch")]
+    public float initialColorCooldown = 10f;
+    [Tooltip("The minimum time between color switch calls")]
+    public float minColorCooldown = 5f;
+    [Tooltip("The range of times between color switch calls")]
+    public float colorCooldownRange = 10f; //max color cooldown is thus minColorCooldown + colorCooldownRange
 }

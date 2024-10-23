@@ -15,8 +15,30 @@ MonoBehaviour:
   viewableLayer:
     serializedVersion: 2
     m_Bits: 8
-  clawRange: 1.5
-  clawDamage: 10
+  pursuitSpeed: 5
+  chargeColor: 1
+  chargeDamage: 2
+  chargeRange: 10
+  chargeAttackDuration: 1
+  chargingPower: 35
+  chargeDelay: 1
+  stunDuration: 1.5
+  chargeCooldown: 8
+  spitProjectilePrefab: {fileID: 0}
+  spitPuddlePrefab: {fileID: 0}
+  spitSpeed: 7
+  spitErrorMargin: 0.15
+  spitGravityScale: 1
+  minSpitRange: 3.5
+  maxSpitRange: 20
+  spitImpactDamage: 3
+  spitTickDamage: 1
+  spitDuration: 3
+  spitTimePerTick: 1
+  spitCooldown: 4
+  spitStopMoveDuration: 1
+  clawRange: 5
+  clawDamage: 1
   clawCooldown: 2
   swoopSpeed: 8
   yTolerance: 0.2
@@ -32,4 +54,3 @@ MonoBehaviour:
   bombExplosionRadius: 0.5
   bombDuration: 10
   bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
-  pursuitSpeed: 5

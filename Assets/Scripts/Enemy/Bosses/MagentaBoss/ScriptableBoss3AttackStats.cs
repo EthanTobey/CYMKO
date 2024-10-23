@@ -2,13 +2,8 @@ using UnityEngine;
 
 // use for attack related stats
 [CreateAssetMenu(menuName = "MagentaBoss/AttackStats")]
-public class ScriptableBoss3AttackStats : ScriptableObject
+public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats
 {
-    [Header("GENERAL")]
-    [Tooltip("The layer definition for players (the Player layer)")]
-    public LayerMask viewableLayer;
-
-
     [Header("Claw")]
 
     [Tooltip("The attack range of the claw attack")]
@@ -55,8 +50,4 @@ public class ScriptableBoss3AttackStats : ScriptableObject
 
     [Tooltip("The prefab to make the bomb from")]
     public GameObject bombPrefab;
-
-    [Header("Pursuit")]
-    [Tooltip("This is the base movement speed of the boss")]
-    public float pursuitSpeed = 5f;
 }

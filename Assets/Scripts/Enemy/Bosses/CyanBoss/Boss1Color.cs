@@ -37,7 +37,7 @@ namespace Boss1ColorState
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     if(PlayerHealth != null)
-                        PlayerHealth.takeDamage(bossController.AttackStats.damage[0]);
+                        PlayerHealth.takeDamage(bossController.AttackStats.biteDamage);
                 }
                 bossController.LastBiteTime = Time.time;
                 return true;
@@ -77,7 +77,7 @@ namespace Boss1ColorState
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.slamRange, Vector2.down, 1, bossController.AttackStats.viewableLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    PlayerHealth.takeDamage(bossController.AttackStats.damage[1]);
+                    PlayerHealth.takeDamage(bossController.AttackStats.slamDamage);
                     hit.collider.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward
                     hit.collider.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing*bossController.AttackStats.pushBack, 0f);
                     bossController.GetComponent<Boss1Color>().StopThrow(hit.collider.GetComponent<PlayerController>(), bossController.AttackStats.flyTime);

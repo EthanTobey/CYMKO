@@ -2,15 +2,17 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class YellowBossController : MonoBehaviour
+public class MBL_Controller : MonoBehaviour
 {
+
     public GameObject Player;
-    public GameObject YellowBoss;
     public GameObject HubPortal;
-    
+    public GameObject MagentaBoss;
+    [SerializeField] private WorldManager WorldManager;
     // Start is called before the first frame update
-    void Start() {
-       
+    void Start()
+    {
+        StaticGameState.setBossRoomUnlocked(7);
         Player.transform.position = new Vector3(-10, -3, 0);
         HubPortal.SetActive(false);
         
@@ -19,15 +21,12 @@ public class YellowBossController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Player.transform.position.y <= -50){
-            Player.GetComponent<PlayerHealth>().Die();
-        }
-
-        if(YellowBoss == null){
+        if(MagentaBoss == null){
             HubPortal.SetActive(true);
+            WorldManager.beatLevel(3);
+            Player.GetComponent<PlayerColor>().colorsUnlocked = 3;
+            
         }
-
-        
         
     }
 }

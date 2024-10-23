@@ -7,10 +7,12 @@ public class WorldManager : MonoBehaviour
     private int colors;
     [SerializeField] PlayerColor playerColor;
     [SerializeField] GameObject Level;
+
     private SpriteRenderer[] sprites;
 
 
     void Start() {
+
         colors = StaticGameState.colorsUnlocked;
         sprites = Level.GetComponentsInChildren<SpriteRenderer>();
         if (colors == 0) {
@@ -36,4 +38,5 @@ public class WorldManager : MonoBehaviour
             s.color = Color.cyan;
         }
     }
+
 }

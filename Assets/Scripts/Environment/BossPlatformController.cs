@@ -59,8 +59,10 @@ public class BossPlatformController : MonoBehaviour
 
             
 
-            gameObject.SetActive(false);
             CyanBoss.SetActive(true);
+            StaticGameState.inBossFight = true;
+            gameObject.SetActive(false);
+            
             yield return new WaitForSeconds(waitTime);
             
             

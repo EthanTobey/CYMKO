@@ -27,6 +27,9 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
     [Tooltip("Explosion radius of bomb attack")]
     public float bombExplosionRadius = 0.5f;
 
+     [Tooltip("Explosion radius of bomb attack")]
+    public float bombDuration = 3f;
+
     [Tooltip("The prefab to make the bomb from")]
     public GameObject bombPrefab;
 

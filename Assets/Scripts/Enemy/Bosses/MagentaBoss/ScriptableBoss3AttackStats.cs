@@ -14,7 +14,8 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats
     public float clawCooldown = 2.0f;
     [Tooltip("Speed at which the boss swoops down during the claw attack")]
     public float swoopSpeed = 8f;
-
+    [Tooltip("a Tolerance on y axis between player and boss")]
+    public float yTolerance = 0.2f;
 
     [Header("Beak")]   
 
@@ -47,6 +48,9 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats
 
     [Tooltip("Explosion radius of bomb attack")]
     public float bombExplosionRadius = 0.5f;
+
+    [Tooltip("Explosion radius of bomb attack")]
+    public float bombDuration = 10f;
 
     [Tooltip("The prefab to make the bomb from")]
     public GameObject bombPrefab;

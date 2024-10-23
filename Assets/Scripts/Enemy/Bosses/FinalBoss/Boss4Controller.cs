@@ -17,9 +17,9 @@ public class Boss4Controller : MonoBehaviour {
 
     # region State Info
     private Boss4Node _behaviorTree;    // behavior tree for boss actions
-    private BossColor _colorState;
+    private Boss4Color _colorState;     // color state for boss attacks
     private Vector2 _playerPosition;    // current position of the player
-    private Vector2 _blasterPosition;     // current position of the boss's mouth (i.e. where it attacks from)
+    private Vector2 _blasterPosition;     // current position of the boss's blaster, may need two depending on sprite/animations
     private float _distanceToPlayer;    // distance from the boss to the player
     private Vector2 _localScale;        // the local scale of the boss transform
     private float _colliderShift;
@@ -30,11 +30,14 @@ public class Boss4Controller : MonoBehaviour {
     private bool _animating = false;
     private bool _chargeCanDamage = false;  //charge will set this to true once started
     private float _lastBombTime;
+    private float _lastColorSwitch;
+    private float _colorSwitchCooldown;
+    private Color _bossVisibleColor;    //right now just for charge flashing, may remove later if nothing else uses it
     # endregion
 
     # region Accessors
     public Vector2 PlayerPosition { get { return _playerPosition; } }
-    public Vector2 HeadPosition { get { return _blasterPosition; } }
+    public Vector2 WeaponPosition { get { return _blasterPosition; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public ScriptableBoss4AttackStats AttackStats { get { return _attackStats; } }
     public int Facing { get { return (int)(_localScale.x); } set { _localScale.x = value; } }
@@ -46,24 +49,34 @@ public class Boss4Controller : MonoBehaviour {
     public bool Charging { get { return _charging; } set { _charging = value; } }
     public bool NewCharge { set { _chargeCanDamage = value; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
+    public Boss4Color ColorState { get { return _colorState; } }
+    public float LastColorSwitch { get { return _lastColorSwitch; } set { _lastColorSwitch = value; } }
+    public float ColorSwitchCooldown { get { return _colorSwitchCooldown; } set { _colorSwitchCooldown = value; } }
+    public Color VisibleColor { get { return _bossVisibleColor; } set { _bossVisibleColor = value; } }
     # endregion
 
 
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    void Start()
-    {
+    void Start() {
         _bossRB = GetComponent<Rigidbody2D>();
         _bossSprite = GetComponentInChildren<SpriteRenderer>();
         _col = GetComponent<Collider2D>();
+        _colorState = GetComponent<Boss4Color>();
         _localScale = transform.localScale;
-        _colliderShift = _col.bounds.size.x / 2;
+        _colliderShift = _col.bounds.size.x/2 + _col.offset.x;
         _lastSlashTime = 0;
         _lastSpitTime = 0;
         _lastBombTime = 0;
+        _lastColorSwitch = 0;
+        _colorSwitchCooldown = _attackStats.initialColorCooldown;
 
         _behaviorTree = new SelectorNode(new List<Boss4Node> {
+            new SequenceNode(new List<Boss4Node> {
+                new SwitchColorCondition(this),
+                new SwitchColorAction(this)
+            }),
             new SequenceNode(new List<Boss4Node> {
                 new SlashCondition(this),
                 new SlashAction(this)
@@ -103,7 +116,7 @@ public class Boss4Controller : MonoBehaviour {
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
-        _blasterPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.09f);
+        _blasterPosition = (Vector2)transform.position + new Vector2(_localScale.x*_colliderShift, -0.1f);
         _distanceToPlayer = Vector2.Distance(_blasterPosition, _playerPosition);
 
         if (!_animating) {

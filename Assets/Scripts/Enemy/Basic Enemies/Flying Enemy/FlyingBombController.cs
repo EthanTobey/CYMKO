@@ -35,7 +35,7 @@ public class FlyingBombController : MonoBehaviour {
     //set initial velocity, bomb lifecycle
     private void Start() {
         rb.velocity = Vector2.down * speed;  //make the bomb move down
-        StartCoroutine(SelfDestruct(duration));    //make the bomb automatically explode after a time if hits nothing
+        StartCoroutine(SelfDestruct());    //make the bomb automatically explode after a time if hits nothing
     }
 
     //handles collision
@@ -68,18 +68,19 @@ public class FlyingBombController : MonoBehaviour {
     }
 
     //coroutine to show explosion sprite for a moment & then despawn bomb
-    private IEnumerator ShowExplosion() {
+    protected IEnumerator ShowExplosion() {
        
         rb.velocity = Vector2.zero;
-        yield return new WaitForSeconds(duration);
+        if(!playerHit)
+            yield return new WaitForSeconds(duration); //only delays if player not hit directly
         explosionSprite.enabled = true;  //show the explosion
         yield return new WaitForSeconds(0.15f);
         Destroy(gameObject);  //despawn the bomb
     }
 
-    //make the bomb automatically explorde if hits nothing
-    private IEnumerator SelfDestruct(float duration) {
-        yield return new WaitForSeconds(duration);
+    //make the bomb automatically explode if hits nothing
+    private IEnumerator SelfDestruct() {
+        yield return new WaitForSeconds(3f); //self-destruction allows for 3 second freefall time, Explode() will add a duration wait if player not hit anyway
         Explode();
     }
 }

@@ -10,7 +10,7 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
     public int bombDamage = 2;
 
     [Tooltip("Enemy's bomb attack cooldown")]
-    public float bombCooldown = 5;
+    public float bombCooldown = 2;
 
     [Tooltip("Enemy's bomb attack max drop height")]
     public float maxBombHeight = 4;
@@ -19,16 +19,16 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
     public float minBombHeight = 1f;
 
     [Tooltip("Bomb attack flying speed")]
-    public float bombFlySpeed = 10f;
+    public float bombFlySpeed = 6f;
 
     [Tooltip("Horizontal margin of error for bomb dropping")]
-    public float bombHorizError = 0.5f;
+    public float bombHorizError = 1f;
 
     [Tooltip("Explosion radius of bomb attack")]
-    public float bombExplosionRadius = 0.5f;
+    public float bombExplosionRadius = 1f;
 
-     [Tooltip("Explosion radius of bomb attack")]
-    public float bombDuration = 3f;
+     [Tooltip("Explosion delay of bomb attack")]
+    public float bombDuration = 0f;
 
     [Tooltip("The prefab to make the bomb from")]
     public GameObject bombPrefab;

@@ -49,7 +49,7 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats
     [Tooltip("Explosion radius of bomb attack")]
     public float bombExplosionRadius = 0.5f;
 
-    [Tooltip("Explosion radius of bomb attack")]
+    [Tooltip("Explosion delay of bomb attack")]
     public float bombDuration = 10f;
 
     [Tooltip("The prefab to make the bomb from")]

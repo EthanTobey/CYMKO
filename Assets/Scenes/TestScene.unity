@@ -624,6 +624,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TestMagentaBoss
       objectReference: {fileID: 0}
+    - target: {fileID: 8209348048733630799, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1542,7 +1546,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1536159681371284588, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2544379867022839817, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2665,7 +2669,6 @@ SceneRoots:
   - {fileID: 304013168}
   - {fileID: 512809651}
   - {fileID: 597999277}
-  - {fileID: 5408136209402897986}
   - {fileID: 783018854}
   - {fileID: 40431568}
   - {fileID: 910182965}
@@ -2673,6 +2676,7 @@ SceneRoots:
   - {fileID: 1611496572}
   - {fileID: 1561666079}
   - {fileID: 1401532494}
+  - {fileID: 5408136209402897986}
   - {fileID: 1208716560}
   - {fileID: 333790278}
   - {fileID: 1952596273}

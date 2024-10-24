@@ -172,7 +172,7 @@ namespace Boss3SequenceManager
 
             public override bool Execute(Boss3Controller bossController)
             {
-                return bossController.GetComponent<Boss3Sequences>().PlayerInBombRange(bossController) && Time.time >= bossController.LastInkBombTime + bossController.AttackStats.bombCooldown;
+                return bossController.GetComponent<Boss3Sequences>().PlayerInBombRange(bossController) && Time.time >= bossController.LastInkBombTime + bossController.AttackStats.bombCooldown && !bossController.IsGrounded;
             }
         }
 
@@ -193,12 +193,16 @@ namespace Boss3SequenceManager
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 
-                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.beakRange) { //tolerance to prevent over-pursuing
+                //tolerance to prevent over-pursuing
+                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.beakRange) 
+                {
                     // calculates a new position for the boss and applies a vector to the RB
                     Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
-                    bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
+                    bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;       
 
-                    if(direction.x != bossController.Facing) { // if the player has moved behind the boss
+                    // if the player has moved behind the boss
+                    if(direction.x != bossController.Facing) 
+                    {
                         bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                         bossController.Facing *= -1;
                     }

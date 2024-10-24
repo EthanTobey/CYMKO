@@ -54,4 +54,8 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats
 
     [Tooltip("The prefab to make the bomb from")]
     public GameObject bombPrefab;
+
+    [Header("Pursuit")]
+    [Tooltip("Max height above the player")]
+    public float maxAltitude = 5.0f;
 }

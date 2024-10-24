@@ -1,9 +1,11 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 using Boss3AI;
 
 using static Boss3SequenceManager.Boss3Sequences;
 using static Boss3AI.Boss3Node;
+using System;
 
 /// <summary>
 /// Controls the behavior of the magenta boss in the game.
@@ -27,6 +29,9 @@ public class Boss3Controller : MonoBehaviour
     private float _lastClawTime;
     private float _lastBeakTime;
     private float _lastInkBombTime;
+    private bool _isGrounded;
+    private float _groundedDuration;
+    private int _hitCount;
     
     # endregion
 
@@ -42,6 +47,8 @@ public class Boss3Controller : MonoBehaviour
     public float LastBeakTime { get { return _lastBeakTime; } set { _lastBeakTime = value;}}
     public float LastInkBombTime { get { return _lastInkBombTime; } set { _lastInkBombTime = value;}}
     public Rigidbody2D BossRB { get { return _bossRB; } }
+    public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
+    public int HitCount { get { return _hitCount; } set { _hitCount = value; } }
     # endregion
 
 
@@ -58,6 +65,9 @@ public class Boss3Controller : MonoBehaviour
         _lastClawTime = 0;
         _lastBeakTime = 0;
         _lastInkBombTime = 0;
+        _isGrounded = false;
+        _groundedDuration = 3.0f;
+        _hitCount = 0;
 
         _behaviorTree = new SelectorNode(new List<Boss3Node>
         {
@@ -89,6 +99,13 @@ public class Boss3Controller : MonoBehaviour
     /// </summary>
     void Update()
     {
+        // handle grounded state
+        if (_hitCount > 3)
+        {
+            _hitCount = 0;
+            StartCoroutine(Grounded());
+        }
+
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
         _bossPosition = transform.position;
@@ -99,5 +116,17 @@ public class Boss3Controller : MonoBehaviour
         _behaviorTree.Execute(this);
     }
 
+    private IEnumerator Grounded()
+    {
+        _isGrounded = true;
+        _bossRB.gravityScale = 1.0f;
 
+        yield return new WaitForSeconds(_groundedDuration);
+        IsGrounded = false;
+
+        _bossRB.gravityScale = -1.0f;
+        while (transform.position.y <= _attackStats.maxAltitude) yield return null;
+
+        _bossRB.gravityScale = 0.0f;
+    }
 }

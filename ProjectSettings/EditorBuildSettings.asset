@@ -18,8 +18,8 @@ EditorBuildSettings:
     path: Assets/Scenes/LevelTwo.unity
     guid: 1459ab87fb13ec245873347ca09952df
   - enabled: 1
-    path: Assets/Scenes/TestScene.unity
-    guid: bb17f44d268221448bca0e8b0b342d01
+    path: Assets/Scenes/LevelThree.unity
+    guid: 8d35b5196653efe41bcd58f693471ecc
   - enabled: 1
     path: Assets/Scenes/CyanBossRoom.unity
     guid: e544250efc80cf54e9458326881a7bf8
@@ -33,6 +33,6 @@ EditorBuildSettings:
     path: Assets/Scenes/ScientistBossRoom.unity
     guid: c07024054d64c4943a869fbfabc577b3
   - enabled: 1
-    path: Assets/Scenes/LevelThree.unity
-    guid: 8d35b5196653efe41bcd58f693471ecc
+    path: Assets/Scenes/TestScene.unity
+    guid: bb17f44d268221448bca0e8b0b342d01
   m_configObjects: {}

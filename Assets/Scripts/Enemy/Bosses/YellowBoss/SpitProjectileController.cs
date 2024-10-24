@@ -3,7 +3,12 @@ using System.Collections;
 using UnityEngine;
 
 public class SpitProjectileController : AbstractProjectileController {
-    private Boss2Controller bossController;
+
+    Vector2 _playerPos;
+    Vector2 _launchPos;
+    AbstractScriptableBossAttackStats _attackStats;
+
+
     Boolean playerHit = false;  //check if the player has already been hit in case of multiple colliders
 
     //not currently needed, but save while start position is varying just in case.
@@ -11,15 +16,17 @@ public class SpitProjectileController : AbstractProjectileController {
 
 
     //initialize the spit projectile with inputs
-    public void Initialize(Boss2Controller _bossController) {
-        _speed = _bossController.AttackStats.spitSpeed;
-        _damage = _bossController.AttackStats.spitImpactDamage;
-        this.bossController = _bossController;
+    public void Initialize(AbstractScriptableBossAttackStats attackStats, Vector2 launchPos, Vector2 playerPos) {  //pass in speed, damage, spitGravScale, spitPuddlePrefab, spitTickDamage, spitTimePerTick, spitDuration
+        _speed = attackStats.spitSpeed;
+        _damage = attackStats.spitImpactDamage;
+        _attackStats = attackStats;
+        _launchPos = launchPos;
+        _playerPos = playerPos;
     }
 
     //set initial velocity with direction to player
     protected override void Start() {
-        _rb.gravityScale = bossController.AttackStats.spitGravityScale;  //NOTE - must be called before CalculateLaunchVelocity!!!
+        _rb.gravityScale = _attackStats.spitGravityScale;  //NOTE - must be called before CalculateLaunchVelocity!!!
         _rb.velocity = CalculateLaunchVelocity();
         _selfDestructTime = 10;
         StartCoroutine("SelfDestruct");    //make the spit automatically disappear after a time if hits nothing
@@ -41,12 +48,12 @@ public class SpitProjectileController : AbstractProjectileController {
         //if hit anything else that is not enemy
         else if (!collision.CompareTag("Enemy")) {  
             //instantiate the spit puddle
-            GameObject spitPuddle = Instantiate(bossController.AttackStats.spitPuddlePrefab, transform.position, Quaternion.identity);
+            GameObject spitPuddle = Instantiate(_attackStats.spitPuddlePrefab, transform.position, Quaternion.identity);
             SpitPuddleController puddleController = spitPuddle.GetComponent<SpitPuddleController>();
-
+ 
             //run the Initialize method for the spit puddle
             if (puddleController != null) {
-                puddleController.Initialize(bossController.AttackStats);
+                puddleController.Initialize(_attackStats.spitTickDamage, _attackStats.spitTimePerTick, _attackStats.spitDuration);
             }
             Destroy(gameObject);
         }
@@ -55,8 +62,8 @@ public class SpitProjectileController : AbstractProjectileController {
     //helper method to calculate initial velocity for spit projectile
     private Vector2 CalculateLaunchVelocity() {
         //use kinematics: xDist = xVelo * time  | yDist = yVelo*time - 0.5g*t^2
-        float xDist = bossController.PlayerPosition.x - bossController.HeadPosition.x;  
-        float yDist = bossController.PlayerPosition.y - bossController.HeadPosition.y;
+        float xDist = _playerPos.x - _launchPos.x;  
+        float yDist = _playerPos.y - _launchPos.y;
         //calculate t - //Note - spit speed is being used as horizontal speed
         float timeToTarget = Mathf.Abs(xDist) / _speed; 
         //calculate xVelo

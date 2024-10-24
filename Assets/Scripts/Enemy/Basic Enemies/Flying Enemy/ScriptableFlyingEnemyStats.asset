@@ -31,6 +31,7 @@ MonoBehaviour:
   bombFlySpeed: 6
   bombHorizError: 1
   bombExplosionRadius: 1
+  bombDuration: 0
   bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
   patrolSpeed: 1
   chaseSpeed: 5

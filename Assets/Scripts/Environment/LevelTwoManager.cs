@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class LevelTwoManager : MonoBehaviour
 {
@@ -16,7 +17,7 @@ public class LevelTwoManager : MonoBehaviour
     void Update()
     {
         if(Player.transform.position.y <= -50){
-            Player.GetComponent<PlayerHealth>().Die();
+            SceneManager.LoadScene(3);
         }
         
     }

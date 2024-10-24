@@ -2,13 +2,8 @@ using UnityEngine;
 
 // use for attack related stats
 [CreateAssetMenu(menuName = "MagentaBoss/AttackStats")]
-public class ScriptableBoss3AttackStats : ScriptableObject
+public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats
 {
-    [Header("GENERAL")]
-    [Tooltip("The layer definition for players (the Player layer)")]
-    public LayerMask viewableLayer;
-
-
     [Header("Claw")]
 
     [Tooltip("The attack range of the claw attack")]
@@ -19,7 +14,8 @@ public class ScriptableBoss3AttackStats : ScriptableObject
     public float clawCooldown = 2.0f;
     [Tooltip("Speed at which the boss swoops down during the claw attack")]
     public float swoopSpeed = 8f;
-
+    [Tooltip("a Tolerance on y axis between player and boss")]
+    public float yTolerance = 0.2f;
 
     [Header("Beak")]   
 
@@ -53,10 +49,9 @@ public class ScriptableBoss3AttackStats : ScriptableObject
     [Tooltip("Explosion radius of bomb attack")]
     public float bombExplosionRadius = 0.5f;
 
+    [Tooltip("Explosion delay of bomb attack")]
+    public float bombDuration = 10f;
+
     [Tooltip("The prefab to make the bomb from")]
     public GameObject bombPrefab;
-
-    [Header("Pursuit")]
-    [Tooltip("This is the base movement speed of the boss")]
-    public float pursuitSpeed = 5f;
 }

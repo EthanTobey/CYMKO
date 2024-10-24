@@ -1,4 +1,7 @@
+using System;
 using System.Collections;
+using Unity.Collections;
+using UnityEditor;
 using UnityEngine;
 
 using static Boss2AI.Boss2Node;
@@ -25,14 +28,17 @@ namespace Boss2SequenceManager
                 Debug.Log("Snake Bite");
                 SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
                 bossController.GetComponent<Boss2Sequences>().BiteVisual(biteSprite);
+                
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
-                                                        Vector2.right, 0f, bossController.AttackStats.viewableLayer); //direction vector is irrelevant since it goes 0f distance
-                //if we hit the player
-                if (hit.collider != null && hit.collider.tag =="Player") {
+                                                        Vector2.right, 0f, bossController.AttackStats.viewableLayer); // direction vector is irrelevant since it goes 0f distance
+                
+                // if we hit the player
+                if (hit.collider != null && hit.collider.tag =="Player") 
+                {
                     PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    if (playerHealth != null)
-                        playerHealth.takeDamage(bossController.AttackStats.biteDamage);
+                    if (playerHealth != null) playerHealth.takeDamage(bossController.AttackStats.biteDamage);
                 }
+                
                 bossController.LastBiteTime = Time.time;
                 return true;
             }
@@ -61,25 +67,51 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController) 
             {
-                Debug.Log("SnakeTail Whip");
-                Vector2 tailWhipDirection = new Vector2(-bossController.Facing, 0);
-        
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.tailWhipRange, 
-                tailWhipDirection, 0f, bossController.AttackStats.viewableLayer);
-        
-                if (hit.collider != null && hit.collider.tag == "Player") {
+                Debug.Log("Snake TailWhip");
+                float hitboxHeight = 0.5f;     // Radius of the capsule
+                float detectionHeightOffset = 0.5f; // Vertical offset from the object's position
 
-                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    if (playerHealth != null)
-                        playerHealth.takeDamage(bossController.AttackStats.tailWhipDamage); 
-                        
-                    Rigidbody2D playerRB = hit.collider.GetComponent<Rigidbody2D>();
-                    if (playerRB != null)
-                        playerRB.AddForce(new Vector2(bossController.Facing * -1, 0) * bossController.AttackStats.knockbackForce, ForceMode2D.Impulse);
+                Vector2 endPoint1 = bossController.TailPosition + Vector2.up * detectionHeightOffset;
+                Vector2 endPoint2 = bossController.HeadPosition + Vector2.up * detectionHeightOffset;
+                Vector2 hitboxCenter = new Vector2((bossController.TailPosition.x + bossController.HeadPosition.x) / 2, bossController.HeadPosition.y + detectionHeightOffset);
+                float hitboxWidth = Vector2.Distance(endPoint1, endPoint2);
+
+                //do capsule cast above snake for hitbox on back
+                Collider2D[] backHitColliders = Physics2D.OverlapCapsuleAll(hitboxCenter, new Vector2(hitboxWidth, hitboxHeight), CapsuleDirection2D.Horizontal, 0, bossController.AttackStats.viewableLayer);
+                //do circle cast from snake's tail for hitbox behind snake
+                RaycastHit2D[] behindTailHits = Physics2D.CircleCastAll(bossController.TailPosition, bossController.AttackStats.tailWhipRange, 
+                 new Vector2(-bossController.Facing, 0), 0f, bossController.AttackStats.viewableLayer);
+
+                //check each collider from behind tail
+                foreach (RaycastHit2D hit in behindTailHits) {
+                    assessTailWhipHit(bossController, hit.collider);
                 }
+                //check each collider from back hitbox
+                foreach (var hitCollider in backHitColliders)
+                {
+                    assessTailWhipHit(bossController, hitCollider);
+                }
+
 
                 bossController.LastWhipTime = Time.time;
                 return true;   
+            }
+
+            private static void assessTailWhipHit(Boss2Controller bossController, Collider2D hitCollider)
+            {
+                Debug.Log("Hit something! " + hitCollider.gameObject.name);
+                if (hitCollider != null && hitCollider.tag == "Player")
+                {
+                    PlayerHealth playerHealth = hitCollider.GetComponent<PlayerHealth>();
+                    if (playerHealth != null)
+                    {
+                        playerHealth.takeDamage(bossController.AttackStats.tailWhipDamage);
+                        hitCollider.GetComponent<PlayerController>()._isDashing = true; //throwing player, so player is dashing
+                        hitCollider.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing * -1 * bossController.AttackStats.knockbackForce, 5f);
+                        bossController.GetComponent<Boss2Sequences>().StopTailWhip(hitCollider.GetComponent<PlayerController>(), bossController.AttackStats.flyTime);
+                        Debug.Log("Player hit by tail whip");
+                    }
+                }
             }
         }
 
@@ -95,12 +127,17 @@ namespace Boss2SequenceManager
                 if (Time.time <= bossController.LastWhipTime + bossController.AttackStats.tailWhipCooldown)
                     return false;
 
-                bool isPlayerBehind = bossController.PlayerPosition.x < bossController.HeadPosition.x && bossController.Facing > 0 ||
-                                      bossController.PlayerPosition.x > bossController.HeadPosition.x && bossController.Facing < 0;
-        
-                bool isPlayerInRange = bossController.DistanceToPlayer <= bossController.AttackStats.tailWhipRange;
+                // bool isPlayerBehind = bossController.PlayerPosition.x < bossController.HeadPosition.x && bossController.Facing > 0 ||
+                //                       bossController.PlayerPosition.x > bossController.HeadPosition.x && bossController.Facing < 0;
 
-                return isPlayerBehind && isPlayerInRange;
+                bool isPlayerBehind = (((bossController.PlayerPosition.x - bossController.transform.position.x) > 0) ? 1 : -1) != bossController.Facing;
+
+                bool isPlayerOnBack = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||     //if between head and tail
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+        
+                bool isPlayerInRange = (bossController.PlayerPosition.y - bossController.HeadPosition.y <= bossController.AttackStats.tailWhipRange) ||   //vertically above or in tail whip range behind
+                                        (Math.Abs(bossController.TailPosition.x - bossController.PlayerPosition.x) > bossController.AttackStats.tailWhipRange);
+                return (isPlayerBehind || isPlayerOnBack) && isPlayerInRange;
             }
         }
 
@@ -113,6 +150,7 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController)
             {
+                Debug.Log("Snake InkSpit");
                 bossController.Spitting = true;
                 bossController.GetComponent<Boss2Sequences>().ExecuteSpit(bossController);
                 return true; 
@@ -148,7 +186,7 @@ namespace Boss2SequenceManager
             public ChargeAction(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss2Controller bossController) {
-                Debug.Log("Charging");
+                Debug.Log("Snake Charge");
 
                 bossController.Charging = true;
                 bossController.GetComponent<Boss2Sequences>().ExecuteCharge(bossController);
@@ -164,7 +202,9 @@ namespace Boss2SequenceManager
             public ChargeCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss2Controller bossController) {
-                 return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
+                bool isPlayerOnBack = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||     //if between head and tail
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+                return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange && !isPlayerOnBack;
             }
         }
         #endregion
@@ -186,16 +226,14 @@ namespace Boss2SequenceManager
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 
-                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.biteRange) { //tolerance to prevent over-pursuing
+                // tolerance to prevent over-pursuing
+                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.biteRange) 
+                {
                     // calculates a new position for the boss and applies a vector to the RB
                     Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
                     bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
-
-                    if(direction.x != bossController.Facing) { // if the player has moved behind the boss
-                        bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
-                        bossController.Facing *= -1;
-                    }
                 }
+
                 return true;
             }
         }
@@ -213,7 +251,46 @@ namespace Boss2SequenceManager
             /// <returns></returns>
             public override bool Execute(Boss2Controller bossController) 
             {
+                return true && !bossController.IsTurning;
+            }
+        }
+        # endregion
+
+        #region Turn
+        /// <summary>
+        /// Represents the turn action for the boss whenever the boss is not facing the player.
+        /// </summary>
+        public class TurnAction : ActionNode {
+            public TurnAction(Boss2Controller bossController) : base(boss => boss.GetComponent<PursuitAction>().Execute(bossController)) {}
+
+            /// <summary>
+            /// This Execute override will call a coroutine which will initiate a pause and then flip the boss around.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns>True when boss successfully completes its turning action.</returns>
+            public override bool Execute(Boss2Controller bossController) 
+            {
+                Debug.Log("Snake Turn");
+                bossController.GetComponent<Boss2Sequences>().ExecuteTurn(bossController);
                 return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the player is on the opposite side of the direction in which the boss is facing.
+        /// </summary>
+        public class TurnCondition : ConditionNode 
+        {    
+            public TurnCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<PursuitCondition>().Execute(bossController)) {}
+
+            /// <summary>
+            /// This override check if the boss is not facing the player.
+            /// </summary>
+            /// <param name="bossController">Reference to the boss' controller script.</param>
+            /// <returns>True if the boss is not facing the player, false otherwise.</returns>
+            public override bool Execute(Boss2Controller bossController) 
+            {
+                return ((((bossController.PlayerPosition.x - bossController.transform.position.x) > 0) ? 1 : -1) != bossController.Facing) && !bossController.IsTurning;
             }
         }
         #endregion
@@ -231,6 +308,15 @@ namespace Boss2SequenceManager
         public void ExecuteSpit(Boss2Controller bossController) {
             StartCoroutine(Spit(bossController));
         }
+
+        public void ExecuteTurn(Boss2Controller bossController)
+        {
+            StartCoroutine(Turn(bossController));
+        }
+
+        public void StopTailWhip(PlayerController pC, float flyTime) {
+            StartCoroutine(STailWhip(pC, flyTime));
+        }
         #endregion
 
         #region Coroutines
@@ -239,15 +325,25 @@ namespace Boss2SequenceManager
             biteSprite.enabled = false;
         }
 
-        private IEnumerator Charge(Boss2Controller bossController) {
+        private IEnumerator STailWhip(PlayerController pC, float flyTime) {
+            yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
+            pC._isDashing = false;                     //set current dashing state to false
+        }
+
+        private IEnumerator Charge(Boss2Controller bossController) 
+        {
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
-            for (int i=0; i<delay*2; i++) { //flashes the boss white a few times to telegraph the charge
+            
+            //flashes the boss white a few times to telegraph the charge
+            for (int i = 0; i < delay * 2; i++) 
+            {
                 bossController.BossSprite.color = Color.cyan;
                 yield return new WaitForSeconds(delay/4);
                 bossController.BossSprite.color = Color.yellow;   //for the snake, do yellow
                 yield return new WaitForSeconds(delay/4);
             }
+
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
 
@@ -272,19 +368,42 @@ namespace Boss2SequenceManager
             //wait one third of delay time before shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
 
-            //create the inkSpit
-            GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
-            SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+            //create three vectors for inkspit targets adjusted by error margin
+            Vector2[] targets = new Vector2[] { 
+                new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x, bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x * (1 + bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y)
+            };
 
-            //run the Initialize method for the ink spit
-            if (spitController != null) {
-                spitController.Initialize(bossController);
+            //create three inkSpits at slightly diff targets
+            for (int i = 0; i < 3; i++) {
+                //create an inkspit object
+                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
+                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+                //run the Initialize method for the ink spit
+                if (spitController != null) {
+                    spitController.Initialize(bossController.AttackStats, bossController.HeadPosition, targets[i]);  //shoot projectile at player adjusted for error margin from targets[]
+                }
+                yield return new WaitForSeconds(0.1f);
             }
             bossController.LastSpitTime = Time.time;
 
             //stand still for remaining 2/3 delay time after shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
             bossController.Spitting = false;  //spit action done --> allow movement again
+        }
+
+        // coroutine to reflect boss recation delay in turning around
+        private IEnumerator Turn(Boss2Controller bossController) 
+        {
+            bossController.IsTurning = true; // tracks that boss is already trying to turn around
+            
+            yield return new WaitForSeconds(bossController.AttackStats.turnReactionTime);
+            bossController.transform.localScale = new Vector2((((bossController.PlayerPosition.x - bossController.transform.position.x) > 0) ? 1 : -1), 1); // flips the boss to face the player visually
+            bossController.Facing *= -1; // update Facing state of the boss
+            
+            bossController.IsTurning = false; // indicate that boss is done turning around
         }
         #endregion
     }

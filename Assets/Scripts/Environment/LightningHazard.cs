@@ -1,52 +1,141 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEngine;
 
 
 public class LightningStrike : MonoBehaviour
 {
+
+    [Header("Prefabs")]
     public GameObject lightningIndicator; // indicator prefab
     public GameObject lightningEffect; // effect prefab
+
+
+    [Header("Timing Settings")]
     public float strikeInterval = 5f; // Time between strikes
-    public float strikeDelay = 2f; // Time after indicator before strike
+    public float warningDuration = 2f; // Time after indicator before strike
+
+    [Header("Strike Settings")]
+    public float strikeRadius = 3f;
+    public float strikeDamage = 10f;
+    public float strikeEffectDuration = 1f;
+
+   
+    
     private GameObject player;
+    private Vector2 targetStrikePosition;
+    public bool isStrikeQueued = false;
+
 
      void Start()
     {
+
         player = GameObject.FindWithTag("Player");
-        InvokeRepeating(nameof(StrikeLightning), strikeInterval, strikeInterval); //calls strike lightning every 5 seconds
+
+        if(lightningIndicator == null || lightningEffect == null)
+        {
+            Debug.LogError("Could not instantiate lightningIndicator or lightningEffect prefabs");
+            return;
+        }
+
+        if(player == null)
+        {
+            Debug.LogError("Could not instantiate Player prefab");
+            return;
+        }
+
+        InvokeRepeating(nameof(InitiateStrike), strikeInterval, strikeInterval);
+
+
+
     }
 
-    private void StrikeLightning()
+    //requires a timing system, player location system, way to show where the lightning will strike, and actually striking lightning
+
+    private void ShowStrikeIndicator(Vector2 strikePosition) //function to show where lightning strike will happen
     {
-        Vector2 playerPosition = player.transform.position; // gets player position
-        Vector2 strikePosition = GetRandomStrikePosition(playerPosition);
 
-        ShowIndicator(strikePosition);
-        Invoke(nameof(PerformStrike), strikeDelay);
+        GameObject indicator = Instantiate(lightningIndicator, strikePosition, Quaternion.identity);
+
+        Destroy(indicator, warningDuration);
+
     }
 
-    private Vector2 GetRandomStrikePosition(Vector2 playerPosition)
-    {
-        float radius = 3f; 
-        Vector2 randomOffset = Random.insideUnitCircle * radius;
-        return playerPosition + randomOffset;
-    }
-
-    private void ShowIndicator(Vector2 position) //method to indicate position of the lightning strike
-    {
-        GameObject indicator = Instantiate(lightningIndicator, position, Quaternion.identity);
-        Destroy(indicator, strikeDelay + 1f); 
-    }
 
     private void PerformStrike()
     {
-        
-        Vector2 playerPosition = player.transform.position;
-        GameObject strike = Instantiate(lightningEffect, playerPosition, Quaternion.identity);
-        Destroy(strike, 1f);  
-        Debug.Log("Lightning has struck");
+        /*Creates lightning strike
+         * Checks for hitting player
+         * applies damages
+         * called after a delay from initiate strike
+         * 
+         */
+
+        GameObject lightningStrike = Instantiate(lightningEffect, targetStrikePosition, Quaternion.identity);
+        Destroy(lightningStrike, strikeEffectDuration);
+
+        //check if player is within strike radius
+
+        float distanceFromStrike = Vector2.Distance(targetStrikePosition, player.transform.position);
+        float damageRadius = 1f;
+
+        if(distanceFromStrike <= damageRadius)
+        {
+            //this means that player is within range of damage
+            //damage player here write this in later
+
+        }
+
+        isStrikeQueued = false;
+
+        Debug.Log($"Lightning has struck at {targetStrikePosition}");
+
     }
+
+    private void InitiateStrike()
+    {
+        /*Method that initializes the lightning strike 
+         * chooses where the strike will happen, 
+         * shows warning indicator, and schedules the actual strike
+         */
+
+        if(isStrikeQueued is false) //if false, queue up a strike
+        {
+            Vector2 playerPosition = player.transform.position;
+
+            targetStrikePosition = GetRandomStrikePosition(playerPosition);
+
+            ShowStrikeIndicator(targetStrikePosition);
+
+            isStrikeQueued = true;
+
+            Invoke(nameof(PerformStrike), warningDuration);
+
+        }
+
+    }
+
+
+    private Vector2 GetRandomStrikePosition(Vector2 playerPosition)
+    {
+        //takes an offset and adds it to player location, returns the sum 
+        //so that lightning will always strike somewhere near the player 
+        //with a a 1f offset
+
+        Vector2 offset = UnityEngine.Random.insideUnitCircle;
+
+
+        return playerPosition + offset;
+
+    }
+
+
+
+
+
+     
 
 
 }

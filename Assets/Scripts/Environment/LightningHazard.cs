@@ -19,7 +19,7 @@ public class LightningStrike : MonoBehaviour
 
     [Header("Strike Settings")]
     public float strikeRadius = 3f;
-    public float strikeDamage = 10f;
+    public float strikeDamage = 10f; 
     public float strikeEffectDuration = 1f;
 
    

@@ -30,7 +30,7 @@ namespace Boss2SequenceManager
                 bossController.GetComponent<Boss2Sequences>().BiteVisual(biteSprite);
                 
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
-                                                        Vector2.right, 0f, bossController.AttackStats.viewableLayer); // direction vector is irrelevant since it goes 0f distance
+                                                        Vector2.right, 0f, bossController.AttackStats.playerLayer); // direction vector is irrelevant since it goes 0f distance
                 
                 // if we hit the player
                 if (hit.collider != null && hit.collider.tag =="Player") 
@@ -77,10 +77,10 @@ namespace Boss2SequenceManager
                 float hitboxWidth = Vector2.Distance(endPoint1, endPoint2);
 
                 //do capsule cast above snake for hitbox on back
-                Collider2D[] backHitColliders = Physics2D.OverlapCapsuleAll(hitboxCenter, new Vector2(hitboxWidth, hitboxHeight), CapsuleDirection2D.Horizontal, 0, bossController.AttackStats.viewableLayer);
+                Collider2D[] backHitColliders = Physics2D.OverlapCapsuleAll(hitboxCenter, new Vector2(hitboxWidth, hitboxHeight), CapsuleDirection2D.Horizontal, 0, bossController.AttackStats.playerLayer);
                 //do circle cast from snake's tail for hitbox behind snake
                 RaycastHit2D[] behindTailHits = Physics2D.CircleCastAll(bossController.TailPosition, bossController.AttackStats.tailWhipRange, 
-                 new Vector2(-bossController.Facing, 0), 0f, bossController.AttackStats.viewableLayer);
+                 new Vector2(-bossController.Facing, 0), 0f, bossController.AttackStats.playerLayer);
 
                 //check each collider from behind tail
                 foreach (RaycastHit2D hit in behindTailHits) {

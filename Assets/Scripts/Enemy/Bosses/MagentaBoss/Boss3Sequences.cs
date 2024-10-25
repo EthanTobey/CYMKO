@@ -3,49 +3,41 @@ using UnityEngine;
 
 using static Boss3AI.Boss3Node;
 
-namespace Boss3SequenceManager
-{
+namespace Boss3SequenceManager {
     /// <summary>
     /// Contains attack sequences for the boss.
     /// </summary>
-    public class Boss3Sequences : MonoBehaviour
-    {
+    public class Boss3Sequences : MonoBehaviour {
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.F)) GetComponent<EnemyHealth>().takeDamage(20); }
 
+        #region Action Nodes
+
+        #region Claw Attack
         /// <summary>
         /// Represents the claw action performed by the boss.
         /// </summary>
-        public class ClawAction : ActionNode 
-        {
+        public class ClawAction : ActionNode {
             public ClawAction(Boss3Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
 
-            public override bool Execute(Boss3Controller bossController) 
-            {
-                if (!(Vector2.Distance(bossController.BossPosition, bossController.PlayerPosition) <= 0.5f))
-                {
+            public override bool Execute(Boss3Controller bossController) {
+                if (Vector2.Distance(bossController.ClawPosition, bossController.PlayerPosition) > bossController.AttackStats.minClawRange) {
                     Debug.Log("Swoop Claw Attack");
                     // Swoop down towards the player
-                    Vector2 swoopDirection = (bossController.PlayerPosition - bossController.BossPosition).normalized;
-                    bossController.BossRB.velocity = swoopDirection * bossController.AttackStats.swoopSpeed;             
-                }
-                else
-                {
+                    bossController.Swooping = true;
+                    bossController.GetComponent<Boss3Sequences>().StartSwoop();
+                } else {
                     bossController.BossRB.velocity = Vector2.zero;
+
+                    // Attack
+                    RaycastHit2D hit = Physics2D.CircleCast(bossController.ClawPosition, bossController.AttackStats.beakRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
+                    if (hit.collider != null && hit.collider.tag == "Player") {
+                        PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                        if (playerHealth != null)
+                            playerHealth.takeDamage(bossController.AttackStats.clawDamage);
+                    }
+                    bossController.LastClawTime = Time.time;
                 }
-
-                // Attack
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.clawRange, Vector2.right * bossController.Facing, 0f, bossController.AttackStats.viewableLayer);
-
-                if (hit.collider != null && hit.collider.tag == "Player") 
-                {
-                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    if (playerHealth != null)
-                        playerHealth.takeDamage(bossController.AttackStats.clawDamage);
-                }
-
-                // Update last attack time
-                bossController.LastClawTime = Time.time;
                 return true;
             }
         }
@@ -53,49 +45,25 @@ namespace Boss3SequenceManager
         /// <summary>
         /// Condition to check if the boss can perform a claw attack.
         /// </summary>
-        public class ClawCondition : ConditionNode 
-        {
+        public class ClawCondition : ConditionNode {
             public ClawCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<ClawCondition>().Execute(bossController)) {}
 
-            public override bool Execute(Boss3Controller bossController) 
-            {
-                if (Time.time <= bossController.LastClawTime + bossController.AttackStats.clawCooldown)
-                return false;
-
-                if (bossController.DistanceToPlayer <= bossController.AttackStats.clawRange)
-                {
-                    return true;
-                }
-
-                return false;
+            public override bool Execute(Boss3Controller bossController) {
+                return !bossController.IsGrounded
+                    && Time.time >= bossController.LastClawTime + bossController.AttackStats.clawCooldown
+                    && bossController.DistanceToPlayer <= bossController.AttackStats.clawRange;
             }
         }
+        #endregion
 
-        // If the boss is on ground
-        public static bool IsGrounded(Boss3Controller bossController)
-        {
-            Vector2 rayOrigin = (Vector2)bossController.transform.position + new Vector2(0f, -bossController.GetComponent<Collider2D>().bounds.extents.y);
-            RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, 0.1f, LayerMask.GetMask("Default"));
-
-            return hit.collider != null;
-        }
-
-        /// Checks if the player and boss are on the same platform by comparing y-axis positions with tolerance.
-        public static bool IsOnSamePlatform(Boss3Controller bossController)
-        {
-            float yTolerance = bossController.AttackStats.yTolerance; // Use the yTolerance from AttackStats
-            return Mathf.Abs(bossController.PlayerPosition.y - bossController.BossPosition.y) <= yTolerance;
-        }
-
+        #region Beak Attack
         /// <summary>
         /// Represents the beak action performed by the boss.
         /// </summary>
-        public class BeakAction : ActionNode 
-        {
+        public class BeakAction : ActionNode {
             public BeakAction(Boss3Controller bossController) : base(boss => boss.GetComponent<BeakAction>().Execute(bossController)) {}
 
-            public override bool Execute(Boss3Controller bossController) 
-            {
+            public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Beak Attack");
 
                 if (bossController.PlayerPosition.x < bossController.BossPosition.x)
@@ -103,10 +71,9 @@ namespace Boss3SequenceManager
                 else
                     bossController.Facing = 1;   // Face right
 
-                RaycastHit2D hit = Physics2D.Raycast(bossController.HeadPosition, Vector2.right * bossController.Facing, bossController.AttackStats.beakRange, bossController.AttackStats.viewableLayer);
+                RaycastHit2D hit = Physics2D.Raycast(bossController.HeadPosition, Vector2.right * bossController.Facing, bossController.AttackStats.beakRange, bossController.AttackStats.playerLayer);
 
-                if (hit.collider != null && hit.collider.tag == "Player") 
-                {
+                if (hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
                     if (playerHealth != null)
                         playerHealth.takeDamage(bossController.AttackStats.beakDamage);
@@ -120,35 +87,32 @@ namespace Boss3SequenceManager
         /// <summary>
         /// Condition to check if the boss can perform a beak attack.
         /// </summary>
-        public class BeakCondition : ConditionNode 
-        {
+        public class BeakCondition : ConditionNode {
             public BeakCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<BeakCondition>().Execute(bossController)) {}
 
-            public override bool Execute(Boss3Controller bossController) 
-            {
+            public override bool Execute(Boss3Controller bossController) {
                 if (!Boss3Sequences.IsOnSamePlatform(bossController)) return false;
 
                 if (Time.time <= bossController.LastBeakTime + bossController.AttackStats.beakCooldown)
                     return false;
 
-                if (Mathf.Abs(bossController.PlayerPosition.x - bossController.BossPosition.x) <= bossController.AttackStats.beakRange)
-                {
+                if (Mathf.Abs(bossController.PlayerPosition.x - bossController.BossPosition.x) <= bossController.AttackStats.beakRange) {
                     return true;
                 }
 
                 return false;
             }
         }
+        #endregion
 
+        #region Ink Bomb
         /// <summary>
         /// Represents the ink bomb action performed by the boss.
         /// </summary>
-        public class InkBombAction : ActionNode
-        {
+        public class InkBombAction : ActionNode {
             public InkBombAction(Boss3Controller bossController) : base(boss => boss.GetComponent<InkBombAction>().Execute(bossController)) {}
 
-            public override bool Execute(Boss3Controller bossController)
-            {
+            public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Ink Bomb");
                 GameObject bomb = Instantiate(bossController.AttackStats.bombPrefab, bossController.BossPosition, Quaternion.identity);  //create a bomb
             FlyingBombController bombController = bomb.GetComponent<FlyingBombController>();  //get the bomb controller
@@ -166,15 +130,14 @@ namespace Boss3SequenceManager
         /// <summary>
         /// Condition to check if the boss can perform an ink bomb attack.
         /// </summary>
-        public class InkBombCondition : ConditionNode
-        {
+        public class InkBombCondition : ConditionNode {
             public InkBombCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<InkBombCondition>().Execute(bossController)) {}
 
-            public override bool Execute(Boss3Controller bossController)
-            {
+            public override bool Execute(Boss3Controller bossController) {
                 return bossController.GetComponent<Boss3Sequences>().PlayerInBombRange(bossController) && Time.time >= bossController.LastInkBombTime + bossController.AttackStats.bombCooldown && !bossController.IsGrounded;
             }
         }
+        #endregion
 
         #region Pursuit
         /// <summary>
@@ -229,8 +192,25 @@ namespace Boss3SequenceManager
         }
         #endregion
 
-        //helper functions
-         public bool PlayerInBombRange(Boss3Controller bossController) {
+        #endregion
+
+        #region Helper Functions
+        // If the boss is on ground
+        public static bool IsGrounded(Boss3Controller bossController) {
+            Vector2 rayOrigin = new Vector2(bossController.transform.position.x, bossController.GetComponent<Collider2D>().bounds.min.y);
+            RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, 0.1f, bossController.AttackStats.obstacleLayer);
+
+            Debug.Log(hit.collider != null);
+            return hit.collider != null && hit.collider.tag != "Player";
+        }
+
+        /// Checks if the player and boss are on the same platform by comparing y-axis positions with tolerance.
+        public static bool IsOnSamePlatform(Boss3Controller bossController) {
+            float yTolerance = bossController.AttackStats.yTolerance; // Use the yTolerance from AttackStats
+            return Mathf.Abs(bossController.PlayerPosition.y - bossController.BossPosition.y) <= yTolerance;
+        }
+
+        public bool PlayerInBombRange(Boss3Controller bossController) {
             bool abovePlayer = transform.position.y > bossController.PlayerPosition.y + bossController.AttackStats.minBombHeight;
             float horizontalDistance = Vector2.Distance(new Vector2(transform.position.x, 0), 
                                                         new Vector2(bossController.PlayerPosition.x, 0));
@@ -244,5 +224,56 @@ namespace Boss3SequenceManager
                 return false;
             }
         }
+
+        #region Coroutine Callers
+        public void StartSwoop() {
+            StartCoroutine(Swoop());
+        }
+        #endregion
+
+        #endregion
+
+        #region Coroutines
+        private IEnumerator Swoop() {
+            Boss3Controller bossController = GetComponent<Boss3Controller>();
+            bool damageDealt = false;
+
+            while (!IsGrounded(bossController)) {
+                Vector2 swoopDirection = (bossController.PlayerPosition - bossController.ClawPosition).normalized;
+                bossController.BossRB.velocity = swoopDirection * bossController.AttackStats.swoopSpeed;             
+                if (bossController.BossRB.velocity.y > -bossController.AttackStats.minFallSpeed)
+                    bossController.BossRB.velocity = new Vector2(bossController.BossRB.velocity.x, -bossController.AttackStats.minFallSpeed);
+
+                // Attack
+                if(!damageDealt) {
+                    RaycastHit2D hit = Physics2D.CircleCast(bossController.ClawPosition, bossController.AttackStats.beakRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
+
+                    if (hit.collider != null && hit.collider.tag == "Player") {
+                        PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                        playerHealth.takeDamage(bossController.AttackStats.clawDamage);
+                        damageDealt = true;
+                    }
+                }
+                yield return null;
+            }
+
+            //this next section duplicates some stuff from Boss3Controller, but otherwise it would be annoying to properly record LastClawTime
+            Debug.Log("Grounded");
+            bossController.Swooping = false;
+            bossController.IsGrounded = true;
+            yield return new WaitForSeconds(bossController.AttackStats.groundTime);
+
+            Debug.Log("Taking flight");
+            bossController.IsGrounded = false;
+            bossController.Swooping = true;
+            bossController.BossRB.gravityScale = -1.0f;
+            while (transform.position.y <= bossController.AttackStats.maxAltitude) yield return null;
+
+            Debug.Log("Cruising Altitude");
+            bossController.Swooping = false;
+            bossController.BossRB.gravityScale = 0.0f;
+            bossController.LastClawTime = Time.time;
+        }
+        #endregion
     }
 }

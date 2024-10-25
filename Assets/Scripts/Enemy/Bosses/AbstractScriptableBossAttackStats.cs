@@ -7,7 +7,7 @@ public abstract class AbstractScriptableBossAttackStats : ScriptableObject
     [Header("GENERAL")]
 
     [Tooltip("The layer definition for players (the Player layer)")]
-    public LayerMask viewableLayer;
+    public LayerMask playerLayer;
 
     [Header("Pursuit")]
     [Tooltip("This is the base movement speed of the boss")]

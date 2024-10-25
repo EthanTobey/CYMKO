@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8273806705668869809}
   - component: {fileID: 2626353055646586493}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: AOE-Circle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -94,7 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5941878499845870152}
   - component: {fileID: 7885426423203445193}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: MeleeWeapon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -185,7 +185,7 @@ GameObject:
   - component: {fileID: 8163500636155435123}
   - component: {fileID: 6291004355313236908}
   - component: {fileID: -4184141682008159474}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -486,7 +486,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7980214092214834010}
   - component: {fileID: 8922602192105600828}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}

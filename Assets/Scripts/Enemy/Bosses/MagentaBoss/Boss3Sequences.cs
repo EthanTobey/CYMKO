@@ -199,8 +199,6 @@ namespace Boss3SequenceManager {
         public static bool IsGrounded(Boss3Controller bossController) {
             Vector2 rayOrigin = new Vector2(bossController.transform.position.x, bossController.GetComponent<Collider2D>().bounds.min.y);
             RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, 0.1f, bossController.AttackStats.obstacleLayer);
-
-            Debug.Log(hit.collider != null);
             return hit.collider != null && hit.collider.tag != "Player";
         }
 

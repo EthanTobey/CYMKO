@@ -28,13 +28,13 @@ MonoBehaviour:
   CyanKey: 49
   YellowKey: 50
   MagentaKey: 51
-  MaxSpeed: 9.05
+  MaxSpeed: 9.5
   Acceleration: 80
   GroundDeceleration: 60
   AirDeceleration: 30
   GroundingForce: -1.5
   GrounderDistance: 0.05
-  JumpPower: 25
+  JumpPower: 27
   bonusJumps: 1
   MaxFallSpeed: 25
   FallAcceleration: 105

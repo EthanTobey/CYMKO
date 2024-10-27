@@ -83,6 +83,15 @@ public class ScriptableBoss4AttackStats : ScriptableObject {
     [Tooltip("The cooldown for the charge attack to be useable again")]
     public float chargeCooldown = 8f;
 
+    [Header("Summon Minions")]
+
+    [Tooltip("Prefab to summon")]
+    public GameObject minionPrefab;
+    [Tooltip("Number to summon")]
+    public int minionCount = 4;
+    [Tooltip("Cooldown time for summoning")]
+    public float summonCooldown = 15f;
+
 
     [Header("Pursuit")]
 

@@ -45,6 +45,9 @@ MonoBehaviour:
   chargingPower: 35
   chargeDelay: 1
   chargeCooldown: 8
+  minionPrefab: {fileID: 9040086077823599080, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+  minionCount: 4
+  summonCooldown: 10
   pursuitSpeed: 5
   initialColorCooldown: 10
   minColorCooldown: 5

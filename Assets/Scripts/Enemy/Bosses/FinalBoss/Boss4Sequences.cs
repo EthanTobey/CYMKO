@@ -182,6 +182,15 @@ namespace Boss4SequenceManager {
             public SummonningAction(Boss4Controller bossController) : base(boss => boss.GetComponent<SummonningAction>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
+                Debug.Log("Summoning Minions");
+
+                for (int i = 0; i < bossController.AttackStats.minionCount; i++) {
+                    Vector3 spawnPosition = bossController.transform.position + new Vector3(UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-2f, 2f), 0f);
+                    GameObject minion = GameObject.Instantiate(bossController.AttackStats.minionPrefab, spawnPosition, Quaternion.identity);
+                    minion.transform.parent = bossController.transform; 
+                }
+
+                bossController.LastSummonTime = Time.time;
                 return true;
             }
         }
@@ -190,7 +199,7 @@ namespace Boss4SequenceManager {
             public SummoningCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<SummoningCondition>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
-                return false;
+                return Time.time >= bossController.LastSummonTime + bossController.AttackStats.summonCooldown;
             }
         }
         #endregion

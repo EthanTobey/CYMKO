@@ -48,6 +48,9 @@ MonoBehaviour:
   minionPrefab: {fileID: 9040086077823599080, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
   minionCount: 4
   summonCooldown: 10
+  rainPrefab: {fileID: 5295318216042315459, guid: 39de7405ae33c9c4097e831e03276db7, type: 3}
+  rainCount: 20
+  rainCooldown: 15
   pursuitSpeed: 5
   initialColorCooldown: 10
   minColorCooldown: 5

@@ -92,6 +92,14 @@ public class ScriptableBoss4AttackStats : ScriptableObject {
     [Tooltip("Cooldown time for summoning")]
     public float summonCooldown = 15f;
 
+    [Header("Projectile Rain")]
+    [Tooltip("Prefab for projectile")]
+    public GameObject rainPrefab;
+    [Tooltip("Number to spawn")]
+    public int rainCount = 20;
+    [Tooltip("Cooldown time for rain")]
+    public float rainCooldown = 20f;
+
 
     [Header("Pursuit")]
 

@@ -27,6 +27,7 @@ public class Boss4Controller : MonoBehaviour {
     private float _lastSpitTime;
     private float _lastChargeTime;
     private float _lastSummonTime;
+    private float _lastRainTime;
     private bool _charging = false;
     private bool _animating = false;
     private bool _chargeCanDamage = false;  //charge will set this to true once started
@@ -48,6 +49,7 @@ public class Boss4Controller : MonoBehaviour {
     public float LastBombTime { get { return _lastBombTime; } set { _lastBombTime = value; } }
     public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
     public float LastSummonTime { get { return _lastSummonTime; } set { _lastSummonTime = value; } }
+    public float LastRainTime { get { return _lastRainTime; } set { _lastRainTime = value; } }
     public bool Charging { get { return _charging; } set { _charging = value; } }
     public bool NewCharge { set { _chargeCanDamage = value; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
@@ -106,6 +108,10 @@ public class Boss4Controller : MonoBehaviour {
             new SequenceNode(new List<Boss4Node>  {
                 new PursuitCondition(this),
                 new PursuitAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node>  {
+                new ProjectileRainCondition(this),
+                new ProjectileRainAction(this)
             })
         });
     }

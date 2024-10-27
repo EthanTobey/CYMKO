@@ -163,7 +163,19 @@ namespace Boss4SequenceManager {
         public class ProjectileRainAction : ActionNode {
             public ProjectileRainAction(Boss4Controller bossController) : base(boss => boss.GetComponent<ProjectileRainAction>().Execute(bossController)) { }
 
-            public override bool Execute(Boss4Controller bossController) {
+             public override bool Execute(Boss4Controller bossController) {
+                Debug.Log("Raining");
+                //fly up
+            Vector3 newPos = new Vector3( bossController.BossRB.transform.position.x, bossController.BossRB.transform.position.y + 10 ,0);
+            bossController.BossRB.transform.position= Vector3.MoveTowards(bossController.BossRB.transform.position, newPos,1);
+
+                for (int i = 0; i < bossController.AttackStats.rainCount; i++) {
+                    Vector3 spawnPosition = bossController.transform.position + new Vector3(UnityEngine.Random.Range(-5f, 5f), bossController.transform.position.y + 10, 0f);
+                    GameObject projectile = GameObject.Instantiate(bossController.AttackStats.rainPrefab, spawnPosition, Quaternion.identity);
+                    
+                }
+
+                bossController.LastRainTime = Time.time;
                 return true;
             }
         }
@@ -172,7 +184,7 @@ namespace Boss4SequenceManager {
             public ProjectileRainCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<ProjectileRainCondition>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
-                return false;
+                  return Time.time >= bossController.LastRainTime + bossController.AttackStats.rainCooldown;
             }
         }
         #endregion
@@ -183,7 +195,6 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Summoning Minions");
-
                 for (int i = 0; i < bossController.AttackStats.minionCount; i++) {
                     Vector3 spawnPosition = bossController.transform.position + new Vector3(UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-2f, 2f), 0f);
                     GameObject minion = GameObject.Instantiate(bossController.AttackStats.minionPrefab, spawnPosition, Quaternion.identity);

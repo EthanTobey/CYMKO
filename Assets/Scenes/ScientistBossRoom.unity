@@ -386,10 +386,6 @@ PrefabInstance:
       propertyPath: m_CollisionDetection
       value: 1
       objectReference: {fileID: 0}
-    - target: {fileID: 8922602192105600828, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 21300000, guid: ef4afb044ce87e54ab629c8a481dfe5a, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 3809800200663977140, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}

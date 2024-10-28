@@ -7,6 +7,7 @@ public static class StaticGameState
 {
     public static bool gameStarted = false;
     public static float generalAudio;
+    public static float transitionDuration = 1.5f;
 
     public static int playerHealth;
     public static int playerStamina;

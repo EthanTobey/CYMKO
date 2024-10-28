@@ -13,33 +13,29 @@ public class TransitionScreen : MonoBehaviour
     }
 
     public void FadeOut(){
-        screen.color = new Color(255, 255, 255, 1);
+        screen.color = new Color(255, 255, 255, 1f);
         StartCoroutine(_fadeOut());
     }
 
     public void FadeIn(){
-        screen.color = new Color(255, 255, 255, 0);
+        screen.color = new Color(255, 255, 255, 0f);
         StartCoroutine(_fadeIn());
     }
 
     private IEnumerator _fadeOut(){
-        float duration = 1.5f;  // Duration of the fade-out
-
-        for (float t = 0; t < duration; t += Time.deltaTime){
-            float alpha = Mathf.Lerp(1, 0, t / duration);
+        for (float t = 0; t < StaticGameState.transitionDuration; t += Time.deltaTime){
+            float alpha = Mathf.Lerp(1, 0, t / StaticGameState.transitionDuration);
             screen.color = new Color(255, 255, 255, alpha);
             yield return null;
         }
-        this.gameObject.SetActive(false);
+        Destroy(this.gameObject);
         // Ensure it's fully transparent at the end
         
     }
 
     private IEnumerator _fadeIn(){
-        float duration = 1.5f;  // Duration of the fade-out
-
-        for (float t = 0; t < duration; t += Time.deltaTime){
-            float alpha = Mathf.Lerp(0, 1, t / duration);
+        for (float t = 0; t < StaticGameState.transitionDuration; t += Time.deltaTime){
+            float alpha = Mathf.Lerp(0, 1, t / StaticGameState.transitionDuration);
             screen.color = new Color(255, 255, 255, alpha);
             yield return null;
         }

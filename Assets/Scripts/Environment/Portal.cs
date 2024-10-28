@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
+using System.Collections.Generic;
 
 public class Portal : MonoBehaviour
 {
@@ -8,6 +10,7 @@ public class Portal : MonoBehaviour
 
     // Start is called before the first frame update
     void Start(){
+        worldScript = FindObjectOfType<WorldManager>();
     }
 
     // Update is called once per frame
@@ -16,6 +19,12 @@ public class Portal : MonoBehaviour
     }
 
     void Transfer(){
+        StartCoroutine(changeScenes());
+    }
+
+    private IEnumerator changeScenes(){
+        worldScript.changingScenes();
+        yield return new WaitForSeconds(StaticGameState.transitionDuration);
         SceneManager.LoadScene(sceneID);
     }
 

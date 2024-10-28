@@ -15,7 +15,6 @@ public class WorldManager : MonoBehaviour
     void Start() {
         TransitionScreen startfade = Instantiate(transitionPanel, transform.position, transform.rotation);
         startfade.FadeOut();
-        Destroy(startfade);
 
         colors = StaticGameState.colorsUnlocked;
         sprites = Level.GetComponentsInChildren<SpriteRenderer>();
@@ -24,6 +23,11 @@ public class WorldManager : MonoBehaviour
                 s.color = Color.white;
             }
         }
+    }
+
+    public void changingScenes(){
+        TransitionScreen startfade = Instantiate(transitionPanel, transform.position, transform.rotation);
+        startfade.FadeIn();
     }
 
 

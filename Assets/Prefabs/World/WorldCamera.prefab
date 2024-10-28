@@ -366,7 +366,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20b4994e461406744a2ef10b2af9588a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  finalPos: {x: 0, y: 0}
+  cart: {fileID: 4366660292471939892}
 --- !u!1 &7803208144738684962
 GameObject:
   m_ObjectHideFlags: 0

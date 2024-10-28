@@ -51,6 +51,7 @@ public class KeybindButton : MonoBehaviour
             keyString = checkForSpecialKeys(pressedkey, keyString);
             keyText.text = keyString.ToUpper();
         }
+        PlayerPrefs.SetString(stat,keyString);
     } 
 
     private string checkForSpecialKeys(KeyCode pressedkey, String keyString){

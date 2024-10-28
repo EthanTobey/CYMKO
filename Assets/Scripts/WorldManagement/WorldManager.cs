@@ -7,11 +7,15 @@ public class WorldManager : MonoBehaviour
     private int colors;
     [SerializeField] PlayerColor playerColor;
     [SerializeField] GameObject Level;
+    [SerializeField] TransitionScreen transitionPanel;
 
     private SpriteRenderer[] sprites;
 
 
     void Start() {
+        TransitionScreen startfade = Instantiate(transitionPanel, transform.position, transform.rotation);
+        startfade.FadeOut();
+        Destroy(startfade);
 
         colors = StaticGameState.colorsUnlocked;
         sprites = Level.GetComponentsInChildren<SpriteRenderer>();

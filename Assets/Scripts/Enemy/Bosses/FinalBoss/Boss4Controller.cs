@@ -29,6 +29,7 @@ public class Boss4Controller : MonoBehaviour {
     private float _lastSummonTime;
     private float _lastRainTime;
     private bool _charging = false;
+    private bool _spitting = false;  //to stop the boss movement while spitting
     private bool _animating = false;
     private bool _chargeCanDamage = false;  //charge will set this to true once started
     private float _lastBombTime;
@@ -51,6 +52,7 @@ public class Boss4Controller : MonoBehaviour {
     public float LastSummonTime { get { return _lastSummonTime; } set { _lastSummonTime = value; } }
     public float LastRainTime { get { return _lastRainTime; } set { _lastRainTime = value; } }
     public bool Charging { get { return _charging; } set { _charging = value; } }
+    public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public bool NewCharge { set { _chargeCanDamage = value; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public Boss4Color ColorState { get { return _colorState; } }
@@ -97,10 +99,10 @@ public class Boss4Controller : MonoBehaviour {
                new ChargeCondition(this),
                new ChargeAction(this)
             }),
-            new SequenceNode(new List<Boss4Node> {
-                new SummoningCondition(this),
-                new SummonningAction(this)
-            }),
+            // new SequenceNode(new List<Boss4Node> {
+            //     new SummoningCondition(this),
+            //     new SummonningAction(this)
+            // }),
             new SequenceNode(new List<Boss4Node> {
                 new SkyBeamCondition(this),
                 new SkyBeamAction(this)
@@ -120,7 +122,7 @@ public class Boss4Controller : MonoBehaviour {
     /// Updates the boss' state.
     /// </summary>
     void Update() {
-        _animating = _charging;   //if we are animating charge, don't do next action
+        _animating = _charging || _spitting;   //if we are animating an attack, don't do next action
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;

@@ -109,7 +109,7 @@ namespace Boss4SequenceManager {
         }
         #endregion
 
-        #region Fire Spit
+        #region Fire Spit 
         /// <summary>
         /// Represents the ink spit action performed by the boss.
         /// </summary>
@@ -117,8 +117,8 @@ namespace Boss4SequenceManager {
             public InkSpitAction(Boss4Controller bossController) : base(boss => boss.GetComponent<InkSpitAction>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
-                //current implementation needs adjusting to work with non-boss2controllers
-                bossController.LastSpitTime = Time.time;
+                bossController.Spitting = true;
+                bossController.GetComponent<Boss4Sequences>().ExecuteSpit(bossController);
                 return true;
             }
         }
@@ -292,6 +292,10 @@ namespace Boss4SequenceManager {
         public void ExecuteCharge(Boss4Controller bossController) {
             StartCoroutine(Charge(bossController));
         }
+
+        public void ExecuteSpit(Boss4Controller bossController) {
+            StartCoroutine(Spit(bossController));
+        }
         #endregion
 
         #region Coroutines
@@ -321,6 +325,40 @@ namespace Boss4SequenceManager {
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.LastChargeTime = Time.time;
+        }
+
+        //spit abstracted to coroutine to support movement stopping during spit
+        private IEnumerator Spit(Boss4Controller bossController) {
+            //stop moving - remove all momentum
+            bossController.BossRB.velocity = Vector2.zero;
+
+            //wait one third of delay time before shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
+
+            //create three vectors for inkspit targets adjusted by error margin
+            Vector2[] targets = new Vector2[] { 
+                new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x, bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x * (1 + bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y)
+            };
+
+            //create three inkSpits at slightly diff targets
+            for (int i = 0; i < 3; i++) {
+                //create an inkspit object
+                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.WeaponPosition, Quaternion.identity);
+                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+                //run the Initialize method for the ink spit
+                if (spitController != null) {
+                    spitController.Initialize(bossController.AttackStats, bossController.WeaponPosition, targets[i], bossController.ColorState.getColor(), bossController.VisibleColor);  //shoot projectile at player adjusted for error margin from targets[]
+                }
+                yield return new WaitForSeconds(0.1f);
+            }
+            bossController.LastSpitTime = Time.time;
+
+            //stand still for remaining 2/3 delay time after shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
+            bossController.Spitting = false;  //spit action done --> allow movement again
         }
         #endregion
     }

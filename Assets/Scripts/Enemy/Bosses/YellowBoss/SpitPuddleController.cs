@@ -10,13 +10,20 @@ public class SpitPuddleController : MonoBehaviour
     private int _spitTickDamage;
     private int _spitTimePerTick;
     private float _spitDuration;
+    private ColorStates _puddleColor;
+    private Color _visibleColor;
+    private SpriteRenderer _puddleSprite;
     private Boolean playerInPuddle = false;   //whether the player is currently in puddle
 
-     //initialize the spit puddle with inputs
-    public void Initialize(int spitTickDamage, int spitTimePerTick, float spitDuration) {  //pass in spitTickDamage, spitTimePerTick, spitDuration
+
+    //initialize the spit puddle with inputs
+    public void Initialize(int spitTickDamage, int spitTimePerTick, float spitDuration, ColorStates puddleColor, Color visibleColor) {  //pass in spitTickDamage, spitTimePerTick, spitDuration
         _spitTickDamage = spitTickDamage;
         _spitTimePerTick = spitTimePerTick;
         _spitDuration = spitDuration;
+        _puddleSprite = GetComponentInChildren<SpriteRenderer>();
+        _puddleColor = puddleColor;
+        _visibleColor = visibleColor;
     }
     
 
@@ -30,6 +37,7 @@ public class SpitPuddleController : MonoBehaviour
         //rb.velocity = Vector2.down * 5;  //make sure puddle moves down
         IgnorePlayerCollision();
         StartCoroutine("Disappear");   //must be in start so that all fields are initialized first
+        _puddleSprite.color = _visibleColor;
     }
 
     //check if player is stepping in puddle
@@ -65,7 +73,7 @@ public class SpitPuddleController : MonoBehaviour
     private IEnumerator DealPuddleDamage(PlayerHealth playerHealth) {
         //deal damage as long as player is still in puddle
         while (playerInPuddle) {
-            playerHealth.takeDamage(_spitTickDamage, ColorStates.yellow);
+            playerHealth.takeDamage(_spitTickDamage, _puddleColor);
             yield return new WaitForSeconds(_spitTimePerTick);  //wait tick time before dealing damage again
         }
     }

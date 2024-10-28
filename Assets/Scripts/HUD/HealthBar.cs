@@ -10,18 +10,19 @@ public class HealthBar : MonoBehaviour
     [SerializeField] Sprite yellow;
     [SerializeField] Sprite magenta;
     [SerializeField] Sprite gray;
+
+    [SerializeField] private GameObject healthBar1;
+    [SerializeField] private GameObject healthBar2;
+    [SerializeField] private GameObject healthBar3;
     private Image bar;
-    private GameObject healthBar1;
+    /* private GameObject healthBar1;
     private GameObject healthBar2;
-    private GameObject healthBar3;
+    private GameObject healthBar3; */
     private float maxWidth; //Static breaks it when training dummies have different sized health bars
     private float currentWidth;
 
     // Start is called before the first frame update
     void Start() {
-        healthBar1 = this.transform.GetChild(0).gameObject;
-        healthBar2 = this.transform.GetChild(1).gameObject;
-        healthBar3 = this.transform.GetChild(2).gameObject;
     }
 
     // Update is called once per frame
@@ -73,7 +74,7 @@ public class HealthBar : MonoBehaviour
     }
 
     private void manualColorSwitching(Sprite colorSprite){
-        healthBar1.GetComponent<Image>().sprite = colorSprite;
+        healthBar1.transform.GetComponent<Image>().sprite = colorSprite;
         healthBar2.GetComponent<Image>().sprite = colorSprite;
         healthBar3.GetComponent<Image>().sprite = colorSprite;
     }

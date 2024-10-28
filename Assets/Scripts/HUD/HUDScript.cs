@@ -12,9 +12,9 @@ public class HUDScript : MonoBehaviour
     private PlayerHealth playerHealth;
     private PlayerColor playerColor;
 
-    private HealthBar healthbar;
-    private StaminaBar staminaBar;
-    private ColorIndicator colorBase;
+    [SerializeField] private HealthBar healthbar;
+    [SerializeField] private StaminaBar staminaBar;
+    [SerializeField] private ColorIndicator colorBase;
 
     // Start is called before the first frame update
     void Start()
@@ -22,9 +22,9 @@ public class HUDScript : MonoBehaviour
         this.playerHealth = this.player.GetComponent<PlayerHealth>();
         this.playerColor = this.player.GetComponent<PlayerColor>();
         
-        this.healthbar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();
-        this.staminaBar = this.transform.GetChild(1).gameObject.GetComponent<StaminaBar>();
-        this.colorBase = this.transform.GetChild(2).gameObject.GetComponent<ColorIndicator>();
+        //this.healthbar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();
+        //this.staminaBar = this.transform.GetChild(1).gameObject.GetComponent<StaminaBar>();
+        //this.colorBase = this.transform.GetChild(2).gameObject.GetComponent<ColorIndicator>();
         
     }
 

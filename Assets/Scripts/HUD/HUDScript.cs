@@ -13,8 +13,8 @@ public class HUDScript : MonoBehaviour
     private PlayerColor playerColor;
 
     private HealthBar healthbar;
-    private Image colorbar; //using this for a janky implementation of heart on hud for now
     private StaminaBar staminaBar;
+    private ColorIndicator colorBase;
 
     // Start is called before the first frame update
     void Start()
@@ -24,7 +24,7 @@ public class HUDScript : MonoBehaviour
         
         this.healthbar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();
         this.staminaBar = this.transform.GetChild(1).gameObject.GetComponent<StaminaBar>();
-        this.colorbar = this.transform.GetChild(3).GetChild(0).gameObject.GetComponent<Image>();
+        this.colorBase = this.transform.GetChild(2).gameObject.GetComponent<ColorIndicator>();
         
     }
 
@@ -36,16 +36,6 @@ public class HUDScript : MonoBehaviour
         //update color & stamina
         staminaBar.UpdateColor(playerColor.getColor());
         staminaBar.UpdateStamina(playerHealth.getStamina(), playerHealth.getMaxStamina());
-        UpdateHeartColor();
-    }
-
-    private void UpdateHeartColor()
-    {
-        switch (playerColor.getColor()) {
-            case ColorStates.cyan: colorbar.color = Color.cyan; break;
-            case ColorStates.yellow: colorbar.color = Color.yellow; break;
-            case ColorStates.magenta: colorbar.color = Color.magenta; break;
-            default: colorbar.color = Color.white; break;
-        }
+        colorBase.UpdateColor(playerColor.getColor());
     }
 }

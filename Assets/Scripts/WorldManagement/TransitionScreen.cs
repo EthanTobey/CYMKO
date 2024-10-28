@@ -23,6 +23,7 @@ public class TransitionScreen : MonoBehaviour
     }
 
     private IEnumerator _fadeOut(){
+        yield return new WaitForSeconds(0.2f);
         for (float t = 0; t < StaticGameState.transitionDuration; t += Time.deltaTime){
             float alpha = Mathf.Lerp(1, 0, t / StaticGameState.transitionDuration);
             screen.color = new Color(255, 255, 255, alpha);

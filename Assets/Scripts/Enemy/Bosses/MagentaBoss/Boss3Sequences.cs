@@ -11,7 +11,6 @@ namespace Boss3SequenceManager {
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.F)) GetComponent<EnemyHealth>().takeDamage(20); }
 
-        #region Action Nodes
 
         #region Claw Attack
         /// <summary>
@@ -24,7 +23,7 @@ namespace Boss3SequenceManager {
                 if (Vector2.Distance(bossController.ClawPosition, bossController.PlayerPosition) > bossController.AttackStats.minClawRange) {
                     Debug.Log("Swoop Claw Attack");
                     // Swoop down towards the player
-                    bossController.Swooping = true;
+                    bossController.Animating = true;
                     bossController.GetComponent<Boss3Sequences>().StartSwoop();
                 } else {
                     bossController.BossRB.velocity = Vector2.zero;
@@ -137,6 +136,46 @@ namespace Boss3SequenceManager {
                 return bossController.GetComponent<Boss3Sequences>().PlayerInBombRange(bossController) && Time.time >= bossController.LastInkBombTime + bossController.AttackStats.bombCooldown && !bossController.IsGrounded;
             }
         }
+
+        //CYAN CHARGE ATTACK - imported from boss 1
+        #region Charge Attack
+        /// <summary>
+        /// Represents the charge action performed by the boss.
+        /// COLORED Attack - Cyan
+        /// </summary>
+        public class ChargeAction : ActionNode
+        {
+            private Vector2 _chargeDir;
+
+            public ChargeAction(Boss3Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
+
+            public override bool Execute(Boss3Controller bossController) {
+                Debug.Log("Bird Charge");
+
+                bossController.Charging = true;
+                bossController.Animating = true;   //uopdate animating to match charging
+                bossController.GetComponent<Boss3Sequences>().ExecuteCharge(bossController);
+                return true;
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform a charge attack.
+        /// </summary>
+        public class ChargeCondition : ConditionNode
+        {
+            public ChargeCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss3Controller bossController) {
+                Debug.Log("Charge Condition - Time: " + (Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown));
+                Debug.Log("IsGrounded: " + bossController.IsGrounded);
+                return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange &&
+                        bossController.IsGrounded;   //must be grounded to charge
+            }
+        }
+
+        //*****************************************
+
         #endregion
 
         #region Pursuit
@@ -227,6 +266,10 @@ namespace Boss3SequenceManager {
         public void StartSwoop() {
             StartCoroutine(Swoop());
         }
+
+        public void ExecuteCharge(Boss3Controller bossController) {
+            StartCoroutine(Charge(bossController));
+        }
         #endregion
 
         #endregion
@@ -257,20 +300,51 @@ namespace Boss3SequenceManager {
 
             //this next section duplicates some stuff from Boss3Controller, but otherwise it would be annoying to properly record LastClawTime
             Debug.Log("Grounded");
-            bossController.Swooping = false;
+            bossController.Animating = false;
             bossController.IsGrounded = true;
             yield return new WaitForSeconds(bossController.AttackStats.groundTime);
 
             Debug.Log("Taking flight");
             bossController.IsGrounded = false;
-            bossController.Swooping = true;
+            bossController.Animating = true;
             bossController.BossRB.gravityScale = -1.0f;
             while (transform.position.y <= bossController.AttackStats.maxAltitude) yield return null;
 
             Debug.Log("Cruising Altitude");
-            bossController.Swooping = false;
+            bossController.Animating = false;
             bossController.BossRB.gravityScale = 0.0f;
             bossController.LastClawTime = Time.time;
+        }
+
+        private IEnumerator Charge(Boss3Controller bossController) 
+        {
+            float delay = bossController.AttackStats.chargeDelay;
+            bossController.BossRB.velocity = Vector2.zero;
+            
+            //flashes the boss white a few times to telegraph the charge
+            for (int i = 0; i < delay * 2; i++) 
+            {
+                bossController.BossSprite.color = Color.cyan;
+                yield return new WaitForSeconds(delay/4);
+                bossController.BossSprite.color = Color.magenta;   //for the boss 3, do magenta
+                yield return new WaitForSeconds(delay/4);
+            }
+
+            bossController.NewCharge = true; //can now deal damage
+            bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
+
+            yield return new WaitForSeconds(bossController.AttackStats.chargeAttackDuration);
+            bossController.BossSprite.color = Color.gray;
+            bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
+            yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
+            bossController.BossRB.velocity = Vector2.zero;
+
+            yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
+            bossController.BossSprite.color = Color.magenta;
+            bossController.NewCharge = false;
+            bossController.Charging = false;
+            bossController.Animating = false;  //update animating to match charging
+            bossController.LastChargeTime = Time.time;
         }
         #endregion
     }

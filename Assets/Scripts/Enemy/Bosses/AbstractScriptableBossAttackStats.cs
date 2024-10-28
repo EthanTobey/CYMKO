@@ -39,6 +39,7 @@ public abstract class AbstractScriptableBossAttackStats : ScriptableObject
 
     [Tooltip("The cooldown for the charge attack to be useable again")]
     public float chargeCooldown = 8f;
+    
 
     [Header("Ink Spit")]   
 

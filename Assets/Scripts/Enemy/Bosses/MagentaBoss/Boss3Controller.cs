@@ -33,6 +33,9 @@ public class Boss3Controller : MonoBehaviour
     private float _lastInkBombTime;
     private bool _isGrounded;
     private int _hitCount;
+    private float _lastChargeTime;
+    private bool _charging = false;
+    private bool _chargeCanDamage = false;  //charge will set this to true once started
     private bool _animating = false;    //used for swooping, grounding, and taking off
     # endregion
 
@@ -51,7 +54,10 @@ public class Boss3Controller : MonoBehaviour
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
     public int HitCount { get { return _hitCount; } set { _hitCount = value; } }
-    public bool Swooping { set { _animating = value; } }
+    public bool Animating { set { _animating = value; } }
+    public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
+    public bool Charging { get { return _charging; } set { _charging = value; }}
+    public bool NewCharge { set { _chargeCanDamage = value; } }
     # endregion
 
 
@@ -85,6 +91,10 @@ public class Boss3Controller : MonoBehaviour
                new InkBombAction(this)
             }),
             new SequenceNode(new List<Boss3Node> {
+                new ChargeCondition(this),
+                new ChargeAction(this),
+            }),
+            new SequenceNode(new List<Boss3Node> {
                 new PursuitCondition(this),
                 new PursuitAction(this)
             })
@@ -95,6 +105,8 @@ public class Boss3Controller : MonoBehaviour
     /// Updates the boss' state.
     /// </summary>
     void Update() {
+        //NOTE - _animating is updated by sequences for this boss, unlike prev ones
+
         // handle grounded state
         if (_hitCount > 3) {
             _hitCount = 0;
@@ -110,6 +122,12 @@ public class Boss3Controller : MonoBehaviour
 
         if(!_animating) {
             _behaviorTree.Execute(this); // execute the behavior tree
+        }
+        //if animating - check if we are charging and should deal damage
+        else if (_charging && _chargeCanDamage && _distanceToPlayer < 1.5 && _col.IsTouching(_player.GetComponentInChildren<Collider2D>())) {
+            Debug.Log("dealing color damage");
+            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.chargeDamage, _attackStats.chargeColor); //deals damage to player if in contact during the charge
+            _chargeCanDamage = false;
         }
     }
 

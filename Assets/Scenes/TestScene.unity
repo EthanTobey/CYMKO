@@ -2199,6 +2199,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TestFinalBoss
       objectReference: {fileID: 0}
+    - target: {fileID: 3744965022977908306, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6474801780460861070, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 21.69

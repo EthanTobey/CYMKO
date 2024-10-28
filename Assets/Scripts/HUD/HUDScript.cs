@@ -33,6 +33,7 @@ public class HUDScript : MonoBehaviour
     {
         //update health
         healthbar.UpdateHealth(playerHealth.getCurrentHealth(), playerHealth.getMaxHealth());
+        healthbar.UpdateColor(playerColor.getColor());
         //update color & stamina
         staminaBar.UpdateColor(playerColor.getColor());
         staminaBar.UpdateStamina(playerHealth.getStamina(), playerHealth.getMaxStamina());

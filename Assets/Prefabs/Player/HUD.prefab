@@ -33,10 +33,10 @@ RectTransform:
   - {fileID: 5505125632771053857}
   m_Father: {fileID: 1404440595748665900}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 217, y: -116.5}
-  m_SizeDelta: {x: 210, y: 10}
+  m_AnchorMin: {x: 0, y: 0.5}
+  m_AnchorMax: {x: 0, y: 0.5}
+  m_AnchoredPosition: {x: 217, y: 76.5}
+  m_SizeDelta: {x: 208, y: 10}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &4895878280686609445
 Canvas:
@@ -270,7 +270,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 0, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 210, y: 10}
+  m_SizeDelta: {x: 208, y: 10}
   m_Pivot: {x: 0, y: 0.5}
 --- !u!223 &3439635363292934564
 Canvas:
@@ -744,3 +744,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91ee56c384c5aa64bbcc270ced0495ba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cyan: {fileID: 21300000, guid: 95115de5a37221b4a9bccce23c549283, type: 3}
+  yellow: {fileID: 21300000, guid: ed8bbce66af6d8746bf53d87b3397420, type: 3}
+  magenta: {fileID: 21300000, guid: 29b6ff0822cb1dc46949d3df9f3a4999, type: 3}
+  gray: {fileID: 21300000, guid: 6395627f28309094c8c0a805ce8cff33, type: 3}

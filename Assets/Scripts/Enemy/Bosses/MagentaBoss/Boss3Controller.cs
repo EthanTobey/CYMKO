@@ -54,7 +54,7 @@ public class Boss3Controller : MonoBehaviour
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
     public int HitCount { get { return _hitCount; } set { _hitCount = value; } }
-    public bool Animating { set { _animating = value; } }
+    public bool Animating { get { return _animating; } set { _animating = value; } }
     public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
     public bool Charging { get { return _charging; } set { _charging = value; }}
     public bool NewCharge { set { _chargeCanDamage = value; } }

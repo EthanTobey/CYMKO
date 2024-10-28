@@ -304,6 +304,9 @@ namespace Boss3SequenceManager {
             bossController.IsGrounded = true;
             yield return new WaitForSeconds(bossController.AttackStats.groundTime);
 
+            //ensure not animating anything on the ground before taking off and flying again
+            while (bossController.Animating) yield return null;
+
             Debug.Log("Taking flight");
             bossController.IsGrounded = false;
             bossController.Animating = true;

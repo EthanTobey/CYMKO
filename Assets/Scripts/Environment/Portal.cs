@@ -50,6 +50,7 @@ public class Portal : MonoBehaviour
             } 
         }
         if (other.GetComponent<PlayerController>() != null){
+            Destroy(other.gameObject);
             Transfer();
         }
     }

@@ -238,7 +238,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private bool _bufferedJumpUsable;
     private bool _endedJumpEarly;
     private bool _coyoteUsable;
-    private float _timeJumpWasPressed;
+    private float _timeJumpWasPressed = -1; //prevents unprompted jumps when _time == 0
     
     private float _bonusJumps = 1; //initialize bonus jumps -- for some reason I cant set it to _stats.bonusJumps
 

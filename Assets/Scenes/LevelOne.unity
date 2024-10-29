@@ -5971,11 +5971,19 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -4360251585837185154, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_Size.x
-      value: 250
+      value: 750
       objectReference: {fileID: 0}
     - target: {fileID: -4360251585837185154, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_Size.y
-      value: 75
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -4360251585837185154, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: m_Offset.x
+      value: 200
+      objectReference: {fileID: 0}
+    - target: {fileID: -4360251585837185154, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: m_Offset.y
+      value: -40
       objectReference: {fileID: 0}
     - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: Level
@@ -132577,11 +132585,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Waypoints.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Waypoints.Array.data[0].tangent.x
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
+      propertyPath: m_Waypoints.Array.data[2].tangent.x
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Waypoints.Array.data[0].position.x
@@ -132594,6 +132606,14 @@ PrefabInstance:
     - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Waypoints.Array.data[1].position.x
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
+      propertyPath: m_Waypoints.Array.data[2].position.x
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
+      propertyPath: m_Waypoints.Array.data[2].position.y
+      value: -0.209
       objectReference: {fileID: 0}
     - target: {fileID: 1863334165260007765, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: orthographic size

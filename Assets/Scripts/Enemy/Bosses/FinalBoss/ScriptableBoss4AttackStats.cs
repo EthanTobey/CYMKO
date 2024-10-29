@@ -34,8 +34,8 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
 
     [Header("Summon Minions")]
 
-    [Tooltip("Prefab to summon")]
-    public GameObject minionPrefab;
+    [Tooltip("Prefabs to summon")]
+    public GameObject[] minionPrefabs;
     [Tooltip("Number to summon")]
     public int minionCount = 4;
     [Tooltip("Cooldown time for summoning")]

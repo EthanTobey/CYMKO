@@ -15,12 +15,19 @@ MonoBehaviour:
   viewableLayer:
     serializedVersion: 2
     m_Bits: 8
-  slashRange: 1
-  slashDamage: 1
-  slashCooldown: 1
+  pursuitSpeed: 5
+  chargeColor: 1
+  chargeDamage: 2
+  chargeRange: 10
+  chargeAttackDuration: 1
+  chargingPower: 35
+  chargeDelay: 1
+  stunDuration: 1.5
+  chargeCooldown: 8
   spitProjectilePrefab: {fileID: 5295318216042315459, guid: c4a3de226d2767d49af1ed09c7f781da, type: 3}
   spitPuddlePrefab: {fileID: 5466084046217942158, guid: 84666522d42d34e44b60f1ad54301169, type: 3}
   spitSpeed: 9
+  spitErrorMargin: 0.15
   spitGravityScale: 1
   minSpitRange: 3.5
   maxSpitRange: 20
@@ -28,9 +35,11 @@ MonoBehaviour:
   spitTickDamage: 1
   spitDuration: 3
   spitTimePerTick: 1
-  spitSplashRadius: 1.5
   spitCooldown: 4
   spitStopMoveDuration: 1
+  slashRange: 1
+  slashDamage: 1
+  slashCooldown: 1
   bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
   bombSpeed: 6
   bombGravityScale: 0.75
@@ -39,19 +48,15 @@ MonoBehaviour:
   bombDamage: 2
   bombExplosionRadius: 0.5
   bombCooldown: 5
-  chargeDamage: 2
-  chargeRange: 10
-  chargeAttackDuration: 1
-  chargingPower: 35
-  chargeDelay: 1
-  chargeCooldown: 8
-  minionPrefab: {fileID: 9040086077823599080, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+  minionPrefabs:
+  - {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+  - {fileID: 9040086077823599080, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+  - {fileID: 1444731740582356081, guid: 33aee998f398b9649904ed2d53aac284, type: 3}
   minionCount: 4
   summonCooldown: 10
   rainPrefab: {fileID: 5295318216042315459, guid: 39de7405ae33c9c4097e831e03276db7, type: 3}
   rainCount: 20
   rainCooldown: 15
-  pursuitSpeed: 5
   initialColorCooldown: 10
   minColorCooldown: 5
   colorCooldownRange: 10

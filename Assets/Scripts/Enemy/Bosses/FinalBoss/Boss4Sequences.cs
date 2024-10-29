@@ -197,7 +197,9 @@ namespace Boss4SequenceManager {
                 Debug.Log("Summoning Minions");
                 for (int i = 0; i < bossController.AttackStats.minionCount; i++) {
                     Vector3 spawnPosition = bossController.transform.position + new Vector3(UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-2f, 2f), 0f);
-                    GameObject minion = GameObject.Instantiate(bossController.AttackStats.minionPrefab, spawnPosition, Quaternion.identity);
+                    int randomIndex = UnityEngine.Random.Range(0, 2);
+                    GameObject minionPrefab = bossController.AttackStats.minionPrefabs[randomIndex];
+                    GameObject minion = GameObject.Instantiate(minionPrefab, spawnPosition, Quaternion.identity);
                     minion.transform.parent = bossController.transform; 
                 }
 

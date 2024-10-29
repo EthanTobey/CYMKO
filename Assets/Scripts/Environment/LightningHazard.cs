@@ -25,6 +25,7 @@ public class LightningStrike : MonoBehaviour
    
     
     private GameObject player;
+    private PlayerHealth playerHealth;
     private Vector2 targetStrikePosition;
     public bool isStrikeQueued = false;
 
@@ -33,6 +34,7 @@ public class LightningStrike : MonoBehaviour
     {
 
         player = GameObject.FindWithTag("Player");
+        playerHealth = player.GetComponent<PlayerHealth>();
 
         if(lightningIndicator == null || lightningEffect == null)
         {
@@ -64,6 +66,14 @@ public class LightningStrike : MonoBehaviour
     }
 
 
+    private void DealDamage()
+    {
+
+        playerHealth.takeDamage(10);
+
+    }
+
+
     private void PerformStrike()
     {
         /*Creates lightning strike
@@ -83,8 +93,7 @@ public class LightningStrike : MonoBehaviour
 
         if(distanceFromStrike <= damageRadius)
         {
-            //this means that player is within range of damage
-            //damage player here write this in later
+            DealDamage();
 
         }
 

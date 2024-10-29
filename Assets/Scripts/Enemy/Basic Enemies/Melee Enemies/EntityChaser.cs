@@ -126,7 +126,7 @@ public class EntityChaser : MonoBehaviour
         Vector2 distToTarget = new Vector2(target.x - chaserPosition.x, 0);
         Vector2 direction = distToTarget.normalized;
 
-        transform.localScale = new Vector2(-direction.x,1);
+        spriteRenderer.flipX = direction.x < 0;
         
         //the normal amount to move based on move speed
         Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? enemyStats.patrolSpeed : enemyStats.chaseSpeed) * Time.deltaTime;

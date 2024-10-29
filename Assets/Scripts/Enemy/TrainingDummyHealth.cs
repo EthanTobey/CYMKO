@@ -23,7 +23,7 @@ public class TrainingDummyHealth : EnemyHealth
         healthBar.UpdateHealth(currentHealth, maxHealth);
     }
 
-    new public void takeDamage(int damage, ColorStates attackColor) { //training dummies have no color check
+    public override void takeDamage(int damage, ColorStates attackColor) { //training dummies have no color check
         takeDamage(damage);
     }
 

@@ -11,8 +11,7 @@ using Boss3SequenceManager;
 /// <summary>
 /// Controls the behavior of the magenta boss in the game.
 /// </summary>
-public class Boss3Controller : MonoBehaviour
-{
+public class Boss3Controller : MonoBehaviour {
     [SerializeField] private GameObject _player;                            // player reference for distance checks
     [SerializeField] private ScriptableBoss3AttackStats _attackStats;       // attack stats data
     private Rigidbody2D _bossRB;
@@ -64,8 +63,7 @@ public class Boss3Controller : MonoBehaviour
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    void Start()
-    {
+    void Start() {
         _bossRB = GetComponent<Rigidbody2D>();
         _bossSprite = GetComponentInChildren<SpriteRenderer>();
         _col = GetComponent<Collider2D>();
@@ -134,7 +132,7 @@ public class Boss3Controller : MonoBehaviour
     private IEnumerator Ground() {
         Debug.Log("Falling from the sky");
         _animating = true;
-        _bossRB.gravityScale = 1.0f;
+        _bossRB.gravityScale = 1;
 
         while (!Boss3Sequences.IsGrounded(this)) yield return null;
 
@@ -146,12 +144,12 @@ public class Boss3Controller : MonoBehaviour
         Debug.Log("Taking flight");
         _isGrounded = false;
         _animating = true;
-        _bossRB.gravityScale = -1.0f;
+        _bossRB.gravityScale = -1;
         while (transform.position.y <= _attackStats.maxAltitude) yield return null;
 
         Debug.Log("Cruising Altitude");
         _animating = false;
-        _bossRB.gravityScale = 0.0f;
+        _bossRB.gravityScale = 0;
         _bossRB.velocity = Vector2.zero; //otherwise it keeps its momemtnum and flots away if player not moving
     }
 }

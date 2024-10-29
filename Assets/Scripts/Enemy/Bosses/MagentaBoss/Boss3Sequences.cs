@@ -190,21 +190,22 @@ namespace Boss3SequenceManager {
             /// </summary>
             /// <param name="bossController">Reference to the boss' controller script.</param>
             /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
-            public override bool Execute(Boss3Controller bossController) 
-            {
+            public override bool Execute(Boss3Controller bossController)  {
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 
-                //tolerance to prevent over-pursuing
-                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.beakRange) 
-                {
-                    // calculates a new position for the boss and applies a vector to the RB
+                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.beakRange) { //tolerance to prevent over-pursuing
+
                     Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
-                    bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;       
+
+                    if (!bossController.IsGrounded) //sets pursuit speed dependening on whether or not boss is grounded
+                        // calculates a new position for the boss and applies a vector to the RB
+                        bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
+                    else //grounded/walking pursuit
+                        bossController.BossRB.velocity = direction * bossController.AttackStats.walkSpeed;
 
                     // if the player has moved behind the boss
-                    if(direction.x != bossController.Facing) 
-                    {
+                    if(direction.x != bossController.Facing) {
                         bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                         bossController.Facing *= -1;
                     }
@@ -224,8 +225,7 @@ namespace Boss3SequenceManager {
             /// </summary>
             /// <param name="bossController">Reference to the boss' controller script.</param>
             /// <returns></returns>
-            public override bool Execute(Boss3Controller bossController) 
-            {
+            public override bool Execute(Boss3Controller bossController) {
                 return true;
             }
         }
@@ -299,6 +299,7 @@ namespace Boss3SequenceManager {
             }
 
             //this next section duplicates some stuff from Boss3Controller, but otherwise it would be annoying to properly record LastClawTime
+            bossController.BossRB.gravityScale = 1;
             Debug.Log("Grounded");
             bossController.Animating = false;
             bossController.IsGrounded = true;
@@ -310,12 +311,12 @@ namespace Boss3SequenceManager {
             Debug.Log("Taking flight");
             bossController.IsGrounded = false;
             bossController.Animating = true;
-            bossController.BossRB.gravityScale = -1.0f;
+            bossController.BossRB.gravityScale = -1;
             while (transform.position.y <= bossController.AttackStats.maxAltitude) yield return null;
 
             Debug.Log("Cruising Altitude");
             bossController.Animating = false;
-            bossController.BossRB.gravityScale = 0.0f;
+            bossController.BossRB.gravityScale = 0;
             bossController.LastClawTime = Time.time;
         }
 

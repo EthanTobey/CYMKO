@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   viewableLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 128
   slashRange: 1
   slashDamage: 1
   slashCooldown: 1

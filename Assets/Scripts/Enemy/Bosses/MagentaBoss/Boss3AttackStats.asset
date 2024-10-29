@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 21967b1f3dc077749b51e01838150e29, type: 3}
   m_Name: Boss3AttackStats
   m_EditorClassIdentifier: 
-  viewableLayer:
+  playerLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 128
   pursuitSpeed: 5
   chargeColor: 1
   chargeDamage: 2
@@ -37,11 +37,16 @@ MonoBehaviour:
   spitTimePerTick: 1
   spitCooldown: 4
   spitStopMoveDuration: 1
-  clawRange: 5
-  clawDamage: 1
-  clawCooldown: 2
-  swoopSpeed: 8
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  minClawRange: 1.5
+  clawRange: 8
+  clawDamage: 2
+  clawCooldown: 5
+  swoopSpeed: 6
   yTolerance: 0.2
+  minFallSpeed: 1
   beakRange: 2
   beakDamage: 1
   beakCooldown: 1.5
@@ -52,5 +57,7 @@ MonoBehaviour:
   bombFlySpeed: 10
   bombHorizError: 0.5
   bombExplosionRadius: 0.5
-  bombDuration: 10
+  bombDuration: 5
   bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
+  maxAltitude: 5
+  groundTime: 3

@@ -33,7 +33,7 @@ namespace Boss1ColorState
                 Debug.Log("Bite");
                 SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
                 bossController.GetComponent<Boss1Color>().BiteVisual(biteSprite);
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.viewableLayer);
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     if(PlayerHealth != null)
@@ -74,7 +74,7 @@ namespace Boss1ColorState
             }
 
             public void CompleteExecution() { 
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.slamRange, Vector2.down, 1, bossController.AttackStats.viewableLayer);
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.slamRange, Vector2.down, 1, bossController.AttackStats.playerLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     PlayerHealth.takeDamage(bossController.AttackStats.slamDamage);

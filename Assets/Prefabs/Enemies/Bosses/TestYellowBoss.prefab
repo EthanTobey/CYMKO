@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1933069319442755559}
   - component: {fileID: 4161058307570547683}
   - component: {fileID: 1123656282148223276}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: bossSegment1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -131,7 +131,7 @@ GameObject:
   - component: {fileID: 821627209423536336}
   - component: {fileID: 3168621910646998439}
   - component: {fileID: 3922779026196691425}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: HealthBarBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -203,7 +203,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7345075373716988072}
   - component: {fileID: 578046306433592508}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -293,7 +293,7 @@ GameObject:
   - component: {fileID: 8472256981324255263}
   - component: {fileID: 8741453907055483466}
   - component: {fileID: 5155464050501822671}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: TestYellowBoss
   m_TagString: Enemy
   m_Icon: {fileID: 0}
@@ -468,7 +468,7 @@ GameObject:
   - component: {fileID: 3780635182386095488}
   - component: {fileID: 2126052125074621625}
   - component: {fileID: 3597015874917290745}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: bossSegment2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -588,7 +588,7 @@ GameObject:
   - component: {fileID: 4114559000902166611}
   - component: {fileID: 2629695898130816317}
   - component: {fileID: 7224165179786032479}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -685,7 +685,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2174250674242518036}
   - component: {fileID: 854514230802422855}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: BiteSprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -771,7 +771,7 @@ GameObject:
   - component: {fileID: 7114266696650476626}
   - component: {fileID: 6205576717124788344}
   - component: {fileID: 9203474108724855177}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: bossSegment4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -891,7 +891,7 @@ GameObject:
   - component: {fileID: 121248615273640575}
   - component: {fileID: 5566805180751819740}
   - component: {fileID: 2542997493155279843}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: bossSegment3
   m_TagString: Untagged
   m_Icon: {fileID: 0}

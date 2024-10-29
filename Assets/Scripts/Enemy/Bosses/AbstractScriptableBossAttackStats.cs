@@ -7,7 +7,7 @@ public abstract class AbstractScriptableBossAttackStats : ScriptableObject
     [Header("GENERAL")]
 
     [Tooltip("The layer definition for players (the Player layer)")]
-    public LayerMask viewableLayer;
+    public LayerMask playerLayer;
 
     [Header("Pursuit")]
     [Tooltip("This is the base movement speed of the boss")]
@@ -39,6 +39,7 @@ public abstract class AbstractScriptableBossAttackStats : ScriptableObject
 
     [Tooltip("The cooldown for the charge attack to be useable again")]
     public float chargeCooldown = 8f;
+    
 
     [Header("Ink Spit")]   
 

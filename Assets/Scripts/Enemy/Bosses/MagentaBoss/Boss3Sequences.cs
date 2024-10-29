@@ -285,6 +285,13 @@ namespace Boss3SequenceManager {
                 if (bossController.BossRB.velocity.y > -bossController.AttackStats.minFallSpeed)
                     bossController.BossRB.velocity = new Vector2(bossController.BossRB.velocity.x, -bossController.AttackStats.minFallSpeed);
 
+                int xDir = ((swoopDirection.x.GetHashCode() >> 31) * 2) + 1;
+                if ((xDir != bossController.Facing)
+                        && (Mathf.Abs(bossController.PlayerPosition.x - bossController.ClawPosition.x) > bossController.AttackStats.beakRange)) {
+                    bossController.transform.localScale = new Vector2(xDir, 1); // flips the boss to face the player
+                    bossController.Facing *= -1;
+                }
+
                 // Attack
                 if(!damageDealt) {
                     RaycastHit2D hit = Physics2D.CircleCast(bossController.ClawPosition, bossController.AttackStats.beakRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);

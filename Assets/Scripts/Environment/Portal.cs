@@ -5,7 +5,7 @@ using System.Collections.Generic;
 
 public class Portal : MonoBehaviour
 {
-    [SerializeField] private int sceneID;
+    [SerializeField] private string sceneID;
     private WorldManager worldScript;
 
     // Start is called before the first frame update
@@ -29,24 +29,24 @@ public class Portal : MonoBehaviour
     }
 
     void OnTriggerEnter2D(Collider2D other) {
-        if(sceneID == 2){
+        if(sceneID == "LevelOne"){
             if(StaticGameState.getBossRoomUnlocked(5)){
-                sceneID = 5;
+                sceneID = "CyanBossRoom";
             } 
 
-        } else if (sceneID == 3){
+        } else if (sceneID == "LevelTwo"){
             if(StaticGameState.getBossRoomUnlocked(6)){
-                sceneID = 6;
+                sceneID = "YellowBossRoom";
             } 
 
-        } else if (sceneID == 9){
+        } else if (sceneID == "LevelThree"){
             if(StaticGameState.getBossRoomUnlocked(7)){
-                sceneID = 7;
+                sceneID = "MagentaBossRoom";
             } 
             
         } else {
             if(StaticGameState.getBossRoomUnlocked(8)){
-                sceneID = 8;
+                sceneID = "ScientistBossRoom";
             } 
         }
         if (other.GetComponent<PlayerController>() != null){

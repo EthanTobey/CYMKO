@@ -17,6 +17,6 @@ public class BossHealth : EnemyHealth {
 
     public override void takeDamage(int damage) {
         base.takeDamage(damage);
-        healthBar.UpdateHealth(currentHealth, maxHealth);
+        //healthBar.UpdateHealth(currentHealth, maxHealth); //commented out until boss health bars are fixed
     }
 }

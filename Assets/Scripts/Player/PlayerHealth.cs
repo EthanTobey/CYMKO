@@ -53,7 +53,7 @@ public class PlayerHealth : AbstractHealth
     public override void Die(){
         base.Die();
         ResetPlayerStats();
-        SceneManager.LoadScene("Hub");
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); //resets to start of current level
     }
 
     public int getStamina(){

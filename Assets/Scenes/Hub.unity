@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: 4
+  sceneID: LevelThree
 --- !u!50 &7121084
 Rigidbody2D:
   serializedVersion: 4
@@ -446,7 +446,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: 2
+  sceneID: LevelOne
 --- !u!50 &315425722
 Rigidbody2D:
   serializedVersion: 4
@@ -566,7 +566,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: 3
+  sceneID: LevelTwo
 --- !u!50 &332425869
 Rigidbody2D:
   serializedVersion: 4
@@ -3379,6 +3379,14 @@ PrefabInstance:
       propertyPath: playerColor
       value: 
       objectReference: {fileID: 983988741}
+    - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: playerStart.x
+      value: -1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: playerStart.y
+      value: 10.3
+      objectReference: {fileID: 0}
     - target: {fileID: 5741492133208811796, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

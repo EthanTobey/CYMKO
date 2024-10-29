@@ -2,17 +2,15 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LevelManager : MonoBehaviour
-{
-    public GameObject Player;
-    
+public class LevelManager : MonoBehaviour {
+    [Tooltip("Where the player starts the level")]
+    [SerializeField] private Vector2 _playerStart;
+    private GameObject _player;
 
     void Start() {
-       
-       Player.transform.position = new Vector3(1, 0, 0);
-    
+        _player = GameObject.Find("Player");
+       _player.transform.position = _playerStart;
     }
-
 
     private void OnTriggerEnter2D(Collider2D other) {
         AbstractHealth triggerHealth = other.GetComponent<AbstractHealth>();

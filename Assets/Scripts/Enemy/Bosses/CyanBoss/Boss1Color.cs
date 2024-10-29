@@ -232,9 +232,9 @@ namespace Boss1ColorState
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
             for (int i=0; i<delay*2; i++) { //flashes the boss white a few times to telegraph the charge
-                bossController.BossSprite.color = Color.white;
-                yield return new WaitForSeconds(delay/4);
                 bossController.BossSprite.color = Color.cyan;
+                yield return new WaitForSeconds(delay/4);
+                bossController.BossSprite.color = Color.white;
                 yield return new WaitForSeconds(delay/4);
             }
             bossController.NewCharge = true; //can now deal damage
@@ -247,7 +247,7 @@ namespace Boss1ColorState
             bossController.BossRB.velocity = Vector2.zero;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
-            bossController.BossSprite.color = Color.cyan;
+            bossController.BossSprite.color = Color.white;
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.LastChargeTime = Time.time;

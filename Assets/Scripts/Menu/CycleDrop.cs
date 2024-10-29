@@ -39,6 +39,7 @@ public class CycleDrop : MonoBehaviour
                 moveStats.ScrollWheel = false;
                 break;
         }
+        PlayerPrefs.SetInt("player.colorSwitching",val);
     }
 
     private void cycleEnabledButtons(int typeEnabled){
@@ -75,5 +76,6 @@ public class CycleDrop : MonoBehaviour
             letterKey.interactable = !moveStats.ScrollWheel;
         // but I guess this would be less readable? So I relegate it to a comment :)
          */
+         // yeah it was mostly for readability
     }
 }

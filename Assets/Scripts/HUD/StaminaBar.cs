@@ -7,7 +7,7 @@ using UnityEngine.UI;
 public class StaminaBar : MonoBehaviour
 {
     private RectTransform staminaBar;
-    [SerializeField] private Image staminaColor;
+    private Image staminaColor;
     static float maxWidth;
     private float currentWidth;
 

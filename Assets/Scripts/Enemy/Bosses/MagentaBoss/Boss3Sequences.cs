@@ -11,6 +11,7 @@ namespace Boss3SequenceManager {
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.F)) GetComponent<EnemyHealth>().takeDamage(20); }
 
+        #region Action Nodes
 
         #region Claw Attack
         /// <summary>
@@ -136,6 +137,7 @@ namespace Boss3SequenceManager {
                 return bossController.GetComponent<Boss3Sequences>().PlayerInBombRange(bossController) && Time.time >= bossController.LastInkBombTime + bossController.AttackStats.bombCooldown && !bossController.IsGrounded;
             }
         }
+        #endregion
 
         //CYAN CHARGE ATTACK - imported from boss 1
         #region Charge Attack
@@ -173,8 +175,6 @@ namespace Boss3SequenceManager {
                         bossController.IsGrounded;   //must be grounded to charge
             }
         }
-
-        //*****************************************
 
         #endregion
 

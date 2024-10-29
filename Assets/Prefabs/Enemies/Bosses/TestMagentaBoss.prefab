@@ -94,7 +94,7 @@ GameObject:
   m_Component:
   - component: {fileID: 182377876196474967}
   - component: {fileID: 455858204818275222}
-  - component: {fileID: 280447740399957992}
+  - component: {fileID: 1129110614239008647}
   m_Layer: 9
   m_Name: HealthBarBox
   m_TagString: Untagged
@@ -145,7 +145,7 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!114 &280447740399957992
+--- !u!114 &1129110614239008647
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -154,7 +154,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4621104123773189112}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91ee56c384c5aa64bbcc270ced0495ba, type: 3}
+  m_Script: {fileID: 11500000, guid: 202ab9c39bda48e4b9b89ffc01dd4f06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &8209348048733630799

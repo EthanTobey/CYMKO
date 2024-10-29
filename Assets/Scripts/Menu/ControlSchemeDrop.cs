@@ -26,5 +26,6 @@ public class ControlSchemeDrop : MonoBehaviour
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;
                 break;
         }
+        PlayerPrefs.SetInt("player.controlSchemes",val);
     }
 }

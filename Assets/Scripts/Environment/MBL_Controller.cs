@@ -2,31 +2,25 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MBL_Controller : MonoBehaviour
-{
+public class MBL_Controller : MonoBehaviour {
 
-    public GameObject Player;
-    public GameObject HubPortal;
-    public GameObject MagentaBoss;
-    [SerializeField] private WorldManager WorldManager;
+    [SerializeField] private GameObject _magentaBoss;
+    [SerializeField] private GameObject _hubPortal;
+
+    private WorldManager _worldManager;
+
     // Start is called before the first frame update
-    void Start()
-    {
+    void Start() {
+        _worldManager = GetComponent<WorldManager>();
         StaticGameState.setBossRoomUnlocked(7);
-        Player.transform.position = new Vector3(-10, -3, 0);
-        HubPortal.SetActive(false);
-        
+        _hubPortal.SetActive(false);
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        if(MagentaBoss == null){
-            HubPortal.SetActive(true);
-            WorldManager.beatLevel(3);
-            Player.GetComponent<PlayerColor>().colorsUnlocked = 3;
-            
+    void Update() {
+        if(_magentaBoss == null) {
+            _hubPortal.SetActive(true);
+            _worldManager.beatLevel(3);
         }
-        
     }
 }

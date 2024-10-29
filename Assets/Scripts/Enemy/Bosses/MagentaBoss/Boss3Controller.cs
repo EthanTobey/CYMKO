@@ -152,5 +152,6 @@ public class Boss3Controller : MonoBehaviour
         Debug.Log("Cruising Altitude");
         _animating = false;
         _bossRB.gravityScale = 0.0f;
+        _bossRB.velocity = Vector2.zero; //otherwise it keeps its momemtnum and flots away if player not moving
     }
 }

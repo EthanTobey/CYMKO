@@ -1,49 +1,36 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ColorIndicator : MonoBehaviour
 {
-    private GameObject cyan;
-    private GameObject yellow;
-    private GameObject magenta;
-    private GameObject black;
+    [SerializeField] Sprite cyanHeart;
+    [SerializeField] Sprite yellowHeart;
+    [SerializeField] Sprite magentaHeart;
+    [SerializeField] Sprite grayHeart;
+    private Image heart;
     
     // Start is called before the first frame update
     void Start()
     {
-        this.cyan = this.transform.GetChild(0).gameObject;
-        this.yellow = this.transform.GetChild(1).gameObject;
-        this.magenta = this.transform.GetChild(2).gameObject;
-        this.black = this.transform.GetChild(3).gameObject;
+        this.heart = this.transform.GetChild(0).gameObject.GetComponent<Image>();
     }
 
     // Update is called once per frame
     public void UpdateColor(ColorStates color) {
         switch(color){
             case ColorStates.cyan:
-                this.cyan.SetActive(true);
-                this.yellow.SetActive(false);
-                this.magenta.SetActive(false);
-                this.black.SetActive(false);
+                heart.sprite = cyanHeart;
                 break;
             case ColorStates.yellow:
-                this.cyan.SetActive(false);
-                this.yellow.SetActive(true);
-                this.magenta.SetActive(false);
-                this.black.SetActive(false);
+                heart.sprite = yellowHeart;
                 break;
             case ColorStates.magenta:
-                this.cyan.SetActive(false);
-                this.yellow.SetActive(false);
-                this.magenta.SetActive(true);
-                this.black.SetActive(false);
+                heart.sprite = magentaHeart;
                 break;
             default:
-                this.cyan.SetActive(false);
-                this.yellow.SetActive(false);
-                this.magenta.SetActive(false);
-                this.black.SetActive(true);
+                heart.sprite = grayHeart;
                 break;
         }
     }

@@ -48,6 +48,14 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     public int rainCount = 20;
     [Tooltip("Cooldown time for rain")]
     public float rainCooldown = 20f;
+    [Tooltip("The conical spread in degrees for the rain to be fired")]
+    public float rainSpread = 40f;
+    [Tooltip("Speed the rain projectiles fly at")]
+    public float rainSpeed = 8f;
+    [Tooltip("Damage the rain projectiles deal")]
+    public int rainDamage = 1;
+    [Tooltip("The speed the boss rises into the air to perform the attack")]
+    public float levitateSpeed = 2f;
 
 
     [Header("Color Switching")]

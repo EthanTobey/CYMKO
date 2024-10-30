@@ -166,16 +166,8 @@ namespace Boss4SequenceManager {
              public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Raining");
                 //fly up
-            Vector3 newPos = new Vector3( bossController.BossRB.transform.position.x, bossController.BossRB.transform.position.y + 10 ,0);
-            bossController.BossRB.transform.position= Vector3.MoveTowards(bossController.BossRB.transform.position, newPos,1);
-
-                for (int i = 0; i < bossController.AttackStats.rainCount; i++) {
-                    Vector3 spawnPosition = bossController.transform.position + new Vector3(UnityEngine.Random.Range(-5f, 5f), bossController.transform.position.y + 10, 0f);
-                    GameObject projectile = GameObject.Instantiate(bossController.AttackStats.rainPrefab, spawnPosition, Quaternion.identity);
-                    
-                }
-
-                bossController.LastRainTime = Time.time;
+                bossController.Raining = true;
+                bossController.GetComponent<Boss4Sequences>().AnimateRain();
                 return true;
             }
         }
@@ -291,6 +283,10 @@ namespace Boss4SequenceManager {
             StartCoroutine(DisplaySlash(slashSprite));
         }
 
+        public void AnimateRain() {
+            StartCoroutine(RainCone());
+        }
+
         public void ExecuteCharge(Boss4Controller bossController) {
             StartCoroutine(Charge(bossController));
         }
@@ -305,6 +301,33 @@ namespace Boss4SequenceManager {
         { //hides the slash sprite after a short time
             yield return new WaitForSeconds(0.25f);
             slashSprite.enabled = false;
+        }
+
+        private IEnumerator RainCone() {
+            Boss4Controller bossController = GetComponent<Boss4Controller>();
+            Vector2 newPos = new Vector2(bossController.transform.position.x, bossController.transform.position.y + 2);
+            bossController.BossRB.gravityScale = 0f;
+            bossController.BossRB.velocity = bossController.AttackStats.levitateSpeed * Vector2.up;
+            while (bossController.transform.position.y < newPos.y)
+                yield return null;
+            bossController.BossRB.velocity = Vector2.zero;
+            newPos += new Vector2(0, bossController.GetComponent<Collider2D>().bounds.extents.y); //above the boss's head
+
+            for (int i = 0; i < bossController.AttackStats.rainCount; i++) {
+                Vector2 direction = new Vector2(Mathf.Tan(bossController.AttackStats.rainSpread * ((float)(i) / bossController.AttackStats.rainCount - 0.5f)), 1);
+                RainProjectileController raindrop = Instantiate(bossController.AttackStats.rainPrefab, newPos, Quaternion.identity).GetComponent<RainProjectileController>();
+                raindrop.Initialize(direction, bossController.AttackStats.rainSpeed, bossController.AttackStats.rainDamage, bossController.ColorState.getColor());
+
+            }
+
+            bossController.BossRB.gravityScale = 10f;
+            newPos -= 2 * Vector2.up; // boss's initial position
+            while (bossController.transform.position.y > newPos.y) // can replace with proper grounded function later
+                yield return null;
+
+            bossController.Raining = false;
+
+            bossController.LastRainTime = Time.time;
         }
 
         private IEnumerator Charge(Boss4Controller bossController) {

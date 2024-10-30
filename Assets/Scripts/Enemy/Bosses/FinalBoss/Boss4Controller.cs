@@ -30,6 +30,7 @@ public class Boss4Controller : MonoBehaviour {
     private float _lastRainTime;
     private bool _charging = false;
     private bool _spitting = false;  //to stop the boss movement while spitting
+    private bool _raining = false;
     private bool _animating = false;
     private bool _chargeCanDamage = false;  //charge will set this to true once started
     private float _lastBombTime;
@@ -59,6 +60,7 @@ public class Boss4Controller : MonoBehaviour {
     public float LastColorSwitch { get { return _lastColorSwitch; } set { _lastColorSwitch = value; } }
     public float ColorSwitchCooldown { get { return _colorSwitchCooldown; } set { _colorSwitchCooldown = value; } }
     public Color VisibleColor { get { return _bossVisibleColor; } set { _bossVisibleColor = value; } }
+    public bool Raining { get { return _raining; } set { _raining = value; } }
     # endregion
 
 
@@ -108,12 +110,12 @@ public class Boss4Controller : MonoBehaviour {
                 new SkyBeamAction(this)
             }),
             new SequenceNode(new List<Boss4Node>  {
-                new PursuitCondition(this),
-                new PursuitAction(this)
-            }),
-            new SequenceNode(new List<Boss4Node>  {
                 new ProjectileRainCondition(this),
                 new ProjectileRainAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node>  {
+                new PursuitCondition(this),
+                new PursuitAction(this)
             })
         });
     }
@@ -122,7 +124,7 @@ public class Boss4Controller : MonoBehaviour {
     /// Updates the boss' state.
     /// </summary>
     void Update() {
-        _animating = _charging || _spitting;   //if we are animating an attack, don't do next action
+        _animating = _charging || _spitting || _raining;   //if we are animating an attack, don't do next action
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;

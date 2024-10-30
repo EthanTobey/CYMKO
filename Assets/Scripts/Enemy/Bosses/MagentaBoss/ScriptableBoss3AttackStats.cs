@@ -69,4 +69,7 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats {
 
     [Tooltip("The time the boss will reamin on the ground after landing -- counts for both the swoop and getting knocked out of the air by attacks")]
     public float groundTime = 3f;
+
+    [Tooltip("The speed the boss moves while grounded")]
+    public float walkSpeed = 3f;
 }

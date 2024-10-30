@@ -148,8 +148,8 @@ namespace Boss4SequenceManager {
             }
         }
 
-        public class BombLobConition : ConditionNode {
-            public BombLobConition(Boss4Controller bossController) : base(boss => boss.GetComponent<BombLobConition>().Execute(bossController)) { }
+        public class BombLobCondition : ConditionNode {
+            public BombLobCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<BombLobCondition>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
                 return Time.time > bossController.LastBombTime + bossController.AttackStats.bombCooldown &&

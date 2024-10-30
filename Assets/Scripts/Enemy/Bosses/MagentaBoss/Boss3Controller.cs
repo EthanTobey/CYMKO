@@ -11,8 +11,7 @@ using Boss3SequenceManager;
 /// <summary>
 /// Controls the behavior of the magenta boss in the game.
 /// </summary>
-public class Boss3Controller : MonoBehaviour
-{
+public class Boss3Controller : MonoBehaviour {
     [SerializeField] private GameObject _player;                            // player reference for distance checks
     [SerializeField] private ScriptableBoss3AttackStats _attackStats;       // attack stats data
     private Rigidbody2D _bossRB;
@@ -31,6 +30,8 @@ public class Boss3Controller : MonoBehaviour
     private float _lastClawTime;
     private float _lastBeakTime;
     private float _lastInkBombTime;
+    private float _lastSpitTime;
+    private bool _spitting = false;
     private bool _isGrounded;
     private int _hitCount;
     private float _lastChargeTime;
@@ -50,11 +51,13 @@ public class Boss3Controller : MonoBehaviour
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
     public float LastClawTime { get { return _lastClawTime; } set { _lastClawTime = value;}}
     public float LastBeakTime { get { return _lastBeakTime; } set { _lastBeakTime = value;}}
+    public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value; } }
     public float LastInkBombTime { get { return _lastInkBombTime; } set { _lastInkBombTime = value;}}
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
     public int HitCount { get { return _hitCount; } set { _hitCount = value; } }
     public bool Animating { get { return _animating; } set { _animating = value; } }
+    public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
     public bool Charging { get { return _charging; } set { _charging = value; }}
     public bool NewCharge { set { _chargeCanDamage = value; } }
@@ -64,8 +67,7 @@ public class Boss3Controller : MonoBehaviour
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    void Start()
-    {
+    void Start() {
         _bossRB = GetComponent<Rigidbody2D>();
         _bossSprite = GetComponentInChildren<SpriteRenderer>();
         _col = GetComponent<Collider2D>();
@@ -89,6 +91,10 @@ public class Boss3Controller : MonoBehaviour
             new SequenceNode(new List<Boss3Node> {
                new InkBombCondition(this),
                new InkBombAction(this)
+            }),
+            new SequenceNode(new List<Boss3Node> {
+               new InkSpitCondition(this),
+               new InkSpitAction(this)
             }),
             new SequenceNode(new List<Boss3Node> {
                 new ChargeCondition(this),
@@ -116,7 +122,7 @@ public class Boss3Controller : MonoBehaviour
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
         _bossPosition = transform.position;
-        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);
+        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);  //-0.2f is tuned height offset 
         _clawPosition = new Vector2(transform.position.x, _col.bounds.min.y);
         _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
 
@@ -134,7 +140,7 @@ public class Boss3Controller : MonoBehaviour
     private IEnumerator Ground() {
         Debug.Log("Falling from the sky");
         _animating = true;
-        _bossRB.gravityScale = 1.0f;
+        _bossRB.gravityScale = 1;
 
         while (!Boss3Sequences.IsGrounded(this)) yield return null;
 
@@ -146,12 +152,12 @@ public class Boss3Controller : MonoBehaviour
         Debug.Log("Taking flight");
         _isGrounded = false;
         _animating = true;
-        _bossRB.gravityScale = -1.0f;
+        _bossRB.gravityScale = -1;
         while (transform.position.y <= _attackStats.maxAltitude) yield return null;
 
         Debug.Log("Cruising Altitude");
         _animating = false;
-        _bossRB.gravityScale = 0.0f;
+        _bossRB.gravityScale = 0;
         _bossRB.velocity = Vector2.zero; //otherwise it keeps its momemtnum and flots away if player not moving
     }
 }

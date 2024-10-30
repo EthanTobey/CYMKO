@@ -139,6 +139,37 @@ namespace Boss3SequenceManager {
         }
         #endregion
 
+        #region Ink Spit
+        /// <summary>
+        /// Represents the ink spit action performed by the boss.
+        /// </summary>
+        public class InkSpitAction : ActionNode {
+            public InkSpitAction(Boss3Controller bossController) : base(boss => boss.GetComponent<InkSpitAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss3Controller bossController) {
+                Debug.Log("Bird InkSpit");
+                bossController.Spitting = true;
+                bossController.Animating = true;
+                bossController.GetComponent<Boss3Sequences>().ExecuteSpit(bossController);
+                return true; 
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform an ink spit attack.
+        /// </summary>
+        public class InkSpitCondition : ConditionNode {
+            public InkSpitCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<InkSpitCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss3Controller bossController) {
+                return Time.time > bossController.LastSpitTime + bossController.AttackStats.spitCooldown &&
+                       bossController.DistanceToPlayer >= bossController.AttackStats.minSpitRange &&
+                       bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange;
+            }
+        }
+
+        #endregion
+
         //CYAN CHARGE ATTACK - imported from boss 1
         #region Charge Attack
         /// <summary>
@@ -190,21 +221,22 @@ namespace Boss3SequenceManager {
             /// </summary>
             /// <param name="bossController">Reference to the boss' controller script.</param>
             /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
-            public override bool Execute(Boss3Controller bossController) 
-            {
+            public override bool Execute(Boss3Controller bossController)  {
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 
-                //tolerance to prevent over-pursuing
-                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.beakRange) 
-                {
-                    // calculates a new position for the boss and applies a vector to the RB
+                if(Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.beakRange) { //tolerance to prevent over-pursuing
+
                     Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
-                    bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;       
+
+                    if (!bossController.IsGrounded) //sets pursuit speed dependening on whether or not boss is grounded
+                        // calculates a new position for the boss and applies a vector to the RB
+                        bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
+                    else //grounded/walking pursuit
+                        bossController.BossRB.velocity = direction * bossController.AttackStats.walkSpeed;
 
                     // if the player has moved behind the boss
-                    if(direction.x != bossController.Facing) 
-                    {
+                    if(direction.x != bossController.Facing) {
                         bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                         bossController.Facing *= -1;
                     }
@@ -224,8 +256,7 @@ namespace Boss3SequenceManager {
             /// </summary>
             /// <param name="bossController">Reference to the boss' controller script.</param>
             /// <returns></returns>
-            public override bool Execute(Boss3Controller bossController) 
-            {
+            public override bool Execute(Boss3Controller bossController) {
                 return true;
             }
         }
@@ -267,6 +298,10 @@ namespace Boss3SequenceManager {
             StartCoroutine(Swoop());
         }
 
+        public void ExecuteSpit(Boss3Controller bossController) {
+            StartCoroutine(Spit(bossController));
+        }
+
         public void ExecuteCharge(Boss3Controller bossController) {
             StartCoroutine(Charge(bossController));
         }
@@ -285,6 +320,13 @@ namespace Boss3SequenceManager {
                 if (bossController.BossRB.velocity.y > -bossController.AttackStats.minFallSpeed)
                     bossController.BossRB.velocity = new Vector2(bossController.BossRB.velocity.x, -bossController.AttackStats.minFallSpeed);
 
+                int xDir = ((swoopDirection.x.GetHashCode() >> 31) * 2) + 1;
+                if ((xDir != bossController.Facing)
+                        && (Mathf.Abs(bossController.PlayerPosition.x - bossController.ClawPosition.x) > bossController.AttackStats.beakRange)) {
+                    bossController.transform.localScale = new Vector2(xDir, 1); // flips the boss to face the player
+                    bossController.Facing *= -1;
+                }
+
                 // Attack
                 if(!damageDealt) {
                     RaycastHit2D hit = Physics2D.CircleCast(bossController.ClawPosition, bossController.AttackStats.beakRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
@@ -299,6 +341,7 @@ namespace Boss3SequenceManager {
             }
 
             //this next section duplicates some stuff from Boss3Controller, but otherwise it would be annoying to properly record LastClawTime
+            bossController.BossRB.gravityScale = 1;
             Debug.Log("Grounded");
             bossController.Animating = false;
             bossController.IsGrounded = true;
@@ -310,13 +353,56 @@ namespace Boss3SequenceManager {
             Debug.Log("Taking flight");
             bossController.IsGrounded = false;
             bossController.Animating = true;
-            bossController.BossRB.gravityScale = -1.0f;
+            bossController.BossRB.gravityScale = -1;
             while (transform.position.y <= bossController.AttackStats.maxAltitude) yield return null;
 
             Debug.Log("Cruising Altitude");
             bossController.Animating = false;
-            bossController.BossRB.gravityScale = 0.0f;
+            bossController.BossRB.gravityScale = 0;
             bossController.LastClawTime = Time.time;
+        }
+
+        //spit abstracted to coroutine to support movement stopping during spit
+        private IEnumerator Spit(Boss3Controller bossController) {
+            //stop moving - remove all momentum
+            bossController.BossRB.velocity = Vector2.zero;
+
+            //wait one third of delay time before shooting
+            //yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
+            //flashes the boss white a few times to telegraph the charge
+            for (int i = 0; i < bossController.AttackStats.spitStopMoveDuration; i++) 
+            {
+                bossController.BossSprite.color = Color.yellow;
+                yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration/12);
+                bossController.BossSprite.color = Color.magenta;   //for the boss 3, do magenta
+                yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration/12);
+            }
+
+            //create three vectors for inkspit targets adjusted by error margin
+            Vector2[] targets = new Vector2[] { 
+                new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x, bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x * (1 + bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y)
+            };
+
+            //create three inkSpits at slightly diff targets
+            for (int i = 0; i < 3; i++) {
+                //create an inkspit object
+                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
+                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+                //run the Initialize method for the ink spit
+                if (spitController != null) {
+                    spitController.Initialize(bossController.AttackStats, bossController.HeadPosition, targets[i]);  //shoot projectile at player adjusted for error margin from targets[]
+                }
+                yield return new WaitForSeconds(0.1f);
+            }
+            bossController.LastSpitTime = Time.time;
+
+            //stand still for remaining 2/3 delay time after shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 2);
+            bossController.Spitting = false;  //spit action done --> allow movement again
+            bossController.Animating = false;
         }
 
         private IEnumerator Charge(Boss3Controller bossController) 

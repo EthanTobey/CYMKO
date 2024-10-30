@@ -86,7 +86,7 @@ public class Boss4Controller : MonoBehaviour {
                new InkSpitAction(this)
             }),
             new SequenceNode(new List<Boss4Node> {
-                new BombLobConition(this),
+                new BombLobCondition(this),
                 new BombLobAction(this)
             }),
             new SequenceNode(new List<Boss4Node> {

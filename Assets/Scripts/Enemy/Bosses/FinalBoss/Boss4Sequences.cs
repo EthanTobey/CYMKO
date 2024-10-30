@@ -52,7 +52,7 @@ namespace Boss4SequenceManager {
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Slashing");
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.slashRange,
-                                                        Vector2.right, 0f, bossController.AttackStats.viewableLayer); //direction vector is irrelevant since it goes 0f distance
+                                                        Vector2.right, 0f, bossController.AttackStats.playerLayer); //direction vector is irrelevant since it goes 0f distance
                 //if we hit the player
                 if (hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();

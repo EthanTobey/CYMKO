@@ -78,6 +78,7 @@ public class WorldManager : MonoBehaviour {
             case 1: StaticGameState.worldColor += Color.cyan; break;
             case 2: StaticGameState.worldColor += Color.yellow; break;
             case 3: StaticGameState.worldColor += Color.magenta; break;
+            case 4: return; // game is ending
         }
 
         worldSprites = Level.GetComponentsInChildren<SpriteRenderer>(); //Victory Chamber was not previously active, must reload sprites

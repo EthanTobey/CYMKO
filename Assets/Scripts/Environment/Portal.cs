@@ -45,7 +45,7 @@ public class Portal : MonoBehaviour
             } 
             
         } else {
-            if(StaticGameState.getBossRoomUnlocked(8)){
+            if(StaticGameState.getBossRoomUnlocked(8) && StaticGameState.colorsUnlocked < 4) { // colorsUnlocked == 4 when game boss is defeated
                 sceneID = "ScientistBossRoom";
             } 
         }

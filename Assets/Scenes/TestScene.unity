@@ -1574,7 +1574,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1536159681371284588, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2544379867022839817, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2436,7 +2436,7 @@ PrefabInstance:
       objectReference: {fileID: 2071314555}
     - target: {fileID: 3744965022977908306, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3982144711313439441, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: m_DrawMode

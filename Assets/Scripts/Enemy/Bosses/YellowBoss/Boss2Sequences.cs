@@ -344,7 +344,7 @@ namespace Boss2SequenceManager
             {
                 bossController.BossSprite.color = Color.cyan;
                 yield return new WaitForSeconds(delay/4);
-                bossController.BossSprite.color = Color.yellow;   //for the snake, do yellow
+                bossController.BossSprite.color = Color.white;   //for the snake, do yellow
                 yield return new WaitForSeconds(delay/4);
             }
 
@@ -358,7 +358,7 @@ namespace Boss2SequenceManager
             bossController.BossRB.velocity = Vector2.zero;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
-            bossController.BossSprite.color = Color.yellow;
+            bossController.BossSprite.color = Color.white;
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.LastChargeTime = Time.time;

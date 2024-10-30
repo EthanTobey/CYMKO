@@ -44,6 +44,7 @@ public class PlayerHealth : AbstractHealth
         if (invulnerable)
             return;
         this.setCurrentHealth(this.getCurrentHealth() - damage);
+        Debug.Log("Player health is now: " + getCurrentHealth());
         //animations and sound fx here
 
         if (this.getCurrentHealth() <= 0)

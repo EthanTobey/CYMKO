@@ -3385,6 +3385,14 @@ PrefabInstance:
       propertyPath: playerStart.y
       value: 10.3
       objectReference: {fileID: 0}
+    - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1.21
+      objectReference: {fileID: 0}
+    - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 10.07
+      objectReference: {fileID: 0}
     - target: {fileID: 5741492133208811796, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -3731,11 +3739,11 @@ SpriteRenderer:
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
+  - {fileID: 2046848701}
   - {fileID: 983988735}
   - {fileID: 450384813}
   - {fileID: 2047121490}
   - {fileID: 1752387270}
-  - {fileID: 2046848701}
   - {fileID: 266299721}
   - {fileID: 1574535442}
   - {fileID: 718979902}

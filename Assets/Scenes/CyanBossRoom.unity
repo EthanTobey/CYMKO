@@ -158,6 +158,14 @@ PrefabInstance:
       propertyPath: _whiteTiles.Array.data[1]
       value: 
       objectReference: {fileID: 11400000, guid: ed9d8e7feb80a3e48a53c16f6fd0d408, type: 2}
+    - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -10.52
+      objectReference: {fileID: 0}
+    - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 22.95
+      objectReference: {fileID: 0}
     - target: {fileID: 5741492133208811796, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

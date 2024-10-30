@@ -12,8 +12,7 @@ public class WorldManager : MonoBehaviour {
     [SerializeField] TransitionScreen transitionPanel;
     [Tooltip("The game object whose children are all the environment/level assets")]
     [SerializeField] GameObject Level; 
-    [Tooltip("Where the player starts the level")]
-    public Vector2 playerStart;
+    
     [Tooltip("Used for Hub and LevelOne to accomdate initially white tilemaps")]
     [SerializeField] TileBase[] _whiteTiles;
 
@@ -21,6 +20,7 @@ public class WorldManager : MonoBehaviour {
 
     private GameObject _player;
     private PlayerColor _playerColor;
+    private GameObject _playerSpawnPoint;
 
     private SpriteRenderer[] worldSprites;
     private TileBase[] _usedTiles = new TileBase[16]; //size large enought to accomdate all tiles (we currently have 15)
@@ -32,7 +32,14 @@ public class WorldManager : MonoBehaviour {
 
         _player = GameObject.Find("Player");
         _playerColor = _player.GetComponent<PlayerColor>();
-        _player.transform.position = playerStart;
+
+        //get the player spawn point child object
+        _playerSpawnPoint = transform.Find("PlayerSpawnPoint")?.gameObject;  //will leave null if couldn't find
+        if (_playerSpawnPoint == null)
+            Debug.LogWarning("WorldManager must have a GameObject child named PlayerSpawnPoint");
+
+        //move player to spawnpoint
+        _player.transform.position = _playerSpawnPoint.transform.position;    //OLD: playerStart;
 
         worldSprites = Level.GetComponentsInChildren<SpriteRenderer>();
         Color startColor = StaticGameState.worldColor; // honestly don't know enough abt statics to know if this is really worth doing

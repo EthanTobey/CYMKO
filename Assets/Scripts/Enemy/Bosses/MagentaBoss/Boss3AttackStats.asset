@@ -24,8 +24,8 @@ MonoBehaviour:
   chargeDelay: 1
   stunDuration: 1.5
   chargeCooldown: 8
-  spitProjectilePrefab: {fileID: 0}
-  spitPuddlePrefab: {fileID: 0}
+  spitProjectilePrefab: {fileID: 5295318216042315459, guid: c4a3de226d2767d49af1ed09c7f781da, type: 3}
+  spitPuddlePrefab: {fileID: 5466084046217942158, guid: 84666522d42d34e44b60f1ad54301169, type: 3}
   spitSpeed: 7
   spitErrorMargin: 0.15
   spitGravityScale: 1
@@ -35,8 +35,8 @@ MonoBehaviour:
   spitTickDamage: 1
   spitDuration: 3
   spitTimePerTick: 1
-  spitCooldown: 4
-  spitStopMoveDuration: 1
+  spitCooldown: 8
+  spitStopMoveDuration: 2
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -61,3 +61,4 @@ MonoBehaviour:
   bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
   maxAltitude: 5
   groundTime: 3
+  walkSpeed: 3

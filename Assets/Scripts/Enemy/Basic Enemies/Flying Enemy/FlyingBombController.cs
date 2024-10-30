@@ -35,6 +35,20 @@ public class FlyingBombController : MonoBehaviour {
     //set initial velocity, bomb lifecycle
     private void Start() {
         rb.velocity = Vector2.down * speed;  //make the bomb move down
+        Color visualColor = Color.white;
+        switch (color) {
+            case ColorStates.cyan: 
+                visualColor = Color.cyan; 
+                break;
+            case ColorStates.yellow:
+                visualColor = Color.yellow;
+                break;
+            case ColorStates.magenta:
+                visualColor = Color.magenta;
+                break;
+        }
+        GetComponent<SpriteRenderer>().color = visualColor*0.88f; //slightly dimmer pre-explosion
+        explosionSprite.color = visualColor;
         StartCoroutine(SelfDestruct());    //make the bomb automatically explode after a time if hits nothing
     }
 

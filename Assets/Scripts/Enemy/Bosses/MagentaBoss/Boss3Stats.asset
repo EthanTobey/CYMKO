@@ -22,6 +22,6 @@ MonoBehaviour:
   maximumHeightDifference: 1
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 8
+    m_Bits: 136
   fallAcceleration: 5
   maxFallSpeed: 20

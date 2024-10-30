@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2694556784001810925}
   - component: {fileID: 1564920084127594624}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: Sprite
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -96,7 +96,7 @@ GameObject:
   - component: {fileID: 3066361924291038640}
   - component: {fileID: 3368655816690268405}
   - component: {fileID: 5266761931572253581}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -193,8 +193,8 @@ GameObject:
   m_Component:
   - component: {fileID: 5082044798118292796}
   - component: {fileID: 5486178600923043710}
-  - component: {fileID: 2612485124108975961}
-  m_Layer: 0
+  - component: {fileID: 4169284985001111782}
+  m_Layer: 9
   m_Name: HealthBarBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -244,7 +244,7 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!114 &2612485124108975961
+--- !u!114 &4169284985001111782
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -253,7 +253,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2900624557748135442}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91ee56c384c5aa64bbcc270ced0495ba, type: 3}
+  m_Script: {fileID: 11500000, guid: 202ab9c39bda48e4b9b89ffc01dd4f06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &3744965022977908306
@@ -271,7 +271,7 @@ GameObject:
   - component: {fileID: 3534564890153184679}
   - component: {fileID: 7972832402967436262}
   - component: {fileID: 8690420764532257136}
-  m_Layer: 6
+  m_Layer: 9
   m_Name: TestFinalBoss
   m_TagString: Enemy
   m_Icon: {fileID: 0}

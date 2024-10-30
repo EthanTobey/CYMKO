@@ -3,11 +3,18 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public static class StaticGameState
-{
+public static class StaticGameState {
+
+    // settings
     public static bool gameStarted = false;
     public static float generalAudio;
+    public static float transitionDuration = 1.5f;
 
+    // world management
+    public static Color worldColor = Color.black;
+    public static bool[] cutscenesPlayed = new bool[10]; //size matches scenes in build
+
+    // player stat trackers
     public static int playerHealth;
     public static int playerStamina;
     public static int colorsUnlocked = 0;
@@ -34,8 +41,6 @@ public static class StaticGameState
         StaticGameState.playerStamina = maxStamina;
     }
 
-
-
     // BOSS ROOM GETTERS AND SETTERS
      public static void setBossRoomUnlocked(int sceneID){
         if(sceneID == 5){
@@ -59,5 +64,9 @@ public static class StaticGameState
         } else {
             return bossRoomUnlockedS;
         }
+    }
+
+    public static void addColorToWorld(Color newColor) {
+        worldColor += newColor;
     }
 }

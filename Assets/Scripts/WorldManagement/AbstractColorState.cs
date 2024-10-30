@@ -21,6 +21,14 @@ public abstract class AbstractColorState : MonoBehaviour { // abstract class for
         return currentColor != opponentColor || currentColor == ColorStates.white; //true if entity has a different color or if attacker is colorless
     }
     public bool isInvincibleAgainst(ColorStates opponentColor) { //checks current color of opponent against current entity's
-        return currentColor == opponentColor; //true if entity has the same color
+        //can never be invincible against white attacks
+        if (opponentColor != ColorStates.white) {
+            return currentColor == opponentColor; //true if entity has the same color
+        }
+        //if attack is white, it can't be blocked
+        else  {
+            return false;
+        }
+        
     }
 }

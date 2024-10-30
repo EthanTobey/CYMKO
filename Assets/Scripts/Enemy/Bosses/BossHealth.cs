@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class BossHealth : EnemyHealth {
     
-    private HealthBar healthBar;
+    private EnemyHealthBar healthBar;
 
     protected override void Start() {
         color = GetComponent<AbstractColorState>();
@@ -12,7 +12,7 @@ public class BossHealth : EnemyHealth {
         alive = getCurrentHealth() > 0;                                                     // validates health value
 
         sprite = transform.Find("Sprite").GetComponent<SpriteRenderer>();
-        this.healthBar = this.transform.GetChild(0).gameObject.GetComponent<HealthBar>();
+        this.healthBar = this.transform.GetChild(0).gameObject.GetComponent<EnemyHealthBar>();
     }
 
     public override void takeDamage(int damage) {

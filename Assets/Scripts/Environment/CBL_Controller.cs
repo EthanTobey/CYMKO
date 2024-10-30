@@ -2,38 +2,26 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CBL_Controller : MonoBehaviour
-{
+public class CBL_Controller : MonoBehaviour {
 
-    public GameObject Player;
-    public GameObject CyanBoss;
-    public GameObject HubPortal;
+    [SerializeField] private GameObject _cyanBoss;
+    [SerializeField] private GameObject _hubPortal;
 
-
-    [SerializeField] private WorldManager WorldManager;
-
-
+    private WorldManager _worldManager;
 
     // Start is called before the first frame update
-    void Start()
-    {
+    void Start() {
+        _worldManager = GetComponent<WorldManager>();
         StaticGameState.setBossRoomUnlocked(5);
         StaticGameState.inBossFight = false;
-        Player.transform.position = new Vector3(-10.3f, 23.5f, 0);
-        HubPortal.SetActive(false);
-        
-        
+        _hubPortal.SetActive(false);
     }
 
     // Update is called once per frame
-    void Update()
-    {
-        if(CyanBoss == null && StaticGameState.inBossFight){
-            HubPortal.SetActive(true);
-            WorldManager.beatLevel(1);
-            Player.GetComponent<PlayerColor>().colorsUnlocked = 1;
-            
+    void Update() {
+        if(_cyanBoss == null && StaticGameState.inBossFight){
+            _hubPortal.SetActive(true);
+            _worldManager.beatLevel(1);
         }
-        
     }
 }

@@ -13,11 +13,6 @@ public class Portal : MonoBehaviour
         worldScript = FindObjectOfType<WorldManager>();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-    }
-
     void Transfer(){
         StartCoroutine(changeScenes());
     }
@@ -30,17 +25,17 @@ public class Portal : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other) {
         if(sceneID == "LevelOne"){
-            if(StaticGameState.getBossRoomUnlocked(5)){
+            if(StaticGameState.getBossRoomUnlocked(5) && StaticGameState.colorsUnlocked < 1) { //if boss unlocked but not defeated
                 sceneID = "CyanBossRoom";
             } 
 
         } else if (sceneID == "LevelTwo"){
-            if(StaticGameState.getBossRoomUnlocked(6)){
+            if(StaticGameState.getBossRoomUnlocked(6) && StaticGameState.colorsUnlocked < 2) {
                 sceneID = "YellowBossRoom";
             } 
 
         } else if (sceneID == "LevelThree"){
-            if(StaticGameState.getBossRoomUnlocked(7)){
+            if(StaticGameState.getBossRoomUnlocked(7) && StaticGameState.colorsUnlocked < 3) {
                 sceneID = "MagentaBossRoom";
             } 
             
@@ -50,7 +45,7 @@ public class Portal : MonoBehaviour
             } 
         }
         if (other.GetComponent<PlayerController>() != null){
-            Destroy(other.gameObject);
+            other.gameObject.SetActive(false); //disappears when teleporting
             Transfer();
         }
     }

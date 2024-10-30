@@ -36,7 +36,7 @@ public class DisplayPopup : MonoBehaviour {
     }
 
     private void OnTriggerStay2D(Collider2D collision) {
-        if (_dynamicLevel)
+        if (_dynamicLevel && _levelsToDisplay[StaticGameState.colorsUnlocked])
             _popupText.text = _textOptions[StaticGameState.colorsUnlocked];
         else
             _popupText.text = _textOptions[0];

@@ -65,7 +65,7 @@ public abstract class AbstractScriptableBossAttackStats : ScriptableObject
     public float maxSpitRange = 20f;
 
     [Tooltip("Impact damage of spit attack")]
-    public int spitImpactDamage = 3;
+    public int spitImpactDamage = 2;
 
     [Tooltip("Impact damage of spit attack")]
     public int spitTickDamage = 1;  //idea is to do 1 dps persistent for a few seconds

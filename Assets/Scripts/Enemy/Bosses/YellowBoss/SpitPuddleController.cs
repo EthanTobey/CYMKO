@@ -63,8 +63,8 @@ public class SpitPuddleController : MonoBehaviour
     //set to let player pass through
     private void IgnorePlayerCollision() {
         GameObject player = GameObject.FindGameObjectWithTag("Player");
-        Collider2D playerCollider = player.GetComponent<Collider2D>();
-        if (playerCollider != null) {
+        if (player != null) {
+            Collider2D playerCollider = player.GetComponent<Collider2D>();
             Physics2D.IgnoreCollision(physColider, playerCollider, true);
         }
     }

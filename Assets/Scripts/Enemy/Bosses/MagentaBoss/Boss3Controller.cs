@@ -76,7 +76,8 @@ public class Boss3Controller : MonoBehaviour {
         _lastClawTime = 0;
         _lastBeakTime = 0;
         _lastInkBombTime = 0;
-        _isGrounded = false;
+        _lastSpitTime = Time.time; //bosses have a delay after scene is loaded -- this prevents insta-kills from the spit
+        _isGrounded = false; //starts out flying
         _hitCount = 0;
 
         _behaviorTree = new SelectorNode(new List<Boss3Node> {

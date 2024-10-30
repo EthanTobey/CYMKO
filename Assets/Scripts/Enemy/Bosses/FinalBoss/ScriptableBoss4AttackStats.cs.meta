@@ -6,7 +6,8 @@ MonoImporter:
   defaultReferences:
   - spitProjectilePrefab: {fileID: 5295318216042315459, guid: c4a3de226d2767d49af1ed09c7f781da, type: 3}
   - spitPuddlePrefab: {fileID: 5466084046217942158, guid: 84666522d42d34e44b60f1ad54301169, type: 3}
-  - bombPrefab: {instanceID: 0}
+  - bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
+  - rainPrefab: {fileID: 5295318216042315459, guid: 39de7405ae33c9c4097e831e03276db7, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

@@ -126083,7 +126083,7 @@ Transform:
   m_GameObject: {fileID: 869355712}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 129.56, y: 27.75, z: 0}
+  m_LocalPosition: {x: 129.56, y: 30.5, z: 0}
   m_LocalScale: {x: 8.1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -126101,7 +126101,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f9c76b65c6304440a0ad3dce3c97356, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Player: {fileID: 2071314555}
 --- !u!61 &869355715
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -126187,7 +126186,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 38f0b4811be7cda469d8899b3f951697, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0
@@ -132581,11 +132580,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Waypoints.Array.data[2].position.x
-      value: 0
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Waypoints.Array.data[2].position.y
-      value: 2.91
+      value: 2.376
       objectReference: {fileID: 0}
     - target: {fileID: 1863334165260007765, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: orthographic size
@@ -132633,7 +132632,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4366660292471939892, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Speed
-      value: 40
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7003262560856532964, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalScale.x
@@ -169843,7 +169842,7 @@ Transform:
   m_GameObject: {fileID: 1187344746}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 117.380005, y: 27.769999, z: 0}
+  m_LocalPosition: {x: 117.380005, y: 30.5, z: 0}
   m_LocalScale: {x: 5.4, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -169861,7 +169860,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1f9c76b65c6304440a0ad3dce3c97356, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Player: {fileID: 2071314555}
 --- !u!61 &1187344749
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -169947,7 +169945,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 1
   m_Sprite: {fileID: 21300000, guid: 38f0b4811be7cda469d8899b3f951697, type: 3}
   m_Color: {r: 1, g: 0, b: 0, a: 1}
   m_FlipX: 0

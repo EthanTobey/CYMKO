@@ -133,7 +133,7 @@ PrefabInstance:
     - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: Level
       value: 
-      objectReference: {fileID: 1087184326}
+      objectReference: {fileID: 710510036}
     - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: levelNum
       value: 1
@@ -807,6 +807,38 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+--- !u!1 &710510036
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 710510037}
+  m_Layer: 0
+  m_Name: LEVEL
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &710510037
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 710510036}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1087184328}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &717240072
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -956,7 +988,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1531554459}
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 710510037}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1531554458
 GameObject:
@@ -49899,9 +49931,9 @@ SceneRoots:
   - {fileID: 717240072}
   - {fileID: 1859031302}
   - {fileID: 458807240}
-  - {fileID: 1087184328}
   - {fileID: 315402935}
   - {fileID: 236966595}
   - {fileID: 436603142}
   - {fileID: 263748046}
   - {fileID: 604576801}
+  - {fileID: 710510037}

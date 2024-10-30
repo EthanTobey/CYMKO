@@ -31,7 +31,7 @@ MonoBehaviour:
   spitGravityScale: 1
   minSpitRange: 3.5
   maxSpitRange: 20
-  spitImpactDamage: 3
+  spitImpactDamage: 2
   spitTickDamage: 1
   spitDuration: 3
   spitTimePerTick: 1

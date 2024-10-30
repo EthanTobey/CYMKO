@@ -26,6 +26,10 @@ public class MainMenu : MonoBehaviour
     {
         //StaticGameState.gameStarted = true;
         Debug.Log("Play");
+        if (StaticGameState.getBossRoomUnlocked(8) && StaticGameState.colorsUnlocked < 4) { // colorsUnlocked == 4 when game boss is defeated
+            SceneManager.LoadScene("ScientistBossRoom"); // boss takes over the hub until defeated
+            return;
+        }
         SceneManager.LoadScene("Hub");
     }
 

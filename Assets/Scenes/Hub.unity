@@ -2148,7 +2148,7 @@ PrefabInstance:
       objectReference: {fileID: 718979903}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.size
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
@@ -2165,7 +2165,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[2]
-      value: 
+      value: Well done, only one more of those big bad bosses to go! Remember to
+        try out your new projectile attack, you can even fire upwards by pressing
+        the up arrow while firing!
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[3]
+      value: How did you manage to find this? That shouldn't be possible...
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[4]
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.size
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _levelsToDisplay.Array.data[0]
@@ -2177,11 +2192,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _levelsToDisplay.Array.data[2]
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _levelsToDisplay.Array.data[3]
-      value: 0
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[4]
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2897817729764284755, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: m_Name

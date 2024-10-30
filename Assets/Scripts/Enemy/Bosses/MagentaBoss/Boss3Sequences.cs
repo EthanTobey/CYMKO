@@ -139,6 +139,37 @@ namespace Boss3SequenceManager {
         }
         #endregion
 
+        #region Ink Spit
+        /// <summary>
+        /// Represents the ink spit action performed by the boss.
+        /// </summary>
+        public class InkSpitAction : ActionNode {
+            public InkSpitAction(Boss3Controller bossController) : base(boss => boss.GetComponent<InkSpitAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss3Controller bossController) {
+                Debug.Log("Bird InkSpit");
+                bossController.Spitting = true;
+                bossController.Animating = true;
+                bossController.GetComponent<Boss3Sequences>().ExecuteSpit(bossController);
+                return true; 
+            }
+        }
+
+        /// <summary>
+        /// Condition to check if the boss can perform an ink spit attack.
+        /// </summary>
+        public class InkSpitCondition : ConditionNode {
+            public InkSpitCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<InkSpitCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss3Controller bossController) {
+                return Time.time > bossController.LastSpitTime + bossController.AttackStats.spitCooldown &&
+                       bossController.DistanceToPlayer >= bossController.AttackStats.minSpitRange &&
+                       bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange;
+            }
+        }
+
+        #endregion
+
         //CYAN CHARGE ATTACK - imported from boss 1
         #region Charge Attack
         /// <summary>
@@ -267,6 +298,10 @@ namespace Boss3SequenceManager {
             StartCoroutine(Swoop());
         }
 
+        public void ExecuteSpit(Boss3Controller bossController) {
+            StartCoroutine(Spit(bossController));
+        }
+
         public void ExecuteCharge(Boss3Controller bossController) {
             StartCoroutine(Charge(bossController));
         }
@@ -325,6 +360,49 @@ namespace Boss3SequenceManager {
             bossController.Animating = false;
             bossController.BossRB.gravityScale = 0;
             bossController.LastClawTime = Time.time;
+        }
+
+        //spit abstracted to coroutine to support movement stopping during spit
+        private IEnumerator Spit(Boss3Controller bossController) {
+            //stop moving - remove all momentum
+            bossController.BossRB.velocity = Vector2.zero;
+
+            //wait one third of delay time before shooting
+            //yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
+            //flashes the boss white a few times to telegraph the charge
+            for (int i = 0; i < bossController.AttackStats.spitStopMoveDuration; i++) 
+            {
+                bossController.BossSprite.color = Color.yellow;
+                yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration/12);
+                bossController.BossSprite.color = Color.magenta;   //for the boss 3, do magenta
+                yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration/12);
+            }
+
+            //create three vectors for inkspit targets adjusted by error margin
+            Vector2[] targets = new Vector2[] { 
+                new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x, bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x * (1 + bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y)
+            };
+
+            //create three inkSpits at slightly diff targets
+            for (int i = 0; i < 3; i++) {
+                //create an inkspit object
+                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.HeadPosition, Quaternion.identity);
+                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+                //run the Initialize method for the ink spit
+                if (spitController != null) {
+                    spitController.Initialize(bossController.AttackStats, bossController.HeadPosition, targets[i]);  //shoot projectile at player adjusted for error margin from targets[]
+                }
+                yield return new WaitForSeconds(0.1f);
+            }
+            bossController.LastSpitTime = Time.time;
+
+            //stand still for remaining 2/3 delay time after shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 2);
+            bossController.Spitting = false;  //spit action done --> allow movement again
+            bossController.Animating = false;
         }
 
         private IEnumerator Charge(Boss3Controller bossController) 

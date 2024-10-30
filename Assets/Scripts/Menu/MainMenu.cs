@@ -35,19 +35,19 @@ public class MainMenu : MonoBehaviour
         Application.Quit();
     }
 
+
     private void ResetKeybindings(){
-        // 
         for (int i=0; i<keyNames.Count; i++){
             FieldInfo field = moveStats.GetType().GetField(keyNames[i], BindingFlags.Public | BindingFlags.Instance);
 
             string keyString = PlayerPrefs.GetString(keyNames[i]);
             KeyCode keyCode = GetKeyCodeFromString(keyString);
-            
+
             if (keyCode != KeyCode.None) {
                 field.SetValue(moveStats, keyCode);
             }
             else {
-                field.SetValue(moveStats, checkForSpecialKeys(keyString));
+                PlayerPrefs.SetString(keyNames[i], field.GetValue(moveStats).ToString()); //set player prefs the first time
             }
         }
 
@@ -116,11 +116,11 @@ public class MainMenu : MonoBehaviour
     public void controlSchemeReset(){
         int val = PlayerPrefs.GetInt("player.controlSchemes");
         switch (val){
-            case 0: //WAD
-                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.WAD;
-                break;
-            case 1: //Arrow keys
+            case 0: //Arrow keys
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;
+                break;
+            case 1: //WAD
+                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.WAD;
                 break;
             default:
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;

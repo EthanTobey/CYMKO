@@ -18,7 +18,7 @@ MonoBehaviour:
   SnapInput: 1
   VerticalDeadZoneThreshold: 0.3
   HorizontalDeadZoneThreshold: 0.1
-  ControlScheme: 1
+  ControlScheme: 0
   MeleeKey: 113
   ColorKey: 101
   JumpKey: 32

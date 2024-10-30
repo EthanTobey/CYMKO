@@ -21,7 +21,7 @@ public class ScriptableMoveStats : ScriptableObject {
     public float HorizontalDeadZoneThreshold = 0.1f;
 
     [Tooltip("Primary movement controls, the option not chosen will be the aim controls")]
-    public enum controlSchemes { WAD, ArrowKeys };
+    public enum controlSchemes { ArrowKeys, WAD };
     public controlSchemes ControlScheme = controlSchemes.ArrowKeys;
 
     [Tooltip("Melee attack button")]
@@ -53,7 +53,7 @@ public class ScriptableMoveStats : ScriptableObject {
     #region Movement
     [Header("MOVEMENT")] 
     [Tooltip("The top horizontal movement speed")]
-    public float MaxSpeed = 8;
+    public float MaxSpeed = 12;
 
     [Tooltip("The player's capacity to gain horizontal speed")]
     public float Acceleration = 80;
@@ -83,7 +83,7 @@ public class ScriptableMoveStats : ScriptableObject {
     public float MaxFallSpeed = 25;
 
     [Tooltip("The player's capacity to gain fall speed. a.k.a. In Air Gravity")]
-    public float FallAcceleration = 105;
+    public float FallAcceleration = 90;
 
     [Tooltip("The gravity multiplier added when jump is released early")]
     public float JumpEndEarlyGravityModifier = 1;

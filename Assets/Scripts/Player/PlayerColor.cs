@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class PlayerColor : AbstractColorState {
     public int colorsUnlocked;
+    [SerializeField] bool independentColor = false;
     [SerializeField] public ScriptablePlayerAttackStats _atkStats;    //stat values for attack
     private PlayerController controller;
     private PlayerHealth health;
@@ -25,6 +26,7 @@ public class PlayerColor : AbstractColorState {
 
         currentColor = ColorStates.white;
         //start with white/greyscale as 0
+        sprite.enabled = false; //disables the color-changing part of the sprite initially
 
         //get gameobject for meleeWeapon sprite
         meleeWeapon = transform.Find("MeleeWeapon").gameObject.GetComponent<SpriteRenderer>();  //
@@ -37,7 +39,11 @@ public class PlayerColor : AbstractColorState {
 
 
     public override void colorShift(ColorStates color) {
-        if ((int)color <= colorsUnlocked) {
+        if(!independentColor)
+            colorsUnlocked = StaticGameState.colorsUnlocked;
+
+        if ((int)color <= colorsUnlocked && color > 0) {
+            sprite.enabled = true;
             currentColor = color;
             switch(color) { //for now just switches sprite color, will switch sprite, I'm just lazy
                 case ColorStates.cyan:

@@ -1244,6 +1244,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b222123f7101c734cb3c60fb11e868ae, type: 3}
+--- !u!1 &718979903 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 7145121150486078437, guid: b222123f7101c734cb3c60fb11e868ae, type: 3}
+  m_PrefabInstance: {fileID: 718979902}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &774226066
 GameObject:
   m_ObjectHideFlags: 0
@@ -2108,6 +2113,104 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
+--- !u!1001 &1311966873
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _popup
+      value: 
+      objectReference: {fileID: 718979903}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[0]
+      value: Welcome to CYMKO! You can move with the arrow keys and practice attacking
+        these training dummies with the 'Q' key. Pause the game with the escape key
+        to check out the full controls and even change them any time.
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[1]
+      value: Congratulations on beating your first boss! You can now switch your
+        color to cyan by pressing '1' and then perform a dash attack with the 'E'
+        key. In this form you will also be immune to any cyan attacks that come your
+        way! Take care because melee attacks will still hurt though...
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[2]
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[0]
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[1]
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[2]
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[3]
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2897817729764284755, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_Name
+      value: Popup
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
 --- !u!1 &1387185074
 GameObject:
   m_ObjectHideFlags: 0
@@ -3753,3 +3856,4 @@ SceneRoots:
   - {fileID: 928317427}
   - {fileID: 1278496125}
   - {fileID: 1639290877}
+  - {fileID: 1311966873}

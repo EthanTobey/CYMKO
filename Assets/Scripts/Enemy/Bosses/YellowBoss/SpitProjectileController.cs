@@ -4,9 +4,13 @@ using UnityEngine;
 
 public class SpitProjectileController : AbstractProjectileController {
 
-    Vector2 _playerPos;
-    Vector2 _launchPos;
-    AbstractScriptableBossAttackStats _attackStats;
+    private Vector2 _playerPos;
+    private Vector2 _launchPos;
+    private ColorStates _spitColor;
+    private Color _visibleColor;
+    private AbstractScriptableBossAttackStats _attackStats;
+    private SpriteRenderer _spitProjSprite;
+
 
 
     Boolean playerHit = false;  //check if the player has already been hit in case of multiple colliders
@@ -15,13 +19,23 @@ public class SpitProjectileController : AbstractProjectileController {
    // private readonly float timeAdjust = 4.01f;  //Calculated time adjustment for projectile calculation
 
 
-    //initialize the spit projectile with inputs
-    public void Initialize(AbstractScriptableBossAttackStats attackStats, Vector2 launchPos, Vector2 playerPos) {  //pass in speed, damage, spitGravScale, spitPuddlePrefab, spitTickDamage, spitTimePerTick, spitDuration
+    //initialize the spit projectile with inputs and default yellow color
+    public void Initialize(AbstractScriptableBossAttackStats attackStats, Vector2 launchPos, Vector2 playerPos) {  
         _speed = attackStats.spitSpeed;
         _damage = attackStats.spitImpactDamage;
         _attackStats = attackStats;
         _launchPos = launchPos;
         _playerPos = playerPos;
+        _spitColor = ColorStates.yellow;
+        _visibleColor = Color.yellow;
+        _spitProjSprite = GetComponentInChildren<SpriteRenderer>();
+    }
+
+    //initialize the spit projectile with inputs including nondefault color
+    public void Initialize(AbstractScriptableBossAttackStats attackStats, Vector2 launchPos, Vector2 playerPos, ColorStates spitColor, Color visibleColor) {  
+        Initialize(attackStats, launchPos, playerPos);
+        _spitColor = spitColor;  
+        _visibleColor = visibleColor;
     }
 
     //set initial velocity with direction to player
@@ -29,6 +43,8 @@ public class SpitProjectileController : AbstractProjectileController {
         _rb.gravityScale = _attackStats.spitGravityScale;  //NOTE - must be called before CalculateLaunchVelocity!!!
         _rb.velocity = CalculateLaunchVelocity();
         _selfDestructTime = 10;
+        _spitProjSprite.color = _visibleColor;
+
         StartCoroutine("SelfDestruct");    //make the spit automatically disappear after a time if hits nothing
     }
 
@@ -40,7 +56,7 @@ public class SpitProjectileController : AbstractProjectileController {
         //if hit player, do damage
         if (collision.CompareTag("Player")) {       //CURRENTLY works where gives no puddle if direct hit
             if (playerHealth != null  && !playerHit) {
-                playerHealth.takeDamage(_damage, ColorStates.yellow); //deals yellow color-type damage
+                playerHealth.takeDamage(_damage, _spitColor); //deals yellow color-type damage
                 playerHit = true;
                 Destroy(gameObject); 
             } 
@@ -53,7 +69,7 @@ public class SpitProjectileController : AbstractProjectileController {
  
             //run the Initialize method for the spit puddle
             if (puddleController != null) {
-                puddleController.Initialize(_attackStats.spitTickDamage, _attackStats.spitTimePerTick, _attackStats.spitDuration);
+                puddleController.Initialize(_attackStats.spitTickDamage, _attackStats.spitTimePerTick, _attackStats.spitDuration, _spitColor, _visibleColor);
             }
             Destroy(gameObject);
         }

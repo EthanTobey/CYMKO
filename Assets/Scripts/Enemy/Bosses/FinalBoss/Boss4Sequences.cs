@@ -52,7 +52,7 @@ namespace Boss4SequenceManager {
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Slashing");
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.slashRange,
-                                                        Vector2.right, 0f, bossController.AttackStats.viewableLayer); //direction vector is irrelevant since it goes 0f distance
+                                                        Vector2.right, 0f, bossController.AttackStats.playerLayer); //direction vector is irrelevant since it goes 0f distance
                 //if we hit the player
                 if (hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
@@ -109,7 +109,7 @@ namespace Boss4SequenceManager {
         }
         #endregion
 
-        #region Fire Spit
+        #region Fire Spit 
         /// <summary>
         /// Represents the ink spit action performed by the boss.
         /// </summary>
@@ -117,8 +117,8 @@ namespace Boss4SequenceManager {
             public InkSpitAction(Boss4Controller bossController) : base(boss => boss.GetComponent<InkSpitAction>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
-                //current implementation needs adjusting to work with non-boss2controllers
-                bossController.LastSpitTime = Time.time;
+                bossController.Spitting = true;
+                bossController.GetComponent<Boss4Sequences>().ExecuteSpit(bossController);
                 return true;
             }
         }
@@ -163,7 +163,11 @@ namespace Boss4SequenceManager {
         public class ProjectileRainAction : ActionNode {
             public ProjectileRainAction(Boss4Controller bossController) : base(boss => boss.GetComponent<ProjectileRainAction>().Execute(bossController)) { }
 
-            public override bool Execute(Boss4Controller bossController) {
+             public override bool Execute(Boss4Controller bossController) {
+                Debug.Log("Raining");
+                //fly up
+                bossController.Raining = true;
+                bossController.GetComponent<Boss4Sequences>().AnimateRain();
                 return true;
             }
         }
@@ -172,7 +176,7 @@ namespace Boss4SequenceManager {
             public ProjectileRainCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<ProjectileRainCondition>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
-                return false;
+                  return Time.time >= bossController.LastRainTime + bossController.AttackStats.rainCooldown;
             }
         }
         #endregion
@@ -182,6 +186,16 @@ namespace Boss4SequenceManager {
             public SummonningAction(Boss4Controller bossController) : base(boss => boss.GetComponent<SummonningAction>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
+                Debug.Log("Summoning Minions");
+                for (int i = 0; i < bossController.AttackStats.minionCount; i++) {
+                    Vector3 spawnPosition = bossController.transform.position + new Vector3(UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-2f, 2f), 0f);
+                    int randomIndex = UnityEngine.Random.Range(0, 2);
+                    GameObject minionPrefab = bossController.AttackStats.minionPrefabs[randomIndex];
+                    GameObject minion = GameObject.Instantiate(minionPrefab, spawnPosition, Quaternion.identity);
+                    minion.transform.parent = bossController.transform; 
+                }
+
+                bossController.LastSummonTime = Time.time;
                 return true;
             }
         }
@@ -190,7 +204,7 @@ namespace Boss4SequenceManager {
             public SummoningCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<SummoningCondition>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
-                return false;
+                return Time.time >= bossController.LastSummonTime + bossController.AttackStats.summonCooldown;
             }
         }
         #endregion
@@ -269,8 +283,16 @@ namespace Boss4SequenceManager {
             StartCoroutine(DisplaySlash(slashSprite));
         }
 
+        public void AnimateRain() {
+            StartCoroutine(RainCone());
+        }
+
         public void ExecuteCharge(Boss4Controller bossController) {
             StartCoroutine(Charge(bossController));
+        }
+
+        public void ExecuteSpit(Boss4Controller bossController) {
+            StartCoroutine(Spit(bossController));
         }
         #endregion
 
@@ -279,6 +301,33 @@ namespace Boss4SequenceManager {
         { //hides the slash sprite after a short time
             yield return new WaitForSeconds(0.25f);
             slashSprite.enabled = false;
+        }
+
+        private IEnumerator RainCone() {
+            Boss4Controller bossController = GetComponent<Boss4Controller>();
+            Vector2 newPos = new Vector2(bossController.transform.position.x, bossController.transform.position.y + 2);
+            bossController.BossRB.gravityScale = 0f;
+            bossController.BossRB.velocity = bossController.AttackStats.levitateSpeed * Vector2.up;
+            while (bossController.transform.position.y < newPos.y)
+                yield return null;
+            bossController.BossRB.velocity = Vector2.zero;
+            newPos += new Vector2(0, bossController.GetComponent<Collider2D>().bounds.extents.y); //above the boss's head
+
+            for (int i = 0; i < bossController.AttackStats.rainCount; i++) {
+                Vector2 direction = new Vector2(Mathf.Tan(bossController.AttackStats.rainSpread * ((float)(i) / bossController.AttackStats.rainCount - 0.5f)), 1);
+                RainProjectileController raindrop = Instantiate(bossController.AttackStats.rainPrefab, newPos, Quaternion.identity).GetComponent<RainProjectileController>();
+                raindrop.Initialize(direction, bossController.AttackStats.rainSpeed, bossController.AttackStats.rainDamage, bossController.ColorState.getColor());
+
+            }
+
+            bossController.BossRB.gravityScale = 10f;
+            newPos -= 2 * Vector2.up; // boss's initial position
+            while (bossController.transform.position.y > newPos.y) // can replace with proper grounded function later
+                yield return null;
+
+            bossController.Raining = false;
+
+            bossController.LastRainTime = Time.time;
         }
 
         private IEnumerator Charge(Boss4Controller bossController) {
@@ -301,6 +350,40 @@ namespace Boss4SequenceManager {
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.LastChargeTime = Time.time;
+        }
+
+        //spit abstracted to coroutine to support movement stopping during spit
+        private IEnumerator Spit(Boss4Controller bossController) {
+            //stop moving - remove all momentum
+            bossController.BossRB.velocity = Vector2.zero;
+
+            //wait one third of delay time before shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
+
+            //create three vectors for inkspit targets adjusted by error margin
+            Vector2[] targets = new Vector2[] { 
+                new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x, bossController.PlayerPosition.y),
+                new Vector2(bossController.PlayerPosition.x * (1 + bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y)
+            };
+
+            //create three inkSpits at slightly diff targets
+            for (int i = 0; i < 3; i++) {
+                //create an inkspit object
+                GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.WeaponPosition, Quaternion.identity);
+                SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
+
+                //run the Initialize method for the ink spit
+                if (spitController != null) {
+                    spitController.Initialize(bossController.AttackStats, bossController.WeaponPosition, targets[i], bossController.ColorState.getColor(), bossController.VisibleColor);  //shoot projectile at player adjusted for error margin from targets[]
+                }
+                yield return new WaitForSeconds(0.1f);
+            }
+            bossController.LastSpitTime = Time.time;
+
+            //stand still for remaining 2/3 delay time after shooting
+            yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
+            bossController.Spitting = false;  //spit action done --> allow movement again
         }
         #endregion
     }

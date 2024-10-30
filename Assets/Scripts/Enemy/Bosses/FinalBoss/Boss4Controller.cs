@@ -26,7 +26,11 @@ public class Boss4Controller : MonoBehaviour {
     private float _lastSlashTime;
     private float _lastSpitTime;
     private float _lastChargeTime;
+    private float _lastSummonTime;
+    private float _lastRainTime;
     private bool _charging = false;
+    private bool _spitting = false;  //to stop the boss movement while spitting
+    private bool _raining = false;
     private bool _animating = false;
     private bool _chargeCanDamage = false;  //charge will set this to true once started
     private float _lastBombTime;
@@ -46,13 +50,17 @@ public class Boss4Controller : MonoBehaviour {
     public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value; } }
     public float LastBombTime { get { return _lastBombTime; } set { _lastBombTime = value; } }
     public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
+    public float LastSummonTime { get { return _lastSummonTime; } set { _lastSummonTime = value; } }
+    public float LastRainTime { get { return _lastRainTime; } set { _lastRainTime = value; } }
     public bool Charging { get { return _charging; } set { _charging = value; } }
+    public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public bool NewCharge { set { _chargeCanDamage = value; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public Boss4Color ColorState { get { return _colorState; } }
     public float LastColorSwitch { get { return _lastColorSwitch; } set { _lastColorSwitch = value; } }
     public float ColorSwitchCooldown { get { return _colorSwitchCooldown; } set { _colorSwitchCooldown = value; } }
     public Color VisibleColor { get { return _bossVisibleColor; } set { _bossVisibleColor = value; } }
+    public bool Raining { get { return _raining; } set { _raining = value; } }
     # endregion
 
 
@@ -93,13 +101,17 @@ public class Boss4Controller : MonoBehaviour {
                new ChargeCondition(this),
                new ChargeAction(this)
             }),
-            new SequenceNode(new List<Boss4Node> {
+            /*new SequenceNode(new List<Boss4Node> { //re-enable when basic enemies are fixed for this
                 new SummoningCondition(this),
                 new SummonningAction(this)
-            }),
+            }),*/
             new SequenceNode(new List<Boss4Node> {
                 new SkyBeamCondition(this),
                 new SkyBeamAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node>  {
+                new ProjectileRainCondition(this),
+                new ProjectileRainAction(this)
             }),
             new SequenceNode(new List<Boss4Node>  {
                 new PursuitCondition(this),
@@ -112,7 +124,7 @@ public class Boss4Controller : MonoBehaviour {
     /// Updates the boss' state.
     /// </summary>
     void Update() {
-        _animating = _charging;   //if we are animating charge, don't do next action
+        _animating = _charging || _spitting || _raining;   //if we are animating an attack, don't do next action
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;

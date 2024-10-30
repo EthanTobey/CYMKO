@@ -69,11 +69,11 @@ public class EntityChaser : MonoBehaviour
     }
 
     // determines if chaser has a sightline, if they are in range to chase, and if they are on even ground to engage in combat
-    private bool ShouldChase() { return CanSeeEntity() && distanceToEntity >= enemyStats.minimumChaseDistance && distanceToEntity <= enemyStats.maximumChaseDistance 
+    private bool ShouldChase() { return CanSeeEntity() && distanceToEntity <= enemyStats.maximumChaseDistance 
                                 && Mathf.Abs(chaserPosition.y - entityPosition.y) <= enemyStats.maximumHeightDifference; }
 
     // determines if chaser no longer has a sightline or if they are no longer in range to chase
-    private bool ShouldPatrol() { return !CanSeeEntity() || distanceToEntity < enemyStats.minimumChaseDistance || distanceToEntity > enemyStats.maximumChaseDistance; }
+    private bool ShouldPatrol() { return !CanSeeEntity() || distanceToEntity > enemyStats.maximumChaseDistance; }
 
     /// <summary>
     /// Controls the chasing behavior of the chaser when aggro

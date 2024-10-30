@@ -522,6 +522,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 7885426423203445193, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: m_Size.x
+      value: 3.22
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885426423203445193, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: m_Size.y
+      value: 2.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7885426423203445193, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8163500636155435123, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: maxHealth
+      value: 12
+      objectReference: {fileID: 0}
     - target: {fileID: 8654672284030310423, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -573,10 +589,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 2071314575}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
 --- !u!114 &304013169 stripped
 MonoBehaviour:
@@ -2236,18 +2249,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8654672284030310423, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
   m_PrefabInstance: {fileID: 304013168}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2071314575
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2071314555}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1060a1ea4d20e394bb1e9a1f6b2a82b2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &2139848668
 GameObject:
   m_ObjectHideFlags: 0

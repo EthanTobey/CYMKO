@@ -15,7 +15,7 @@ MonoBehaviour:
   damage: 01000000010000000100000001000000
   enemiesLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 576
   meleeRange: 0.5
   dashingPower: 24
   dashingTime: 0.2

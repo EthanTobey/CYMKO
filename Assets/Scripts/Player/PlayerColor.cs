@@ -69,15 +69,15 @@ public class PlayerColor : AbstractColorState {
         }
     }
     private IEnumerator ShowMelee() {
-        Vector2 meleePos;
+        Vector2 weaponPos;
         meleeWeapon.enabled = true;
         while (meleeWeapon.transform.localRotation.z > 0) {
-            meleePos = new Vector2(transform.position.x, transform.position.y-0.17f);
-            meleeWeapon.transform.RotateAround(meleePos, transform.localScale.x*Vector3.forward, -120*Time.deltaTime*4);
+            weaponPos = new Vector2(transform.position.x-0.04f*transform.localScale.x, transform.position.y-0.1f);
+            meleeWeapon.transform.RotateAround(weaponPos, transform.localScale.x*Vector3.forward, -150*Time.deltaTime*4);
             yield return null;
         }
-        meleeWeapon.transform.localEulerAngles = new Vector3 (0,0,120);
-        meleeWeapon.transform.localPosition = new Vector2(0.165f, -0.075f);
+        meleeWeapon.transform.localEulerAngles = new Vector3 (0,0,150);
+        meleeWeapon.transform.localPosition = new Vector2(0.11f, 0.17f);
         meleeWeapon.enabled = false;
     }
 
@@ -117,7 +117,6 @@ public class PlayerColor : AbstractColorState {
             tr.emitting = true;                                                                        //enable trail renderer to visualize dash
 
             //disable collisions with enemies while dashing
-            IgnoreEnemyCollisions(true);
             _dashingDir = new Vector2(transform.localScale.x, 0);  //no need to collect inputs
             _rb.velocity = new Vector2(transform.localScale.x * _atkStats.dashingPower, 0f);             //dash
             StartCoroutine(StopDash());
@@ -145,25 +144,10 @@ public class PlayerColor : AbstractColorState {
     //helper method to terminate dash
     private IEnumerator StopDash() {
         yield return new WaitForSeconds(_atkStats.dashingTime);        //wait for dash to finish
-        IgnoreEnemyCollisions(false);                               //re-enable enemy collisions
         tr.emitting = false;                                        //turn off trail
         controller._isDashing = false;                                         //set current dashing state to false
         yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
         _canDash = true;                                            // set candash to true after cooldown finish
-    }
-
-    //helper method to disable or re-enable collisions with enemies
-    private void IgnoreEnemyCollisions(bool ignore) {
-        //collect all enemies in scene
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-
-        //iterate through list, editing collision with each enemy
-        foreach (GameObject enemy in enemies) {
-            Collider2D enemyCollider = enemy.GetComponent<Collider2D>();    //get collider of the enemy
-            if (enemyCollider != null) {
-                Physics2D.IgnoreCollision(_col, enemyCollider, ignore);   //set whether or not to ignore collision based on boolean input
-            }
-        }
     }
 
     public void PerformMagentaAttack()
@@ -206,7 +190,6 @@ public class PlayerColor : AbstractColorState {
                 EnemyHealth EnemyHealth = other.GetComponent<Collider2D>().GetComponent<EnemyHealth>();
                 EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor], currentColor); //deals color damage (cyan type)
             }
-
         }
     }
 }

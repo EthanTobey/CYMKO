@@ -31,6 +31,7 @@ public class ProjectileAdaptedChaser : MonoBehaviour, IBoundSetter
     private Vector3 horizontalDirectionToEntity;        // horizontal direction to entity relative to chaser
     private Vector3 patrolPoint1;                       // left bound of chaser's patrol as a vector
     private Vector3 patrolPoint2;                       // right bound of chaser's patrol as a vector
+    private float colliderSize;
     private enum ChaserState { Patrolling, Chasing, Attacking}    // states of the chaser
     private ProjectileEnemyBehavior enemyBehavior;
 
@@ -43,42 +44,44 @@ public class ProjectileAdaptedChaser : MonoBehaviour, IBoundSetter
         chaserRb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>(); 
         currentState = ChaserState.Patrolling;
+        colliderSize = GetComponent<CapsuleCollider2D>().size.x / 2 * transform.localScale.x; //radius of capsule collider
     }
 
-    void FixedUpdate()
-    {
+    void FixedUpdate() {
         // update chaser and entity positions        
         chaserPosition = this.transform.position;
-        entityPosition = player.transform.position;
 
-        // update distance between chaser and entity + sightline state
-        distanceToEntity = Vector3.Distance(chaserPosition, entityPosition);
+        if (CheckGravity()) { //doesn't try to move if falling
+            entityPosition = player.transform.position;
 
-        //send can see info to ranged enemy behavior script
-        if (enemyBehavior != null)
-            enemyBehavior.CanSeePlayer = CanSeeEntity();
+            // update distance between chaser and entity + sightline state
+            distanceToEntity = Vector3.Distance(chaserPosition, entityPosition);
 
-        // simple decision tree logic
-        switch (currentState)
-        {
-            case ChaserState.Patrolling:
-                if (ShouldStopAndShoot()) { currentState = ChaserState.Attacking; }
-                else if (ShouldChase()) { currentState = ChaserState.Chasing; }
-                else { Patrol(); }
-                break;
+            //send can see info to ranged enemy behavior script
+            if (enemyBehavior != null)
+                enemyBehavior.CanSeePlayer = CanSeeEntity();
 
-            case ChaserState.Chasing:
-                if (ShouldStopAndShoot()) { currentState = ChaserState.Attacking; }
-                else if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
-                else { Chase(); }
-                break;
+            // simple decision tree logic
+            switch (currentState) {
+                case ChaserState.Patrolling:
+                    if (ShouldStopAndShoot()) { currentState = ChaserState.Attacking; }
+                    else if (ShouldChase()) { currentState = ChaserState.Chasing; }
+                    else { Patrol(); }
+                    break;
 
-            case ChaserState.Attacking:
-                // conditions for stop and shooting
-                if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
-                else if (ShouldChase()) { currentState = ChaserState.Chasing; }
-                else{ StopAndShoot(); }
-                break;
+                case ChaserState.Chasing:
+                    if (ShouldStopAndShoot()) { currentState = ChaserState.Attacking; }
+                    else if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
+                    else { Chase(); }
+                    break;
+
+                case ChaserState.Attacking:
+                    // conditions for stop and shooting
+                    if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
+                    else if (ShouldChase()) { currentState = ChaserState.Chasing; }
+                    else { StopAndShoot(); }
+                    break;
+            }
         }
     }
 
@@ -156,5 +159,12 @@ public class ProjectileAdaptedChaser : MonoBehaviour, IBoundSetter
 
     private void StopAndShoot(){
         transform.position = this.transform.position;  //stops movement
+    }
+
+    private bool CheckGravity() {
+        bool grounded = Physics2D.CircleCast(chaserPosition, colliderSize * 0.75f, Vector2.down, 0.4f, projectileEnemyStats.groundLayer).collider != null;
+        if (!grounded && chaserRb.velocity.y > projectileEnemyStats.maxFallSpeed)
+            chaserRb.velocity += Vector2.down * projectileEnemyStats.fallAcceleration * Time.deltaTime;
+        return grounded;
     }
 }

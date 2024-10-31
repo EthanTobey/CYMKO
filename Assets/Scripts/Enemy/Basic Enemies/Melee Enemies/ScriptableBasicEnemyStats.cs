@@ -24,10 +24,10 @@ public class ScriptableBasicEnemyStats : ScriptableObject
     public float chaseSpeed = 5;
 
     [Tooltip("Minimum distance at which the chaser will stop chasing the entity.")]
-    public float minimumChaseDistance = 0.5f;
+    public float minimumChaseDistance = 1f;
 
     [Tooltip("Maximum distance at which the chaser will start chasing the entity.")]
-    public float maximumChaseDistance = 6;
+    public float maximumChaseDistance = 7;
 
     [Tooltip("Maximum height difference between entity and chaser that will cause the chaser to start patrolling.")]
     public float maximumHeightDifference = 1;
@@ -43,4 +43,7 @@ public class ScriptableBasicEnemyStats : ScriptableObject
 
     [Tooltip("The max fall speed the enemy can reach")]
     public float maxFallSpeed = 20;
+
+    [Tooltip("Layer mask for detecting the ground below the enemy.")]
+    public LayerMask groundLayer;
 }

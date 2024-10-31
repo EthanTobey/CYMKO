@@ -42,7 +42,7 @@ public class EntityChaser : MonoBehaviour, IBoundSetter
         chaserRb = GetComponent<Rigidbody2D>();
         spriteRenderer = GetComponent<SpriteRenderer>(); 
         currentState = ChaserState.Patrolling;
-        colliderSize = GetComponent<CapsuleCollider2D>().size.x/2; //radius of capsule collider
+        colliderSize = GetComponent<CapsuleCollider2D>().size.x/2 * transform.localScale.x; //radius of capsule collider
     }
 
     void FixedUpdate() {
@@ -148,7 +148,7 @@ public class EntityChaser : MonoBehaviour, IBoundSetter
 
     private bool CheckGravity()
     {
-        bool grounded = Physics2D.CircleCast(chaserPosition, colliderSize*0.75f,Vector2.down, 0.4f, enemyStats.obstacleLayer).collider != null;
+        bool grounded = Physics2D.CircleCast(chaserPosition, colliderSize*0.75f,Vector2.down, 0.4f, enemyStats.groundLayer).collider != null;
         if (!grounded && chaserRb.velocity.y > enemyStats.maxFallSpeed) {
             chaserRb.velocity += Vector2.down*enemyStats.fallAcceleration*Time.deltaTime;
         }

@@ -37,7 +37,7 @@ public class PlayerHealth : AbstractHealth
             if (StaticGameState.playerStamina > 0 && stamTime >= stamLossTime) {
                 stamTime = 0;
                 StaticGameState.playerStamina--;
-            }
+            }   
         }
 
              

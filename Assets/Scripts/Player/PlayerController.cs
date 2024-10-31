@@ -113,6 +113,10 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
             else if (Input.GetKeyDown(_stats.MagentaKey))
                 _color.colorShift(ColorStates.magenta);
+
+            else if (Input.GetKeyDown(_stats.WhiteKey))
+                _color.colorShift(ColorStates.white);
+                
         } else if ( (_stats.SingleColorSwitch && !_stats.ScrollWheel)
             && Input.GetKeyDown(_stats.ColorCycleKey)) {
 

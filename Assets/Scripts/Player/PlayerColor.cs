@@ -58,6 +58,7 @@ public class PlayerColor : AbstractColorState {
                     break;
                 case ColorStates.white:
                     sprite.color = Color.white;
+                    sprite.enabled = false;  //by convention, disable the overlay sprite
                     break;
             }
             //update sprite, animator, and potentially health script

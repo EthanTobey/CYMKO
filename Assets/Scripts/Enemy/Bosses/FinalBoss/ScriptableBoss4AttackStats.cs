@@ -3,6 +3,9 @@ using UnityEngine;
 // use for attack related stats
 [CreateAssetMenu(menuName = "FinalBoss/AttackStats")]
 public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
+    [Tooltip("The layer for the ground/collisions")]
+    public LayerMask obstacleLayer;
+    
     [Header("Slash")] //can rename to punch or whatever if needed
 
     [Tooltip("The attack range of the slash attack")]
@@ -66,4 +69,18 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     public float minColorCooldown = 5f;
     [Tooltip("The range of times between color switch calls")]
     public float colorCooldownRange = 10f; //max color cooldown is thus minColorCooldown + colorCooldownRange
+
+    [Header("Pursuit")]
+    [Tooltip("cooldown for the first takeoff")]
+    public float initialTakeoffCooldown = 10f;
+    [Tooltip("The minimum time between takeoffs")]
+    public float minTakeoffCooldown = 15f;
+    [Tooltip("The maximum time between takeoffs")]
+    public float maxTakeoffCooldown = 45f;
+    [Tooltip("Max height above the player")]
+    public float maxAltitude = 6.0f;
+    [Tooltip("The amount of time the boss will remain in the sky for")]
+    public float flightTime = 12f;
+    [Tooltip("Chance following takeoff cooldown that the boss takes off again")]
+    public float takeoffChance = 0.1f;
 }

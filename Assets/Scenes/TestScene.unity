@@ -770,7 +770,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9040086077823599080, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9148659270967112999, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
       propertyPath: patrolLeftBound
@@ -1795,7 +1795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1129659160881750823, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: patrolLeftBound
@@ -1980,7 +1980,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1444731740582356081, guid: 33aee998f398b9649904ed2d53aac284, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8353112699763763909, guid: 33aee998f398b9649904ed2d53aac284, type: 3}
       propertyPath: m_LocalPosition.x

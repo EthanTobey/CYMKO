@@ -86,7 +86,7 @@ AudioMixerController:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: NewAudioMixer
+  m_Name: AudioMixer
   m_OutputGroup: {fileID: 0}
   m_MasterGroup: {fileID: 24300002}
   m_Snapshots:
@@ -96,6 +96,8 @@ AudioMixerController:
   m_EnableSuspend: 1
   m_UpdateMode: 0
   m_ExposedParameters:
+  - guid: bc5329ebc1ba9414681a37b3b2e2066a
+    name: MasterVol
   - guid: 3917151774e5f184fa4c35ad730b59a3
     name: MusicVol
   - guid: e0d2dcd7a3162e84891aeff0e845295e
@@ -154,7 +156,8 @@ AudioMixerSnapshotController:
   m_Name: Snapshot
   m_AudioMixer: {fileID: 24100000}
   m_SnapshotID: ec29366804699d44b9eef6c679099c73
-  m_FloatValues: {}
+  m_FloatValues:
+    3917151774e5f184fa4c35ad730b59a3: 0
   m_TransitionOverrides: {}
 --- !u!243 &2957459917014013257
 AudioMixerGroupController:

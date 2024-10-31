@@ -482,7 +482,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 20
-  enemyStats: {fileID: 11400000, guid: fa43f87bb6568aa4c818286b62feb26f, type: 2}
   enemyHealthDebug: 0
 --- !u!82 &54943315527212187
 AudioSource:
@@ -493,7 +492,7 @@ AudioSource:
   m_GameObject: {fileID: 3744965022977908306}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: -7386033803951331134, guid: 56bba4ca5a039ad47b8ebe1cbfb142b4, type: 2}
   m_audioClip: {fileID: 8300000, guid: 96837d9fb411b3044b3b8669fbfffbd5, type: 3}
   m_PlayOnAwake: 1
   m_Volume: 1

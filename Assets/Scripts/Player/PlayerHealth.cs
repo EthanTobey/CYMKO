@@ -8,7 +8,6 @@ public class PlayerHealth : AbstractHealth
     [SerializeField] int maxStamina;
     [SerializeField] float stamRefillTime;
     private float stamTime;
-
     private bool invulnerable; //cheat check
 
     // Start is called before the first frame update
@@ -23,9 +22,18 @@ public class PlayerHealth : AbstractHealth
     // Update is called once per frame
     protected void Update() {
         stamTime += Time.deltaTime;
-        if(StaticGameState.playerStamina < maxStamina && stamTime >= stamRefillTime) {
+        if(StaticGameState.playerStamina < maxStamina && stamTime >= stamRefillTime && color.getColor() == ColorStates.white) {  //must be in white to gain back stamina
             stamTime = 0;
             StaticGameState.playerStamina++;
+        }
+        else if (color.getColor() != ColorStates.white) {
+        }
+
+        
+
+        //if no stamina and not in white --> shift to white
+        if (StaticGameState.playerStamina == 0 && color.getColor() != ColorStates.white) {
+            color.colorShift(ColorStates.white);
         }
 
         /* FOR DEBUG (or demo) PURPOSES ONLY!!! */

@@ -188,14 +188,15 @@ namespace Boss4SequenceManager {
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Summoning Minions");
                 for (int i = 0; i < bossController.AttackStats.minionCount; i++) {
-                    Vector3 spawnPosition = bossController.transform.position + new Vector3(UnityEngine.Random.Range(-2f, 2f), UnityEngine.Random.Range(-2f, 2f), 0f);
-                    int randomIndex = UnityEngine.Random.Range(0, 2);
+                    int randomIndex = UnityEngine.Random.Range(0, 3);
+                    int randY = 0; // so that melee/projectile enemies don't spawn in the air
+                    if (randomIndex == 2) //if minion is a flyer
+                        randY = 1;
+                    Vector2 spawnPosition = (Vector2)bossController.transform.position + new Vector2(UnityEngine.Random.Range(-2f, 2f), -1f + randY*UnityEngine.Random.Range(1f, 3f));
                     GameObject minionPrefab = bossController.AttackStats.minionPrefabs[randomIndex];
                     GameObject minion = GameObject.Instantiate(minionPrefab, spawnPosition, Quaternion.identity);
-                    minion.transform.parent = bossController.transform; 
                     IBoundSetter boundSetter = minion.GetComponent<IBoundSetter>();
-                    if (boundSetter != null)
-                    {
+                    if (boundSetter != null) {
                         boundSetter.PatrolLeftBound = bossController.PatrolLeftBound;
                         boundSetter.PatrolRightBound = bossController.PatrolRightBound;
                     }
@@ -248,7 +249,7 @@ namespace Boss4SequenceManager {
             /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
             public override bool Execute(Boss4Controller bossController) {
                 // boss 2D position + relative horizontal position of the player
-                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
+                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.WeaponPosition.x;
 
                 if (Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.slashRange) { //tolerance to prevent over-pursuing
                     // calculates a new position for the boss and applies a vector to the RB
@@ -259,7 +260,8 @@ namespace Boss4SequenceManager {
                         bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                         bossController.Facing *= -1;
                     }
-                }
+                } else
+                    bossController.BossRB.velocity = Vector2.zero; //won't trap player against walls
                 return true;
             }
         }
@@ -365,6 +367,14 @@ namespace Boss4SequenceManager {
 
             //wait one third of delay time before shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
+
+            
+            Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.WeaponPosition.x, 0).normalized;
+
+            if (direction.x != bossController.Facing) { // if the player has moved behind the boss
+                bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
+                bossController.Facing *= -1;
+            }
 
             //create three vectors for inkspit targets adjusted by error margin
             Vector2[] targets = new Vector2[] { 

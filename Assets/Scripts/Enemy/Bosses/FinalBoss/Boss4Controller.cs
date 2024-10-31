@@ -106,10 +106,10 @@ public class Boss4Controller : MonoBehaviour {
                new ChargeCondition(this),
                new ChargeAction(this)
             }),
-            /*new SequenceNode(new List<Boss4Node> { //re-enable when basic enemies are fixed for this
+            new SequenceNode(new List<Boss4Node> {
                 new SummoningCondition(this),
                 new SummonningAction(this)
-            }),*/
+            }),
             new SequenceNode(new List<Boss4Node> {
                 new SkyBeamCondition(this),
                 new SkyBeamAction(this)

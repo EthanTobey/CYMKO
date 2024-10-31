@@ -17,8 +17,8 @@ public class FlyingEnemyChaser : MonoBehaviour, IBoundSetter
     [Tooltip("Horizontal right bound of the chaser's patrol area.")]
     public GameObject patrolRightBound;
 
-    public GameObject PatrolLeftBound { get; set; }
-    public GameObject PatrolRightBound { get; set; }
+    public GameObject PatrolLeftBound { get { return patrolLeftBound; } set { patrolLeftBound = value; } }
+    public GameObject PatrolRightBound { get { return patrolRightBound; } set { patrolRightBound = value; } }
 
     private GameObject player;      //the player reference
     private Rigidbody2D chaserRb;                       //chaser's Rigidbody - for moving
@@ -117,6 +117,12 @@ public class FlyingEnemyChaser : MonoBehaviour, IBoundSetter
 
         // this condition stops the frame delay from causing this jittering effect on the chaser while they try to get closer and closer to the entity
         if (distanceToPatrolTarget <= 0.1f) { currentPatrolTarget = currentPatrolTarget == patrolPoint1 ? patrolPoint2 : patrolPoint1; }
+
+        else if (currentPatrolTarget != patrolPoint1 && currentPatrolTarget != patrolPoint2) { // for case of moving patrol bounds with final boss
+            float distanceToPatrol1 = Mathf.Abs(chaserPosition.x - patrolPoint1.x);
+            float distanceToPatrol2 = Mathf.Abs(chaserPosition.x - patrolPoint2.x);
+            currentPatrolTarget = distanceToPatrol1 <= distanceToPatrol2 ? patrolPoint2 : patrolPoint1;
+        }
 
         MoveTowards(currentPatrolTarget);
     }

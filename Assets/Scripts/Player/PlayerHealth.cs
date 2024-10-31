@@ -73,6 +73,6 @@ public class PlayerHealth : AbstractHealth
     }
 
     public override void setCurrentHealth(int value){
-        StaticGameState.playerHealth = value;
+        StaticGameState.playerHealth = value > getMaxHealth() ? getMaxHealth() : value; //caps health increase to maxHealth
     }
 }

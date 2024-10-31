@@ -96,7 +96,7 @@ public class PlayerColor : AbstractColorState {
         int ink = health.getStamina();
         switch (currentColor) {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
-                if(ink >= _atkStats.dashInk) {
+                if(ink >= _atkStats.dashInk && _canDash) {
                     PerformCyanAttack(); //dash
                     health.setStamina(ink - _atkStats.dashInk);
                 }

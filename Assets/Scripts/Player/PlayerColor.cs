@@ -42,9 +42,10 @@ public class PlayerColor : AbstractColorState {
         if(!independentColor)
             colorsUnlocked = StaticGameState.colorsUnlocked;
 
-        if ((int)color <= colorsUnlocked && (int)color > 0) {
+        if ((int)color <= colorsUnlocked && (int)color >= 0) {  
             sprite.enabled = true;
             currentColor = color;
+            Debug.Log("Current color state: " + currentColor);
             switch(color) { //for now just switches sprite color, will switch sprite, I'm just lazy
                 case ColorStates.cyan:
                     sprite.color = Color.cyan;
@@ -54,6 +55,10 @@ public class PlayerColor : AbstractColorState {
                     break;
                 case ColorStates.magenta:
                     sprite.color = Color.magenta;
+                    break;
+                case ColorStates.white:
+                    sprite.color = Color.white;
+                    sprite.enabled = false;  //by convention, disable the overlay sprite
                     break;
             }
             //update sprite, animator, and potentially health script

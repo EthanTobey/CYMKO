@@ -48,6 +48,9 @@ public class ScriptableMoveStats : ScriptableObject {
 
     [Tooltip("Button to select the first color (Magenta)")]
     public KeyCode MagentaKey = KeyCode.Alpha3;
+
+    [Tooltip("Button to select noncolored (Greyscale)")]
+    public KeyCode WhiteKey = KeyCode.Tab;
     #endregion
 
     #region Movement

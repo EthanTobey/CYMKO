@@ -193,6 +193,12 @@ namespace Boss4SequenceManager {
                     GameObject minionPrefab = bossController.AttackStats.minionPrefabs[randomIndex];
                     GameObject minion = GameObject.Instantiate(minionPrefab, spawnPosition, Quaternion.identity);
                     minion.transform.parent = bossController.transform; 
+                    IBoundSetter boundSetter = minion.GetComponent<IBoundSetter>();
+                    if (boundSetter != null)
+                    {
+                        boundSetter.PatrolLeftBound = bossController.PatrolLeftBound;
+                        boundSetter.PatrolRightBound = bossController.PatrolRightBound;
+                    }
                 }
 
                 bossController.LastSummonTime = Time.time;

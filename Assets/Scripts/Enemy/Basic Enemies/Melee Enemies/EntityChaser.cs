@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Controls the behavior of a chaser that patrols between two points and chases a target entity under aggro conditions such as range and sightline.
 /// </summary>
-public class EntityChaser : MonoBehaviour
+public class EntityChaser : MonoBehaviour, IBoundSetter
 {
     [Tooltip("The scriptable stats for the enemy")]
     public ScriptableBasicEnemyStats enemyStats;
@@ -15,6 +15,9 @@ public class EntityChaser : MonoBehaviour
 
     [Tooltip("Horizontal right bound of the chaser's patrol area.")]
     public GameObject patrolRightBound;
+
+    public GameObject PatrolLeftBound { get; set; }
+    public GameObject PatrolRightBound { get; set; }
     
 
     private GameObject player;                             //ref to the player

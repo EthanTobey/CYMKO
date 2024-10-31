@@ -1,18 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Enemy/BasicStats")]
-public class ScriptableBasicEnemyStats : ScriptableObject
-{
-    [Header("MELEE ATTACK ATTRIBUTES")]
-    
-    [Tooltip("Enemy's melee attack damage")]
-    public int AttackDamage = 1;
-
-    [Tooltip("Range within which the enemy can attack the player")]
-    public float AttackRange = 1f;
-
-    [Tooltip("Cooldown between melee attacks")]
-    public float AttackCooldown = 2f;
+[CreateAssetMenu(menuName = "BasicEnemy")]
+public class ScriptableBasicEnemyStats : ScriptableObject {
 
     
     [Header("PATROL AND CHASE SETTINGS")]
@@ -46,4 +35,9 @@ public class ScriptableBasicEnemyStats : ScriptableObject
 
     [Tooltip("Layer mask for detecting the ground below the enemy.")]
     public LayerMask groundLayer;
+
+    [Header("LOOT DROPS")]
+
+    [Tooltip("The prefab for the medpack to drop")]
+    public GameObject healthPackPrefab;
 }

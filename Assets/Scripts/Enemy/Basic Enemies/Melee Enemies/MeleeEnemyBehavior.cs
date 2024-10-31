@@ -5,7 +5,7 @@ using UnityEngine;
 public class MeleeEnemyBehavior : MonoBehaviour
 {
 
-    public ScriptableBasicEnemyStats meleeStats;
+    public ScriptableMeleeEnemyStats meleeStats;
     private float nextAttackTime = 0f;
     private GameObject player;
     private SpriteRenderer meleeWeapon;

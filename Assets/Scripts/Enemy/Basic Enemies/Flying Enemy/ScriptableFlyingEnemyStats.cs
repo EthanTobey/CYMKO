@@ -1,9 +1,8 @@
 using UnityEngine;
 
-[CreateAssetMenu(menuName = "Enemy/BasicFlyingStats")]
-public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
-{
-    //inherits stats of basic enemy for health, color, melee attack damage and range
+[CreateAssetMenu(menuName = "BasicEnemy/FlyingStats")]
+public class ScriptableFlyingEnemyStats : ScriptableMeleeEnemyStats { //inherits stats of melee enemy for health, color, melee attack damage and range
+
 
     [Header("FLYING ATTACK ATTRIBUTES")]
     [Tooltip("Enemy's bomb attack damage")]
@@ -43,7 +42,5 @@ public class ScriptableFlyingEnemyStats : ScriptableBasicEnemyStats
 
     [Tooltip("Maximum vertical distance at which the chaser will start chasing the entity.")]
     public float maxVertChaseDist = 8;
-
-    
 
 }

@@ -42,7 +42,7 @@ public class PlayerColor : AbstractColorState {
         if(!independentColor)
             colorsUnlocked = StaticGameState.colorsUnlocked;
 
-        if ((int)color <= colorsUnlocked && color > 0) {
+        if ((int)color <= colorsUnlocked && (int)color > 0) {
             sprite.enabled = true;
             currentColor = color;
             switch(color) { //for now just switches sprite color, will switch sprite, I'm just lazy

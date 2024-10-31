@@ -7,8 +7,7 @@ public class ProjectileEnemyBehavior : MonoBehaviour {
     public ScriptableProjectileEnemyStats projectileEnemyStats; 
     private float nextAttackTime = 0f; 
     private GameObject player;  
-    private bool isFacingLeft = true;  
-    [SerializeField] private GameObject projectilePrefab; 
+    private bool isFacingLeft = true; 
     private EnemyColor enemyColor;
 
     void Start() {
@@ -30,7 +29,7 @@ public class ProjectileEnemyBehavior : MonoBehaviour {
 
         Vector2 direction = (playerPosition - transform.position).normalized;
 
-        GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+        GameObject projectile = Instantiate(projectileEnemyStats.ProjectilePrefab, transform.position, Quaternion.identity);
 
         EnemyProjectileController bulletController = projectile.GetComponent<EnemyProjectileController>();
         if (bulletController != null)

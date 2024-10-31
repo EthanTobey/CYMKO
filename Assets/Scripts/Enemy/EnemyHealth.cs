@@ -7,8 +7,7 @@ using UnityEngine;
 /// </summary>
 public class EnemyHealth : AbstractHealth {
 
-    [Tooltip("Apply enemy stat configuration.")]
-    [SerializeField] protected ScriptableBasicEnemyStats enemyStats;  // enemy scriptable stats
+    [Tooltip("Enemy sprite")]
     protected SpriteRenderer sprite;
 
     [Tooltip ("Enable Debug.")]
@@ -22,11 +21,12 @@ public class EnemyHealth : AbstractHealth {
         sprite = GetComponent<SpriteRenderer>();
 
         // initialization log
-        print("Enemy Initialization:\n" +
-                "Enemy Health: " + currentHealth + "\n" +
-                "Enemy Color: " + color + "\n" +
-                "Alive: " + alive + "\n"
-        );
+        if(enemyHealthDebug)
+            print("Enemy Initialization:\n" +
+                    "Enemy Health: " + currentHealth + "\n" +
+                    "Enemy Color: " + color + "\n" +
+                    "Alive: " + alive + "\n"
+            );
     }
 
     /// <summary>
@@ -48,11 +48,12 @@ public class EnemyHealth : AbstractHealth {
         }
 
         // damage event log
-        print("Damage Event:\n" +
-                "Enemy Health: " + getCurrentHealth()  + "\n" +
-                "Enemy Color: " + color + "\n" +
-                "Alive: " + isAlive() + "\n"
-        );
+        if(enemyHealthDebug)
+            print("Damage Event:\n" +
+                    "Enemy Health: " + getCurrentHealth()  + "\n" +
+                    "Enemy Color: " + color + "\n" +
+                    "Alive: " + isAlive() + "\n"
+            );
     }
     protected IEnumerator DamageTaken() {
         float a = 0.5f;

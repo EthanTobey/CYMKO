@@ -3,7 +3,8 @@ guid: 6bb6db919ab3d3f4ea41011489314210
 MonoImporter:
   externalObjects: {}
   serializedVersion: 2
-  defaultReferences: []
+  defaultReferences:
+  - healthPackPrefab: {fileID: 8929934285703776832, guid: 9beda46780dd5ac4180b70159d40315b, type: 3}
   executionOrder: 0
   icon: {instanceID: 0}
   userData: 

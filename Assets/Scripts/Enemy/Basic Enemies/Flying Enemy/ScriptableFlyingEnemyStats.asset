@@ -12,9 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 61f38fbbc2aca82459437aecdc8a645a, type: 3}
   m_Name: ScriptableFlyingEnemyStats
   m_EditorClassIdentifier: 
-  AttackDamage: 1
-  AttackRange: 1.35
-  AttackCooldown: 2
   patrolSpeed: 1
   chaseSpeed: 5
   minimumChaseDistance: 0.5
@@ -23,8 +20,15 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 136
-  fallAcceleration: 5
-  maxFallSpeed: 20
+  fallAcceleration: 0
+  maxFallSpeed: 0
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 0
+  healthPackPrefab: {fileID: 8929934285703776832, guid: 9beda46780dd5ac4180b70159d40315b, type: 3}
+  AttackDamage: 1
+  AttackRange: 1.35
+  AttackCooldown: 2
   bombDamage: 2
   bombCooldown: 2
   maxBombHeight: 4

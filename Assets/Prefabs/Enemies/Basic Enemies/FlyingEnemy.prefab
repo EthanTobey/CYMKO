@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 4960404521723506154}
   - component: {fileID: 8353980715808582359}
   - component: {fileID: 5851293968214286957}
-  - component: {fileID: 6504090605903351615}
+  - component: {fileID: 1563674586829506074}
   - component: {fileID: 7595573667170827851}
   - component: {fileID: 1129659160881750823}
   - component: {fileID: 3064433400199336439}
@@ -152,7 +152,7 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 6.9, y: 3.05}
   m_Direction: 1
---- !u!114 &6504090605903351615
+--- !u!114 &1563674586829506074
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,12 +161,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 144797626931299202}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94b497991bc08254d98497b7d6a0d6c8, type: 3}
+  m_Script: {fileID: 11500000, guid: 6d67b7f620935744ca7d1a21fb2ffc3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 3
-  enemyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
   enemyHealthDebug: 0
+  _stats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
 --- !u!114 &7595573667170827851
 MonoBehaviour:
   m_ObjectHideFlags: 0

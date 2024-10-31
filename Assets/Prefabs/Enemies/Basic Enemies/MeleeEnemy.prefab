@@ -98,7 +98,7 @@ GameObject:
   - component: {fileID: 2613593774835682966}
   - component: {fileID: 9148659270967112999}
   - component: {fileID: 158259673736466393}
-  - component: {fileID: 2896955980363555452}
+  - component: {fileID: 1896274204278317175}
   - component: {fileID: -4716033431592016729}
   m_Layer: 6
   m_Name: MeleeEnemy
@@ -249,7 +249,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f701d35928443fa41a848ca9235852dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
+  enemyStats: {fileID: 11400000, guid: fe2539fd910166543b1b92abfa4623d1, type: 2}
   patrolLeftBound: {fileID: 0}
   patrolRightBound: {fileID: 0}
 --- !u!114 &158259673736466393
@@ -264,8 +264,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bd609c4ebed4c0b4fbc404df5015233f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  meleeStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
---- !u!114 &2896955980363555452
+  meleeStats: {fileID: 11400000, guid: fe2539fd910166543b1b92abfa4623d1, type: 2}
+--- !u!114 &1896274204278317175
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -274,12 +274,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 9040086077823599080}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94b497991bc08254d98497b7d6a0d6c8, type: 3}
+  m_Script: {fileID: 11500000, guid: 6d67b7f620935744ca7d1a21fb2ffc3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 2
-  enemyStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
   enemyHealthDebug: 0
+  _stats: {fileID: 11400000, guid: fe2539fd910166543b1b92abfa4623d1, type: 2}
 --- !u!114 &-4716033431592016729
 MonoBehaviour:
   m_ObjectHideFlags: 0

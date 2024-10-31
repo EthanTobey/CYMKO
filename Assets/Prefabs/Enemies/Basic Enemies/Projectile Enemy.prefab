@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7663037906414387149}
   - component: {fileID: 7970026657135543606}
   - component: {fileID: 5565666329677343503}
-  - component: {fileID: 4705258463897749477}
+  - component: {fileID: -5590059749415185118}
   - component: {fileID: -6918494956087865887}
   - component: {fileID: -5485830292440396059}
   - component: {fileID: 749804929109549867}
@@ -152,7 +152,7 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
---- !u!114 &4705258463897749477
+--- !u!114 &-5590059749415185118
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -161,12 +161,12 @@ MonoBehaviour:
   m_GameObject: {fileID: 1444731740582356081}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94b497991bc08254d98497b7d6a0d6c8, type: 3}
+  m_Script: {fileID: 11500000, guid: 6d67b7f620935744ca7d1a21fb2ffc3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 3
-  enemyStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
   enemyHealthDebug: 0
+  _stats: {fileID: 11400000, guid: 7d0bbfd77075f6641ac0bf5ebe814f63, type: 2}
 --- !u!114 &-6918494956087865887
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -181,7 +181,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   CanSeePlayer: 0
   projectileEnemyStats: {fileID: 11400000, guid: 7d0bbfd77075f6641ac0bf5ebe814f63, type: 2}
-  projectilePrefab: {fileID: 5295318216042315459, guid: 2ac8ea995c638784f803f1226e4d64ae, type: 3}
 --- !u!114 &-5485830292440396059
 MonoBehaviour:
   m_ObjectHideFlags: 0

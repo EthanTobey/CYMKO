@@ -425,7 +425,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 317cfa9e85b2b344ba4f409ec3311daf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 3
+  maxHealth: 10
   maxStamina: 10
   stamRefillTime: 1
 --- !u!114 &6291004355313236908
@@ -441,6 +441,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   colorsUnlocked: 3
+  independentColor: 0
   _atkStats: {fileID: 11400000, guid: f08a36addc0d21b4596a088eca890a91, type: 2}
   tr: {fileID: 3123116130600670030}
 --- !u!70 &-4184141682008159474

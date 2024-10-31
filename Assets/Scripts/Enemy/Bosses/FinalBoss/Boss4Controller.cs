@@ -11,6 +11,8 @@ using static Boss4AI.Boss4Node;
 public class Boss4Controller : MonoBehaviour {
     [SerializeField] private GameObject _player;                            // player reference for distance checks
     [SerializeField] private ScriptableBoss4AttackStats _attackStats;       // attack stats data
+    [SerializeField] private GameObject _patrolLeftBound;
+    [SerializeField] private GameObject _patrolRightBound;
     private Rigidbody2D _bossRB;
     private SpriteRenderer _bossSprite;
     private Collider2D _col;
@@ -61,6 +63,9 @@ public class Boss4Controller : MonoBehaviour {
     public float ColorSwitchCooldown { get { return _colorSwitchCooldown; } set { _colorSwitchCooldown = value; } }
     public Color VisibleColor { get { return _bossVisibleColor; } set { _bossVisibleColor = value; } }
     public bool Raining { get { return _raining; } set { _raining = value; } }
+    public GameObject PatrolLeftBound {get {return _patrolLeftBound; } set { _patrolLeftBound = value; }}
+    public GameObject PatrolRightBound {get {return _patrolRightBound; } set { _patrolRightBound = value; }}
+
     # endregion
 
 
@@ -101,10 +106,10 @@ public class Boss4Controller : MonoBehaviour {
                new ChargeCondition(this),
                new ChargeAction(this)
             }),
-            /*new SequenceNode(new List<Boss4Node> { //re-enable when basic enemies are fixed for this
+            new SequenceNode(new List<Boss4Node> {
                 new SummoningCondition(this),
                 new SummonningAction(this)
-            }),*/
+            }),
             new SequenceNode(new List<Boss4Node> {
                 new SkyBeamCondition(this),
                 new SkyBeamAction(this)

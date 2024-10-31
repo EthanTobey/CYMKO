@@ -7,6 +7,7 @@ public class PlayerHealth : AbstractHealth
 {
     [SerializeField] int maxStamina;
     [SerializeField] float stamRefillTime;
+    [SerializeField] float stamLossTime;
     private float stamTime;
     private bool invulnerable; //cheat check
 
@@ -27,14 +28,21 @@ public class PlayerHealth : AbstractHealth
             StaticGameState.playerStamina++;
         }
         else if (color.getColor() != ColorStates.white) {
+            //if no stamina and not in white --> shift to white
+            if (StaticGameState.playerStamina == 0) {
+                color.colorShift(ColorStates.white);
+            }
+
+            //remove 1 stamina per second
+            if (StaticGameState.playerStamina > 0 && stamTime >= stamLossTime) {
+                stamTime = 0;
+                StaticGameState.playerStamina--;
+            }
         }
 
-        
+             
 
-        //if no stamina and not in white --> shift to white
-        if (StaticGameState.playerStamina == 0 && color.getColor() != ColorStates.white) {
-            color.colorShift(ColorStates.white);
-        }
+       
 
         /* FOR DEBUG (or demo) PURPOSES ONLY!!! */
         if (Input.GetKeyDown(KeyCode.J)){

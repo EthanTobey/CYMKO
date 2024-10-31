@@ -428,6 +428,7 @@ MonoBehaviour:
   maxHealth: 10
   maxStamina: 10
   stamRefillTime: 0.5
+  stamLossTime: 1
 --- !u!114 &6291004355313236908
 MonoBehaviour:
   m_ObjectHideFlags: 0

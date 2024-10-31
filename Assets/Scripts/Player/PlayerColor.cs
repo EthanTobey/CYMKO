@@ -57,7 +57,7 @@ public class PlayerColor : AbstractColorState {
                     sprite.color = Color.magenta;
                     break;
                 case ColorStates.white:
-                    sprite.color = Color.white;
+                    //sprite.color = Color.white;
                     break;
             }
             //update sprite, animator, and potentially health script

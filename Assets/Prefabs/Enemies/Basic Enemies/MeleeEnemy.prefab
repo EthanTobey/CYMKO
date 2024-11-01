@@ -226,8 +226,8 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 34faa4beb3fa9b44283428f0bc3ba9ee, type: 3}
-  m_Color: {r: 0, g: 1, b: 1, a: 1}
+  m_Sprite: {fileID: 21300000, guid: 07aa4faf8a02f494b883ec3a2c3d32b1, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
@@ -249,9 +249,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f701d35928443fa41a848ca9235852dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  enemyStats: {fileID: 11400000, guid: fe2539fd910166543b1b92abfa4623d1, type: 2}
   patrolLeftBound: {fileID: 0}
   patrolRightBound: {fileID: 0}
+  meleeEnemyStats: {fileID: 11400000, guid: fe2539fd910166543b1b92abfa4623d1, type: 2}
 --- !u!114 &158259673736466393
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -292,3 +292,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dac8ef7906212d4a95f062f7348ba1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sprites:
+  - {fileID: 21300000, guid: 34faa4beb3fa9b44283428f0bc3ba9ee, type: 3}
+  - {fileID: 21300000, guid: 07aa4faf8a02f494b883ec3a2c3d32b1, type: 3}
+  - {fileID: 21300000, guid: ee65e803ea3750b418db1c5e40e7278d, type: 3}
+  - {fileID: 21300000, guid: 660bdd6dbceb3894eb197d7afa694e81, type: 3}

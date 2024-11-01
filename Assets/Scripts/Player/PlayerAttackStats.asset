@@ -16,7 +16,9 @@ MonoBehaviour:
   enemiesLayer:
     serializedVersion: 2
     m_Bits: 576
-  meleeRange: 0.5
+  meleeRange: 1
+  knockbackVel: 5
+  knockbackTime: 0.2
   dashingPower: 24
   dashingTime: 0.2
   dashingCooldown: 1

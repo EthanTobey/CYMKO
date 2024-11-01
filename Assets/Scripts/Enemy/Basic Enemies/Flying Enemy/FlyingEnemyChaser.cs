@@ -6,126 +6,70 @@ using UnityEngine;
 /// <summary>
 /// Controls the behavior of a chaser that patrols between two points and chases a target entity under aggro conditions such as range and sightline.
 /// </summary>
-public class FlyingEnemyChaser : MonoBehaviour, IBoundSetter
-{
-    [Tooltip("The scriptable stats for the flying enemy")]
-    public ScriptableFlyingEnemyStats flyStats;
+public class FlyingEnemyChaser : AbstractEnemyChaser {
 
-    [Tooltip("Horizontal left bound of the chaser's patrol area.")]
-    public GameObject patrolLeftBound;
+    [Tooltip("The scriptable stats for the flying enemy")] 
+    [SerializeField] private ScriptableFlyingEnemyStats flyingEnemyStats;
 
-    [Tooltip("Horizontal right bound of the chaser's patrol area.")]
-    public GameObject patrolRightBound;
-
-    public GameObject PatrolLeftBound { get { return patrolLeftBound; } set { patrolLeftBound = value; } }
-    public GameObject PatrolRightBound { get { return patrolRightBound; } set { patrolRightBound = value; } }
-
-    private GameObject player;      //the player reference
-    private Rigidbody2D chaserRb;                       //chaser's Rigidbody - for moving
-    private SpriteRenderer spriteRenderer;              // sprite renderer reference on chaser
     private ChaserState currentState;    //current Enum state
     private float horizDistanceToEntity;      //the distance to an entity (the player) horizontally 
     private float vertDistanceToEntity;        //the distance to an entitity (the player) vertically 
-    private float distanceToPatrolTarget;   //distance to the patrol marker
-    private Vector2 currentPatrolTarget;     //current patrol marker to go to
-    private Vector2 chaserPosition;                     // chaser's transform.position
-    private Vector2 entityPosition;                     // entity's transform.position
-    private Vector2 horizontalDirectionToEntity;        // horizontal direction to entity relative to chaser
-    private Vector2 patrolPoint1;                       // left bound of chaser's patrol as a vector
-    private Vector2 patrolPoint2;                       // right bound of chaser's patrol as a vector
+
     private enum ChaserState { Patrolling, Chasing }    // states of the chaser
 
-    // intialize patrol + retrieve sprite renderer for turning
-    void Start()
-    {
-        player = GameObject.FindWithTag("Player");
-        currentPatrolTarget = patrolLeftBound.transform.position;
-        chaserRb = GetComponent<Rigidbody2D>();
-        spriteRenderer = GetComponent<SpriteRenderer>(); 
+    void Awake() {
+        base.enemyStats = this.flyingEnemyStats;
         currentState = ChaserState.Patrolling;
     }
 
     //use FixedUpdate for things like movement
     void FixedUpdate()
     {
-        // update chaser and entity positions        
-        chaserPosition = this.transform.position;
-        entityPosition = player.transform.position;
+        if (!stunned) { // doesn't try to move while being knocked back
+            // update chaser and entity positions        
+            chaserPosition = this.transform.position;
+            entityPosition = player.transform.position;
 
-        // update distance between chaser and entity + sightline state
-        horizDistanceToEntity = Mathf.Abs(chaserPosition.x - entityPosition.x);
-        vertDistanceToEntity = Mathf.Abs(chaserPosition.y - entityPosition.y);
+            // update distance between chaser and entity + sightline state
+            horizDistanceToEntity = Mathf.Abs(chaserPosition.x - entityPosition.x);
+            vertDistanceToEntity = Mathf.Abs(chaserPosition.y - entityPosition.y);
 
-        // simple decision tree logic
-        switch (currentState)
-        {
-            case ChaserState.Patrolling:
-                // conditions for if chaser should chase
-                if (ShouldChase()) { currentState = ChaserState.Chasing; }
-                else { Patrol(); }
-                break;
+            // simple decision tree logic
+            switch (currentState)
+            {
+                case ChaserState.Patrolling:
+                    // conditions for if chaser should chase
+                    if (ShouldChase()) { currentState = ChaserState.Chasing; }
+                    else { Patrol(); }
+                    break;
 
-            case ChaserState.Chasing:
-                // conditions for if chaser should patrol
-                if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
-                else { Chase(); }
-                break;
+                case ChaserState.Chasing:
+                    // conditions for if chaser should patrol
+                    if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
+                    else { Chase(); }
+                    break;
+            }
         }
     }
 
     // determines if chaser has a sightline, if they are in range to chase,
-    private bool ShouldChase() { return CanSeeEntity() && horizDistanceToEntity <= flyStats.maxHorizChaseDist && 
-                                                   vertDistanceToEntity <= flyStats.maxVertChaseDist; }
+    private bool ShouldChase() { return CanSeeEntity() && horizDistanceToEntity <= flyingEnemyStats.maxHorizChaseDist && 
+                                                   vertDistanceToEntity <= flyingEnemyStats.maxVertChaseDist; }
 
     // determines if chaser no longer has a sightline or if they are no longer in range to chase
-    private bool ShouldPatrol() { return !CanSeeEntity() || horizDistanceToEntity > flyStats.maxHorizChaseDist||
-                                                     vertDistanceToEntity > flyStats.maxVertChaseDist; }
+    private bool ShouldPatrol() { return !CanSeeEntity() || horizDistanceToEntity > flyingEnemyStats.maxHorizChaseDist||
+                                                     vertDistanceToEntity > flyingEnemyStats.maxVertChaseDist; }
 
     /// <summary>
     /// Controls the chasing behavior of the chaser when aggro
     /// </summary>
-    private void Chase() 
-    {
-        if (Mathf.Abs(horizDistanceToEntity - flyStats.minHorizChaseDist) <= 0.25f && Math.Abs(vertDistanceToEntity) <= flyStats.maxBombHeight) return;
-        horizontalDirectionToEntity = new Vector2(entityPosition.x, entityPosition.y + flyStats.maxBombHeight);  //move towards maxBombHeight above player
+    protected override void Chase() {
+        if (Mathf.Abs(horizDistanceToEntity - flyingEnemyStats.minHorizChaseDist) <= 0.25f && Math.Abs(vertDistanceToEntity) <= flyingEnemyStats.maxBombHeight) return;
+        horizontalDirectionToEntity = new Vector2(entityPosition.x, entityPosition.y + flyingEnemyStats.maxBombHeight);  //move towards maxBombHeight above player
         MoveTowards(horizontalDirectionToEntity);
     }
 
-    /// <summary>
-    /// Determines if chaser can see entity
-    /// </summary>
-    /// <returns>
-    /// True if the chaser can see the entity or if there are no obstacles, in which case there is nothing blocking the raycast from hitting; otherwise, false
-    /// </returns>
-    private bool CanSeeEntity()
-    {
-        RaycastHit2D hit = Physics2D.Raycast(chaserPosition, (entityPosition - chaserPosition).normalized, Mathf.Infinity, flyStats.obstacleLayer);
 
-        return hit.collider == null || hit.collider.gameObject == player;
-    }
-
-    /// <summary>
-    /// Controls the patrolling behavior of the chaser when passive
-    /// </summary>
-    private void Patrol()
-    {
-        // set patrol points based on bounds
-        patrolPoint1 = patrolLeftBound.transform.position;
-        patrolPoint2 = patrolRightBound.transform.position;
-
-        distanceToPatrolTarget = Mathf.Abs(chaserPosition.x - currentPatrolTarget.x);
-
-        // this condition stops the frame delay from causing this jittering effect on the chaser while they try to get closer and closer to the entity
-        if (distanceToPatrolTarget <= 0.1f) { currentPatrolTarget = currentPatrolTarget == patrolPoint1 ? patrolPoint2 : patrolPoint1; }
-
-        else if (currentPatrolTarget != patrolPoint1 && currentPatrolTarget != patrolPoint2) { // for case of moving patrol bounds with final boss
-            float distanceToPatrol1 = Mathf.Abs(chaserPosition.x - patrolPoint1.x);
-            float distanceToPatrol2 = Mathf.Abs(chaserPosition.x - patrolPoint2.x);
-            currentPatrolTarget = distanceToPatrol1 <= distanceToPatrol2 ? patrolPoint2 : patrolPoint1;
-        }
-
-        MoveTowards(currentPatrolTarget);
-    }
 
     /// <summary>
     /// Moves the chaser towards a specified target position and flips the sprite based on movement direction
@@ -133,7 +77,7 @@ public class FlyingEnemyChaser : MonoBehaviour, IBoundSetter
     /// <param name="target">
     /// the position the chaser is to move towards
     ///</param>
-    private void MoveTowards(Vector2 target)
+    protected override void MoveTowards(Vector2 target)
     {
         Vector2 distToTarget = new Vector2(target.x - chaserPosition.x, target.y - chaserPosition.y);
         Vector2 direction = distToTarget.normalized;
@@ -141,7 +85,7 @@ public class FlyingEnemyChaser : MonoBehaviour, IBoundSetter
         spriteRenderer.flipX = direction.x < 0;
 
         //the normal amount to move based on move speed
-        Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? flyStats.patrolSpeed : flyStats.chaseSpeed) * Time.deltaTime;  //move full distance
+        Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? flyingEnemyStats.patrolSpeed : flyingEnemyStats.chaseSpeed) * Time.deltaTime;  //move full distance
 
         //move full distance only if we are at least that far away
         Vector2 moveAmount = distToTarget.magnitude >= maxMoveAmount.magnitude ? maxMoveAmount : distToTarget;

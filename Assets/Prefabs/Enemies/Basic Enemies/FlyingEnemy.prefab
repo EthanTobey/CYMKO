@@ -79,9 +79,9 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 055e1e41037f2b341b21edfffdd5bca4, type: 3}
-  m_Color: {r: 1, g: 0, b: 1, a: 1}
-  m_FlipX: 0
+  m_Sprite: {fileID: 21300000, guid: 1372b66c4bcd8b343b779cb3cacdfbef, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 1
   m_FlipY: 0
   m_DrawMode: 0
   m_Size: {x: 1.322, y: 0.552}
@@ -192,9 +192,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 055f7740e9588cd41841d5d34d07ad33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  flyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
   patrolLeftBound: {fileID: 0}
   patrolRightBound: {fileID: 0}
+  flyingEnemyStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
 --- !u!114 &3064433400199336439
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -207,3 +207,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dac8ef7906212d4a95f062f7348ba1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  sprites:
+  - {fileID: 21300000, guid: 055e1e41037f2b341b21edfffdd5bca4, type: 3}
+  - {fileID: 21300000, guid: 4eb8f01ce3e2a1f48856fde143bbb131, type: 3}
+  - {fileID: 21300000, guid: 4e5627c0f38555e4ca13afb23b2aa722, type: 3}
+  - {fileID: 21300000, guid: 1372b66c4bcd8b343b779cb3cacdfbef, type: 3}

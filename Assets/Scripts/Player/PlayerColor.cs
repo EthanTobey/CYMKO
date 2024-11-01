@@ -73,7 +73,9 @@ public class PlayerColor : AbstractColorState {
         if(hit.collider != null) {    
             EnemyHealth EnemyHealth = hit.collider.GetComponent<EnemyHealth>(); //get EnemyHealth from hit collider
             if(EnemyHealth != null) {
-                EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor]); //or however we go about this
+                EnemyHealth.takeDamage(_atkStats.damage[0]); //melee is always the "colorless" damage value
+                Vector2 direction = (hit.transform.position.x - transform.position.x) > 0 ? Vector2.right : Vector2.left;
+                hit.transform.GetComponent<AbstractEnemyChaser>().KnockBack(_atkStats.knockbackVel*direction, _atkStats.knockbackTime);
             } else { 
                 //h.collider.gameObject.getComponent<Destructable>().destroyObject(); //if we have destructables
             }

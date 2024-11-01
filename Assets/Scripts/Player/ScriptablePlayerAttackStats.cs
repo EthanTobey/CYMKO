@@ -14,6 +14,10 @@ public class ScriptablePlayerAttackStats : ScriptableObject
     [Header("MELEE")]
     [Tooltip("The range of the melee attack")]
     public float meleeRange = 1f;
+    [Tooltip("The knockback power (speed) of melee attack")]
+    public float knockbackVel = 5f;
+    [Tooltip("The time the enemy flies backward for when being knocked back")]
+    public float knockbackTime = 0.2f;
 
     [Header("DASH")]
     [Tooltip("Power of dash velocity")]

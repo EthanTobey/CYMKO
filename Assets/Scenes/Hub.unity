@@ -2649,7 +2649,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1863334165260007765, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: orthographic size
-      value: 11
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 3187887390012512424, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2731,6 +2731,10 @@ PrefabInstance:
       propertyPath: m_Follow
       value: 
       objectReference: {fileID: 983988738}
+    - target: {fileID: 8131669492516307349, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
+      propertyPath: m_Lens.OrthographicSize
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.100000024

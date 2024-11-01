@@ -25,17 +25,18 @@ public class Boss4Controller : MonoBehaviour {
     private Vector2 _playerPosition;    // current position of the player
     private Vector2 _blasterPosition;     // current position of the boss's blaster, may need two depending on sprite/animations
     private float _distanceToPlayer;    // distance from the boss to the player
-    private Vector2 _localScale;        // the local scale of the boss transform
+    private int _localXScale;        // the local x-scale of the boss transform -- should always be +/- 1
     private float _colliderShift;
     private float _lastSlashTime;
     private float _lastSpitTime;
     private float _lastChargeTime;
     private float _lastSummonTime;
     private float _lastRainTime;
-    private bool _isGrounded;
+    private bool _isGrounded = true;    // assume initial grounding since boss starts with gravity, else won't attack until it has flown
     private bool _charging = false;
     private bool _spitting = false;  //to stop the boss movement while spitting
     private bool _raining = false;
+    private bool _flying = false;
     private bool _animating = false;
     private bool _chargeCanDamage = false;  //charge will set this to true once started
     private float _lastBombTime;
@@ -48,10 +49,10 @@ public class Boss4Controller : MonoBehaviour {
 
     # region Accessors
     public Vector2 PlayerPosition { get { return _playerPosition; } }
-    public Vector2 WeaponPosition { get { return _blasterPosition; } }
+    public Vector2 WeaponPosition { get { return _blasterPosition; } set { _blasterPosition = value; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public ScriptableBoss4AttackStats AttackStats { get { return _attackStats; } }
-    public int Facing { get { return (int)(_localScale.x); } set { _localScale.x = value; } }
+    public int Facing { get { return _localXScale; } set { _localXScale = value; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
     public float LastSlashTime { get { return _lastSlashTime; } set { _lastSlashTime = value; } }
     public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value; } }
@@ -71,6 +72,7 @@ public class Boss4Controller : MonoBehaviour {
     public bool Raining { get { return _raining; } set { _raining = value; } }
     public GameObject PatrolLeftBound {get {return _patrolLeftBound; } set { _patrolLeftBound = value; }}
     public GameObject PatrolRightBound {get {return _patrolRightBound; } set { _patrolRightBound = value; }}
+    public float ColliderShift { get { return _colliderShift; } }
 
     # endregion
 
@@ -83,14 +85,17 @@ public class Boss4Controller : MonoBehaviour {
         _bossSprite = GetComponentInChildren<SpriteRenderer>();
         _col = GetComponent<Collider2D>();
         _colorState = GetComponent<Boss4Color>();
-        _localScale = transform.localScale;
+        _localXScale = (int)transform.localScale.x;
         _colliderShift = _col.bounds.size.x/2 + _col.offset.x;
         _lastSlashTime = 0;
-        _lastSpitTime = 0;
-        _lastBombTime = 0;
         _lastColorSwitch = 0;
         _colorSwitchCooldown = _attackStats.initialColorCooldown;
         _takeoffCooldown = _attackStats.initialTakeoffCooldown;
+
+        float startTime = Time.time;
+        _lastSpitTime = startTime; // Time carries over even on scene loads, so otherwise will always be off cooldown -- insta-kills
+        _lastBombTime = startTime;
+        _lastSummonTime = startTime;
 
         _behaviorTree = new SelectorNode(new List<Boss4Node> {
             new SequenceNode(new List<Boss4Node> {
@@ -137,14 +142,14 @@ public class Boss4Controller : MonoBehaviour {
     /// </summary>
     void Update() {
 
-        // handle takeoff
-        if (Time.time >= _lastTakeoff + _takeoffCooldown && Random.Range(0f, 1f) < _attackStats.takeoffChance) StartCoroutine(Takeoff());
+        _animating = _charging || _spitting || _raining || _flying;   //if we are animating an attack, don't do next action
 
-        _animating = _charging || _spitting || _raining;   //if we are animating an attack, don't do next action
+        // handle takeoff
+        if (!_animating && Time.time >= _lastTakeoff + _takeoffCooldown && Random.Range(0f, 1f) < _attackStats.takeoffChance) { _animating = true; StartCoroutine(Takeoff()); }
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
-        _blasterPosition = (Vector2)transform.position + new Vector2(_localScale.x*_colliderShift, -0.1f);
+        _blasterPosition = (Vector2)transform.position + new Vector2(_localXScale*_colliderShift, -0.1f);
         _distanceToPlayer = Vector2.Distance(_blasterPosition, _playerPosition);
 
         if (!_animating) {
@@ -165,25 +170,24 @@ public class Boss4Controller : MonoBehaviour {
         _takeoffCooldown = Random.Range(_attackStats.minTakeoffCooldown, _attackStats.maxTakeoffCooldown);
 
         Debug.Log("Going Up");
-        _animating = true;
         _bossRB.gravityScale = -5.0f;
-        while (WeaponPosition.y < _attackStats.maxAltitude) yield return null;
+        _isGrounded = false;
+        while (_blasterPosition.y < _attackStats.maxAltitude) yield return null;
 
         Debug.Log("Floating");
-        _isGrounded = false;
-        _animating = false;
+        _flying = false; //setting _animating directly would just be overwritten by the Update method
         _bossRB.gravityScale = 0f;
         yield return new WaitForSeconds(_attackStats.flightTime);
 
         Debug.Log("Going Down");
-        _animating = true;
+        _flying = true;
         _bossRB.gravityScale = 5.0f;
         while (!Boss4Sequences.IsGrounded(this)) yield return null;
 
         Debug.Log("Landed");
-        _animating = false;
+        _flying = false;
         _isGrounded = true;
-        _bossRB.gravityScale = 0.0f;
+        _bossRB.gravityScale = 10.0f; //gravity once landed
         _bossRB.velocity = Vector2.zero;
     }
 }

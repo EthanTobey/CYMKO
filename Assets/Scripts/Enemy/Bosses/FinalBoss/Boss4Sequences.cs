@@ -72,8 +72,8 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 return Time.time > bossController.LastSlashTime + bossController.AttackStats.slashCooldown &&
-                       bossController.DistanceToPlayer <= bossController.AttackStats.slashRange && 
-                       bossController.IsGrounded;
+                       bossController.DistanceToPlayer <= bossController.AttackStats.slashRange + 0.2f // compensates somewhat for player's collider size without affecting damage range
+                       && bossController.IsGrounded;
             }
         }
         #endregion
@@ -257,7 +257,7 @@ namespace Boss4SequenceManager {
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.WeaponPosition.x;
 
                 //tolerance to prevent over-pursuing
-                if (Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.slashRange) 
+                if (Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.slashRange*0.75f) 
                 {
                     // calculates a new position for the boss and applies a vector to the RB
                     Vector2 direction = new Vector2(horizontalPlayerDistance, 0).normalized;
@@ -303,16 +303,12 @@ namespace Boss4SequenceManager {
             bossController.IsGrounded = hit.collider != null && hit.collider.tag != "Player";
             return bossController.IsGrounded;   
         }
+
         # endregion
 
         #endregion
 
         #region Coroutine Callers
-        public void SlashVisual(SpriteRenderer slashSprite) { // shows a "slash sprite" to visualize the attack
-            slashSprite.enabled = true;
-            StartCoroutine(DisplaySlash(slashSprite));
-        }
-
         public void AnimateRain() {
             StartCoroutine(RainCone());
         }
@@ -327,11 +323,6 @@ namespace Boss4SequenceManager {
         #endregion
 
         #region Coroutines
-        private IEnumerator DisplaySlash(SpriteRenderer slashSprite)
-        { //hides the slash sprite after a short time
-            yield return new WaitForSeconds(0.25f);
-            slashSprite.enabled = false;
-        }
 
         private IEnumerator RainCone() {
             Boss4Controller bossController = GetComponent<Boss4Controller>();
@@ -396,6 +387,7 @@ namespace Boss4SequenceManager {
             if (direction.x != bossController.Facing) { // if the player has moved behind the boss
                 bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                 bossController.Facing *= -1;
+                bossController.WeaponPosition = (Vector2)bossController.transform.position + new Vector2(bossController.Facing * bossController.ColliderShift, -0.1f); //used to recalculate WeaponPosition before frame update
             }
 
             //create three vectors for inkspit targets adjusted by error margin

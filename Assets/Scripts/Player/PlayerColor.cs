@@ -107,16 +107,14 @@ public class PlayerColor : AbstractColorState {
         }
     }
 
-    public void PerformCyanAttack()
-    {
-        
-        if (_canDash)
-        {
+    public void PerformCyanAttack() {
+        if (_canDash) {
             _canDash = false;                                                                           //sets candash to false so player cant spam
             controller._isDashing = true;                                                                          //sets current dashing state to true
             tr.emitting = true;                                                                        //enable trail renderer to visualize dash
 
             //disable collisions with enemies while dashing
+            IgnoreEnemyCollisions(true); // basic enemy collisions already disabled, but this is still needed for bosses
             _dashingDir = new Vector2(transform.localScale.x, 0);  //no need to collect inputs
             _rb.velocity = new Vector2(transform.localScale.x * _atkStats.dashingPower, 0f);             //dash
             StartCoroutine(StopDash());
@@ -144,10 +142,25 @@ public class PlayerColor : AbstractColorState {
     //helper method to terminate dash
     private IEnumerator StopDash() {
         yield return new WaitForSeconds(_atkStats.dashingTime);        //wait for dash to finish
+        IgnoreEnemyCollisions(false);                               //re-enable enemy collisions
         tr.emitting = false;                                        //turn off trail
         controller._isDashing = false;                                         //set current dashing state to false
         yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
         _canDash = true;                                            // set candash to true after cooldown finish
+    }
+
+    //helper method to disable or re-enable collisions with enemies
+    private void IgnoreEnemyCollisions(bool ignore) {
+        //collect all enemies in scene
+        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+
+        //iterate through list, editing collision with each enemy
+        foreach (GameObject enemy in enemies) {
+            Collider2D enemyCollider = enemy.GetComponent<Collider2D>();    //get collider of the enemy
+            if (enemyCollider != null) {
+                Physics2D.IgnoreCollision(_col, enemyCollider, ignore);   //set whether or not to ignore collision based on boolean input
+            }
+        }
     }
 
     public void PerformMagentaAttack()

@@ -1,7 +1,8 @@
 using System;
 using System.Collections;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-
+using UnityEngine.AI;
 using static Boss4AI.Boss4Node;
 
 namespace Boss4SequenceManager {
@@ -222,20 +223,32 @@ namespace Boss4SequenceManager {
         #endregion
 
         #region Sky Beam
-        public class SkyBeamAction : ActionNode {
+        public class SkyBeamAction : ActionNode 
+        {
             public SkyBeamAction(Boss4Controller bossController) : base(boss => boss.GetComponent<SkyBeamAction>().Execute(bossController)) { }
 
-            public override bool Execute(Boss4Controller bossController) {
-                // take to the skies, fire multicolor beam downward
-                return true;
+            public override bool Execute(Boss4Controller bossController) 
+            {
+                Debug.Log("SkyBeaming");
+                bossController.Beaming = true;
+                bossController.GetComponent<Boss4Sequences>().ExecuteSkyBeam(bossController);   
+
+                return true;            
             }
         }
 
-        public class SkyBeamCondition : ConditionNode {
+        public class SkyBeamCondition : ConditionNode 
+        {
             public SkyBeamCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<SkyBeamCondition>().Execute(bossController)) { }
 
-            public override bool Execute(Boss4Controller bossController) {
-                return false;
+            public override bool Execute(Boss4Controller bossController) 
+            {
+                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.WeaponPosition.x;
+
+                return Time.time > bossController.LastSkyBeamTime + bossController.AttackStats.skyBeamCooldown &&
+                       horizontalPlayerDistance >= bossController.AttackStats.minSkyBeamRange &&
+                       horizontalPlayerDistance <= bossController.AttackStats.maxSkyBeamRange && 
+                       !bossController.IsGrounded && bossController.BossRB.gravityScale == 0;
             }
         }
         #endregion
@@ -309,17 +322,12 @@ namespace Boss4SequenceManager {
         #endregion
 
         #region Coroutine Callers
-        public void AnimateRain() {
-            StartCoroutine(RainCone());
-        }
 
-        public void ExecuteCharge(Boss4Controller bossController) {
-            StartCoroutine(Charge(bossController));
-        }
+        public void AnimateRain() { StartCoroutine(RainCone()); }
+        public void ExecuteCharge(Boss4Controller bossController) { StartCoroutine(Charge(bossController)); }
+        public void ExecuteSpit(Boss4Controller bossController) { StartCoroutine(Spit(bossController)); }
+        public void ExecuteSkyBeam(Boss4Controller bossController) { StartCoroutine(SkyBeam(bossController)); }
 
-        public void ExecuteSpit(Boss4Controller bossController) {
-            StartCoroutine(Spit(bossController));
-        }
         #endregion
 
         #region Coroutines
@@ -403,7 +411,7 @@ namespace Boss4SequenceManager {
                 GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.WeaponPosition, Quaternion.identity);
                 SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
 
-                //run the Initialize method for the ink spit
+                //run the Initialize method for the ink spit    
                 if (spitController != null) {
                     spitController.Initialize(bossController.AttackStats, bossController.WeaponPosition, targets[i], bossController.ColorState.getColor(), bossController.VisibleColor);  //shoot projectile at player adjusted for error margin from targets[]
                 }
@@ -414,6 +422,24 @@ namespace Boss4SequenceManager {
             //stand still for remaining 2/3 delay time after shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
             bossController.Spitting = false;  //spit action done --> allow movement again
+        }
+
+        private IEnumerator SkyBeam(Boss4Controller bossController) 
+        {
+            float elapsedTime = 0f;
+            
+            while (elapsedTime < bossController.AttackStats.skyBeamDuration)
+            {
+                bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);           
+
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.skyBeamWidth / 2, Vector2.down, bossController.AttackStats.playerLayer);
+                if (hit.collider.tag == "Player") { Debug.Log("Hit"); hit.collider.GetComponent<PlayerHealth>()?.takeDamage(bossController.AttackStats.skyBeamDamage); }
+
+                yield return null;
+                elapsedTime += Time.deltaTime;
+            }
+
+            bossController.Beaming = false;
         }
         #endregion
     }

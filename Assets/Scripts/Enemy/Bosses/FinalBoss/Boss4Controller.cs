@@ -32,12 +32,14 @@ public class Boss4Controller : MonoBehaviour {
     private float _lastChargeTime;
     private float _lastSummonTime;
     private float _lastRainTime;
+    private float _lastSkyBeamTime;
     private bool _isGrounded = true;    // assume initial grounding since boss starts with gravity, else won't attack until it has flown
     private bool _charging = false;
     private bool _spitting = false;  //to stop the boss movement while spitting
     private bool _raining = false;
     private bool _flying = false;
     private bool _animating = false;
+    private bool _beaming = false;
     private bool _chargeCanDamage = false;  //charge will set this to true once started
     private float _lastBombTime;
     private float _lastColorSwitch;
@@ -60,9 +62,11 @@ public class Boss4Controller : MonoBehaviour {
     public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
     public float LastSummonTime { get { return _lastSummonTime; } set { _lastSummonTime = value; } }
     public float LastRainTime { get { return _lastRainTime; } set { _lastRainTime = value; } }
+    public float LastSkyBeamTime { get { return _lastSkyBeamTime; } set { _lastSkyBeamTime = value; } }
     public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
     public bool Charging { get { return _charging; } set { _charging = value; } }
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
+    public bool Beaming { get { return _beaming; } set { _beaming = value; }}
     public bool NewCharge { set { _chargeCanDamage = value; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public Boss4Color ColorState { get { return _colorState; } }
@@ -142,7 +146,7 @@ public class Boss4Controller : MonoBehaviour {
     /// </summary>
     void Update() {
 
-        _animating = _charging || _spitting || _raining || _flying;   //if we are animating an attack, don't do next action
+        _animating = _charging || _spitting || _raining || _flying || _beaming;   //if we are animating an attack, don't do next action
 
         // handle takeoff
         if (!_animating && Time.time >= _lastTakeoff + _takeoffCooldown && Random.Range(0f, 1f) < _attackStats.takeoffChance) { _animating = true; StartCoroutine(Takeoff()); }

@@ -15,7 +15,6 @@ public class InteractablesManager : MonoBehaviour {
         if(other.gameObject.CompareTag("MedPack") && health.getCurrentHealth() != health.getMaxHealth()) { //only picks up medpacks when under max health
             Debug.Log("picked up healthpack");
             health.setCurrentHealth(health.getCurrentHealth() + 2);
-            Debug.Log("health is now" + health.getCurrentHealth());
             Destroy(other.gameObject);
         }
     }

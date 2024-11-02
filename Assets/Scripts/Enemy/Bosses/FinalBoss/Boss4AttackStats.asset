@@ -37,7 +37,10 @@ MonoBehaviour:
   spitTimePerTick: 1
   spitCooldown: 4
   spitStopMoveDuration: 1
-  slashRange: 1
+  obstacleLayer:
+    serializedVersion: 2
+    m_Bits: 8
+  slashRange: 1.25
   slashDamage: 1
   slashCooldown: 1
   bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
@@ -64,3 +67,9 @@ MonoBehaviour:
   initialColorCooldown: 10
   minColorCooldown: 5
   colorCooldownRange: 10
+  initialTakeoffCooldown: 10
+  minTakeoffCooldown: 15
+  maxTakeoffCooldown: 45
+  maxAltitude: 6
+  flightTime: 12
+  takeoffChance: 0.1

@@ -59,6 +59,7 @@ public class PlayerHealth : AbstractHealth
     public override void takeDamage(int damage) {
         if (invulnerable)
             return;
+
         this.setCurrentHealth(this.getCurrentHealth() - damage);
         //animations and sound fx here
 

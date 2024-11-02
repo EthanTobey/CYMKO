@@ -35,6 +35,7 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     [Tooltip("Enemy's bomb attack cooldown")]
     public float bombCooldown = 5;
 
+
     [Header("Summon Minions")]
 
     [Tooltip("Prefabs to summon")]
@@ -44,7 +45,9 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     [Tooltip("Cooldown time for summoning")]
     public float summonCooldown = 15f;
 
+
     [Header("Projectile Rain")]
+
     [Tooltip("Prefab for projectile")]
     public GameObject rainPrefab;
     [Tooltip("Number to spawn")]
@@ -61,6 +64,24 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     public float levitateSpeed = 2f;
 
 
+    [Header("CYM Skybeam")]
+
+    [Tooltip("cooldown time for skybeam")]
+    public float skyBeamCooldown = 10f;    
+    [Tooltip("minimum range ot initiate sky beam")]
+    public float minSkyBeamRange = 0f;    
+    [Tooltip("maximum range to initiate skybeam")]
+    public float maxSkyBeamRange = 20f;    
+    [Tooltip("thickness of the sky beam")]
+    public float skyBeamWidth = 4f;
+    [Tooltip("speed at which the boss flies through the air while attacking")]
+    public float flightSpeed = 10f;    
+    [Tooltip("speed at which the boss flies through the air while attacking")]
+    public float skyBeamDuration = 3f;    
+    [Tooltip("damage from sky beam")]
+    public int skyBeamDamage = 1;
+
+
     [Header("Color Switching")]
 
     [Tooltip("The initial cooldown for the first color switch")]
@@ -71,6 +92,7 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     public float colorCooldownRange = 10f; //max color cooldown is thus minColorCooldown + colorCooldownRange
 
     [Header("Pursuit")]
+
     [Tooltip("cooldown for the first takeoff")]
     public float initialTakeoffCooldown = 10f;
     [Tooltip("The minimum time between takeoffs")]

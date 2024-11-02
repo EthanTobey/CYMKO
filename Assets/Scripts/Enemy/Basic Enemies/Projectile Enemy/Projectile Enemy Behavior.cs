@@ -7,7 +7,6 @@ public class ProjectileEnemyBehavior : MonoBehaviour {
     public ScriptableProjectileEnemyStats projectileEnemyStats; 
     private float nextAttackTime = 0f; 
     private GameObject player;  
-    private bool isFacingLeft = true; 
     private EnemyColor enemyColor;
 
     void Start() {
@@ -25,8 +24,6 @@ public class ProjectileEnemyBehavior : MonoBehaviour {
     {
         Vector3 playerPosition = player.transform.position;
 
-        FacePlayer(playerPosition);
-
         Vector2 direction = (playerPosition - transform.position).normalized;
 
         GameObject projectile = Instantiate(projectileEnemyStats.ProjectilePrefab, transform.position, Quaternion.identity);
@@ -34,19 +31,6 @@ public class ProjectileEnemyBehavior : MonoBehaviour {
         EnemyProjectileController bulletController = projectile.GetComponent<EnemyProjectileController>();
         if (bulletController != null)
             bulletController.Initialize(direction, projectileEnemyStats.ProjectileSpeed, projectileEnemyStats.AttackDamage, enemyColor.getColor());
-    }
-
-
-    private void FacePlayer(Vector3 playerPosition)
-    {
-        if ((playerPosition.x > transform.position.x && isFacingLeft) || 
-            (playerPosition.x < transform.position.x && !isFacingLeft))
-        {
-            isFacingLeft = !isFacingLeft;
-            Vector3 localScale = transform.localScale;
-            localScale.x *= -1;  
-            transform.localScale = localScale;
-        }
     }
 
     void Update()

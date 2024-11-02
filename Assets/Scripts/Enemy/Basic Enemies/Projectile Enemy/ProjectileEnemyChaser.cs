@@ -85,7 +85,7 @@ public class ProjectileEnemyChaser : AbstractEnemyChaser {
     /// the position the chaser is to move towards
     ///</param>
     protected override void MoveTowards(Vector2 target) {
-        Vector3 direction = new Vector2((target.x - chaserPosition.x), 0).normalized;
+        Vector2 direction = new Vector2((target.x - chaserPosition.x), 0).normalized;
 
         spriteRenderer.flipX = direction.x < 0;
 
@@ -94,8 +94,9 @@ public class ProjectileEnemyChaser : AbstractEnemyChaser {
         chaserRb.MovePosition(chaserRb.position + moveAmount);   //move with RigidBody - physics likes to handle this way
     }
 
-    private void StopAndShoot(){
-        transform.position = this.transform.position;  //stops movement
+    private void StopAndShoot() {
+        Vector2 direction = new Vector2((entityPosition.x - chaserPosition.x), 0).normalized;
+        spriteRenderer.flipX = direction.x < 0; //faces enemy toward player
     }
 
     private bool CheckGravity() {

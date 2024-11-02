@@ -170,22 +170,23 @@ public class Boss4Controller : MonoBehaviour {
 
     public IEnumerator Takeoff() 
     {
+        _flying = true; //setting _animating directly gets overwritten by the Update method
         _lastTakeoff = Time.time;
         _takeoffCooldown = Random.Range(_attackStats.minTakeoffCooldown, _attackStats.maxTakeoffCooldown);
 
         Debug.Log("Going Up");
-        _bossRB.gravityScale = -5.0f;
+        _bossRB.gravityScale = -2.0f;
         _isGrounded = false;
         while (_blasterPosition.y < _attackStats.maxAltitude) yield return null;
 
         Debug.Log("Floating");
-        _flying = false; //setting _animating directly would just be overwritten by the Update method
+        _flying = false; 
         _bossRB.gravityScale = 0f;
         yield return new WaitForSeconds(_attackStats.flightTime);
 
         Debug.Log("Going Down");
         _flying = true;
-        _bossRB.gravityScale = 5.0f;
+        _bossRB.gravityScale = 2.0f;
         while (!Boss4Sequences.IsGrounded(this)) yield return null;
 
         Debug.Log("Landed");

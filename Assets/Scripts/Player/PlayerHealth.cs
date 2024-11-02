@@ -42,12 +42,9 @@ public class PlayerHealth : AbstractHealth
 
     public override void takeDamage(int damage) {
         if (invulnerable)
-        {
-            Debug.Log("Player is invulnerable for some reason.");
             return;
-        }
+
         this.setCurrentHealth(this.getCurrentHealth() - damage);
-        Debug.Log("Player should have taken damage, here is the current health stat: " + getCurrentHealth());
         //animations and sound fx here
 
         if (this.getCurrentHealth() <= 0)

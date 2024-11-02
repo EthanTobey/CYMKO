@@ -37,6 +37,12 @@ MonoBehaviour:
   spitTimePerTick: 1
   spitCooldown: 8
   spitStopMoveDuration: 2
+  bombDamage: 2
+  bombCooldown: 3
+  bombFlySpeed: 10
+  bombExplosionRadius: 2
+  bombDuration: 5
+  bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
@@ -50,15 +56,9 @@ MonoBehaviour:
   beakRange: 2
   beakDamage: 1
   beakCooldown: 1.5
-  bombDamage: 2
-  bombCooldown: 3
   maxBombHeight: 10
   minBombHeight: 1
-  bombFlySpeed: 10
   bombHorizError: 0.5
-  bombExplosionRadius: 0.5
-  bombDuration: 5
-  bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
   maxAltitude: 5
   groundTime: 3
   walkSpeed: 3

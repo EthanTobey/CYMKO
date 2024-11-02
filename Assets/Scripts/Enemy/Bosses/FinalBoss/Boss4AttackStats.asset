@@ -37,20 +37,22 @@ MonoBehaviour:
   spitTimePerTick: 1
   spitCooldown: 4
   spitStopMoveDuration: 1
+  bombDamage: 2
+  bombCooldown: 5
+  bombFlySpeed: 10
+  bombExplosionRadius: 2
+  bombDuration: 5
+  bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
   slashRange: 1.25
   slashDamage: 1
   slashCooldown: 1
-  bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
-  bombSpeed: 6
-  bombGravityScale: 0.75
+  bombGravityScale: 1
   minBombRange: 3.5
   maxBombRange: 20
-  bombDamage: 2
-  bombExplosionRadius: 0.5
-  bombCooldown: 5
+  bombStopMoveDuration: 1
   minionPrefabs:
   - {fileID: 9040086077823599080, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
   - {fileID: 1444731740582356081, guid: 33aee998f398b9649904ed2d53aac284, type: 3}
@@ -64,6 +66,15 @@ MonoBehaviour:
   rainSpeed: 8
   rainDamage: 1
   levitateSpeed: 2
+  levitateHeight: 2
+  hoverTime: 1
+  skyBeamCooldown: 10
+  minSkyBeamRange: 0
+  maxSkyBeamRange: 20
+  skyBeamWidth: 4
+  flightSpeed: 10
+  skyBeamDuration: 3
+  skyBeamDamage: 1
   initialColorCooldown: 10
   minColorCooldown: 5
   colorCooldownRange: 10

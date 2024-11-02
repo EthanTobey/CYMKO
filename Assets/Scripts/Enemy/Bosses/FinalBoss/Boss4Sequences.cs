@@ -147,7 +147,8 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 // fire bomb
-                bossController.LastBombTime = Time.time;
+                bossController.BombLobbing = true;
+                bossController.GetComponent<Boss4Sequences>().ExecuteBombLob(bossController);
                 return true;
             }
         }
@@ -325,6 +326,7 @@ namespace Boss4SequenceManager {
         public void AnimateRain() { StartCoroutine(RainCone()); }
         public void ExecuteCharge(Boss4Controller bossController) { StartCoroutine(Charge(bossController)); }
         public void ExecuteSpit(Boss4Controller bossController) { StartCoroutine(Spit(bossController)); }
+        public void ExecuteBombLob(Boss4Controller bossController) { StartCoroutine(BombLob(bossController)); }
         public void ExecuteSkyBeam(Boss4Controller bossController) { StartCoroutine(SkyBeam(bossController)); }
 
         #endregion
@@ -392,37 +394,32 @@ namespace Boss4SequenceManager {
         }
 
         //spit abstracted to coroutine to support movement stopping during spit
-        private IEnumerator Spit(Boss4Controller bossController) {
+        private IEnumerator Spit(Boss4Controller bossController)
+        {
             //stop moving - remove all momentum
             bossController.BossRB.velocity = Vector2.zero;
 
             //wait one third of delay time before shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
-
-            
-            Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.WeaponPosition.x, 0).normalized;
-
-            if (direction.x != bossController.Facing) { // if the player has moved behind the boss
-                bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
-                bossController.Facing *= -1;
-                bossController.WeaponPosition = (Vector2)bossController.transform.position + new Vector2(bossController.Facing * bossController.ColliderShift, -0.1f); //used to recalculate WeaponPosition before frame update
-            }
+            facePlayerDuringAttack(bossController);  //turn to face player if they moved behind during delay
 
             //create three vectors for inkspit targets adjusted by error margin
-            Vector2[] targets = new Vector2[] { 
+            Vector2[] targets = new Vector2[] {
                 new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
                 new Vector2(bossController.PlayerPosition.x, bossController.PlayerPosition.y),
                 new Vector2(bossController.PlayerPosition.x * (1 + bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y)
             };
 
             //create three inkSpits at slightly diff targets
-            for (int i = 0; i < 3; i++) {
+            for (int i = 0; i < 3; i++)
+            {
                 //create an inkspit object
                 GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.WeaponPosition, Quaternion.identity);
                 SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
 
                 //run the Initialize method for the ink spit    
-                if (spitController != null) {
+                if (spitController != null)
+                {
                     spitController.Initialize(bossController.AttackStats, bossController.WeaponPosition, targets[i], bossController.ColorState.getColor(), bossController.VisibleColor);  //shoot projectile at player adjusted for error margin from targets[]
                 }
                 yield return new WaitForSeconds(0.1f);
@@ -432,6 +429,45 @@ namespace Boss4SequenceManager {
             //stand still for remaining 2/3 delay time after shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
             bossController.Spitting = false;  //spit action done --> allow movement again
+        }
+
+        private IEnumerator BombLob(Boss4Controller bossController) 
+        {
+            //stop moving - remove all momentum
+            bossController.BossRB.velocity = Vector2.zero;
+            
+            //wait one third of delay time before shooting
+            yield return new WaitForSeconds(bossController.AttackStats.bombStopMoveDuration / 3f); 
+            facePlayerDuringAttack(bossController); //turn to face player if they moved behind during delay 
+            
+            //create a inkbomb object
+            GameObject inkBomb = Instantiate(bossController.AttackStats.bombPrefab, bossController.WeaponPosition, Quaternion.identity); 
+            FlyingBombController bombController = inkBomb.GetComponent<FlyingBombController>();  //get the bomb controller
+
+            //run the Initialize method for the inkBomb
+            if (bombController != null) {
+                bombController.InitializeLobbedBomb(bossController.AttackStats, bossController.WeaponPosition, bossController.PlayerPosition, bossController.ColorState.getColor()); //magenta bomb
+                //TODO - change to pass: AttackStats(use bombFlySpeed, bombDamage, bombExplosionRadius, bombDuration), a Vector2 launchPos (bossController.WeaponPosition), BossController.PlayerPosition, ColorState
+            }
+
+            bossController.LastBombTime = Time.time;
+
+            //stand still for remaining 2/3 delay time before shooting
+            yield return new WaitForSeconds(bossController.AttackStats.bombStopMoveDuration / 1.5f);
+            bossController.BombLobbing = false;
+        }
+
+        //helper method for shooting attacks to make sure boss faces player
+        private void facePlayerDuringAttack(Boss4Controller bossController)
+        {
+            Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.WeaponPosition.x, 0).normalized;
+
+            if (direction.x != bossController.Facing)
+            { // if the player has moved behind the boss
+                bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
+                bossController.Facing *= -1;
+                bossController.WeaponPosition = (Vector2)bossController.transform.position + new Vector2(bossController.Facing * bossController.ColliderShift, -0.1f); //used to recalculate WeaponPosition before frame update
+            }
         }
 
         private IEnumerator SkyBeam(Boss4Controller bossController) 

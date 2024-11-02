@@ -32,34 +32,15 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats {
     [Tooltip("Cooldown of beak attack")]
     public float beakCooldown = 1.5f;
 
-
-    [Header("Ink Bomb")]   
-    [Tooltip("Enemy's bomb attack damage")]
-    public int bombDamage = 2;
-
-    [Tooltip("Enemy's bomb attack cooldown")]
-    public float bombCooldown = 3;
-
+    [Header("Bomb Drop Extra Stats")]
+    
     [Tooltip("Enemy's bomb attack max drop height")]
     public float maxBombHeight = 10;
 
     [Tooltip("Enemy's bomb attack min drop height")]
     public float minBombHeight = 1f;
-
-    [Tooltip("Bomb attack flying speed")]
-    public float bombFlySpeed = 10f;
-
     [Tooltip("Horizontal margin of error for bomb dropping")]
     public float bombHorizError = 0.5f;
-
-    [Tooltip("Explosion radius of bomb attack")]
-    public float bombExplosionRadius = 0.5f;
-
-    [Tooltip("Explosion delay of bomb attack")]
-    public float bombDuration = 5f;
-
-    [Tooltip("The prefab to make the bomb from")]
-    public GameObject bombPrefab;
 
 
     [Header("Pursuit")]
@@ -71,5 +52,5 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats {
     public float groundTime = 3f;
 
     [Tooltip("The speed the boss moves while grounded")]
-    public float walkSpeed = 3f;
+    public float walkSpeed = 3f; 
 }

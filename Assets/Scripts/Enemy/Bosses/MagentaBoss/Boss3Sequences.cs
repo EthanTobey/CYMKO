@@ -115,15 +115,15 @@ namespace Boss3SequenceManager {
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Ink Bomb");
                 GameObject bomb = Instantiate(bossController.AttackStats.bombPrefab, bossController.BossPosition, Quaternion.identity);  //create a bomb
-            FlyingBombController bombController = bomb.GetComponent<FlyingBombController>();  //get the bomb controller
+                FlyingBombController bombController = bomb.GetComponent<FlyingBombController>();  //get the bomb controller
 
-            //run the Initialize method for the bomb
-            if (bombController != null) {
-                bombController.Initialize(bossController.AttackStats.bombFlySpeed, bossController.AttackStats.bombDamage, bossController.AttackStats.bombExplosionRadius, ColorStates.magenta,bossController.AttackStats.bombDuration); //magenta bomb
-            }
-            bossController.LastInkBombTime = Time.time;
-            //set bomb attack on cooldown
-                return true;
+                //run the Initialize method for the bomb
+                if (bombController != null) {
+                    bombController.InitializeDroppedBomb(bossController.AttackStats.bombFlySpeed, bossController.AttackStats.bombDamage, bossController.AttackStats.bombExplosionRadius, ColorStates.magenta ,bossController.AttackStats.bombDuration); //magenta bomb
+                }
+                bossController.LastInkBombTime = Time.time;
+                //set bomb attack on cooldown
+                    return true;
             }
         }
 

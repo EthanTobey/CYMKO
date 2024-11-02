@@ -16,24 +16,16 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     public float slashCooldown = 1f;
 
 
-    [Header("Bomb Projectile")]
+    [Header("Ink Bomb Projectile Extra Stats")]
 
-    [Tooltip("The prefab to make the bomb from")]
-    public GameObject bombPrefab;
-    [Tooltip("Speed for the bomb projectile")]
-    public float bombSpeed = 6;
     [Tooltip("Gravity level applied to bomb projectile")]
-    public float bombGravityScale = 0.75f;
+    public float bombGravityScale = 1;
     [Tooltip("Min attack range for bomb attack")]
     public float minBombRange = 3.5f;
     [Tooltip("Max attack range for bomb attack")]
     public float maxBombRange = 20f;
-    [Tooltip("Enemy's bomb attack damage")]
-    public int bombDamage = 2;
-    [Tooltip("Explosion radius of bomb attack")]
-    public float bombExplosionRadius = 0.5f;
-    [Tooltip("Enemy's bomb attack cooldown")]
-    public float bombCooldown = 5;
+    [Tooltip("How long boss shold stand still for bomb attack")]
+    public float bombStopMoveDuration = 1f;
 
 
     [Header("Summon Minions")]
@@ -104,7 +96,7 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     [Tooltip("The maximum time between takeoffs")]
     public float maxTakeoffCooldown = 45f;
     [Tooltip("Max height above the player")]
-    public float maxAltitude = 6.0f;
+    public float maxAltitude = 4.5f;
     [Tooltip("The amount of time the boss will remain in the sky for")]
     public float flightTime = 12f;
     [Tooltip("Chance following takeoff cooldown that the boss takes off again")]

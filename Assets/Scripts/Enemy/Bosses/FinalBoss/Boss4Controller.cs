@@ -36,6 +36,7 @@ public class Boss4Controller : MonoBehaviour {
     private bool _isGrounded = true;    // assume initial grounding since boss starts with gravity, else won't attack until it has flown
     private bool _charging = false;
     private bool _spitting = false;  //to stop the boss movement while spitting
+    private bool _bombLobbing = false;
     private bool _raining = false;
     private bool _transitioningFlight = false;
     private bool _animating = false;
@@ -66,6 +67,7 @@ public class Boss4Controller : MonoBehaviour {
     public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
     public bool Charging { get { return _charging; } set { _charging = value; } }
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
+    public bool BombLobbing { get { return _bombLobbing; } set { _bombLobbing = value; }}
     public bool Beaming { get { return _beaming; } set { _beaming = value; }}
     public bool NewCharge { set { _chargeCanDamage = value; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
@@ -111,14 +113,10 @@ public class Boss4Controller : MonoBehaviour {
                 new SlashCondition(this),
                 new SlashAction(this)
             }),
-            new SequenceNode(new List<Boss4Node> {
-               new InkSpitCondition(this),
-               new InkSpitAction(this)
-            }),
-            new SequenceNode(new List<Boss4Node> {
-                new BombLobCondition(this),
-                new BombLobAction(this)
-            }),
+             new SequenceNode(new List<Boss4Node> {
+                new InkSpitCondition(this),
+                new InkSpitAction(this)
+             }),
             new SequenceNode(new List<Boss4Node>  {
                 new ProjectileRainCondition(this),
                 new ProjectileRainAction(this)
@@ -126,6 +124,10 @@ public class Boss4Controller : MonoBehaviour {
             new SequenceNode(new List<Boss4Node> {
                new ChargeCondition(this),
                new ChargeAction(this)
+            }),
+            new SequenceNode(new List<Boss4Node> {
+                new BombLobCondition(this),
+                new BombLobAction(this)
             }),
             new SequenceNode(new List<Boss4Node> {
                 new SummoningCondition(this),
@@ -147,7 +149,7 @@ public class Boss4Controller : MonoBehaviour {
     /// </summary>
     void Update() {
 
-        _animating = _charging || _spitting || _raining || _transitioningFlight || _beaming;   //if we are animating an attack, don't do next action
+        _animating = _charging || _spitting || _bombLobbing || _raining || _transitioningFlight || _beaming;   //if we are animating an attack, don't do next action
 
         // handle takeoff
         if (!_animating && Time.time >= _lastTakeoff + _takeoffCooldown && Random.Range(0f, 1f) < _attackStats.takeoffChance) { _animating = true; StartCoroutine(Takeoff()); }

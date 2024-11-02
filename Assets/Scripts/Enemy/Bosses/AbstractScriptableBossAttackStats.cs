@@ -80,4 +80,24 @@ public abstract class AbstractScriptableBossAttackStats : ScriptableObject
     public float spitCooldown = 4f;
     [Tooltip("How long the boss stands still while spitting")]
     public float spitStopMoveDuration = 1f;
+
+
+    [Header("Ink Bomb")]   
+    [Tooltip("Enemy's bomb attack damage")]
+    public int bombDamage = 2;
+
+    [Tooltip("Enemy's bomb attack cooldown")]
+    public float bombCooldown = 3;
+
+    [Tooltip("Bomb attack flying speed")]
+    public float bombFlySpeed = 10f;
+
+    [Tooltip("Explosion radius of bomb attack")]
+    public float bombExplosionRadius = 2f;
+
+    [Tooltip("Explosion delay of bomb attack")]
+    public float bombDuration = 5f;
+
+    [Tooltip("The prefab to make the bomb from")]
+    public GameObject bombPrefab;
 }

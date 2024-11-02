@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-//NOTE - inheriting from BasicEnemy rn - should change this to be an abstract basic enemy class later
 public class FlyingEnemyBehavior : MonoBehaviour  
 {
     public ScriptableFlyingEnemyStats flyingStats;
@@ -30,7 +29,7 @@ public class FlyingEnemyBehavior : MonoBehaviour
 
             //run the Initialize method for the bomb
             if (bombController != null) {
-                bombController.Initialize(flyingStats.bombFlySpeed, flyingStats.bombDamage, flyingStats.bombExplosionRadius, color.getColor(), flyingStats.bombDuration);
+                bombController.InitializeDroppedBomb(flyingStats.bombFlySpeed, flyingStats.bombDamage, flyingStats.bombExplosionRadius, color.getColor(), flyingStats.bombDuration);
             }
             nextBombAttackTime = Time.time + flyingStats.bombCooldown;
             //set bomb attack on cooldown

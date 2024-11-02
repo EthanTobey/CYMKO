@@ -78,6 +78,7 @@ public class PlayerColor : AbstractColorState {
 
                 //attempt to deal knockback - "?" operator will make it not call function if enemy doesn't have AbstractEnemyChaser (ie bosses)
                 hit.transform.GetComponent<AbstractEnemyChaser>()?.KnockBack(_atkStats.knockbackVel*direction, _atkStats.knockbackTime);
+                
             } else { 
                 //h.collider.gameObject.getComponent<Destructable>().destroyObject(); //if we have destructables
             }

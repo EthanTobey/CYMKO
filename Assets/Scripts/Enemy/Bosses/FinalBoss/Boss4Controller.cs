@@ -37,7 +37,7 @@ public class Boss4Controller : MonoBehaviour {
     private bool _charging = false;
     private bool _spitting = false;  //to stop the boss movement while spitting
     private bool _raining = false;
-    private bool _flying = false;
+    private bool _transitioningFlight = false;
     private bool _animating = false;
     private bool _beaming = false;
     private bool _chargeCanDamage = false;  //charge will set this to true once started
@@ -100,6 +100,7 @@ public class Boss4Controller : MonoBehaviour {
         _lastSpitTime = startTime; // Time carries over even on scene loads, so otherwise will always be off cooldown -- insta-kills
         _lastBombTime = startTime;
         _lastSummonTime = startTime;
+        _lastRainTime = startTime - 10;
 
         _behaviorTree = new SelectorNode(new List<Boss4Node> {
             new SequenceNode(new List<Boss4Node> {
@@ -118,6 +119,10 @@ public class Boss4Controller : MonoBehaviour {
                 new BombLobCondition(this),
                 new BombLobAction(this)
             }),
+            new SequenceNode(new List<Boss4Node>  {
+                new ProjectileRainCondition(this),
+                new ProjectileRainAction(this)
+            }),
             new SequenceNode(new List<Boss4Node> {
                new ChargeCondition(this),
                new ChargeAction(this)
@@ -131,10 +136,6 @@ public class Boss4Controller : MonoBehaviour {
                 new SkyBeamAction(this)
             }),
             new SequenceNode(new List<Boss4Node>  {
-                new ProjectileRainCondition(this),
-                new ProjectileRainAction(this)
-            }),
-            new SequenceNode(new List<Boss4Node>  {
                 new PursuitCondition(this),
                 new PursuitAction(this)
             })
@@ -146,7 +147,7 @@ public class Boss4Controller : MonoBehaviour {
     /// </summary>
     void Update() {
 
-        _animating = _charging || _spitting || _raining || _flying || _beaming;   //if we are animating an attack, don't do next action
+        _animating = _charging || _spitting || _raining || _transitioningFlight || _beaming;   //if we are animating an attack, don't do next action
 
         // handle takeoff
         if (!_animating && Time.time >= _lastTakeoff + _takeoffCooldown && Random.Range(0f, 1f) < _attackStats.takeoffChance) { _animating = true; StartCoroutine(Takeoff()); }
@@ -170,7 +171,7 @@ public class Boss4Controller : MonoBehaviour {
 
     public IEnumerator Takeoff() 
     {
-        _flying = true; //setting _animating directly gets overwritten by the Update method
+        _transitioningFlight = true; //setting _animating directly gets overwritten by the Update method
         _lastTakeoff = Time.time;
         _takeoffCooldown = Random.Range(_attackStats.minTakeoffCooldown, _attackStats.maxTakeoffCooldown);
 
@@ -180,17 +181,17 @@ public class Boss4Controller : MonoBehaviour {
         while (_blasterPosition.y < _attackStats.maxAltitude) yield return null;
 
         Debug.Log("Floating");
-        _flying = false; 
+        _transitioningFlight = false; 
         _bossRB.gravityScale = 0f;
         yield return new WaitForSeconds(_attackStats.flightTime);
 
         Debug.Log("Going Down");
-        _flying = true;
+        _transitioningFlight = true;
         _bossRB.gravityScale = 2.0f;
         while (!Boss4Sequences.IsGrounded(this)) yield return null;
 
         Debug.Log("Landed");
-        _flying = false;
+        _transitioningFlight = false;
         _isGrounded = true;
         _bossRB.gravityScale = 10.0f; //gravity once landed
         _bossRB.velocity = Vector2.zero;

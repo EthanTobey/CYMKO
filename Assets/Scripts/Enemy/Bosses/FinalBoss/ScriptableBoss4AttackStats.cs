@@ -62,7 +62,11 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     public int rainDamage = 1;
     [Tooltip("The speed the boss rises into the air to perform the attack")]
     public float levitateSpeed = 2f;
-
+    [Tooltip("How much higher the boss should rise up before shooting the rain attack")]
+    public float levitateHeight = 2f;
+    [Tooltip("How long the boss should hover in place during rain attack")]
+    public float hoverTime = 1f;
+    
 
     [Header("CYM Skybeam")]
 

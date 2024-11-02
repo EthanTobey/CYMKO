@@ -216,7 +216,7 @@ namespace Boss4SequenceManager {
             public SummoningCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<SummoningCondition>().Execute(bossController)) { }
 
             public override bool Execute(Boss4Controller bossController) {
-                return Time.time >= bossController.LastSummonTime + bossController.AttackStats.summonCooldown;
+                return Time.time >= bossController.LastSummonTime + bossController.AttackStats.summonCooldown && bossController.IsGrounded;   //should be on ground to do summon
             }
         }
         #endregion
@@ -312,7 +312,7 @@ namespace Boss4SequenceManager {
         {
             Vector2 rayOrigin = new Vector2(bossController.transform.position.x, bossController.GetComponent<Collider2D>().bounds.min.y);
             RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, 0.1f, bossController.AttackStats.obstacleLayer);
-            bossController.IsGrounded = hit.collider != null && hit.collider.tag != "Player";
+            bossController.IsGrounded = hit.collider != null && hit.collider.tag != "Player" && hit.collider.tag != "Enemy";
             return bossController.IsGrounded;   
         }
 
@@ -333,11 +333,18 @@ namespace Boss4SequenceManager {
 
         private IEnumerator RainCone() {
             Boss4Controller bossController = GetComponent<Boss4Controller>();
-            Vector2 newPos = new Vector2(bossController.transform.position.x, bossController.transform.position.y + 2);
+            Vector2 newPos = new Vector2(bossController.transform.position.x, bossController.transform.position.y + bossController.AttackStats.levitateHeight);
             bossController.BossRB.gravityScale = 0f;
             bossController.BossRB.velocity = bossController.AttackStats.levitateSpeed * Vector2.up;
+
+            //go up to hover height
             while (bossController.transform.position.y < newPos.y)
                 yield return null;
+
+            //once reached hover height, delay for half of hover time
+            yield return new WaitForSeconds(bossController.AttackStats.hoverTime / 2);
+            
+            //now do attack
             bossController.BossRB.velocity = Vector2.zero;
             newPos += new Vector2(0, bossController.GetComponent<Collider2D>().bounds.extents.y); //above the boss's head
 
@@ -348,8 +355,12 @@ namespace Boss4SequenceManager {
 
             }
 
+            //wait for second half of hover time after doing attack
+            yield return new WaitForSeconds(bossController.AttackStats.hoverTime / 2);
+
+            //now move boss back down to ground
             bossController.BossRB.gravityScale = 10f;
-            newPos -= 2 * Vector2.up; // boss's initial position
+            newPos -= bossController.AttackStats.levitateHeight * Vector2.up; // boss's initial position
             while (bossController.transform.position.y > newPos.y) // can replace with proper grounded function later
                 yield return null;
 

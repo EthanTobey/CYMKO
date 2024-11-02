@@ -426,12 +426,14 @@ namespace Boss4SequenceManager {
 
         private IEnumerator SkyBeam(Boss4Controller bossController) 
         {
+            Transform skyBeamPlaceholder = transform.Find("SkyBeamPlaceholder");
+            skyBeamPlaceholder.gameObject.SetActive(true);
+
             float elapsedTime = 0f;
-            
+            bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);           
+
             while (elapsedTime < bossController.AttackStats.skyBeamDuration)
             {
-                bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);           
-
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.skyBeamWidth / 2, Vector2.down, bossController.AttackStats.playerLayer);
                 if (hit.collider.tag == "Player") { Debug.Log("Hit"); hit.collider.GetComponent<PlayerHealth>()?.takeDamage(bossController.AttackStats.skyBeamDamage); }
 
@@ -439,6 +441,7 @@ namespace Boss4SequenceManager {
                 elapsedTime += Time.deltaTime;
             }
 
+            skyBeamPlaceholder.gameObject.SetActive(false);
             bossController.Beaming = false;
         }
         #endregion

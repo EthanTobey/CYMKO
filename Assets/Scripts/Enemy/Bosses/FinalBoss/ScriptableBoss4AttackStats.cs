@@ -75,7 +75,7 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     [Tooltip("thickness of the sky beam")]
     public float skyBeamWidth = 4f;
     [Tooltip("speed at which the boss flies through the air while attacking")]
-    public float flightSpeed = 100f;    
+    public float flightSpeed = 10f;    
     [Tooltip("speed at which the boss flies through the air while attacking")]
     public float skyBeamDuration = 3f;    
     [Tooltip("damage from sky beam")]

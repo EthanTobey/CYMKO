@@ -48,8 +48,10 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats {
     [Tooltip("Max height above the player")]
     public float maxAltitude = 5.0f;
 
-    [Tooltip("The time the boss will reamin on the ground after landing -- counts for both the swoop and getting knocked out of the air by attacks")]
-    public float groundTime = 3f;
+    [Tooltip("The minimum time the boss will reamin on the ground after landing (based on randomization) -- counts for both the swoop and getting knocked out of the air by attacks")]
+    public float minGroundTime = 2f;
+    [Tooltip("The maximum time the boss will reamin on the ground after landing (based on randomization) -- counts for both the swoop and getting knocked out of the air by attacks")]
+    public float maxGroundTime = 6f;
 
     [Tooltip("The speed the boss moves while grounded")]
     public float walkSpeed = 3f; 

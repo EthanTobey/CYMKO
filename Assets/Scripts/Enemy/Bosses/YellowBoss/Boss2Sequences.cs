@@ -379,6 +379,8 @@ namespace Boss2SequenceManager
                 new Vector2(bossController.PlayerPosition.x * (1 + bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y)
             };
 
+            facePlayerDuringAttack(bossController);
+
             //create three inkSpits at slightly diff targets
             for (int i = 0; i < 3; i++) {
                 //create an inkspit object
@@ -397,6 +399,20 @@ namespace Boss2SequenceManager
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
             bossController.Spitting = false;  //spit action done --> allow movement again
         }
+
+        //helper method for shooting attacks to make sure boss faces player
+        private void facePlayerDuringAttack(Boss2Controller bossController)
+        {
+            Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.HeadPosition.x, 0).normalized;
+
+            if (direction.x != bossController.Facing)
+            { // if the player has moved behind the boss
+                bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
+                bossController.Facing *= -1;
+                bossController.HeadPosition = (Vector2)bossController.transform.position + new Vector2(bossController.Facing * bossController.ColliderShift, 0); //used to recalculate WeaponPosition before frame update
+            }
+        }
+
 
         // coroutine to reflect boss recation delay in turning around
         private IEnumerator Turn(Boss2Controller bossController) 

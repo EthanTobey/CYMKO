@@ -345,7 +345,7 @@ namespace Boss3SequenceManager {
             Debug.Log("Grounded");
             bossController.Animating = false;
             bossController.IsGrounded = true;
-            yield return new WaitForSeconds(bossController.AttackStats.groundTime);
+            yield return new WaitForSeconds(bossController.AttackStats.minGroundTime);
 
             //ensure not animating anything on the ground before taking off and flying again
             while (bossController.Animating) yield return null;
@@ -378,6 +378,9 @@ namespace Boss3SequenceManager {
                 yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration/12);
             }
 
+            //make sure facing player after delay
+            facePlayerDuringAttack(bossController);
+
             //create three vectors for inkspit targets adjusted by error margin
             Vector2[] targets = new Vector2[] { 
                 new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
@@ -403,6 +406,19 @@ namespace Boss3SequenceManager {
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 2);
             bossController.Spitting = false;  //spit action done --> allow movement again
             bossController.Animating = false;
+        }
+
+        //helper method for shooting attacks to make sure boss faces player
+        private void facePlayerDuringAttack(Boss3Controller bossController)
+        {
+            Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.HeadPosition.x, 0).normalized;
+
+            if (direction.x != bossController.Facing)
+            { // if the player has moved behind the boss
+                bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
+                bossController.Facing *= -1;
+                bossController.HeadPosition = (Vector2)bossController.transform.position + new Vector2(bossController.Facing * bossController.ColliderShift, -0.2f); //used to recalculate WeaponPosition before frame update
+            }
         }
 
         private IEnumerator Charge(Boss3Controller bossController) 

@@ -42,8 +42,9 @@ public class Boss3Controller : MonoBehaviour {
 
     # region Accessors
     public Vector2 PlayerPosition { get { return _playerPosition; } }
-    public Vector2 HeadPosition { get { return _mouthPosition ; } }
+    public Vector2 HeadPosition { get { return _mouthPosition ; } set { _mouthPosition = value; } }
     public Vector2 ClawPosition { get { return _clawPosition ; } }
+    public float ColliderShift { get { return _colliderShift; } }
     public Vector2 BossPosition { get { return _bossPosition; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public ScriptableBoss3AttackStats AttackStats { get { return _attackStats; } }
@@ -94,12 +95,12 @@ public class Boss3Controller : MonoBehaviour {
                new InkBombAction(this)
             }),
             new SequenceNode(new List<Boss3Node> {
-               new InkSpitCondition(this),
-               new InkSpitAction(this)
-            }),
-            new SequenceNode(new List<Boss3Node> {
                 new ChargeCondition(this),
                 new ChargeAction(this),
+            }),
+            new SequenceNode(new List<Boss3Node> {
+               new InkSpitCondition(this),
+               new InkSpitAction(this)
             }),
             new SequenceNode(new List<Boss3Node> {
                 new PursuitCondition(this),
@@ -148,7 +149,9 @@ public class Boss3Controller : MonoBehaviour {
         Debug.Log("Grounded");
         _animating = false;
         _isGrounded = true;
-        yield return new WaitForSeconds(_attackStats.groundTime);
+
+        float groundTime = UnityEngine.Random.Range(_attackStats.minGroundTime, _attackStats.maxGroundTime);  //randomize amount of ground time
+        yield return new WaitForSeconds(groundTime);
 
         Debug.Log("Taking flight");
         _isGrounded = false;

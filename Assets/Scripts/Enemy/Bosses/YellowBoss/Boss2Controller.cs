@@ -38,7 +38,8 @@ public class Boss2Controller : MonoBehaviour
 
     # region Accessors
     public Vector2 PlayerPosition { get { return _playerPosition; } }
-    public Vector2 HeadPosition { get { return _mouthPosition ; } }
+    public Vector2 HeadPosition { get { return _mouthPosition ; } set { _mouthPosition = value; }}
+    public float ColliderShift { get { return _colliderShift; } }
     public Vector2 TailPosition { get { return _tailPosition ; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public ScriptableBoss2AttackStats AttackStats { get { return _attackStats; } }

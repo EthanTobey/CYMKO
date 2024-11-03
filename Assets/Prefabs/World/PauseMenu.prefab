@@ -6989,7 +6989,7 @@ MonoBehaviour:
   letterKey: {fileID: 2397795202366126633}
   cyanKey: {fileID: 6001326897757927441}
   yellowKey: {fileID: 5181207450277394909}
-  whiteKey: {fileID: 0}
+  whiteKey: {fileID: 7951082483275527234}
   magentaKey: {fileID: 4783318094225902115}
 --- !u!223 &1144515273098357536
 Canvas:

@@ -2517,8 +2517,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 7204204702854163793}
   m_HandleRect: {fileID: 8290205222725472853}
   m_Direction: 2
-  m_Value: 1
-  m_Size: 0.89285713
+  m_Value: 1.0000001
+  m_Size: 0.45454547
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -3006,7 +3006,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 78, y: 88}
-  m_SizeDelta: {x: 300, y: 2000}
+  m_SizeDelta: {x: 300, y: 200}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &5870790844713495394
 CanvasRenderer:
@@ -6989,6 +6989,7 @@ MonoBehaviour:
   letterKey: {fileID: 2397795202366126633}
   cyanKey: {fileID: 6001326897757927441}
   yellowKey: {fileID: 5181207450277394909}
+  whiteKey: {fileID: 0}
   magentaKey: {fileID: 4783318094225902115}
 --- !u!223 &1144515273098357536
 Canvas:

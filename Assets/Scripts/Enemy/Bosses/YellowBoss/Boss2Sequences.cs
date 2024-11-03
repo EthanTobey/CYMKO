@@ -11,20 +11,20 @@ namespace Boss2SequenceManager
     /// <summary>
     /// Contains attack sequences for the boss.
     /// </summary>
-    public class Boss2Sequences : MonoBehaviour
-    {
+    public class Boss2Sequences : MonoBehaviour {
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
+        #region Action Nodes
+
+        #region Bite Attack
         /// <summary>
         /// Represents the bite action performed by the boss.
         /// </summary>
-        public class BiteAction : ActionNode 
-        {
+        public class BiteAction : ActionNode {
             public BiteAction(Boss2Controller bossController) : base(boss => boss.GetComponent<BiteAction>().Execute(bossController)) {}
 
-            public override bool Execute(Boss2Controller bossController) 
-            {
+            public override bool Execute(Boss2Controller bossController) {
                 Debug.Log("Snake Bite");
                 SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
                 bossController.GetComponent<Boss2Sequences>().BiteVisual(biteSprite);
@@ -33,8 +33,7 @@ namespace Boss2SequenceManager
                                                         Vector2.right, 0f, bossController.AttackStats.playerLayer); // direction vector is irrelevant since it goes 0f distance
                 
                 // if we hit the player
-                if (hit.collider != null && hit.collider.tag =="Player") 
-                {
+                if (hit.collider != null && hit.collider.tag =="Player") {
                     PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
                     if (playerHealth != null) playerHealth.takeDamage(bossController.AttackStats.biteDamage);
                 }
@@ -47,26 +46,24 @@ namespace Boss2SequenceManager
         /// <summary>
         /// Condition to check if the boss can perform a bite attack.
         /// </summary>
-        public class BiteCondition : ConditionNode 
-        {
+        public class BiteCondition : ConditionNode {
             public BiteCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<BiteCondition>().Execute(bossController)) {}
 
-            public override bool Execute(Boss2Controller bossController) 
-            {
+            public override bool Execute(Boss2Controller bossController) {
                 return Time.time > bossController.LastBiteTime + bossController.AttackStats.biteCooldown &&
                        bossController.DistanceToPlayer <= bossController.AttackStats.biteRange;
             }
         }
+        #endregion
 
+        #region TailWhip Attack
         /// <summary>
         /// Represents the tail whip action performed by the boss.
         /// </summary>
-        public class TailWhipAction : ActionNode 
-        {
+        public class TailWhipAction : ActionNode {
             public TailWhipAction(Boss2Controller bossController) : base(boss => boss.GetComponent<TailWhipAction>().Execute(bossController)) {}
 
-            public override bool Execute(Boss2Controller bossController) 
-            {
+            public override bool Execute(Boss2Controller bossController) {
                 Debug.Log("Snake TailWhip");
                 float hitboxHeight = 0.5f;     // Radius of the capsule
                 float detectionHeightOffset = 0.5f; // Vertical offset from the object's position
@@ -90,8 +87,7 @@ namespace Boss2SequenceManager
                     assessTailWhipHit(bossController, hit.collider, ref playerHit);
                 }
                 //check each collider from back hitbox
-                foreach (var hitCollider in backHitColliders)
-                {
+                foreach (var hitCollider in backHitColliders) {
                     assessTailWhipHit(bossController, hitCollider, ref playerHit);
                 }
 
@@ -100,15 +96,13 @@ namespace Boss2SequenceManager
                 return true;   
             }
 
-            private static void assessTailWhipHit(Boss2Controller bossController, Collider2D hitCollider, ref bool playerHit)  //use ref to pass by reference, not value
-            {
+            private static void assessTailWhipHit(Boss2Controller bossController, Collider2D hitCollider, ref bool playerHit) { //use ref to pass by reference, not value
                 Debug.Log("Hit something! " + hitCollider.gameObject.name);
-                if (hitCollider != null && hitCollider.tag == "Player" & !playerHit)
-                {
+                if (hitCollider != null && hitCollider.tag == "Player" & !playerHit) {
                     PlayerHealth playerHealth = hitCollider.GetComponent<PlayerHealth>();
-                    if (playerHealth != null)
-                    {
+                    if (playerHealth != null) {
                         playerHealth.takeDamage(bossController.AttackStats.tailWhipDamage);
+                        bossController.ControllingPlayer = true;
                         hitCollider.GetComponent<PlayerController>()._isDashing = true; //throwing player, so player is dashing
                         hitCollider.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing * -1 * bossController.AttackStats.knockbackForce, 5f);
                         bossController.GetComponent<Boss2Sequences>().StopTailWhip(hitCollider.GetComponent<PlayerController>(), bossController.AttackStats.flyTime);
@@ -122,12 +116,10 @@ namespace Boss2SequenceManager
         /// <summary>
         /// Condition to check if the boss can perform a tail whip attack.
         /// </summary>
-        public class TailWhipCondition : ConditionNode 
-        {
+        public class TailWhipCondition : ConditionNode {
             public TailWhipCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<TailWhipCondition>().Execute(bossController)) {}
 
-            public override bool Execute(Boss2Controller bossController) 
-            {
+            public override bool Execute(Boss2Controller bossController) {
                 if (Time.time <= bossController.LastWhipTime + bossController.AttackStats.tailWhipCooldown)
                     return false;
 
@@ -144,16 +136,16 @@ namespace Boss2SequenceManager
                 return (isPlayerBehind || isPlayerOnBack) && isPlayerInRange;
             }
         }
+        #endregion
 
+        #region Spit Attack
         /// <summary>
         /// Represents the ink spit action performed by the boss.
         /// </summary>
-        public class InkSpitAction : ActionNode
-        {
+        public class InkSpitAction : ActionNode {
             public InkSpitAction(Boss2Controller bossController) : base(boss => boss.GetComponent<InkSpitAction>().Execute(bossController)) {}
 
-            public override bool Execute(Boss2Controller bossController)
-            {
+            public override bool Execute(Boss2Controller bossController) {
                 Debug.Log("Snake InkSpit");
                 bossController.Spitting = true;
                 bossController.GetComponent<Boss2Sequences>().ExecuteSpit(bossController);
@@ -164,27 +156,23 @@ namespace Boss2SequenceManager
         /// <summary>
         /// Condition to check if the boss can perform an ink spit attack.
         /// </summary>
-        public class InkSpitCondition : ConditionNode
-        {
+        public class InkSpitCondition : ConditionNode {
             public InkSpitCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<InkSpitCondition>().Execute(bossController)) {}
 
-            public override bool Execute(Boss2Controller bossController)
-            {
+            public override bool Execute(Boss2Controller bossController) {
                 return Time.time > bossController.LastSpitTime + bossController.AttackStats.spitCooldown &&
                        bossController.DistanceToPlayer >= bossController.AttackStats.minSpitRange &&
                        bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange;
             }
         }
+        #endregion
 
-
-        //CYAN CHARGE ATTACK - imported from boss 1
-        #region Charge Attack
+        #region Charge Attack        (Cyan Charge Attack - Imported from boss 1)
         /// <summary>
         /// Represents the charge action performed by the boss.
         /// COLORED Attack - Cyan
         /// </summary>
-        public class ChargeAction : ActionNode
-        {
+        public class ChargeAction : ActionNode {
             private Vector2 _chargeDir;
 
             public ChargeAction(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
@@ -201,8 +189,7 @@ namespace Boss2SequenceManager
         /// <summary>
         /// Condition to check if the boss can perform a charge attack.
         /// </summary>
-        public class ChargeCondition : ConditionNode
-        {
+        public class ChargeCondition : ConditionNode {
             public ChargeCondition(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss2Controller bossController) {
@@ -299,6 +286,8 @@ namespace Boss2SequenceManager
         }
         #endregion
 
+        #endregion
+
         #region Coroutine Callers
         public void BiteVisual(SpriteRenderer biteSprite) { // shows a "bite sprite" to visualize the attack
             biteSprite.enabled = true;
@@ -332,16 +321,15 @@ namespace Boss2SequenceManager
         private IEnumerator STailWhip(PlayerController pC, float flyTime) {
             yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
             pC._isDashing = false;                     //set current dashing state to false
+            GetComponent<Boss2Controller>().ControllingPlayer = false;
         }
 
-        private IEnumerator Charge(Boss2Controller bossController) 
-        {
+        private IEnumerator Charge(Boss2Controller bossController) {
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
             
             //flashes the boss white a few times to telegraph the charge
-            for (int i = 0; i < delay * 2; i++) 
-            {
+            for (int i = 0; i < delay * 2; i++) {
                 bossController.BossSprite.color = Color.cyan;
                 yield return new WaitForSeconds(delay/4);
                 bossController.BossSprite.color = Color.white;   //for the snake, do yellow

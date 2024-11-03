@@ -78,8 +78,7 @@ namespace Boss4SequenceManager {
         }
         #endregion
 
-        //CYAN CHARGE ATTACK - imported from boss 1
-        #region Charge Attack
+        #region Charge Attack        (Current-Color Charge Attack - Adapted from boss 1)
         /// <summary>
         /// Represents the charge action performed by the boss.
         /// COLORED Attack - Cyan
@@ -394,8 +393,7 @@ namespace Boss4SequenceManager {
         }
 
         //spit abstracted to coroutine to support movement stopping during spit
-        private IEnumerator Spit(Boss4Controller bossController)
-        {
+        private IEnumerator Spit(Boss4Controller bossController) {
             //stop moving - remove all momentum
             bossController.BossRB.velocity = Vector2.zero;
 
@@ -411,15 +409,13 @@ namespace Boss4SequenceManager {
             };
 
             //create three inkSpits at slightly diff targets
-            for (int i = 0; i < 3; i++)
-            {
+            for (int i = 0; i < 3; i++) {
                 //create an inkspit object
                 GameObject inkSpit = Instantiate(bossController.AttackStats.spitProjectilePrefab, bossController.WeaponPosition, Quaternion.identity);
                 SpitProjectileController spitController = inkSpit.GetComponent<SpitProjectileController>();
 
                 //run the Initialize method for the ink spit    
-                if (spitController != null)
-                {
+                if (spitController != null) {
                     spitController.Initialize(bossController.AttackStats, bossController.WeaponPosition, targets[i], bossController.ColorState.getColor(), bossController.VisibleColor);  //shoot projectile at player adjusted for error margin from targets[]
                 }
                 yield return new WaitForSeconds(0.1f);
@@ -431,8 +427,7 @@ namespace Boss4SequenceManager {
             bossController.Spitting = false;  //spit action done --> allow movement again
         }
 
-        private IEnumerator BombLob(Boss4Controller bossController) 
-        {
+        private IEnumerator BombLob(Boss4Controller bossController) {
             //stop moving - remove all momentum
             bossController.BossRB.velocity = Vector2.zero;
             
@@ -458,20 +453,17 @@ namespace Boss4SequenceManager {
         }
 
         //helper method for shooting attacks to make sure boss faces player
-        private void facePlayerDuringAttack(Boss4Controller bossController)
-        {
+        private void facePlayerDuringAttack(Boss4Controller bossController) {
             Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.WeaponPosition.x, 0).normalized;
 
-            if (direction.x != bossController.Facing)
-            { // if the player has moved behind the boss
+            if (direction.x != bossController.Facing) { // if the player has moved behind the boss
                 bossController.transform.localScale = new Vector2(direction.x, 1); // flips the boss to face the player
                 bossController.Facing *= -1;
                 bossController.WeaponPosition = (Vector2)bossController.transform.position + new Vector2(bossController.Facing * bossController.ColliderShift, -0.1f); //used to recalculate WeaponPosition before frame update
             }
         }
 
-        private IEnumerator SkyBeam(Boss4Controller bossController) 
-        {
+        private IEnumerator SkyBeam(Boss4Controller bossController) {
             Transform skyBeamPlaceholder = transform.Find("SkyBeamPlaceholder");
             skyBeamPlaceholder.gameObject.SetActive(true);
 
@@ -479,12 +471,10 @@ namespace Boss4SequenceManager {
             bool playerHit = false;
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);           
 
-            while (elapsedTime < bossController.AttackStats.skyBeamDuration && !playerHit)
-            {
+            while (elapsedTime < bossController.AttackStats.skyBeamDuration && !playerHit) {
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.skyBeamWidth / 2, Vector2.down, 20f, bossController.AttackStats.playerLayer);
                 
-                if (hit.collider != null && hit.collider.CompareTag("Player")) 
-                { 
+                if (hit.collider != null && hit.collider.CompareTag("Player")) { 
                     hit.collider.GetComponent<PlayerHealth>()?.takeDamage(bossController.AttackStats.skyBeamDamage); 
                     playerHit = true; 
                     Debug.Log("Skybeam Hit"); 

@@ -78,6 +78,7 @@ namespace Boss1ColorState
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     PlayerHealth.takeDamage(bossController.AttackStats.slamDamage);
+                    bossController.ControllingPlayer = true;
                     hit.collider.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward
                     hit.collider.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing*bossController.AttackStats.pushBack, 0f);
                     bossController.GetComponent<Boss1Color>().StopThrow(hit.collider.GetComponent<PlayerController>(), bossController.AttackStats.flyTime);
@@ -226,6 +227,7 @@ namespace Boss1ColorState
         private IEnumerator SThrow(PlayerController pC, float flyTime) {
             yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
             pC._isDashing = false;                     //set current dashing state to false
+            GetComponent<Boss1Controller>().ControllingPlayer = false;
         }
 
         private IEnumerator Charge(Boss1Controller bossController) {

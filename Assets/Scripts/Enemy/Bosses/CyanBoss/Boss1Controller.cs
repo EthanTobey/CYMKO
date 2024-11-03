@@ -9,59 +9,34 @@ using System;
 /// <summary>
 /// Controls the behavior of the cyan boss in the game.
 /// </summary>
-public class Boss1Controller : MonoBehaviour
-{
-    [SerializeField] private GameObject _player;                        // player reference for distance checks
-    [SerializeField] private ScriptableBoss1Stats _stats;               // boss stats data
+public class Boss1Controller : AbstractBossController {
+
+
     [SerializeField] private ScriptableBoss1AttackStats _attackStats;   // attack stats data
-    private Rigidbody2D _bossRB;
-    private SpriteRenderer _bossSprite;
-    private Collider2D _col;
 
     # region State Info
     private Boss1Node _behaviorTree;     // behavior tree for boss actions
-    private Vector2 _playerPosition;    // current position of the player
-    private Vector2 _mouthPosition;     // current position of the boss's mouth (i.e. where it attacks from)
-    private float _distanceToPlayer;    // distance from the boss to the player
-    private Vector2 _localScale;        // the local scale of the boss transform
-    private float _colliderShift;
     private float _lastBiteTime;
     private float _lastSlamTime;
     private bool _slamming = false;
-    private float _lastChargeTime;
-    private bool _charging = false;
-    private bool _animating = false;
-    private bool _chargeCanDamage = false;
     #endregion
 
     # region Accessors
-    public Vector2 HeadPosition { get { return _mouthPosition ; } }
+    public Vector2 HeadPosition { get { return _attackPosition ; } }
     public ScriptableBoss1AttackStats AttackStats { get { return _attackStats; } }
-    public int Facing { get { return (int)_localScale.x; } set { _localScale.x = value; } }
     public float LastBiteTime { get { return _lastBiteTime; } set { _lastBiteTime = value; } }
     public float LastSlamTime { get { return _lastSlamTime; } set { _lastSlamTime = value; } }
     public bool Slamming { get { return _slamming; } set { _slamming = value; } }
-    public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
-    public bool Charging { get { return _charging; } set { _charging = value; }}
-    public float DistanceToPlayer { get { return _distanceToPlayer; } }
-    public Vector2 PlayerPosition { get { return _playerPosition; } }
-    public Rigidbody2D BossRB { get { return _bossRB; } }
-    public SpriteRenderer BossSprite { get { return _bossSprite; } }
-    public bool NewCharge { set { _chargeCanDamage = value; } }
     # endregion
     
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    void Start() {
-        _bossRB = GetComponent<Rigidbody2D>();
-        _bossSprite = transform.Find("Sprite").GetComponent<SpriteRenderer>();
-        _col = GetComponent<Collider2D>();
-        _localScale = transform.localScale;
-        _colliderShift = _col.bounds.size.x/2;
+    protected override void Start() {
+        base.Start();
+        _colliderShift = _col.bounds.extents.x;
         _lastBiteTime = 0;
         _lastSlamTime = 0;
-        _lastChargeTime = 0;
 
         _behaviorTree = new SelectorNode(new List<Boss1Node> {
             new SequenceNode(new List<Boss1Node> //claw (i.e. knockback attack) prioritized above basic attack where possible)
@@ -95,8 +70,8 @@ public class Boss1Controller : MonoBehaviour
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
-        _mouthPosition = (Vector2)transform.position + new Vector2(_localScale.x * _colliderShift, -0.2f);
-        _distanceToPlayer = Vector2.Distance(_mouthPosition, _playerPosition);
+        _attackPosition = (Vector2)transform.position + new Vector2(_localScaleX * _colliderShift, -0.2f);
+        _distanceToPlayer = Vector2.Distance(_attackPosition, _playerPosition);
 
         if (!_animating)
             _behaviorTree.Execute(this); // execute the behavior tree if not currently executing slam or charge

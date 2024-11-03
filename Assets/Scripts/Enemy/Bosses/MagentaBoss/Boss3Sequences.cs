@@ -170,14 +170,12 @@ namespace Boss3SequenceManager {
 
         #endregion
 
-        //CYAN CHARGE ATTACK - imported from boss 1
-        #region Charge Attack
+        #region Charge Attack        (Cyan Charge Attack - Imported from boss 1)
         /// <summary>
         /// Represents the charge action performed by the boss.
         /// COLORED Attack - Cyan
         /// </summary>
-        public class ChargeAction : ActionNode
-        {
+        public class ChargeAction : ActionNode {
             private Vector2 _chargeDir;
 
             public ChargeAction(Boss3Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
@@ -195,8 +193,7 @@ namespace Boss3SequenceManager {
         /// <summary>
         /// Condition to check if the boss can perform a charge attack.
         /// </summary>
-        public class ChargeCondition : ConditionNode
-        {
+        public class ChargeCondition : ConditionNode {
             public ChargeCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss3Controller bossController) {

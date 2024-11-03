@@ -10,38 +10,27 @@ using Boss4SequenceManager;
 /// <summary>
 /// Controls the behavior of the yellow boss in the game.
 /// </summary>
-public class Boss4Controller : MonoBehaviour {
-    [SerializeField] private GameObject _player;                            // player reference for distance checks
-    [SerializeField] private ScriptableBoss4AttackStats _attackStats;       // attack stats data
+public class Boss4Controller : AbstractBossController {
+
+    [SerializeField] private ScriptableBoss4AttackStats _attackStats;   // attack stats data
+
     [SerializeField] private GameObject _patrolLeftBound;
     [SerializeField] private GameObject _patrolRightBound;
-    private Rigidbody2D _bossRB;
-    private SpriteRenderer _bossSprite;
-    private Collider2D _col;
 
     # region State Info
     private Boss4Node _behaviorTree;    // behavior tree for boss actions
     private Boss4Color _colorState;     // color state for boss attacks
-    private Vector2 _playerPosition;    // current position of the player
-    private Vector2 _blasterPosition;     // current position of the boss's blaster, may need two depending on sprite/animations
-    private float _distanceToPlayer;    // distance from the boss to the player
-    private int _localXScale;        // the local x-scale of the boss transform -- should always be +/- 1
-    private float _colliderShift;
     private float _lastSlashTime;
     private float _lastSpitTime;
-    private float _lastChargeTime;
     private float _lastSummonTime;
     private float _lastRainTime;
     private float _lastSkyBeamTime;
     private bool _isGrounded = true;    // assume initial grounding since boss starts with gravity, else won't attack until it has flown
-    private bool _charging = false;
     private bool _spitting = false;  //to stop the boss movement while spitting
     private bool _bombLobbing = false;
     private bool _raining = false;
     private bool _transitioningFlight = false;
-    private bool _animating = false;
     private bool _beaming = false;
-    private bool _chargeCanDamage = false;  //charge will set this to true once started
     private float _lastBombTime;
     private float _lastColorSwitch;
     private float _colorSwitchCooldown;
@@ -51,26 +40,18 @@ public class Boss4Controller : MonoBehaviour {
     # endregion
 
     # region Accessors
-    public Vector2 PlayerPosition { get { return _playerPosition; } }
-    public Vector2 WeaponPosition { get { return _blasterPosition; } set { _blasterPosition = value; } }
-    public float DistanceToPlayer { get { return _distanceToPlayer; } }
+    public Vector2 WeaponPosition { get { return _attackPosition; } set { _attackPosition = value; } }
     public ScriptableBoss4AttackStats AttackStats { get { return _attackStats; } }
-    public int Facing { get { return _localXScale; } set { _localXScale = value; } }
-    public SpriteRenderer BossSprite { get { return _bossSprite; } }
     public float LastSlashTime { get { return _lastSlashTime; } set { _lastSlashTime = value; } }
     public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value; } }
     public float LastBombTime { get { return _lastBombTime; } set { _lastBombTime = value; } }
-    public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
     public float LastSummonTime { get { return _lastSummonTime; } set { _lastSummonTime = value; } }
     public float LastRainTime { get { return _lastRainTime; } set { _lastRainTime = value; } }
     public float LastSkyBeamTime { get { return _lastSkyBeamTime; } set { _lastSkyBeamTime = value; } }
     public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
-    public bool Charging { get { return _charging; } set { _charging = value; } }
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public bool BombLobbing { get { return _bombLobbing; } set { _bombLobbing = value; }}
     public bool Beaming { get { return _beaming; } set { _beaming = value; }}
-    public bool NewCharge { set { _chargeCanDamage = value; } }
-    public Rigidbody2D BossRB { get { return _bossRB; } }
     public Boss4Color ColorState { get { return _colorState; } }
     public float LastColorSwitch { get { return _lastColorSwitch; } set { _lastColorSwitch = value; } }
     public float ColorSwitchCooldown { get { return _colorSwitchCooldown; } set { _colorSwitchCooldown = value; } }
@@ -86,12 +67,9 @@ public class Boss4Controller : MonoBehaviour {
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    void Start() {
-        _bossRB = GetComponent<Rigidbody2D>();
-        _bossSprite = GetComponentInChildren<SpriteRenderer>();
-        _col = GetComponent<Collider2D>();
+    protected override void Start() {
+        base.Start();
         _colorState = GetComponent<Boss4Color>();
-        _localXScale = (int)transform.localScale.x;
         _colliderShift = _col.bounds.size.x/2 + _col.offset.x;
         _lastSlashTime = 0;
         _lastColorSwitch = 0;
@@ -156,8 +134,8 @@ public class Boss4Controller : MonoBehaviour {
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
-        _blasterPosition = (Vector2)transform.position + new Vector2(_localXScale*_colliderShift, -0.1f);
-        _distanceToPlayer = Vector2.Distance(_blasterPosition, _playerPosition);
+        _attackPosition = (Vector2)transform.position + new Vector2(_localScaleX*_colliderShift, -0.1f);
+        _distanceToPlayer = Vector2.Distance(_attackPosition, _playerPosition);
 
         if (!_animating) {
             // execute the behavior tree
@@ -180,7 +158,7 @@ public class Boss4Controller : MonoBehaviour {
         Debug.Log("Going Up");
         _bossRB.gravityScale = -2.0f;
         _isGrounded = false;
-        while (_blasterPosition.y < _attackStats.maxAltitude) yield return null;
+        while (_attackPosition.y < _attackStats.maxAltitude) yield return null;
 
         Debug.Log("Floating");
         _transitioningFlight = false; 

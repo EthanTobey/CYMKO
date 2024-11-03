@@ -4,7 +4,9 @@ using UnityEngine;
 
 public class BossHealth : EnemyHealth {
     
-    private EnemyHealthBar healthBar;
+    private EnemyHealthBar _healthBar;
+    private PlayerController _pC;
+    private AbstractBossController _bC;
 
     protected override void Start() {
         color = GetComponent<AbstractColorState>();
@@ -12,11 +14,19 @@ public class BossHealth : EnemyHealth {
         alive = getCurrentHealth() > 0;                                                     // validates health value
 
         sprite = transform.Find("Sprite").GetComponent<SpriteRenderer>();
-        this.healthBar = this.transform.GetChild(0).gameObject.GetComponent<EnemyHealthBar>();
+        this._healthBar = this.transform.GetChild(0).gameObject.GetComponent<EnemyHealthBar>();
+
+        _pC = GameObject.Find("Player").GetComponent<PlayerController>();   //used to disable cc effects when boss dies
     }
 
     public override void takeDamage(int damage) {
         base.takeDamage(damage);
-        healthBar.UpdateHealth(currentHealth, maxHealth);
+        _healthBar.UpdateHealth(currentHealth, maxHealth);
+    }
+
+    public override void Die() {
+        if (GetComponent<AbstractBossController>().ControllingPlayer) // if the boss was ccing the player when it died, disable this
+            _pC._isDashing = false;
+        base.Die();
     }
 }

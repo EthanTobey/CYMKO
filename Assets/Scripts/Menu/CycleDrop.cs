@@ -10,6 +10,7 @@ public class CycleDrop : MonoBehaviour
     [SerializeField] private Button letterKey;
     [SerializeField] private Button cyanKey;
     [SerializeField] private Button yellowKey;
+    [SerializeField] private Button whiteKey;
     [SerializeField] private Button magentaKey;
     private TMP_Dropdown dropdown;
     
@@ -48,24 +49,28 @@ public class CycleDrop : MonoBehaviour
                 cyanKey.interactable = true;
                 yellowKey.interactable = true;
                 magentaKey.interactable = true;
+                whiteKey.interactable = true;
                 letterKey.interactable = false;
                 break;
             case 1: //cycle on, hotkeys off
                 cyanKey.interactable = false;
                 yellowKey.interactable = false;
                 magentaKey.interactable = false;
+                whiteKey.interactable = false;
                 letterKey.interactable = true;
                 break;
             case 2: //cycle on, hotkeys off, scroll wheel
                 cyanKey.interactable = false;
                 yellowKey.interactable = false;
                 magentaKey.interactable = false;
+                whiteKey.interactable = false;
                 letterKey.interactable = false;
                 break;
             default: //cycle on, hotkeys off, scroll wheel
                 cyanKey.interactable = false;
                 yellowKey.interactable = false;
                 magentaKey.interactable = false;
+                whiteKey.interactable = false;
                 letterKey.interactable = false;
                 break;
         }

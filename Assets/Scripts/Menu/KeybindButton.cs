@@ -92,6 +92,8 @@ public class KeybindButton : MonoBehaviour
                 return "9";
             case KeyCode.Alpha0:
                 return "0";
+            case KeyCode.Tab:
+                return "Tab";
             default:
                 return keyString;
         }
@@ -99,7 +101,6 @@ public class KeybindButton : MonoBehaviour
 
     private bool validateKey(KeyCode pressedkey){
         return !(pressedkey == KeyCode.Return ||
-            pressedkey == KeyCode.Tab ||
             pressedkey == KeyCode.Backspace ||
             pressedkey == KeyCode.Delete ||
             pressedkey == KeyCode.CapsLock ||

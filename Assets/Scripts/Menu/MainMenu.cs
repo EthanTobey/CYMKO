@@ -90,6 +90,7 @@ public class MainMenu : MonoBehaviour
             case "8": return KeyCode.Alpha8;
             case "9": return KeyCode.Alpha9;
             case "0": return KeyCode.Alpha0;
+            case "Tab": return KeyCode.Tab;
             default:
                 return KeyCode.Mouse0;
         }

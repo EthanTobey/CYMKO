@@ -1135,6 +1135,10 @@ PrefabInstance:
       propertyPath: colorsUnlocked
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: independentColor
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6542753737071300800, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -1950,6 +1954,10 @@ PrefabInstance:
     - target: {fileID: 1463319894606931922, guid: b222123f7101c734cb3c60fb11e868ae, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -52.264404
+      objectReference: {fileID: 0}
+    - target: {fileID: 1604025950652149434, guid: b222123f7101c734cb3c60fb11e868ae, type: 3}
+      propertyPath: m_AdditionalShaderChannelsFlag
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4438669118285734675, guid: b222123f7101c734cb3c60fb11e868ae, type: 3}
       propertyPath: m_Name

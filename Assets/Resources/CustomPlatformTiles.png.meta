@@ -1,0 +1,897 @@
+fileFormatVersion: 2
+guid: 70657456482882b45b298b32ba86e4ae
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CustomPlatformTiles_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3240
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6df441a9a1d79884383acd5037f70799
+      internalID: 120923896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_1
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 3240
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18e5d8540ece9974491c106b7eb6fe09
+      internalID: -767434978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_2
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 3240
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f108d61cad76ff49aac0110706d0f6e
+      internalID: -276660064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_3
+      rect:
+        serializedVersion: 2
+        x: 3888
+        y: 3240
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e7265f7c2841c364783f8c8b14b09431
+      internalID: 2000114998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_4
+      rect:
+        serializedVersion: 2
+        x: 5184
+        y: 3240
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9861ef88d3dc8b14f9f1ee441c699e2d
+      internalID: 1292073098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_5
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2700
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1b4c9300755b4ed40a942d83782b16ce
+      internalID: 1382749213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_6
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 2700
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 60dff1717f486f94e8e89d4dd3523979
+      internalID: -1465722158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_7
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 2700
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a9e853286d8969740bbfeda7473dd9bb
+      internalID: -671518016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_8
+      rect:
+        serializedVersion: 2
+        x: 3888
+        y: 2700
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f4423b95c8b447a4a91235b83285f2ba
+      internalID: -1048891994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_9
+      rect:
+        serializedVersion: 2
+        x: 5184
+        y: 2700
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12876545bbe2b8841ad52fd91d1813d9
+      internalID: 994485346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2160
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 001fe377a39a52f488a9867767f82a67
+      internalID: -1445144764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_11
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 2160
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0ebe280dfdc1e32409eb1f13fa7dc2b3
+      internalID: 1999209320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_12
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 2160
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 84fce4c5e70dc7940bc423f3cab74f3b
+      internalID: 69805114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_13
+      rect:
+        serializedVersion: 2
+        x: 3888
+        y: 2160
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bb733fe7cfd9504dafe5e2273f27c8f
+      internalID: 847739082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_14
+      rect:
+        serializedVersion: 2
+        x: 5184
+        y: 2160
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0912590cbd9c4d64aa5bdc401f98882c
+      internalID: 1069632400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1620
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1927fdf5a123b2842b33ad46938879b1
+      internalID: -1560503636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_16
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1620
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a1fb74a87397ba8468df2f565ffa7cc7
+      internalID: 1368114318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_17
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 1620
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 567313434e6da054e86fbbefdd67d1b1
+      internalID: 2079692062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_18
+      rect:
+        serializedVersion: 2
+        x: 3888
+        y: 1620
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 302695f2f8a83fc4eac4a8331a43a1b3
+      internalID: 1241424847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_19
+      rect:
+        serializedVersion: 2
+        x: 5184
+        y: 1620
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c282d93e02d6b954c809929634e833dc
+      internalID: 1056312611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1080
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3d120f77007bb3740831efeb7bf469ea
+      internalID: 1586877048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_21
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 1080
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b8ec574c329a3f3459cefb011be9e58b
+      internalID: 2030475044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_22
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 1080
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 966c3224fa4cfa9438a5ee6cc1ee0a0f
+      internalID: 1582677857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_23
+      rect:
+        serializedVersion: 2
+        x: 3888
+        y: 1080
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b89ab29772254b64996a8daa630a0521
+      internalID: 1675499115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_24
+      rect:
+        serializedVersion: 2
+        x: 5184
+        y: 1080
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c86654542ed9353438e6358959fbaa09
+      internalID: 1232892468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 540
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 33a664ba25942684b93dc673ee64cba2
+      internalID: -1390397380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_26
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 540
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 369d82c200f7f874090f93885a5eecde
+      internalID: -355314326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_27
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 540
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98ec8259d2e65d4498ed51a0fe289c8b
+      internalID: -522810030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_28
+      rect:
+        serializedVersion: 2
+        x: 3888
+        y: 540
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 395e84db44ccf004690368178c4f7e1b
+      internalID: -143925691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_29
+      rect:
+        serializedVersion: 2
+        x: 5184
+        y: 540
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a932d9f56e44d464eac0c59061a1dbdd
+      internalID: -558823788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a2b88e6435128f4490a20c3bfae6fcb
+      internalID: 1838604097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_31
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 0
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f43939c47710ac4b993c49c1a1aa49b
+      internalID: 1648474381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_32
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 0
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 19f653f9fed82c4419589eb3298b8022
+      internalID: 1371459405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_33
+      rect:
+        serializedVersion: 2
+        x: 3888
+        y: 0
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2d3bc717dfd3644a87dbb5b12dc55cd
+      internalID: -1716199266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CustomPlatformTiles_34
+      rect:
+        serializedVersion: 2
+        x: 5184
+        y: 0
+        width: 1296
+        height: 540
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3f6a4dad3cd37644ea2b77e48a71aaf6
+      internalID: -1758153718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      CustomPlatformTiles_0: 120923896
+      CustomPlatformTiles_1: -767434978
+      CustomPlatformTiles_10: -1445144764
+      CustomPlatformTiles_11: 1999209320
+      CustomPlatformTiles_12: 69805114
+      CustomPlatformTiles_13: 847739082
+      CustomPlatformTiles_14: 1069632400
+      CustomPlatformTiles_15: -1560503636
+      CustomPlatformTiles_16: 1368114318
+      CustomPlatformTiles_17: 2079692062
+      CustomPlatformTiles_18: 1241424847
+      CustomPlatformTiles_19: 1056312611
+      CustomPlatformTiles_2: -276660064
+      CustomPlatformTiles_20: 1586877048
+      CustomPlatformTiles_21: 2030475044
+      CustomPlatformTiles_22: 1582677857
+      CustomPlatformTiles_23: 1675499115
+      CustomPlatformTiles_24: 1232892468
+      CustomPlatformTiles_25: -1390397380
+      CustomPlatformTiles_26: -355314326
+      CustomPlatformTiles_27: -522810030
+      CustomPlatformTiles_28: -143925691
+      CustomPlatformTiles_29: -558823788
+      CustomPlatformTiles_3: 2000114998
+      CustomPlatformTiles_30: 1838604097
+      CustomPlatformTiles_31: 1648474381
+      CustomPlatformTiles_32: 1371459405
+      CustomPlatformTiles_33: -1716199266
+      CustomPlatformTiles_34: -1758153718
+      CustomPlatformTiles_4: 1292073098
+      CustomPlatformTiles_5: 1382749213
+      CustomPlatformTiles_6: -1465722158
+      CustomPlatformTiles_7: -671518016
+      CustomPlatformTiles_8: -1048891994
+      CustomPlatformTiles_9: 994485346
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

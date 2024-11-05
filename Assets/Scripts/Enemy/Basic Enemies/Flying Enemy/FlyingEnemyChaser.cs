@@ -64,8 +64,14 @@ public class FlyingEnemyChaser : AbstractEnemyChaser {
     /// Controls the chasing behavior of the chaser when aggro
     /// </summary>
     protected override void Chase() {
-        if (Mathf.Abs(horizDistanceToEntity - flyingEnemyStats.minHorizChaseDist) <= 0.25f && Math.Abs(vertDistanceToEntity) <= flyingEnemyStats.maxBombHeight) return;
-        horizontalDirectionToEntity = new Vector2(entityPosition.x, entityPosition.y + flyingEnemyStats.maxBombHeight);  //move towards maxBombHeight above player
+        RaycastHit2D hit = Physics2D.Raycast(chaserPosition, Vector2.down, flyingEnemyStats.maxBombHeight+0.1f, flyingEnemyStats.groundLayer);
+        float hoverLevel;
+        if (hit.collider != null)
+            hoverLevel = hit.point.y + flyingEnemyStats.maxBombHeight;
+        else
+            hoverLevel = transform.position.y - flyingEnemyStats.maxBombHeight;
+        horizontalDirectionToEntity = new Vector2(horizDistanceToEntity > flyingEnemyStats.minHorizChaseDist ? entityPosition.x : chaserPosition.x,
+                                                    Math.Max(hoverLevel,entityPosition.y + flyingEnemyStats.targetBombHeight));  //move above the player
         MoveTowards(horizontalDirectionToEntity);
     }
 
@@ -77,12 +83,13 @@ public class FlyingEnemyChaser : AbstractEnemyChaser {
     /// <param name="target">
     /// the position the chaser is to move towards
     ///</param>
-    protected override void MoveTowards(Vector2 target)
-    {
+    protected override void MoveTowards(Vector2 target) {
+
         Vector2 distToTarget = new Vector2(target.x - chaserPosition.x, target.y - chaserPosition.y);
         Vector2 direction = distToTarget.normalized;
 
-        spriteRenderer.flipX = direction.x < 0;
+        if (horizDistanceToEntity > flyingEnemyStats.minHorizChaseDist)
+            spriteRenderer.flipX = direction.x < 0;
 
         //the normal amount to move based on move speed
         Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? flyingEnemyStats.patrolSpeed : flyingEnemyStats.chaseSpeed) * Time.deltaTime;  //move full distance

@@ -7,6 +7,8 @@ public class ScriptableMoveStats : ScriptableObject {
     [Header("LAYERS")] 
     [Tooltip("Set this to the layer your player is on")]
     public LayerMask PlayerLayer;
+    [Tooltip("Set this to the layer for jump/physics collisions")]
+    public LayerMask ObstacleLayer;
     #endregion
 
     #region Controls

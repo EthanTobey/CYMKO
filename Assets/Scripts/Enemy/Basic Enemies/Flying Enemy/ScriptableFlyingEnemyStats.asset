@@ -24,7 +24,7 @@ MonoBehaviour:
   maxFallSpeed: 0
   groundLayer:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 8
   healthPackPrefab: {fileID: 8929934285703776832, guid: 9beda46780dd5ac4180b70159d40315b, type: 3}
   AttackDamage: 1
   AttackRange: 1.35
@@ -32,6 +32,7 @@ MonoBehaviour:
   bombDamage: 2
   bombCooldown: 2
   maxBombHeight: 4
+  targetBombHeight: 2
   minBombHeight: 1
   bombFlySpeed: 6
   bombHorizError: 1

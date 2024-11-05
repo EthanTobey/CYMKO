@@ -14,20 +14,23 @@ public class ScriptableFlyingEnemyStats : ScriptableMeleeEnemyStats { //inherits
     [Tooltip("Enemy's bomb attack max drop height")]
     public float maxBombHeight = 4;
 
+    [Tooltip("The minimum height above the player the enemy tries to maintain")]
+    public float targetBombHeight = 2;
+
     [Tooltip("Enemy's bomb attack min drop height")]
-    public float minBombHeight = 1f;
+    public float minBombHeight = 1;
 
     [Tooltip("Bomb attack flying speed")]
-    public float bombFlySpeed = 6f;
+    public float bombFlySpeed = 6;
 
     [Tooltip("Horizontal margin of error for bomb dropping")]
-    public float bombHorizError = 1f;
+    public float bombHorizError = 1;
 
     [Tooltip("Explosion radius of bomb attack")]
-    public float bombExplosionRadius = 1f;
+    public float bombExplosionRadius = 1;
 
      [Tooltip("Explosion delay of bomb attack")]
-    public float bombDuration = 0f;
+    public float bombDuration = 0;
 
     [Tooltip("The prefab to make the bomb from")]
     public GameObject bombPrefab;

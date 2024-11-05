@@ -495,7 +495,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1863334165260007765, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: orthographic size
-      value: 11
+      value: 12
       objectReference: {fileID: 0}
     - target: {fileID: 1863334165260007765, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_BackGroundColor.b
@@ -589,10 +589,6 @@ PrefabInstance:
       propertyPath: m_Follow
       value: 
       objectReference: {fileID: 458807241}
-    - target: {fileID: 7941324314043416273, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
-      propertyPath: m_Lens.OrthographicSize
-      value: 11.52
-      objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -9

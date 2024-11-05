@@ -16,7 +16,7 @@ MonoBehaviour:
   chaseSpeed: 5
   minimumChaseDistance: 0.5
   maximumChaseDistance: 6
-  maximumHeightDifference: 1
+  maximumHeightDifference: 5
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 136

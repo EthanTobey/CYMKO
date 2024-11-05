@@ -38,7 +38,7 @@ MonoBehaviour:
   JumpPower: 21
   bonusJumps: 1
   MaxFallSpeed: 25
-  FallAcceleration: 90
+  FallAcceleration: 80
   JumpEndEarlyGravityModifier: 1
   CoyoteTime: 0.15
   JumpBuffer: 0.2

@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: -6918494956087865887}
   - component: {fileID: -5485830292440396059}
   - component: {fileID: 749804929109549867}
+  - component: {fileID: -4514515155797750703}
+  - component: {fileID: 1422172809524442713}
   m_Layer: 6
   m_Name: Projectile Enemy
   m_TagString: Enemy
@@ -193,9 +195,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b7397e4799d33114e94a1d21a0b49d12, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectileEnemyStats: {fileID: 11400000, guid: 7d0bbfd77075f6641ac0bf5ebe814f63, type: 2}
   patrolLeftBound: {fileID: 0}
   patrolRightBound: {fileID: 0}
+  projectileEnemyStats: {fileID: 11400000, guid: 7d0bbfd77075f6641ac0bf5ebe814f63, type: 2}
 --- !u!114 &749804929109549867
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,8 +210,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dac8ef7906212d4a95f062f7348ba1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sprites:
-  - {fileID: 21300000, guid: ee56dbf4c2094ed45a5296088a8b9542, type: 3}
-  - {fileID: 21300000, guid: 5eef9fa2eb2c1b0439c8478840d7a628, type: 3}
-  - {fileID: 21300000, guid: f502bcb30a5a4b84b9fb637e812a738b, type: 3}
-  - {fileID: 21300000, guid: 30feae1f776913f4ea5ef288a8071343, type: 3}
+  spriteLibraries:
+  - {fileID: 7108339969198208228, guid: 78e3ad45049600f47b75742e5d7f05c6, type: 3}
+  - {fileID: 7108339969198208228, guid: bdf3466ff547ad041870a9364486f9a0, type: 3}
+  - {fileID: 7108339969198208228, guid: f2e6e493c6c6da04f8626caead848f27, type: 3}
+  - {fileID: 7108339969198208228, guid: fb6887398c9adda42bb79dc5932f8e5f, type: 3}
+--- !u!114 &-4514515155797750703
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1444731740582356081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c29cff538c195c249b69c6f2236de67b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Library: []
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: f2e6e493c6c6da04f8626caead848f27, type: 3}
+--- !u!114 &1422172809524442713
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1444731740582356081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_CategoryHash: 0
+  m_labelHash: 0
+  m_SpriteKey: 0
+  m_SpriteHash: 235981029

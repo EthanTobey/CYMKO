@@ -374,9 +374,9 @@ namespace Boss4SequenceManager {
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
             for (int i = 0; i < delay * 2; i++) { //flashes the boss white a few times to telegraph the charge
-                bossController.BossSprite.color = Color.white;   
+                bossController.BossSprite.color = Color.gray;   
                 yield return new WaitForSeconds(delay / 4);
-                bossController.BossSprite.color = bossController.VisibleColor;
+                bossController.BossSprite.color = Color.white;
                 yield return new WaitForSeconds(delay / 4);
             }
             bossController.NewCharge = true; //can now deal damage
@@ -416,7 +416,7 @@ namespace Boss4SequenceManager {
 
                 //run the Initialize method for the ink spit    
                 if (spitController != null) {
-                    spitController.Initialize(bossController.AttackStats, bossController.WeaponPosition, targets[i], bossController.ColorState.getColor(), bossController.VisibleColor);  //shoot projectile at player adjusted for error margin from targets[]
+                    spitController.Initialize(bossController.AttackStats, bossController.WeaponPosition, targets[i], bossController.ColorState.getColor());  //shoot projectile at player adjusted for error margin from targets[]
                 }
                 yield return new WaitForSeconds(0.1f);
             }

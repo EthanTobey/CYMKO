@@ -1,10 +1,13 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.U2D.Animation;
 
 public class PlayerColor : AbstractColorState {
     public int colorsUnlocked;
-    [SerializeField] bool independentColor = false;
-    [SerializeField] public ScriptablePlayerAttackStats _atkStats;    //stat values for attack
+    [SerializeField] private bool independentColor = false;
+    [SerializeField] private ScriptablePlayerAttackStats _atkStats;    //stat values for attack
+    [SerializeField] private SpriteLibraryAsset[] spriteLibraries;
+
     private PlayerController controller;
     private PlayerHealth health;
 
@@ -25,8 +28,6 @@ public class PlayerColor : AbstractColorState {
         health = GetComponent<PlayerHealth>();
 
         currentColor = ColorStates.white;
-        //start with white/greyscale as 0
-        sprite.enabled = false; //disables the color-changing part of the sprite initially
 
         //get gameobject for meleeWeapon sprite
         meleeWeapon = transform.Find("MeleeWeapon").gameObject.GetComponent<SpriteRenderer>();  //
@@ -42,26 +43,10 @@ public class PlayerColor : AbstractColorState {
         if(!independentColor)
             colorsUnlocked = StaticGameState.colorsUnlocked;
 
-        if ((int)color <= colorsUnlocked && (int)color >= 0) {  
-            sprite.enabled = true;
+        if ((int)color <= colorsUnlocked && (int)color >= 0) {
             currentColor = color;
             Debug.Log("Current color state: " + currentColor);
-            switch(color) { //for now just switches sprite color, will switch sprite, I'm just lazy
-                case ColorStates.cyan:
-                    sprite.color = Color.cyan;
-                    break;
-                case ColorStates.yellow:
-                    sprite.color = Color.yellow;
-                    break;
-                case ColorStates.magenta:
-                    sprite.color = Color.magenta;
-                    break;
-                case ColorStates.white:
-                    sprite.color = Color.white;
-                    sprite.enabled = false;  //by convention, disable the overlay sprite
-                    break;
-            }
-            //update sprite, animator, and potentially health script
+            spriteLib.spriteLibraryAsset = spriteLibraries[(int)currentColor];
         }
     }
 

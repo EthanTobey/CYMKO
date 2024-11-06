@@ -32,10 +32,15 @@ public class SpitProjectileController : AbstractProjectileController {
     }
 
     //initialize the spit projectile with inputs including nondefault color
-    public void Initialize(AbstractScriptableBossAttackStats attackStats, Vector2 launchPos, Vector2 playerPos, ColorStates spitColor, Color visibleColor) {  
+    public void Initialize(AbstractScriptableBossAttackStats attackStats, Vector2 launchPos, Vector2 playerPos, ColorStates spitColor) {
         Initialize(attackStats, launchPos, playerPos);
         _spitColor = spitColor;  
-        _visibleColor = visibleColor;
+        switch (spitColor) {
+            case ColorStates.cyan: _visibleColor = Color.cyan; break;
+            case ColorStates.yellow: _visibleColor = Color.yellow; break;
+            case ColorStates.magenta: _visibleColor = Color.magenta; break;
+            default: _visibleColor = Color.white; break;
+        }
     }
 
     //set initial velocity with direction to player

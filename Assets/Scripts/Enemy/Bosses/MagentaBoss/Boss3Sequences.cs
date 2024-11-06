@@ -9,7 +9,7 @@ namespace Boss3SequenceManager {
     /// </summary>
     public class Boss3Sequences : MonoBehaviour {
         // damage event trigger for debugging
-        void Update() { if (Input.GetKeyDown(KeyCode.F)) GetComponent<EnemyHealth>().takeDamage(20); }
+        void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
         #region Action Nodes
 
@@ -307,6 +307,12 @@ namespace Boss3SequenceManager {
         #endregion
 
         #region Coroutines
+        private IEnumerator StopKnockback(PlayerController pC, float flyTime) {
+            yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
+            pC._isDashing = false;                     //set current dashing state to false
+            GetComponent<Boss3Controller>().ControllingPlayer = false;
+        }
+
         private IEnumerator Swoop() {
             Boss3Controller bossController = GetComponent<Boss3Controller>();
             bool damageDealt = false;
@@ -435,7 +441,21 @@ namespace Boss3SequenceManager {
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
 
-            yield return new WaitForSeconds(bossController.AttackStats.chargeAttackDuration);
+            float timeCharged = 0;
+            Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
+            while (timeCharged < bossController.AttackStats.chargeAttackDuration) { //knockback + damage on player hit
+                if (bossController.NewCharge && bossController.DistanceToPlayer < 1.5 && bossController.BossCol.IsTouching(playerCol)) {
+                    bossController.Player.GetComponent<PlayerHealth>().takeDamage(bossController.AttackStats.chargeDamage, bossController.AttackStats.chargeColor); //deals color damage to player if in contact during the charge
+                    bossController.NewCharge = false;
+                    bossController.ControllingPlayer = true;
+                    bossController.Player.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward
+                    bossController.Player.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower*1.25f, 0f);
+                    StartCoroutine(StopKnockback(bossController.Player.GetComponent<PlayerController>(), bossController.AttackStats.flyTime));
+                }
+                timeCharged += Time.deltaTime;
+                yield return null;
+            }
+
             bossController.BossSprite.color = Color.gray;
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck

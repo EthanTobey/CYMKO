@@ -15,7 +15,7 @@ namespace Boss1ColorState
         }
         
         void Update() {
-            if (Input.GetKeyDown(KeyCode.Y)) //temporary cheat kill for boss
+            if (Input.GetKeyDown(KeyCode.B)) //temporary cheat kill for boss
                 GetComponent<EnemyHealth>().takeDamage(20);
         }
 
@@ -31,8 +31,7 @@ namespace Boss1ColorState
 
             public override bool Execute(Boss1Controller bossController) {
                 Debug.Log("Bite");
-                SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
-                bossController.GetComponent<Boss1Color>().BiteVisual(biteSprite);
+                //animator call
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
@@ -185,10 +184,6 @@ namespace Boss1ColorState
         #endregion
 
         #region Coroutine Callers
-        public void BiteVisual(SpriteRenderer biteSprite) { // shows a "bite sprite" to visualize the attack
-            biteSprite.enabled = true;
-            StartCoroutine(DisplayBite(biteSprite));
-        }
         
         public void SlamDelay(Boss1Controller bossController, SlamAction SlamNode) {
             StartCoroutine(SDelay(bossController, SlamNode));
@@ -204,10 +199,6 @@ namespace Boss1ColorState
         #endregion
 
         #region Coroutines
-        private IEnumerator DisplayBite(SpriteRenderer biteSprite) { //hides the bite sprite after a short time
-            yield return new WaitForSeconds(0.25f);
-            biteSprite.enabled = false;
-        }
 
         //magic number warning - what are all these floating point numbers?? - where do they come from?? 
         private IEnumerator SDelay(Boss1Controller bossController, SlamAction SlamNode) {
@@ -242,7 +233,21 @@ namespace Boss1ColorState
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
 
-            yield return new WaitForSeconds(bossController.AttackStats.chargeAttackDuration);
+            float timeCharged = 0;
+            Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
+            while (timeCharged < bossController.AttackStats.chargeAttackDuration) { //knockback + damage on player hit
+                if (bossController.NewCharge && bossController.DistanceToPlayer < 1 && bossController.BossCol.IsTouching(playerCol)) {
+                    bossController.Player.GetComponent<PlayerHealth>().takeDamage(bossController.AttackStats.chargeDamage, bossController.AttackStats.chargeColor); //deals color damage to player if in contact during the charge
+                    bossController.NewCharge = false;
+                    bossController.ControllingPlayer = true;
+                    bossController.Player.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward
+                    bossController.Player.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower*1.25f, 0f);
+                    StopThrow(bossController.Player.GetComponent<PlayerController>(), bossController.AttackStats.flyTime);
+                }
+                timeCharged += Time.deltaTime;
+                yield return null;
+            }
+
             bossController.BossSprite.color = Color.gray;
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck

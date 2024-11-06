@@ -17,8 +17,6 @@ public class ScriptableBoss1AttackStats : AbstractScriptableBossAttackStats{ //u
     public int slamDamage = 1;
     [Tooltip("The velocity with which the player is pushed back by the claw attack")]
     public float pushBack = 15f; //this will be a velocity set to the player (effectively forcing a backwards dash on the player)
-    [Tooltip("The time the player flies from the claw attack before regaining control")]
-    public float flyTime = 0.5f;
     [Tooltip("The cooldown for the slam attack to be usable again")]
     public float slamCooldown = 4f;
     

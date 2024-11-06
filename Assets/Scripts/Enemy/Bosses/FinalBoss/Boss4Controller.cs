@@ -139,12 +139,6 @@ public class Boss4Controller : AbstractBossController {
             // execute the behavior tree
             _behaviorTree.Execute(this);
         }
-        //if animating, check if we are charging and should deal charge damage
-        else if (_charging && _chargeCanDamage && _distanceToPlayer < 1.5 && _col.IsTouching(_player.GetComponent<Collider2D>())) 
-        {
-            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.chargeDamage, _colorState.getColor()); //deals damage to player if in contact during the charge
-            _chargeCanDamage = false;
-        }
     }
 
     public IEnumerator Takeoff() 

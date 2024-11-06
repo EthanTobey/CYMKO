@@ -16,5 +16,9 @@ public class EnemyColor : AbstractColorState {
         spriteLib.spriteLibraryAsset = spriteLibraries[(int)currentColor]; // sets enemy spriteLib color to match their color state
 
     }
+    public override void colorShift(ColorStates newColor) {
+        base.colorShift(newColor);
+        spriteLib.spriteLibraryAsset = spriteLibraries[(int)currentColor]; // sets enemy spriteLib color to match their color state
+    }
 
 }

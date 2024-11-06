@@ -36,7 +36,6 @@ public class Boss4Controller : AbstractBossController {
     private float _colorSwitchCooldown;
     private float _lastTakeoff;
     private float _takeoffCooldown;
-    private Color _bossVisibleColor;    //right now just for charge flashing, may remove later if nothing else uses it
     # endregion
 
     # region Accessors
@@ -55,7 +54,6 @@ public class Boss4Controller : AbstractBossController {
     public Boss4Color ColorState { get { return _colorState; } }
     public float LastColorSwitch { get { return _lastColorSwitch; } set { _lastColorSwitch = value; } }
     public float ColorSwitchCooldown { get { return _colorSwitchCooldown; } set { _colorSwitchCooldown = value; } }
-    public Color VisibleColor { get { return _bossVisibleColor; } set { _bossVisibleColor = value; } }
     public bool Raining { get { return _raining; } set { _raining = value; } }
     public GameObject PatrolLeftBound {get {return _patrolLeftBound; } set { _patrolLeftBound = value; }}
     public GameObject PatrolRightBound {get {return _patrolRightBound; } set { _patrolRightBound = value; }}
@@ -140,12 +138,6 @@ public class Boss4Controller : AbstractBossController {
         if (!_animating) {
             // execute the behavior tree
             _behaviorTree.Execute(this);
-        }
-        //if animating, check if we are charging and should deal charge damage
-        else if (_charging && _chargeCanDamage && _distanceToPlayer < 1.5 && _col.IsTouching(_player.GetComponent<Collider2D>())) 
-        {
-            _player.GetComponent<PlayerHealth>().takeDamage(_attackStats.chargeDamage, _colorState.getColor()); //deals damage to player if in contact during the charge
-            _chargeCanDamage = false;
         }
     }
 

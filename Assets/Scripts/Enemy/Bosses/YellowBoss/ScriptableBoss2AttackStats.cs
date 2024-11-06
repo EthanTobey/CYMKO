@@ -26,9 +26,6 @@ public class ScriptableBoss2AttackStats : AbstractScriptableBossAttackStats
   [Tooltip("Knockback force applied to player")]
   public float knockbackForce = 15f;
 
-  [Tooltip("How long the player should fly when knocked back")]
-  public float flyTime = 0.5f;
-
   [Tooltip("Cooldown of tail whip attack")]
   public float tailWhipCooldown = 3f;
 

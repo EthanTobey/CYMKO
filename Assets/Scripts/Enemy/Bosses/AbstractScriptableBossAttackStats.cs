@@ -40,6 +40,9 @@ public abstract class AbstractScriptableBossAttackStats : ScriptableObject
     [Tooltip("The cooldown for the charge attack to be useable again")]
     public float chargeCooldown = 8f;
     
+    [Tooltip("The time the player flies from knockback before regaining control")]
+    public float flyTime = 0.5f;
+
 
     [Header("Ink Spit")]   
 

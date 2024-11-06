@@ -205,6 +205,9 @@ namespace Boss4SequenceManager {
                         boundSetter.PatrolLeftBound = bossController.PatrolLeftBound;
                         boundSetter.PatrolRightBound = bossController.PatrolRightBound;
                     }
+                    EnemyColor minionColor = minion.GetComponent<EnemyColor>();
+                    if (minionColor != null)
+                        minionColor.colorShift(bossController.ColorState.getColor());
                 }
 
                 bossController.LastSummonTime = Time.time;
@@ -331,7 +334,11 @@ namespace Boss4SequenceManager {
         #endregion
 
         #region Coroutines
-
+        private IEnumerator StopKnockback(PlayerController pC, float flyTime) {
+            yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
+            pC._isDashing = false;                     //set current dashing state to false
+            GetComponent<Boss4Controller>().ControllingPlayer = false;
+        }
         private IEnumerator RainCone() {
             Boss4Controller bossController = GetComponent<Boss4Controller>();
             Vector2 newPos = new Vector2(bossController.transform.position.x, bossController.transform.position.y + bossController.AttackStats.levitateHeight);
@@ -374,15 +381,29 @@ namespace Boss4SequenceManager {
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
             for (int i = 0; i < delay * 2; i++) { //flashes the boss white a few times to telegraph the charge
-                bossController.BossSprite.color = Color.white;   
+                bossController.BossSprite.color = Color.gray;   
                 yield return new WaitForSeconds(delay / 4);
-                bossController.BossSprite.color = bossController.VisibleColor;
+                bossController.BossSprite.color = Color.white;
                 yield return new WaitForSeconds(delay / 4);
             }
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower, 0);
 
-            yield return new WaitForSeconds(bossController.AttackStats.chargeAttackDuration);
+                        float timeCharged = 0;
+            Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
+            while (timeCharged < bossController.AttackStats.chargeAttackDuration) { //knockback + damage on player hit
+                if (bossController.NewCharge && bossController.DistanceToPlayer < 1.5 && bossController.BossCol.IsTouching(playerCol)) {
+                    bossController.Player.GetComponent<PlayerHealth>().takeDamage(bossController.AttackStats.chargeDamage, bossController.AttackStats.chargeColor); //deals color damage to player if in contact during the charge
+                    bossController.NewCharge = false;
+                    bossController.ControllingPlayer = true;
+                    bossController.Player.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward
+                    bossController.Player.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower*1.25f, 0f);
+                    StartCoroutine(StopKnockback(bossController.Player.GetComponent<PlayerController>(), bossController.AttackStats.flyTime));
+                }
+                timeCharged += Time.deltaTime;
+                yield return null;
+            }
+
             bossController.BossRB.velocity = Vector2.left * bossController.Facing * 3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
@@ -416,7 +437,7 @@ namespace Boss4SequenceManager {
 
                 //run the Initialize method for the ink spit    
                 if (spitController != null) {
-                    spitController.Initialize(bossController.AttackStats, bossController.WeaponPosition, targets[i], bossController.ColorState.getColor(), bossController.VisibleColor);  //shoot projectile at player adjusted for error margin from targets[]
+                    spitController.Initialize(bossController.AttackStats, bossController.WeaponPosition, targets[i], bossController.ColorState.getColor());  //shoot projectile at player adjusted for error margin from targets[]
                 }
                 yield return new WaitForSeconds(0.1f);
             }

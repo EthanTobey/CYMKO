@@ -5,7 +5,10 @@ using UnityEngine;
 public class BossColor : AbstractColorState {
     [SerializeField] private ColorStates bossColor;
 
-    protected virtual void Start() { 
+    protected override void Awake() { //doesn't use sprite library
+        _rb = GetComponent<Rigidbody2D>();
+        _col = GetComponent<CapsuleCollider2D>();
+
         currentColor = bossColor;
     }
 }

@@ -26,8 +26,7 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController) {
                 Debug.Log("Snake Bite");
-                SpriteRenderer biteSprite = bossController.transform.Find("BiteSprite").GetComponent<SpriteRenderer>();
-                bossController.GetComponent<Boss2Sequences>().BiteVisual(biteSprite);
+                //animator call
                 
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
                                                         Vector2.right, 0f, bossController.AttackStats.playerLayer); // direction vector is irrelevant since it goes 0f distance
@@ -313,10 +312,6 @@ namespace Boss2SequenceManager
         #endregion
 
         #region Coroutines
-        private IEnumerator DisplayBite(SpriteRenderer biteSprite) { //hides the bite sprite after a short time
-            yield return new WaitForSeconds(0.25f);
-            biteSprite.enabled = false;
-        }
 
         private IEnumerator STailWhip(PlayerController pC, float flyTime) {
             yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
@@ -339,7 +334,21 @@ namespace Boss2SequenceManager
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
 
-            yield return new WaitForSeconds(bossController.AttackStats.chargeAttackDuration);
+            float timeCharged = 0;
+            Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
+            while (timeCharged < bossController.AttackStats.chargeAttackDuration) { //knockback + damage on player hit
+                if (bossController.NewCharge && bossController.DistanceToPlayer < 1.5 && bossController.BossCol.IsTouching(playerCol)) {
+                    bossController.Player.GetComponent<PlayerHealth>().takeDamage(bossController.AttackStats.chargeDamage, bossController.AttackStats.chargeColor); //deals color damage to player if in contact during the charge
+                    bossController.NewCharge = false;
+                    bossController.ControllingPlayer = true;
+                    bossController.Player.GetComponent<PlayerController>()._isDashing = true; //after essentially performing the bite attack, forces player into dash backward
+                    bossController.Player.GetComponent<Rigidbody2D>().velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower*1.25f, 0f);
+                    StopTailWhip(bossController.Player.GetComponent<PlayerController>(), bossController.AttackStats.flyTime);
+                }
+                timeCharged += Time.deltaTime;
+                yield return null;
+            }
+
             bossController.BossSprite.color = Color.gray;
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck

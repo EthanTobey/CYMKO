@@ -16,6 +16,8 @@ GameObject:
   - component: {fileID: 7595573667170827851}
   - component: {fileID: 1129659160881750823}
   - component: {fileID: 3064433400199336439}
+  - component: {fileID: 6138589643950683626}
+  - component: {fileID: -5972805078290555851}
   m_Layer: 6
   m_Name: FlyingEnemy
   m_TagString: Enemy
@@ -207,8 +209,38 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2dac8ef7906212d4a95f062f7348ba1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sprites:
-  - {fileID: 21300000, guid: 055e1e41037f2b341b21edfffdd5bca4, type: 3}
-  - {fileID: 21300000, guid: 4eb8f01ce3e2a1f48856fde143bbb131, type: 3}
-  - {fileID: 21300000, guid: 4e5627c0f38555e4ca13afb23b2aa722, type: 3}
-  - {fileID: 21300000, guid: 1372b66c4bcd8b343b779cb3cacdfbef, type: 3}
+  spriteLibraries:
+  - {fileID: 7108339969198208228, guid: 982b1d5400e4a8b4d8a1d831dc27ad7a, type: 3}
+  - {fileID: 7108339969198208228, guid: 0a267ca4491871b4281857ad9af8f989, type: 3}
+  - {fileID: 7108339969198208228, guid: 850154ddb9cee994ba05ba5cf5e7963a, type: 3}
+  - {fileID: 7108339969198208228, guid: b1e1e28f31eeaf04b90edbf11d07f2f9, type: 3}
+--- !u!114 &6138589643950683626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144797626931299202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c29cff538c195c249b69c6f2236de67b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Library: []
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: b1e1e28f31eeaf04b90edbf11d07f2f9, type: 3}
+--- !u!114 &-5972805078290555851
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 144797626931299202}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_CategoryHash: 0
+  m_labelHash: 0
+  m_SpriteKey: 0
+  m_SpriteHash: 235981029

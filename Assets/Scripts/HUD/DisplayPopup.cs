@@ -1,5 +1,5 @@
+using System;
 using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 
@@ -27,6 +27,7 @@ public class DisplayPopup : MonoBehaviour {
     private string _curText;
     private bool _closing; //used to prevent the coroutine from closing if player reenters trigger after leaving before it closed -- technically not necessary, but just in case
 
+    private string[] keyBindNames;
 
     void Start() {
         _popupText = _popup.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
@@ -63,6 +64,68 @@ public class DisplayPopup : MonoBehaviour {
     }
 
     private void fillKeyNames() {
-        //will adapt the work from KeybindButton next submission
+        int level = StaticGameState.colorsUnlocked;
+        bool filling = false;
+        int bindingStart = 0;
+        int bindingLength = 0;
+        for (int j=0; j< _textOptions[level].Length; j++) {
+            if (_textOptions[level][j] == '[') {
+                filling = true;
+                bindingStart = j + 1;
+            } else if (filling && _textOptions[level][j] == ']') {
+                filling = false;
+                bindingLength = j - bindingStart;
+                string binding = _textOptions[level].Substring(bindingStart, bindingLength);
+                if(_playerStats.GetType().GetField(binding) != null) {
+                    KeyCode keyCode = (KeyCode)_playerStats.GetType().GetField(binding).GetValue(_playerStats);
+                    _textOptions[level] = _textOptions[level].Replace('[' + binding + ']', checkForSpecialKeys(keyCode, keyCode.ToString()).ToUpper());
+                }
+            }
+        }
+    }
+
+    private string checkForSpecialKeys(KeyCode keyCode, String keyString) {
+        switch (keyCode) {
+            case KeyCode.Mouse0:
+                return "L Mouse";
+            case KeyCode.Mouse1:
+                return "R Mouse";
+            case KeyCode.Mouse2:
+                return "Mid Mouse";
+            case KeyCode.Space:
+                return "Space";
+            case KeyCode.UpArrow:
+                return "U Arrow";
+            case KeyCode.DownArrow:
+                return "D Arrow";
+            case KeyCode.LeftArrow:
+                return "L Arrow";
+            case KeyCode.RightArrow:
+                return "R Arrow";
+            case KeyCode.Alpha1:
+                return "1";
+            case KeyCode.Alpha2:
+                return "2";
+            case KeyCode.Alpha3:
+                return "3";
+            case KeyCode.Alpha4:
+                return "4";
+            case KeyCode.Alpha5:
+                return "5";
+            case KeyCode.Alpha6:
+                return "6";
+            case KeyCode.Alpha7:
+                return "7";
+            case KeyCode.Alpha8:
+                return "8";
+            case KeyCode.Alpha9:
+                return "9";
+            case KeyCode.Alpha0:
+                return "0";
+            case KeyCode.Tab:
+                return "Tab";
+            default:
+                return keyString;
+        }
     }
 }

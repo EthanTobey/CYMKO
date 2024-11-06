@@ -121,14 +121,17 @@ public class PlayerController : MonoBehaviour, IPlayerController
             && Input.GetKeyDown(_stats.ColorCycleKey)) {
 
             switch (_color.getColor()) {
+                case ColorStates.white:
+                    _color.colorShift(ColorStates.cyan); break;
+
                 case ColorStates.cyan:
-                        _color.colorShift(ColorStates.yellow); break;
+                    _color.colorShift(ColorStates.yellow); break;
 
                 case ColorStates.yellow:
-                        _color.colorShift(ColorStates.magenta); break;
+                    _color.colorShift(ColorStates.magenta); break;
 
                 case ColorStates.magenta:
-                        _color.colorShift(ColorStates.cyan); break;
+                    _color.colorShift(ColorStates.white); break;
             }
         } else if ((_stats.SingleColorSwitch && _stats.ScrollWheel)
             && Time.timeScale != 0f) {
@@ -138,13 +141,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
                     _color.colorShift(NextEnumValue(_color.getColor()));
                 } else if (scroll < 0) {
                     _color.colorShift(PreviousEnumValue(_color.getColor()));
-                }
-                 if (_color.getColor() == ColorStates.white) { //player cannot return to white state so just go one further
-                     if (scroll > 0) {
-                        _color.colorShift(NextEnumValue(_color.getColor()));
-                    } else if (scroll < 0) {
-                        _color.colorShift(PreviousEnumValue(_color.getColor()));
-                    }
                 }
             }
 

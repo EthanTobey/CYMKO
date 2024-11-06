@@ -288,10 +288,6 @@ namespace Boss2SequenceManager
         #endregion
 
         #region Coroutine Callers
-        public void BiteVisual(SpriteRenderer biteSprite) { // shows a "bite sprite" to visualize the attack
-            biteSprite.enabled = true;
-            StartCoroutine(DisplayBite(biteSprite));
-        }
 
         public void ExecuteCharge(Boss2Controller bossController) {
             StartCoroutine(Charge(bossController));

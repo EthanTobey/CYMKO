@@ -310,7 +310,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f54fd1f68f3a4294ab23d5bb52d84b79, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 20
+  maxHealth: 15
   enemyHealthDebug: 0
 --- !u!82 &8488282118171751567
 AudioSource:

@@ -405,7 +405,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56491dbae5e49814abded9f80d124e8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 20
+  maxHealth: 15
   enemyHealthDebug: 0
 --- !u!114 &3534564890153184679
 MonoBehaviour:

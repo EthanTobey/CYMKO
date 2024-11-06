@@ -455,7 +455,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
-  _stats: {fileID: 11400000, guid: fa43f87bb6568aa4c818286b62feb26f, type: 2}
   _attackStats: {fileID: 11400000, guid: 28d138752d33f0b46adf88c2ad194310, type: 2}
 --- !u!114 &379768688666450197
 MonoBehaviour:
@@ -481,7 +480,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56491dbae5e49814abded9f80d124e8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 20
+  maxHealth: 15
   enemyHealthDebug: 0
 --- !u!82 &54943315527212187
 AudioSource:

@@ -24,6 +24,7 @@ MonoBehaviour:
   chargeDelay: 1
   stunDuration: 1.5
   chargeCooldown: 8
+  flyTime: 0.5
   spitProjectilePrefab: {fileID: 5295318216042315459, guid: c4a3de226d2767d49af1ed09c7f781da, type: 3}
   spitPuddlePrefab: {fileID: 5466084046217942158, guid: 84666522d42d34e44b60f1ad54301169, type: 3}
   spitSpeed: 7
@@ -38,7 +39,7 @@ MonoBehaviour:
   spitCooldown: 8
   spitStopMoveDuration: 2
   bombDamage: 2
-  bombCooldown: 3
+  bombCooldown: 2
   bombFlySpeed: 10
   bombExplosionRadius: 2
   bombDuration: 5
@@ -50,7 +51,7 @@ MonoBehaviour:
   clawRange: 12
   clawDamage: 2
   clawCooldown: 5
-  swoopSpeed: 6
+  swoopSpeed: 10
   yTolerance: 0.2
   minFallSpeed: 1
   beakRange: 2
@@ -60,5 +61,6 @@ MonoBehaviour:
   minBombHeight: 1
   bombHorizError: 0.5
   maxAltitude: 5
-  groundTime: 3
+  minGroundTime: 2
+  maxGroundTime: 6
   walkSpeed: 3

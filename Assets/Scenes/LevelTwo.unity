@@ -1265,8 +1265,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bea43ffb90c9c3478a3aed473f7f9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  crumbleWait: 1
-  destroyWait: 1
+  crumbleWait: 0.04
+  destroyWait: 0.5
   shakeIntensity: 0.1
   shakeFrequency: 0.05
 --- !u!50 &545972770
@@ -2008,8 +2008,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bea43ffb90c9c3478a3aed473f7f9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  crumbleWait: 1
-  destroyWait: 1
+  crumbleWait: 0.04
+  destroyWait: 0.5
   shakeIntensity: 0.1
   shakeFrequency: 0.05
 --- !u!1 &876520002
@@ -2059,8 +2059,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bea43ffb90c9c3478a3aed473f7f9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  crumbleWait: 1
-  destroyWait: 1
+  crumbleWait: 0.04
+  destroyWait: 0.5
   shakeIntensity: 0.1
   shakeFrequency: 0.05
 --- !u!50 &876520005
@@ -2836,8 +2836,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bea43ffb90c9c3478a3aed473f7f9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  crumbleWait: 1
-  destroyWait: 1
+  crumbleWait: 0.04
+  destroyWait: 0.5
   shakeIntensity: 0.1
   shakeFrequency: 0.05
 --- !u!50 &1225698684
@@ -3432,8 +3432,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bea43ffb90c9c3478a3aed473f7f9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  crumbleWait: 1
-  destroyWait: 1
+  crumbleWait: 0.04
+  destroyWait: 0.5
   shakeIntensity: 0.1
   shakeFrequency: 0.05
 --- !u!50 &1439820488
@@ -14288,8 +14288,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bea43ffb90c9c3478a3aed473f7f9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  crumbleWait: 1
-  destroyWait: 1
+  crumbleWait: 0.04
+  destroyWait: 0.5
   shakeIntensity: 0.1
   shakeFrequency: 0.05
 --- !u!50 &1896775631
@@ -14882,11 +14882,11 @@ PrefabInstance:
       objectReference: {fileID: 458807242}
     - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.46
+      value: 120.07
       objectReference: {fileID: 0}
     - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -24.91
+      value: -45.22
       objectReference: {fileID: 0}
     - target: {fileID: 5741492133208811796, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -15088,8 +15088,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bea43ffb90c9c3478a3aed473f7f9eb, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  crumbleWait: 1
-  destroyWait: 1
+  crumbleWait: 0.04
+  destroyWait: 0.5
   shakeIntensity: 0.1
   shakeFrequency: 0.05
 --- !u!50 &2091164532

@@ -164,7 +164,8 @@ namespace Boss3SequenceManager {
             public override bool Execute(Boss3Controller bossController) {
                 return Time.time > bossController.LastSpitTime + bossController.AttackStats.spitCooldown &&
                        bossController.DistanceToPlayer >= bossController.AttackStats.minSpitRange &&
-                       bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange;
+                       bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange &&
+                       !bossController.GetComponent<Boss3Sequences>().PlayerInBombRange(bossController);
             }
         }
 
@@ -356,7 +357,8 @@ namespace Boss3SequenceManager {
             Debug.Log("Taking flight");
             bossController.IsGrounded = false;
             bossController.Animating = true;
-            bossController.BossRB.gravityScale = -1;
+            bossController.BossRB.gravityScale = 0;  //reset to 0 gravity - don't want to balloon up
+            bossController.BossRB.velocity = new Vector2(bossController.BossRB.velocity.x, bossController.AttackStats.ascendSpeed);
             while (transform.position.y <= bossController.AttackStats.maxAltitude) yield return null;
 
             Debug.Log("Cruising Altitude");

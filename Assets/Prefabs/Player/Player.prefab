@@ -299,8 +299,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   maxHealth: 10
   maxStamina: 10
-  stamRefillTime: 0.5
-  stamLossTime: 1
+  stamRefillTime: 0.33
+  stamLossTime: 1.5
 --- !u!114 &6291004355313236908
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -722,6 +722,3 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bebe874330f533040aa8ff99d80b86df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxIdleSpeed: 2
-  _maxTilt: 5
-  _tiltSpeed: 20

@@ -166,7 +166,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d67b7f620935744ca7d1a21fb2ffc3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 3
+  maxHealth: 2
   enemyHealthDebug: 0
   _stats: {fileID: 11400000, guid: 7d0bbfd77075f6641ac0bf5ebe814f63, type: 2}
 --- !u!114 &-6918494956087865887
@@ -241,7 +241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_CategoryHash: 0
-  m_labelHash: 0
+  m_CategoryHash: 0.009161512
+  m_labelHash: 2.538427e-25
   m_SpriteKey: 0
   m_SpriteHash: 235981029

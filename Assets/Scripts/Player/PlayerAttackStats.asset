@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9251c6f087e55eb409896620d5a7173e, type: 3}
   m_Name: PlayerAttackStats
   m_EditorClassIdentifier: 
-  damage: 01000000010000000100000001000000
+  damage: 02000000030000000200000004000000
   enemiesLayer:
     serializedVersion: 2
     m_Bits: 576
-  meleeRange: 1
+  meleeRange: 1.5
   knockbackVel: 5
   knockbackTime: 0.2
   dashingPower: 24

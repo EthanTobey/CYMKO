@@ -279,7 +279,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6d67b7f620935744ca7d1a21fb2ffc3f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 2
+  maxHealth: 4
   enemyHealthDebug: 0
   _stats: {fileID: 11400000, guid: fe2539fd910166543b1b92abfa4623d1, type: 2}
 --- !u!114 &-4716033431592016729

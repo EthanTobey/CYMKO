@@ -24,6 +24,7 @@ MonoBehaviour:
   chargeDelay: 1
   stunDuration: 1.5
   chargeCooldown: 8
+  flyTime: 0.5
   spitProjectilePrefab: {fileID: 0}
   spitPuddlePrefab: {fileID: 0}
   spitSpeed: 7
@@ -37,6 +38,12 @@ MonoBehaviour:
   spitTimePerTick: 1
   spitCooldown: 4
   spitStopMoveDuration: 1
+  bombDamage: 2
+  bombCooldown: 3
+  bombFlySpeed: 10
+  bombExplosionRadius: 2
+  bombDuration: 5
+  bombPrefab: {fileID: 0}
   biteRange: 1
   biteCooldown: 1
   biteDamage: 1
@@ -44,5 +51,4 @@ MonoBehaviour:
   slamDelay: 1
   slamDamage: 1
   pushBack: 15
-  flyTime: 0.5
   slamCooldown: 4

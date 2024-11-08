@@ -12,6 +12,8 @@ public class ScriptableBoss2AttackStats : AbstractScriptableBossAttackStats
   public int biteDamage = 1;
   [Tooltip("Cooldown of bite attack")]
   public float biteCooldown = 1f;
+  [Tooltip("Amount of time the boss stops to deliver bite attack")]
+    public float biteStopTime = 1f;
 
   [Header("Tail Whip")]   
   [Tooltip("The attack range of the tail whip attack (back-facing)")]

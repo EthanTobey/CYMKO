@@ -1,3 +1,4 @@
+using UnityEditor.EditorTools;
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "CyanBoss/AttackStats")]
@@ -7,6 +8,9 @@ public class ScriptableBoss1AttackStats : AbstractScriptableBossAttackStats{ //u
     public float biteRange = 1f; //also used as the cutoff distance for where the boss will actively pursue the player
     [Tooltip("The cooldown for the bite attack to be usable again")]
     public float biteCooldown = 1f;
+    [Tooltip("Amount of time the boss stops to deliver bite attack")]
+    public float biteStopTime = 1f;
+    
     [Tooltip("The damage of the bite attack")]
     public int biteDamage = 1;
     [Tooltip("The range of the slam attack")]

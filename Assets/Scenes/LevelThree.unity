@@ -135198,7 +135198,7 @@ MonoBehaviour:
   strikeInterval: 5
   warningDuration: 2
   strikeRadius: 3
-  strikeDamage: 10
+  strikeDamage: 2
   strikeEffectDuration: 1
   isStrikeQueued: 0
 --- !u!82 &1479765614

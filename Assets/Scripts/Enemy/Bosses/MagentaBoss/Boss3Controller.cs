@@ -18,6 +18,7 @@ public class Boss3Controller : AbstractBossController {
     # region State Info
     private Boss3Node _behaviorTree;    // behavior tree for boss actions
     private Vector2 _clawPosition;      // current position of the boss's claws (for the claw attack damage)
+    private Vector2 _bombPosition;   //position on bottom middle of the boss to drop bombs from
     private Vector2 _bossPosition;
     private float _lastClawTime;
     private float _lastBeakTime;
@@ -31,6 +32,7 @@ public class Boss3Controller : AbstractBossController {
     # region Accessors
     public Vector2 HeadPosition { get { return _attackPosition ; } set { _attackPosition = value; } }
     public Vector2 ClawPosition { get { return _clawPosition ; } }
+    public Vector2 BombPosition { get { return _bombPosition ; } }
     public float ColliderShift { get { return _colliderShift; } }
     public Vector2 BossPosition { get { return _bossPosition; } }
     public ScriptableBoss3AttackStats AttackStats { get { return _attackStats; } }
@@ -102,7 +104,8 @@ public class Boss3Controller : AbstractBossController {
         _playerPosition = _player.transform.position;
         _bossPosition = transform.position;
         _attackPosition = (Vector2)transform.position + new Vector2(_localScaleX * _colliderShift, -0.2f);  //-0.2f is tuned height offset 
-        _clawPosition = new Vector2(transform.position.x, _col.bounds.min.y);
+        _clawPosition = new Vector2(transform.position.x + _localScaleX * _colliderShift, _col.bounds.min.y);
+        _bombPosition = new Vector2(transform.position.x, _col.bounds.min.y);
         _distanceToPlayer = Vector2.Distance(_attackPosition, _playerPosition);
 
         if(!_animating) {

@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Collections;
 using UnityEngine;
 
 using static Boss3AI.Boss3Node;
@@ -114,7 +115,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Ink Bomb");
-                GameObject bomb = Instantiate(bossController.AttackStats.bombPrefab, bossController.ClawPosition, Quaternion.identity);  //create a bomb
+                GameObject bomb = Instantiate(bossController.AttackStats.bombPrefab, bossController.BombPosition, Quaternion.identity);  //create a bomb
                 FlyingBombController bombController = bomb.GetComponent<FlyingBombController>();  //get the bomb controller
 
                 //run the Initialize method for the bomb
@@ -164,7 +165,8 @@ namespace Boss3SequenceManager {
             public override bool Execute(Boss3Controller bossController) {
                 return Time.time > bossController.LastSpitTime + bossController.AttackStats.spitCooldown &&
                        bossController.DistanceToPlayer >= bossController.AttackStats.minSpitRange &&
-                       bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange;
+                       bossController.DistanceToPlayer <= bossController.AttackStats.maxSpitRange &&
+                       !bossController.GetComponent<Boss3Sequences>().PlayerInBombRange(bossController);
             }
         }
 
@@ -197,8 +199,6 @@ namespace Boss3SequenceManager {
             public ChargeCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss3Controller bossController) {
-                Debug.Log("Charge Condition - Time: " + (Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown));
-                Debug.Log("IsGrounded: " + bossController.IsGrounded);
                 return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange &&
                         bossController.IsGrounded;   //must be grounded to charge
             }
@@ -319,7 +319,9 @@ namespace Boss3SequenceManager {
 
             while (!IsGrounded(bossController)) {
                 Vector2 swoopDirection = (bossController.PlayerPosition - bossController.ClawPosition).normalized;
-                bossController.BossRB.velocity = swoopDirection * bossController.AttackStats.swoopSpeed;             
+
+                 bossController.BossRB.velocity = swoopDirection * bossController.AttackStats.swoopSpeed;     
+
                 if (bossController.BossRB.velocity.y > -bossController.AttackStats.minFallSpeed)
                     bossController.BossRB.velocity = new Vector2(bossController.BossRB.velocity.x, -bossController.AttackStats.minFallSpeed);
 
@@ -356,7 +358,8 @@ namespace Boss3SequenceManager {
             Debug.Log("Taking flight");
             bossController.IsGrounded = false;
             bossController.Animating = true;
-            bossController.BossRB.gravityScale = -1;
+            bossController.BossRB.gravityScale = 0;  //reset to 0 gravity - don't want to balloon up
+            bossController.BossRB.velocity = new Vector2(bossController.BossRB.velocity.x, bossController.AttackStats.ascendSpeed);
             while (transform.position.y <= bossController.AttackStats.maxAltitude) yield return null;
 
             Debug.Log("Cruising Altitude");

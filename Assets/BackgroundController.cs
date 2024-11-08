@@ -6,7 +6,7 @@ using UnityEngine;
 public class BackgroundController : MonoBehaviour {
     private CinemachineBrain _camBrain;
     private float _baseY;
-    private float _verticalDamping = 1.3f; // at 1, background does not move vertically at all -- the larger the number, the more it moves with the player
+    private float _verticalDamping = 1.3f; // at 1, background does not move vertically relative to the camera -- the larger the number, the more it moves
     private ICinemachineCamera _cam;
 
     void Start() {
@@ -19,8 +19,10 @@ public class BackgroundController : MonoBehaviour {
     void LateUpdate() {
         if (_cam != _camBrain.ActiveVirtualCamera) {
             _cam = _camBrain.ActiveVirtualCamera;
+            transform.position = new Vector3(transform.position.x, _baseY + _camBrain.transform.position.y / _verticalDamping, transform.position.z); //moves at start if respawning
             _baseY = transform.position.y - _camBrain.transform.position.y / _verticalDamping;
         }
-        transform.position = new Vector3(transform.position.x, _baseY + _camBrain.transform.position.y/_verticalDamping, transform.position.z); ;
+        else
+            transform.position = new Vector3(transform.position.x, _baseY + _camBrain.transform.position.y/_verticalDamping, transform.position.z);
     }
 }

@@ -102,7 +102,7 @@ public class Boss3Controller : AbstractBossController {
         _playerPosition = _player.transform.position;
         _bossPosition = transform.position;
         _attackPosition = (Vector2)transform.position + new Vector2(_localScaleX * _colliderShift, -0.2f);  //-0.2f is tuned height offset 
-        _clawPosition = new Vector2(transform.position.x, _col.bounds.min.y);
+        _clawPosition = new Vector2(transform.position.x + _localScaleX * _colliderShift, _col.bounds.min.y);
         _distanceToPlayer = Vector2.Distance(_attackPosition, _playerPosition);
 
         if(!_animating) {

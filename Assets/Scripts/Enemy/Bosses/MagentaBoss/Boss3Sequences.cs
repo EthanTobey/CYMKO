@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Collections;
 using UnityEngine;
 
 using static Boss3AI.Boss3Node;
@@ -198,8 +199,6 @@ namespace Boss3SequenceManager {
             public ChargeCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<ChargeCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss3Controller bossController) {
-                Debug.Log("Charge Condition - Time: " + (Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown));
-                Debug.Log("IsGrounded: " + bossController.IsGrounded);
                 return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange &&
                         bossController.IsGrounded;   //must be grounded to charge
             }
@@ -320,7 +319,9 @@ namespace Boss3SequenceManager {
 
             while (!IsGrounded(bossController)) {
                 Vector2 swoopDirection = (bossController.PlayerPosition - bossController.ClawPosition).normalized;
-                bossController.BossRB.velocity = swoopDirection * bossController.AttackStats.swoopSpeed;             
+
+                 bossController.BossRB.velocity = swoopDirection * bossController.AttackStats.swoopSpeed;     
+
                 if (bossController.BossRB.velocity.y > -bossController.AttackStats.minFallSpeed)
                     bossController.BossRB.velocity = new Vector2(bossController.BossRB.velocity.x, -bossController.AttackStats.minFallSpeed);
 

@@ -31,7 +31,7 @@ MonoBehaviour:
   spitErrorMargin: 0.15
   spitGravityScale: 1
   minSpitRange: 3.5
-  maxSpitRange: 20
+  maxSpitRange: 13
   spitImpactDamage: 2
   spitTickDamage: 1
   spitDuration: 3
@@ -54,6 +54,7 @@ MonoBehaviour:
   swoopSpeed: 10
   yTolerance: 0.2
   minFallSpeed: 1
+  ascendSpeed: 10
   beakRange: 2
   beakDamage: 1
   beakCooldown: 1.5

@@ -6321,11 +6321,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Waypoints.Array.data[1].position.x
-      value: -1.2397809
+      value: 2.3863
       objectReference: {fileID: 0}
     - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Waypoints.Array.data[1].position.y
-      value: -1.9999615
+      value: 1.8098
       objectReference: {fileID: 0}
     - target: {fileID: 1373166469103462392, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Waypoints.Array.data[2].position.x
@@ -6403,22 +6403,6 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -10
       objectReference: {fileID: 0}
-    - target: {fileID: 3346063750517375790, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3346063750517375790, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3346063750517375790, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3346063750517375790, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 4366660292471939892, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Speed
       value: 30
@@ -6479,21 +6463,13 @@ PrefabInstance:
       propertyPath: m_Follow
       value: 
       objectReference: {fileID: 2014834127}
-    - target: {fileID: 7941324314043416273, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
-      propertyPath: m_Lens.FarClipPlane
-      value: 1000
-      objectReference: {fileID: 0}
-    - target: {fileID: 7941324314043416273, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
-      propertyPath: m_Lens.OrthographicSize
-      value: 8
-      objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.55999994
+      value: 4.84
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.06
+      value: 3.94
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.z

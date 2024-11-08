@@ -19,7 +19,7 @@ public class LightningStrike : MonoBehaviour
 
     [Header("Strike Settings")]
     public float strikeRadius = 3f;
-    public float strikeDamage = 10f; 
+    public int strikeDamage = 2; 
     public float strikeEffectDuration = 1f;
 
    
@@ -69,7 +69,7 @@ public class LightningStrike : MonoBehaviour
     private void DealDamage()
     {
 
-        playerHealth.takeDamage(10);
+        playerHealth.takeDamage(strikeDamage);
 
     }
 

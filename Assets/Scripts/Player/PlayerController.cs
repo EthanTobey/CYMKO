@@ -52,7 +52,11 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
         _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
 
-        switch(_stats.ControlScheme) {
+        SwitchControls();
+    }
+
+    public void SwitchControls() { // public call rather than checking every update
+        switch (_stats.ControlScheme) {
             case ScriptableMoveStats.controlSchemes.WAD:
                 HorzAxis = "HorizontalAD";
                 AimVert = KeyCode.W;

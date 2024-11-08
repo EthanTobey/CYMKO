@@ -7,11 +7,15 @@ using TMPro;
 public class ControlSchemeDrop : MonoBehaviour
 {
     [SerializeField] private ScriptableMoveStats moveStats;
+    private PlayerController playerController;
     private TMP_Dropdown dropdown;
     
     void Start(){
         dropdown = this.GetComponent<TMP_Dropdown>();
         dropdown.onValueChanged.AddListener(OnDropdownValueChanged);
+        GameObject player = GameObject.Find("Player");
+        if(player != null)
+            playerController = GameObject.Find("Player").GetComponent<PlayerController>();
     }
 
     public void OnDropdownValueChanged(int val){
@@ -27,5 +31,7 @@ public class ControlSchemeDrop : MonoBehaviour
                 break;
         }
         PlayerPrefs.SetInt("player.controlSchemes",val);
+        if(playerController != null)
+            playerController.SwitchControls();
     }
 }

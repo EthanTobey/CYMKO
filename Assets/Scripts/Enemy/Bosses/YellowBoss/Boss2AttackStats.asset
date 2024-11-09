@@ -24,26 +24,32 @@ MonoBehaviour:
   chargeDelay: 1
   stunDuration: 1.5
   chargeCooldown: 8
+  flyTime: 0.5
   spitProjectilePrefab: {fileID: 5295318216042315459, guid: c4a3de226d2767d49af1ed09c7f781da, type: 3}
   spitPuddlePrefab: {fileID: 5466084046217942158, guid: 84666522d42d34e44b60f1ad54301169, type: 3}
   spitSpeed: 7
   spitErrorMargin: 0.15
   spitGravityScale: 1
   minSpitRange: 3.5
-  maxSpitRange: 20
-  spitImpactDamage: 2
+  maxSpitRange: 10
+  spitImpactDamage: 1
   spitTickDamage: 1
-  spitDuration: 3
+  spitDuration: 2
   spitTimePerTick: 1
-  spitCooldown: 4
+  spitCooldown: 5
   spitStopMoveDuration: 1
+  bombDamage: 2
+  bombCooldown: 3
+  bombFlySpeed: 10
+  bombExplosionRadius: 2
+  bombDuration: 5
+  bombPrefab: {fileID: 0}
   biteRange: 1
   biteDamage: 1
   biteCooldown: 1
   tailWhipRange: 2
   tailWhipDamage: 2
   tailWhipDelay: 1
-  knockbackForce: 50
-  flyTime: 0.5
+  knockbackForce: 45
   tailWhipCooldown: 3
   turnReactionTime: 1

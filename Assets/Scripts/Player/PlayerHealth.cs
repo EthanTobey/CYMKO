@@ -67,6 +67,7 @@ public class PlayerHealth : AbstractHealth
             this.Die();
     }
 
+    //Used to give player I-Frames
     public void SetInvulnerable(bool invulnerable) {
         this.invulnerable = invulnerable;
     }
@@ -83,7 +84,6 @@ public class PlayerHealth : AbstractHealth
         StaticGameState.playerStamina = stam;
     }
 
-    //Used to give player I-Frames
     public override void Die(){
         base.Die();
         ResetPlayerStats();

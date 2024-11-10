@@ -33,6 +33,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     public Vector2 FrameInput => _frameInput.Move;
     public event Action<bool, float> GroundedChanged;
     public event Action Jumped;
+    public event Action Fall;
 
     #endregion
 
@@ -318,6 +319,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
             var inAirGravity = _stats.FallAcceleration;
             if (_endedJumpEarly && _frameVelocity.y > 0) inAirGravity *= _stats.JumpEndEarlyGravityModifier;
             _frameVelocity.y = Mathf.MoveTowards(_frameVelocity.y, -_stats.MaxFallSpeed, inAirGravity * Time.fixedDeltaTime);
+            if (_frameVelocity.y < 0)
+                Fall?.Invoke();
         }
     }
 
@@ -351,5 +354,7 @@ public interface IPlayerController
     public event Action<bool, float> GroundedChanged;
 
     public event Action Jumped;
+
+    public event Action Fall;
     public Vector2 FrameInput { get; }
 }

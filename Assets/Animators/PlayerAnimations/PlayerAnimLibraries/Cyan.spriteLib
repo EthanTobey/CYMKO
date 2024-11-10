@@ -156,22 +156,62 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: jump_0
       m_Hash: 802739353
-      m_Sprite: {fileID: 107597312, guid: 9e0192bf500c4a24b8e1c32305641d95, type: 3}
-      m_FromMain: 0
+      m_Sprite: {fileID: -1020462313, guid: 7d3cc845adc07c5479b4189d6cdf75b1, type: 3}
+      m_FromMain: 1
       m_SpriteOverride: {fileID: 107597312, guid: 9e0192bf500c4a24b8e1c32305641d95, type: 3}
     - m_Name: jump_1
       m_Hash: 417326095
-      m_Sprite: {fileID: 1009003462, guid: 9e0192bf500c4a24b8e1c32305641d95, type: 3}
-      m_FromMain: 0
+      m_Sprite: {fileID: -1345281359, guid: 7d3cc845adc07c5479b4189d6cdf75b1, type: 3}
+      m_FromMain: 1
       m_SpriteOverride: {fileID: 1009003462, guid: 9e0192bf500c4a24b8e1c32305641d95, type: 3}
     m_FromMain: 1
     m_EntryOverrideCount: 2
   - m_Name: Melee
     m_Hash: 237393061
     m_CategoryList: []
-    m_OverrideEntries: []
+    m_OverrideEntries:
+    - m_Name: melee_0
+      m_Hash: 719882547
+      m_Sprite: {fileID: 1062077225, guid: 3ae36ec635940d147a771eafe5f2a2aa, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: -112435547, guid: 9bba30231b3d6694f8e1a60e26391a68, type: 3}
+    - m_Name: melee_1
+      m_Hash: 502249893
+      m_Sprite: {fileID: 1302255127, guid: 3ae36ec635940d147a771eafe5f2a2aa, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: -797349633, guid: 9bba30231b3d6694f8e1a60e26391a68, type: 3}
+    - m_Name: melee_2
+      m_Hash: 82241567
+      m_Sprite: {fileID: 160144652, guid: 3ae36ec635940d147a771eafe5f2a2aa, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 1333380031, guid: 9bba30231b3d6694f8e1a60e26391a68, type: 3}
+    - m_Name: melee_3
+      m_Hash: 870439049
+      m_Sprite: {fileID: 1299889993, guid: 3ae36ec635940d147a771eafe5f2a2aa, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 2033495770, guid: 9bba30231b3d6694f8e1a60e26391a68, type: 3}
+    - m_Name: melee_4
+      m_Hash: 763710762
+      m_Sprite: {fileID: 875945171, guid: 3ae36ec635940d147a771eafe5f2a2aa, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 1274231666, guid: 9bba30231b3d6694f8e1a60e26391a68, type: 3}
+    - m_Name: melee_5
+      m_Hash: 444759484
+      m_Sprite: {fileID: -773611335, guid: 3ae36ec635940d147a771eafe5f2a2aa, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 1198712874, guid: 9bba30231b3d6694f8e1a60e26391a68, type: 3}
+    - m_Name: melee_6
+      m_Hash: 59452422
+      m_Sprite: {fileID: 1906312238, guid: 3ae36ec635940d147a771eafe5f2a2aa, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 94260366, guid: 9bba30231b3d6694f8e1a60e26391a68, type: 3}
+    - m_Name: melee_7
+      m_Hash: 881597584
+      m_Sprite: {fileID: 330926630, guid: 3ae36ec635940d147a771eafe5f2a2aa, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 867457254, guid: 9bba30231b3d6694f8e1a60e26391a68, type: 3}
     m_FromMain: 1
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 8
   m_PrimaryLibraryGUID: 356f83f6875722e4983374a14535e399
-  m_ModificationHash: 638664377165088538
+  m_ModificationHash: 638668360859007016
   m_Version: 1

@@ -4,15 +4,16 @@ using UnityEngine.U2D.Animation;
 
 public class PlayerColor : AbstractColorState {
     public int colorsUnlocked;
-    [SerializeField] private bool independentColor = false;
+    [SerializeField] private bool _independentColor = false;
     [SerializeField] private ScriptablePlayerAttackStats _atkStats;    //stat values for attack
-    [SerializeField] private SpriteLibraryAsset[] spriteLibraries;
+    [SerializeField] private SpriteLibraryAsset[] _spriteLibraries;
 
-    private PlayerController controller;
-    private PlayerHealth health;
+    private PlayerController _controller;
+    private PlayerHealth _health;
 
-    private SpriteRenderer aoeSprite;  //temporary until aoe animation
-    private SpriteRenderer meleeWeapon;
+    private SpriteRenderer _aoeSprite;  //temporary until aoe animation
+    private SpriteRenderer _meleeWeapon;
+    private Animator _anim;
 
 
     //dashing variables
@@ -24,37 +25,38 @@ public class PlayerColor : AbstractColorState {
 
     //this will have access to the sprites and animator as needed
     private void Start() {
-        controller = GetComponent<PlayerController>();
-        health = GetComponent<PlayerHealth>();
+        _controller = GetComponent<PlayerController>();
+        _health = GetComponent<PlayerHealth>();
 
         currentColor = ColorStates.white;
 
-        //get gameobject for meleeWeapon sprite
-        meleeWeapon = transform.Find("MeleeWeapon").gameObject.GetComponent<SpriteRenderer>();  //
-        meleeWeapon.enabled = false;
+        //get gameobject for _meleeWeapon sprite
+        _meleeWeapon = transform.Find("MeleeWeapon").gameObject.GetComponent<SpriteRenderer>();  //
+        _meleeWeapon.enabled = false;
 
         //get aoe sprite - start invisible
-        aoeSprite = transform.Find("AOE-Circle").gameObject.GetComponent<SpriteRenderer>();  //get the explosionSprite
-        aoeSprite.enabled = false;  //make sure the explosion starts hidden
+        _aoeSprite = transform.Find("AOE-Circle").gameObject.GetComponent<SpriteRenderer>();  //get the explosionSprite
+        _aoeSprite.enabled = false;  //make sure the explosion starts hidden
+
+        _anim = spriteLib.GetComponent<Animator>();
     }
 
-
     public override void colorShift(ColorStates color) {
-        if(!independentColor)
+        if(!_independentColor)
             colorsUnlocked = StaticGameState.colorsUnlocked;
 
         if ((int)color <= colorsUnlocked && (int)color >= 0) {
             currentColor = color;
             Debug.Log("Current color state: " + currentColor);
-            spriteLib.spriteLibraryAsset = spriteLibraries[(int)currentColor];
+            spriteLib.spriteLibraryAsset = _spriteLibraries[(int)currentColor];
         }
     }
 
     public void melee() {
         Vector2 dir = new Vector2(transform.localScale.x, 0); //attack direction follows player's movement, we can change this to follow the mouse or depend on different keybinds
         Vector2 meleePos = new Vector2(transform.position.x + dir.x*_col.size.x/2, transform.position.y);
-        StartCoroutine(ShowMelee()); //will replace with an animator call
-        RaycastHit2D hit = Physics2D.CircleCast(meleePos, _atkStats.meleeRange, dir, 0f, _atkStats.enemiesLayer);  //hits first enemy in the range
+        StartCoroutine(ShowMelee());
+        RaycastHit2D hit = Physics2D.CircleCast(meleePos, _col.size.y*0.45f, dir, _atkStats.meleeRange, _atkStats.enemiesLayer);  //hits first enemy in range in front of player
         if(hit.collider != null) {    
             EnemyHealth EnemyHealth = hit.collider.GetComponent<EnemyHealth>(); //get EnemyHealth from hit collider
             if(EnemyHealth != null) {
@@ -70,39 +72,32 @@ public class PlayerColor : AbstractColorState {
         }
     }
     private IEnumerator ShowMelee() {
-        Vector2 weaponPos;
-        meleeWeapon.enabled = true;
-        while (meleeWeapon.transform.localRotation.z > 0) {
-            weaponPos = new Vector2(transform.position.x-0.04f*transform.localScale.x, transform.position.y-0.1f);
-            meleeWeapon.transform.RotateAround(weaponPos, transform.localScale.x*Vector3.forward, -150*Time.deltaTime*4);
-            yield return null;
-        }
-        meleeWeapon.transform.localEulerAngles = new Vector3 (0,0,150);
-        meleeWeapon.transform.localPosition = new Vector2(0.11f, 0.17f);
-        meleeWeapon.enabled = false;
+        _anim.SetBool("Meleeing", true);
+        yield return new WaitForSeconds(5/12f); // melee frames / fps of animation
+        _anim.SetBool("Meleeing", false);
     }
 
     public void colorAttack(bool AimingUp) {
-        int ink = health.getStamina();
+        int ink = _health.getStamina();
         switch (currentColor) {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
                 if(ink >= _atkStats.dashInk && _canDash) {
                     PerformCyanAttack(); //dash
-                    health.setStamina(ink - _atkStats.dashInk);
+                    _health.setStamina(ink - _atkStats.dashInk);
                 }
                 break;
 
             case ColorStates.yellow:
                 if (ink >= _atkStats.projectileInk) {
                     PerformYellowAttack(AimingUp); //projectile
-                    health.setStamina(ink - _atkStats.projectileInk);
+                    _health.setStamina(ink - _atkStats.projectileInk);
                 }
                 break;
 
             case ColorStates.magenta:
                 if (ink >= _atkStats.AOEInk) {
                     PerformMagentaAttack(); //aoe attack
-                    health.setStamina(health.getStamina() - _atkStats.AOEInk);
+                    _health.setStamina(_health.getStamina() - _atkStats.AOEInk);
                 }
                 break;
         }
@@ -111,16 +106,16 @@ public class PlayerColor : AbstractColorState {
     public void PerformCyanAttack() {
         if (_canDash) {
             _canDash = false;                                                                           //sets candash to false so player cant spam
-            controller._isDashing = true;                                                                          //sets current dashing state to true
+            _controller._isDashing = true;                                                                          //sets current dashing state to true
             tr.emitting = true;                                                                        //enable trail renderer to visualize dash
 
             //disable collisions with enemies while dashing
             IgnoreEnemyCollisions(true); // basic enemy collisions already disabled, but this is still needed for bosses
-            health.SetInvulnerable(true);  //start I-Frames
+            _health.SetInvulnerable(true);  //start I-Frames
             _dashingDir = new Vector2(transform.localScale.x, 0);  //no need to collect inputs
             _rb.velocity = new Vector2(transform.localScale.x * _atkStats.dashingPower, 0f);             //dash
             StartCoroutine(StopDash());
-            if (controller._isDashing)
+            if (_controller._isDashing)
             {
                 _rb.velocity = _dashingDir.normalized * _atkStats.dashingPower;  //continue applying dash velocity while still dashing
             }
@@ -145,9 +140,9 @@ public class PlayerColor : AbstractColorState {
     private IEnumerator StopDash() {
         yield return new WaitForSeconds(_atkStats.dashingTime);        //wait for dash to finish
         IgnoreEnemyCollisions(false);                               //re-enable enemy collisions
-        health.SetInvulnerable(false);                              //end I-Frames
+        _health.SetInvulnerable(false);                              //end I-Frames
         tr.emitting = false;                                        //turn off trail
-        controller._isDashing = false;                                         //set current dashing state to false
+        _controller._isDashing = false;                                         //set current dashing state to false
         yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
         _canDash = true;                                            // set candash to true after cooldown finish
     }
@@ -190,9 +185,9 @@ public class PlayerColor : AbstractColorState {
 
     //helper coroutine to show and hide aoe sprite
     private IEnumerator ShowAOE() {
-        aoeSprite.enabled = true;  //show the explosion
+        _aoeSprite.enabled = true;  //show the explosion
         yield return new WaitForSeconds(0.15f);
-        aoeSprite.enabled = false;  //despawn the bomb
+        _aoeSprite.enabled = false;  //despawn the bomb
     }
 
     
@@ -200,7 +195,7 @@ public class PlayerColor : AbstractColorState {
     //If player is dashing and touches enemy, enemy takes damage -- REQUIRES THE SECOND TRIGGER COLLIDER
     private void OnTriggerEnter2D(Collider2D other) {
         //if dashing
-        if (controller._isDashing) {
+        if (_controller._isDashing) {
             //if hit enemy
             if (other != null && other.gameObject.CompareTag("Enemy")) { 
                 EnemyHealth EnemyHealth = other.GetComponent<Collider2D>().GetComponent<EnemyHealth>();

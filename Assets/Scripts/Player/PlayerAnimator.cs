@@ -33,13 +33,14 @@ public class PlayerAnimator : MonoBehaviour {
 
     private void OnEnable() {
         _player.Jumped += OnJumped;
+        _player.Fall += OnFall;
         _player.GroundedChanged += OnGroundedChanged;
 
         //_moveParticles.Play();
     }
 
     private void OnDisable() {
-        _player.Jumped -= OnJumped;
+        _player.Fall -= OnFall;
         _player.GroundedChanged -= OnGroundedChanged;
 
         //_moveParticles.Stop();
@@ -74,6 +75,11 @@ public class PlayerAnimator : MonoBehaviour {
         } */ //particle systems not currently established
     }
 
+    private void OnFall() {
+        _anim.SetTrigger(FallKey);
+        _anim.ResetTrigger(JumpKey);
+    }
+
     private void OnGroundedChanged(bool grounded, float impact) {
         _grounded = grounded;
 
@@ -82,6 +88,7 @@ public class PlayerAnimator : MonoBehaviour {
             //SetColor(_landParticles);
 
             _anim.SetTrigger(GroundedKey);
+            _anim.ResetTrigger(FallKey);
             //_audio.PlayOneShot(_footsteps[Random.Range(0, _footsteps.Length)]);
             //_moveParticles.Play();
 
@@ -107,5 +114,6 @@ public class PlayerAnimator : MonoBehaviour {
 
     private static readonly int GroundedKey = Animator.StringToHash("Grounded");
     private static readonly int JumpKey = Animator.StringToHash("Jump");
+    private static readonly int FallKey = Animator.StringToHash("Fall");
     private static readonly int RunKey = Animator.StringToHash("Running");
 }

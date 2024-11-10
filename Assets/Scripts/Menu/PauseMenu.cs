@@ -5,10 +5,10 @@ using UnityEngine.SceneManagement;
 
 public class PauseMenu : MonoBehaviour
 {
-    private GameObject defaultMenu;
-    private GameObject audioMenu;
-    private GameObject controlsMenu;    
-    private bool menuActive;
+    protected GameObject defaultMenu;
+    protected GameObject audioMenu;
+    protected GameObject controlsMenu;    
+    protected bool menuActive;
 
     void Start(){
         //get the child menu pages from the main menu container 

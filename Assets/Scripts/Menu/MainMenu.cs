@@ -6,7 +6,7 @@ using System;
 using System.Reflection;
 using TMPro;
 
-public class MainMenu : MonoBehaviour
+public class MainMenu : PauseMenu
 {
 
     [SerializeField] private ScriptableMoveStats moveStats;
@@ -20,6 +20,21 @@ public class MainMenu : MonoBehaviour
             cycleDropReset();
             controlSchemeReset();
         }
+    }
+
+    void Start(){
+        //get the child menu pages from the main menu container 
+        //DON'T MESS WITH THE MENU ORDER!!! This will be a prefab
+        //so PLEASE don't mess with it
+        defaultMenu = this.transform.GetChild(1).gameObject;
+        audioMenu = this.transform.GetChild(2).gameObject;
+        controlsMenu = this.transform.GetChild(3).gameObject;
+        //we want the menu to start off hidden, and the timeScale to start off at 1
+        pause();
+    }
+
+    public void Update(){
+
     }
 
     public void PlayButton()

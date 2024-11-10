@@ -39,11 +39,8 @@ public class Portal : MonoBehaviour
                 sceneID = "MagentaBossRoom";
             } 
             
-        } else {
-            if(StaticGameState.getBossRoomUnlocked(8) && StaticGameState.colorsUnlocked < 4) { // colorsUnlocked == 4 when game boss is defeated
-                sceneID = "ScientistBossRoom";
-            } 
         }
+
         if (other.GetComponent<PlayerController>() != null){
             other.gameObject.SetActive(false); //disappears when teleporting
             Transfer();

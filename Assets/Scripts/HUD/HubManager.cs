@@ -6,9 +6,15 @@ public class HubManager : MonoBehaviour {
     [SerializeField] GameObject[] _portals;
 
     void Start() {
-        for (int i=0; i<StaticGameState.colorsUnlocked+1; i++) {
-            if (i < 3) //StaticGameState.colorUnlocked goes up to 4, we could add a fourth end-game portal for this
+        if (StaticGameState.colorsUnlocked < 3)
+            for (int i=0; i<StaticGameState.colorsUnlocked+1; i++) {
                 _portals[i].gameObject.SetActive(true);
+            }
+        else {
+            for (int i=0; i<3; i++)
+                _portals[i].gameObject.SetActive(false);
+            // Could spawn boss to the room here to run some dialogue before revealing final portals or something
+            //_portals[4].gameObject.SetActive(true); // the end-game portal -- uncomment this once added to scene
         }
     }
 }

@@ -18,7 +18,7 @@ public class DisplayPopup : MonoBehaviour {
 
     [Tooltip("An array of options, the text at each index will be displayed when the corresponding boss has been beaten"
         + "\nUse the notation of [KeybindName] to reference keybinds with the relevant name from ScriptableMoveStats")]
-    [SerializeField] private string[] _textOptions;
+    [SerializeField] [TextArea] private string[] _textOptions;
 
     [Tooltip("For reading keybinds")]
     [SerializeField] private ScriptableMoveStats _playerStats;

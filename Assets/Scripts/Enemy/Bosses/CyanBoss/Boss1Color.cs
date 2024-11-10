@@ -32,13 +32,8 @@ namespace Boss1ColorState
             public override bool Execute(Boss1Controller bossController) {
                 Debug.Log("Bite");
                 //animator call
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
-                if(hit.collider != null && hit.collider.tag == "Player") {
-                    PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    if(PlayerHealth != null)
-                        PlayerHealth.takeDamage(bossController.AttackStats.biteDamage);
-                }
-                bossController.LastBiteTime = Time.time;
+                bossController.Biting = true;   //for animations
+                bossController.GetComponent<Boss1Color>().ExecuteBite(bossController);
                 return true;
             }
         }
@@ -185,6 +180,10 @@ namespace Boss1ColorState
 
         #region Coroutine Callers
         
+        public void ExecuteBite(Boss1Controller bossController) {
+            StartCoroutine(Bite(bossController));
+        }
+
         public void SlamDelay(Boss1Controller bossController, SlamAction SlamNode) {
             StartCoroutine(SDelay(bossController, SlamNode));
         }
@@ -199,6 +198,27 @@ namespace Boss1ColorState
         #endregion
 
         #region Coroutines
+
+        private IEnumerator Bite(Boss1Controller bossController) {
+            //stop moving - remove all velocity
+            bossController.BossRB.velocity = Vector2.zero;
+            
+            //wait 2/3 of stop time for windup
+            yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 1.5f);
+
+            RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
+                if(hit.collider != null && hit.collider.tag == "Player") {
+                    PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
+                    if(PlayerHealth != null)
+                        PlayerHealth.takeDamage(bossController.AttackStats.biteDamage);
+                }
+                bossController.LastBiteTime = Time.time;
+
+            //wait remaining 1/3 stop time for recovery
+            yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 3);
+            
+            bossController.Biting = false;  //no longer animating
+        }
 
         //magic number warning - what are all these floating point numbers?? - where do they come from?? 
         private IEnumerator SDelay(Boss1Controller bossController, SlamAction SlamNode) {

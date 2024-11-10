@@ -26,18 +26,8 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController) {
                 Debug.Log("Snake Bite");
-                //animator call
-                
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, 
-                                                        Vector2.right, 0f, bossController.AttackStats.playerLayer); // direction vector is irrelevant since it goes 0f distance
-                
-                // if we hit the player
-                if (hit.collider != null && hit.collider.tag =="Player") {
-                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    if (playerHealth != null) playerHealth.takeDamage(bossController.AttackStats.biteDamage);
-                }
-                
-                bossController.LastBiteTime = Time.time;
+                bossController.Biting = true;  //for animations
+                bossController.GetComponent<Boss2Sequences>().ExecuteBite(bossController);
                 return true;
             }
         }
@@ -289,6 +279,9 @@ namespace Boss2SequenceManager
 
         #region Coroutine Callers
 
+        public void ExecuteBite(Boss2Controller bossController) {
+            StartCoroutine(Bite(bossController));
+        }
         public void ExecuteCharge(Boss2Controller bossController) {
             StartCoroutine(Charge(bossController));
         }
@@ -308,6 +301,28 @@ namespace Boss2SequenceManager
         #endregion
 
         #region Coroutines
+
+        private IEnumerator Bite(Boss2Controller bossController) {
+            //stop moving - remove all velocity
+            bossController.BossRB.velocity = Vector2.zero;
+            //wait 2/3 of stop time for windup
+            yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 1.5f);
+            
+
+
+            RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
+            if(hit.collider != null && hit.collider.tag == "Player") {
+                PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
+                if(PlayerHealth != null)
+                    PlayerHealth.takeDamage(bossController.AttackStats.biteDamage);
+            }
+
+            //wait remaining 1/3 stop time for recovery
+            yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 3);
+            
+            bossController.Biting = false;  //no longer animating
+            bossController.LastBiteTime = Time.time;
+        }
 
         private IEnumerator STailWhip(PlayerController pC, float flyTime) {
             yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward

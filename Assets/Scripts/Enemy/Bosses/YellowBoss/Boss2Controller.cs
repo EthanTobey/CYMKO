@@ -18,6 +18,7 @@ public class Boss2Controller : AbstractBossController {
     private Vector2 _tailPosition;      //current position of boss's tail tip
     private float _lastBiteTime;
     private float _lastSpitTime;
+    private bool _biting = false;
     private bool _spitting = false;             //to stop the snake while spitting for a rearing animation
     private float _lastWhipTime;
     private bool _isTurning; // tracks if the boss is currently turning around
@@ -28,6 +29,7 @@ public class Boss2Controller : AbstractBossController {
     public float ColliderShift { get { return _colliderShift; } }
     public Vector2 TailPosition { get { return _tailPosition ; } }
     public ScriptableBoss2AttackStats AttackStats { get { return _attackStats; } }
+    public bool Biting { get { return _biting; } set { _biting = value; } }
     public float LastBiteTime { get { return _lastBiteTime; } set { _lastBiteTime = value;}}
     public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value;}}
     public float LastWhipTime { get { return _lastWhipTime; } set { _lastWhipTime = value;}}
@@ -86,7 +88,7 @@ public class Boss2Controller : AbstractBossController {
     /// </summary>
     void Update()
     {
-        _animating = _charging || _spitting;   //if we are animating charge or spit, don't do next action
+        _animating = _biting || _charging || _spitting;   //if we are animating charge or spit, don't do next action
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;

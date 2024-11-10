@@ -33,6 +33,8 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats {
     public int beakDamage = 1;
     [Tooltip("Cooldown of beak attack")]
     public float beakCooldown = 1.5f;
+    [Tooltip("Amount of time the boss stops to deliver beak attack")]
+    public float beakStopTime = 1f;
 
     [Header("Bomb Drop Extra Stats")]
     

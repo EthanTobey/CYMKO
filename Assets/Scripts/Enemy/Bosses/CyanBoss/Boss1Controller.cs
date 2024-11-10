@@ -18,6 +18,7 @@ public class Boss1Controller : AbstractBossController {
     private Boss1Node _behaviorTree;     // behavior tree for boss actions
     private float _lastBiteTime;
     private float _lastSlamTime;
+    private bool _biting = false;
     private bool _slamming = false;
     #endregion
 
@@ -27,6 +28,7 @@ public class Boss1Controller : AbstractBossController {
     public float LastBiteTime { get { return _lastBiteTime; } set { _lastBiteTime = value; } }
     public float LastSlamTime { get { return _lastSlamTime; } set { _lastSlamTime = value; } }
     public bool Slamming { get { return _slamming; } set { _slamming = value; } }
+    public bool Biting { get { return _biting; } set { _biting = value; } }
     # endregion
     
     /// <summary>
@@ -66,7 +68,7 @@ public class Boss1Controller : AbstractBossController {
     /// Updates the boss state each frame.
     /// </summary>
     void Update() {
-        _animating = _slamming || _charging;
+        _animating = _biting || _slamming || _charging;
 
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;

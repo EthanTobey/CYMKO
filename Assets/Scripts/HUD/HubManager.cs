@@ -14,7 +14,7 @@ public class HubManager : MonoBehaviour {
             for (int i=0; i<3; i++)
                 _portals[i].gameObject.SetActive(false);
             // Could spawn boss to the room here to run some dialogue before revealing final portals or something
-            _portals[4].gameObject.SetActive(true); // the end-game portal -- uncomment this once added to scene
+            _portals[3].gameObject.SetActive(true); // the end-game portal -- uncomment this once added to scene
         }
     }
 }

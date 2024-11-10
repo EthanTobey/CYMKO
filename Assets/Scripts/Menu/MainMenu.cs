@@ -50,6 +50,7 @@ public class MainMenu : PauseMenu
         optionsMenu.SetActive(false);
         creditsMenu.SetActive(false);
         base.pause();
+        Time.timeScale = 1f;
     }
 
     public override void Back(){

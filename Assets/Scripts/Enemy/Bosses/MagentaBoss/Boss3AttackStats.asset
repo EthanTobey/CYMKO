@@ -47,7 +47,7 @@ MonoBehaviour:
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8
-  minClawRange: 1.5
+  minClawRange: 2.5
   clawRange: 12
   clawDamage: 2
   clawCooldown: 5
@@ -58,6 +58,7 @@ MonoBehaviour:
   beakRange: 2
   beakDamage: 1
   beakCooldown: 1.5
+  beakStopTime: 1
   maxBombHeight: 10
   minBombHeight: 1
   bombHorizError: 0.5

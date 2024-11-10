@@ -316,7 +316,11 @@ MonoBehaviour:
   colorsUnlocked: 3
   _independentColor: 0
   _atkStats: {fileID: 11400000, guid: f08a36addc0d21b4596a088eca890a91, type: 2}
-  _spriteLibraries: []
+  _spriteLibraries:
+  - {fileID: 7108339969198208228, guid: 356f83f6875722e4983374a14535e399, type: 3}
+  - {fileID: 7108339969198208228, guid: 3bb35f2025b5ee54780cac134e296bc9, type: 3}
+  - {fileID: 7108339969198208228, guid: d778271b4c96b854c89cd63a09966dd3, type: 3}
+  - {fileID: 7108339969198208228, guid: 97563c1b81d5b2e45a78f7d11f343f6d, type: 3}
   tr: {fileID: 566282093240926981}
 --- !u!70 &-4184141682008159474
 CapsuleCollider2D:
@@ -681,8 +685,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_CategoryHash: 1.0429618e-14
-  m_labelHash: 1.0906701e-11
+  m_CategoryHash: 0.000024572162
+  m_labelHash: 2.538427e-25
   m_SpriteKey: 0
   m_SpriteHash: 991968980
 --- !u!95 &7277011555986398852

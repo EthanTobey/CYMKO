@@ -39,7 +39,7 @@ MonoBehaviour:
   spitCooldown: 8
   spitStopMoveDuration: 2
   bombDamage: 2
-  bombCooldown: 2
+  bombCooldown: 1.5
   bombFlySpeed: 10
   bombExplosionRadius: 2
   bombDuration: 5

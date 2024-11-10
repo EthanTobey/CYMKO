@@ -200,6 +200,9 @@ namespace Boss1ColorState
         #region Coroutines
 
         private IEnumerator Bite(Boss1Controller bossController) {
+            //stop moving - remove all velocity
+            bossController.BossRB.velocity = Vector2.zero;
+            
             //wait 2/3 of stop time for windup
             yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 1.5f);
 

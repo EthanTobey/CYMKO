@@ -66,21 +66,8 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Beak Attack");
-
-                if (bossController.PlayerPosition.x < bossController.BossPosition.x)
-                    bossController.Facing = -1;  // Face left
-                else
-                    bossController.Facing = 1;   // Face right
-
-                RaycastHit2D hit = Physics2D.Raycast(bossController.HeadPosition, Vector2.right * bossController.Facing, bossController.AttackStats.beakRange, bossController.AttackStats.playerLayer);
-
-                if (hit.collider != null && hit.collider.tag == "Player") {
-                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    if (playerHealth != null)
-                        playerHealth.takeDamage(bossController.AttackStats.beakDamage);
-                }
-
-                bossController.LastBeakTime = Time.time;
+                bossController.Animating = true;
+                bossController.GetComponent<Boss3Sequences>().ExecuteBeak(bossController);
                 return true;
             }
         }
@@ -92,7 +79,7 @@ namespace Boss3SequenceManager {
             public BeakCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<BeakCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss3Controller bossController) {
-                if (!Boss3Sequences.IsOnSamePlatform(bossController)) return false;
+                if (!IsOnSamePlatform(bossController)) return false;
 
                 if (Time.time <= bossController.LastBeakTime + bossController.AttackStats.beakCooldown)
                     return false;
@@ -295,6 +282,10 @@ namespace Boss3SequenceManager {
             StartCoroutine(Swoop());
         }
 
+        public void ExecuteBeak(Boss3Controller bossController) {
+            StartCoroutine(Beak(bossController));
+        }
+
         public void ExecuteSpit(Boss3Controller bossController) {
             StartCoroutine(Spit(bossController));
         }
@@ -311,6 +302,31 @@ namespace Boss3SequenceManager {
             yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
             pC._isDashing = false;                     //set current dashing state to false
             GetComponent<Boss3Controller>().ControllingPlayer = false;
+        }
+
+        private IEnumerator Beak(Boss3Controller bossController) {
+            //stop moving - remove all velocity
+            bossController.BossRB.velocity = Vector2.zero;
+            //wait 2/3 of stop time for windup
+            yield return new WaitForSeconds(bossController.AttackStats.beakStopTime / 1.5f);
+
+            if (bossController.PlayerPosition.x < bossController.BossPosition.x)
+                bossController.Facing = -1;  // Face left
+            else
+                bossController.Facing = 1;   // Face right
+
+            RaycastHit2D hit = Physics2D.Raycast(bossController.HeadPosition, Vector2.right * bossController.Facing, bossController.AttackStats.beakRange, bossController.AttackStats.playerLayer);
+
+            if (hit.collider != null && hit.collider.tag == "Player") {
+                PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                if (playerHealth != null)
+                    playerHealth.takeDamage(bossController.AttackStats.beakDamage);
+            }
+            //wait remaining 1/3 stop time for recovery
+            yield return new WaitForSeconds(bossController.AttackStats.beakStopTime / 3);
+
+            bossController.Animating = false;
+            bossController.LastBeakTime = Time.time;
         }
 
         private IEnumerator Swoop() {

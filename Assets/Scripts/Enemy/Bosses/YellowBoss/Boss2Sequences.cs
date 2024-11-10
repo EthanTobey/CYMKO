@@ -303,23 +303,25 @@ namespace Boss2SequenceManager
         #region Coroutines
 
         private IEnumerator Bite(Boss2Controller bossController) {
+            //stop moving - remove all velocity
+            bossController.BossRB.velocity = Vector2.zero;
             //wait 2/3 of stop time for windup
             yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 1.5f);
             
 
 
             RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
-                if(hit.collider != null && hit.collider.tag == "Player") {
-                    PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    if(PlayerHealth != null)
-                        PlayerHealth.takeDamage(bossController.AttackStats.biteDamage);
-                }
-                bossController.LastBiteTime = Time.time;
+            if(hit.collider != null && hit.collider.tag == "Player") {
+                PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
+                if(PlayerHealth != null)
+                    PlayerHealth.takeDamage(bossController.AttackStats.biteDamage);
+            }
 
             //wait remaining 1/3 stop time for recovery
             yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 3);
             
             bossController.Biting = false;  //no longer animating
+            bossController.LastBiteTime = Time.time;
         }
 
         private IEnumerator STailWhip(PlayerController pC, float flyTime) {

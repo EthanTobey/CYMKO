@@ -10,7 +10,7 @@ public class PauseMenu : MonoBehaviour
     protected GameObject controlsMenu;    
     protected bool menuActive;
 
-    void Start(){
+    protected virtual void Start(){
         //get the child menu pages from the main menu container 
         //DON'T MESS WITH THE MENU ORDER!!! This will be a prefab
         //so PLEASE don't mess with it
@@ -34,7 +34,7 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    public void pause(){
+    public virtual void pause(){
         //Make the menu show up
         // later can add animations for this
         //set it to the main page and not a subpage
@@ -62,14 +62,14 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene(sceneID);
     }
 
-    public void Back(){
+    public virtual void Back(){
         //go back to main pause menu page
         defaultMenu.SetActive(true);
         audioMenu.SetActive(false);
         controlsMenu.SetActive(false);
     }
 
-    public void toAudio(){
+    public virtual void toAudio(){
         //go to audio subpage
         //can add transition animation here later
         defaultMenu.SetActive(false);
@@ -77,7 +77,7 @@ public class PauseMenu : MonoBehaviour
         controlsMenu.SetActive(false);
     }
 
-    public void toControls(){
+    public virtual void toControls(){
         //go to controls subpage
         //can add transition animation here later
         defaultMenu.SetActive(false);

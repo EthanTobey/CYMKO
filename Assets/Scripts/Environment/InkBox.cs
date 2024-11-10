@@ -33,7 +33,7 @@ public class InkBox : MonoBehaviour
         }
     }
 
-    private IEnumerator MoveBox(float start, float end){
+    protected virtual IEnumerator MoveBox(float start, float end){
             float startTime = Time.time;
             
             // Loop from 0 to 1 over the duration using a for loop

@@ -2931,7 +2931,7 @@ MonoBehaviour:
   cyanMat: {fileID: 2100000, guid: 9e55fbaf366be6e418dbd8c2d8aecf23, type: 2}
   yellowMat: {fileID: 2100000, guid: f86917564fbac214dbe2033770474436, type: 2}
   magentaMat: {fileID: 2100000, guid: c6ab73c74546c3549b0345895b881b30, type: 2}
-  speedX: -0.5
+  speedX: -0.8
   speedY: 0
   delay: 1.5
 --- !u!1 &1005799880
@@ -3073,6 +3073,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1078434014}
+  - component: {fileID: 1078434015}
   m_Layer: 0
   m_Name: InkCartridges
   m_TagString: Untagged
@@ -3100,6 +3101,22 @@ Transform:
   - {fileID: 625185175}
   m_Father: {fileID: 2076867032}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1078434015
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1078434013}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 460f74dfaac60a74eb9a09a199ae01e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxTime: 1.4
+  xmin: -25
+  xmax: 15
+  delay: 0.1
 --- !u!1001 &1115965744
 PrefabInstance:
   m_ObjectHideFlags: 0

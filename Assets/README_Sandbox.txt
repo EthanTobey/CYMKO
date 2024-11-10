@@ -25,7 +25,3 @@ There is a functional pause menu which can be triggered by pressing the escape k
 	- This menu has three buttons, Audio and Controls cannot change any settings yet, but can be interacted with
 	- The return to main menu button will switch the player to the Title Screen scene
 
-
-Placeholder Resources Source:
-https://pirg.org/edfund/resources/how-printers-keep-us-hooked-on-expensive-ink/
-https://unsplash.com/photos/brown-wooden-surface-5fIoyoKlz7A

@@ -6,11 +6,13 @@ using System;
 using System.Reflection;
 using TMPro;
 
-public class MainMenu : MonoBehaviour
+public class MainMenu : PauseMenu
 {
 
     [SerializeField] private ScriptableMoveStats moveStats;
     private static List<string> keyNames = new List<string> {"MeleeKey", "ColorKey", "JumpKey", "ColorCycleKey", "CyanKey", "YellowKey", "MagentaKey", };
+    protected GameObject optionsMenu;
+    protected GameObject creditsMenu;   
 
     public void Awake(){
         //reset audio on game start
@@ -21,6 +23,80 @@ public class MainMenu : MonoBehaviour
             controlSchemeReset();
         }
     }
+
+    protected override void Start(){
+        //get the child menu pages from the main menu container 
+        //DON'T MESS WITH THE MENU ORDER!!! This will be a prefab
+        //so PLEASE don't mess with it
+        defaultMenu = this.transform.GetChild(0).gameObject;
+        audioMenu = this.transform.GetChild(1).gameObject;
+        controlsMenu = this.transform.GetChild(2).gameObject;
+        optionsMenu = this.transform.GetChild(3).gameObject;
+        creditsMenu = this.transform.GetChild(4).gameObject;
+        //we want the menu to start off hidden, and the timeScale to start off at 1
+        menuActive = true;
+        pause();
+    }
+
+    public void Update(){
+
+    }
+
+
+    public override void pause(){
+        //Make the menu show up
+        // later can add animations for this
+        //set it to the main page and not a subpage
+        optionsMenu.SetActive(false);
+        creditsMenu.SetActive(false);
+        base.pause();
+        Time.timeScale = 1f;
+    }
+
+    public override void Back(){
+        //go back to main pause menu page
+        optionsMenu.SetActive(false);
+        creditsMenu.SetActive(false);
+        base.Back();
+    }
+
+    public override void toAudio(){
+        //go to audio subpage
+        //can add transition animation here later
+        optionsMenu.SetActive(false);
+        creditsMenu.SetActive(false);
+        base.toAudio();
+    }
+
+    public override void toControls(){
+        //go to controls subpage
+        //can add transition animation here later
+        optionsMenu.SetActive(false);
+        creditsMenu.SetActive(false);
+        base.toControls();
+    }
+
+    public void toOptions(){
+        //go to controls subpage
+        //can add transition animation here later
+        defaultMenu.SetActive(false);
+        audioMenu.SetActive(false);
+        controlsMenu.SetActive(false);
+        optionsMenu.SetActive(true);
+        creditsMenu.SetActive(false);
+    }
+
+    public void toCredits(){
+        //go to controls subpage
+        //can add transition animation here later
+        defaultMenu.SetActive(false);
+        audioMenu.SetActive(false);
+        controlsMenu.SetActive(false);
+        optionsMenu.SetActive(false);
+        creditsMenu.SetActive(true);
+    }
+
+
 
     public void PlayButton()
     {

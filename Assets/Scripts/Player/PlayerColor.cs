@@ -116,6 +116,7 @@ public class PlayerColor : AbstractColorState {
 
             //disable collisions with enemies while dashing
             IgnoreEnemyCollisions(true); // basic enemy collisions already disabled, but this is still needed for bosses
+            health.SetInvulnerable(true);  //start I-Frames
             _dashingDir = new Vector2(transform.localScale.x, 0);  //no need to collect inputs
             _rb.velocity = new Vector2(transform.localScale.x * _atkStats.dashingPower, 0f);             //dash
             StartCoroutine(StopDash());
@@ -144,6 +145,7 @@ public class PlayerColor : AbstractColorState {
     private IEnumerator StopDash() {
         yield return new WaitForSeconds(_atkStats.dashingTime);        //wait for dash to finish
         IgnoreEnemyCollisions(false);                               //re-enable enemy collisions
+        health.SetInvulnerable(false);                              //end I-Frames
         tr.emitting = false;                                        //turn off trail
         controller._isDashing = false;                                         //set current dashing state to false
         yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down

@@ -9,7 +9,7 @@ public class PlayerHealth : AbstractHealth
     [SerializeField] float stamRefillTime;
     [SerializeField] float stamLossTime;
     private float stamTime;
-    private bool invulnerable; //cheat check
+    private bool invulnerable; 
 
     // Start is called before the first frame update
     protected override void Start() {
@@ -67,10 +67,8 @@ public class PlayerHealth : AbstractHealth
             this.Die();
     }
 
-    public override void Die(){
-        base.Die();
-        ResetPlayerStats();
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); //resets to start of current level
+    public void SetInvulnerable(bool invulnerable) {
+        this.invulnerable = invulnerable;
     }
 
     public int getStamina(){
@@ -83,6 +81,13 @@ public class PlayerHealth : AbstractHealth
 
     public void setStamina(int stam){
         StaticGameState.playerStamina = stam;
+    }
+
+    //Used to give player I-Frames
+    public override void Die(){
+        base.Die();
+        ResetPlayerStats();
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); //resets to start of current level
     }
 
     public override int getCurrentHealth(){

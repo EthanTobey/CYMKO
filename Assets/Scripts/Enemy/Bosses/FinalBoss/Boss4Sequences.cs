@@ -51,15 +51,8 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Slashing");
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.slashRange,
-                                                        Vector2.right, 0f, bossController.AttackStats.playerLayer); //direction vector is irrelevant since it goes 0f distance
-                //if we hit the player
-                if (hit.collider != null && hit.collider.tag == "Player") {
-                    PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
-                    if (playerHealth != null)
-                        playerHealth.takeDamage(bossController.AttackStats.slashDamage);
-                }
-                bossController.LastSlashTime = Time.time;
+                bossController.Slashing = true;  //for animations
+                bossController.GetComponent<Boss4Sequences>().ExecuteSlash(bossController);
                 return true;
             }
         }
@@ -326,6 +319,7 @@ namespace Boss4SequenceManager {
         #region Coroutine Callers
 
         public void AnimateRain() { StartCoroutine(RainCone()); }
+        public void ExecuteSlash(Boss4Controller bossController) { StartCoroutine(Slash(bossController)); }
         public void ExecuteCharge(Boss4Controller bossController) { StartCoroutine(Charge(bossController)); }
         public void ExecuteSpit(Boss4Controller bossController) { StartCoroutine(Spit(bossController)); }
         public void ExecuteBombLob(Boss4Controller bossController) { StartCoroutine(BombLob(bossController)); }
@@ -375,6 +369,28 @@ namespace Boss4SequenceManager {
             bossController.Raining = false;
 
             bossController.LastRainTime = Time.time;
+        }
+
+        private IEnumerator Slash(Boss4Controller bossController) {
+            //stop moving - remove all velocity
+            bossController.BossRB.velocity = Vector2.zero;
+            //wait 2/3 of stop time for windup
+            yield return new WaitForSeconds(bossController.AttackStats.slashStopTime / 1.5f);
+
+             RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.slashRange,
+                                                    Vector2.right, 0f, bossController.AttackStats.playerLayer); //direction vector is irrelevant since it goes 0f distance
+            //if we hit the player
+            if (hit.collider != null && hit.collider.tag == "Player") {
+                PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
+                if (playerHealth != null)
+                    playerHealth.takeDamage(bossController.AttackStats.slashDamage);
+            }
+
+            //wait remaining 1/3 stop time for recovery
+            yield return new WaitForSeconds(bossController.AttackStats.slashStopTime / 3);
+            
+            bossController.Slashing = false;  //no longer animating
+            bossController.LastSlashTime = Time.time;
         }
 
         private IEnumerator Charge(Boss4Controller bossController) {

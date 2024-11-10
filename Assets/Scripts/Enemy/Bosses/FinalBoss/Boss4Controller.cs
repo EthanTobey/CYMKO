@@ -26,6 +26,7 @@ public class Boss4Controller : AbstractBossController {
     private float _lastRainTime;
     private float _lastSkyBeamTime;
     private bool _isGrounded = true;    // assume initial grounding since boss starts with gravity, else won't attack until it has flown
+    private bool _slashing = false;
     private bool _spitting = false;  //to stop the boss movement while spitting
     private bool _bombLobbing = false;
     private bool _raining = false;
@@ -48,6 +49,7 @@ public class Boss4Controller : AbstractBossController {
     public float LastRainTime { get { return _lastRainTime; } set { _lastRainTime = value; } }
     public float LastSkyBeamTime { get { return _lastSkyBeamTime; } set { _lastSkyBeamTime = value; } }
     public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
+    public bool Slashing { get { return _slashing; } set { _slashing = value; }}
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public bool BombLobbing { get { return _bombLobbing; } set { _bombLobbing = value; }}
     public bool Beaming { get { return _beaming; } set { _beaming = value; }}
@@ -125,7 +127,7 @@ public class Boss4Controller : AbstractBossController {
     /// </summary>
     void Update() {
 
-        _animating = _charging || _spitting || _bombLobbing || _raining || _transitioningFlight || _beaming;   //if we are animating an attack, don't do next action
+        _animating = _slashing || _charging || _spitting || _bombLobbing || _raining || _transitioningFlight || _beaming;   //if we are animating an attack, don't do next action
 
         // handle takeoff
         if (!_animating && Time.time >= _lastTakeoff + _takeoffCooldown && Random.Range(0f, 1f) < _attackStats.takeoffChance) { _animating = true; StartCoroutine(Takeoff()); }

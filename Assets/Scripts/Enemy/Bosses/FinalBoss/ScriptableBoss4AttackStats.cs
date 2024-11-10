@@ -14,6 +14,8 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     public int slashDamage = 1;
     [Tooltip("Cooldown of slash attack")]
     public float slashCooldown = 1f;
+    [Tooltip("Amount of time the boss stops to deliver slash attack")]
+    public float slashStopTime = 1f;
 
 
     [Header("Ink Bomb Projectile Extra Stats")]

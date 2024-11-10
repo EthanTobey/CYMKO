@@ -15,25 +15,37 @@ public class MovingPoster : MonoBehaviour
     public float delay = 2f;
     private float currentOffsetX;
     private float currentOffsetY;
-    private Material rendererMat;
+    private Renderer rendererMat;
 
     // Start is called before the first frame update
     void Start()
     {
-        rendererMat = this.GetComponent<Renderer>().material;
-    }
+        rendererMat = this.GetComponent<Renderer>();
+        
+        if (StaticGameState.worldColor == Color.black){
+            rendererMat.material = grayMat;
+        } else if (StaticGameState.worldColor == Color.cyan){
+            rendererMat.material = cyanMat;
+        } else if (StaticGameState.worldColor == Color.yellow){
+            rendererMat.material = yellowMat;
+        } else {
+            rendererMat.material = magentaMat;
+        }
 
-    // Update is called once per frame
-    void FixedUpdate()
-    {
         StartCoroutine(MovePosterTexture());
     }
 
+    // Update is called once per frame
+    void Update()
+    {
+    }
+
     private IEnumerator MovePosterTexture(){
-        yield return new WaitForSeconds(delay);
-        currentOffsetX = rendererMat.mainTextureOffset.x + Time.deltaTime * speedX;
-        currentOffsetY = rendererMat.mainTextureOffset.y + Time.deltaTime * speedY;
-        
-        rendererMat.SetTextureOffset("_MainTex", new Vector2(currentOffsetX, currentOffsetY));
+        while (true) {
+            currentOffsetX = rendererMat.material.mainTextureOffset.x + Time.deltaTime * speedX;
+            currentOffsetY = rendererMat.material.mainTextureOffset.y + Time.deltaTime * speedY;
+            rendererMat.material.SetTextureOffset("_MainTex", new Vector2(currentOffsetX, currentOffsetY));
+            yield return new WaitForSeconds(delay);
+        }
     }
 }

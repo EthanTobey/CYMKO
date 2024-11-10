@@ -2207,6 +2207,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Paper (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 18a8d023be6c58d49b8766c577113f1f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2241,9 +2245,9 @@ MonoBehaviour:
   cyanMat: {fileID: 2100000, guid: 9e55fbaf366be6e418dbd8c2d8aecf23, type: 2}
   yellowMat: {fileID: 2100000, guid: f86917564fbac214dbe2033770474436, type: 2}
   magentaMat: {fileID: 2100000, guid: c6ab73c74546c3549b0345895b881b30, type: 2}
-  speedX: 0.1
-  speedY: 0.1
-  delay: 2
+  speedX: 0.5
+  speedY: 0
+  delay: 1.5
 --- !u!1 &914297709
 GameObject:
   m_ObjectHideFlags: 0
@@ -2927,9 +2931,9 @@ MonoBehaviour:
   cyanMat: {fileID: 2100000, guid: 9e55fbaf366be6e418dbd8c2d8aecf23, type: 2}
   yellowMat: {fileID: 2100000, guid: f86917564fbac214dbe2033770474436, type: 2}
   magentaMat: {fileID: 2100000, guid: c6ab73c74546c3549b0345895b881b30, type: 2}
-  speedX: 0.1
-  speedY: 0.1
-  delay: 2
+  speedX: -0.5
+  speedY: 0
+  delay: 1.5
 --- !u!1 &1005799880
 GameObject:
   m_ObjectHideFlags: 0

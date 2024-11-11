@@ -10,6 +10,11 @@ public class MovingPoster : MonoBehaviour
     [SerializeField] private Material yellowMat;
     [SerializeField] private Material magentaMat;
 
+    [SerializeField] private GameObject blackCartridge;
+    [SerializeField] private GameObject cyanCartridge;
+    [SerializeField] private GameObject yellowCartridge;
+    [SerializeField] private GameObject magentaCartridge;
+
     public float speedX = 0.1f;
     public float speedY = 0;
     public float delay = 2f;
@@ -22,13 +27,21 @@ public class MovingPoster : MonoBehaviour
     {
         rendererMat = this.GetComponent<Renderer>();
         
-        if (StaticGameState.worldColor == Color.black){
+        blackCartridge.SetActive(true);
+        cyanCartridge.SetActive(false);
+        yellowCartridge.SetActive(false);
+        magentaCartridge.SetActive(false);
+        
+        if (StaticGameState.colorsUnlocked < 1){
             rendererMat.material = grayMat;
-        } else if (StaticGameState.worldColor == Color.cyan){
+        } else if (StaticGameState.colorsUnlocked < 2){
+            cyanCartridge.SetActive(true);
             rendererMat.material = cyanMat;
-        } else if (StaticGameState.worldColor == Color.yellow){
+        } else if (StaticGameState.colorsUnlocked < 3){
+            yellowCartridge.SetActive(true);
             rendererMat.material = yellowMat;
         } else {
+            magentaCartridge.SetActive(true);
             rendererMat.material = magentaMat;
         }
 

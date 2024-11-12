@@ -24,6 +24,7 @@ MonoBehaviour:
   chargeDelay: 1
   stunDuration: 1.5
   chargeCooldown: 8
+  flyTime: 0.5
   spitProjectilePrefab: {fileID: 5295318216042315459, guid: c4a3de226d2767d49af1ed09c7f781da, type: 3}
   spitPuddlePrefab: {fileID: 5466084046217942158, guid: 84666522d42d34e44b60f1ad54301169, type: 3}
   spitSpeed: 9
@@ -49,6 +50,7 @@ MonoBehaviour:
   slashRange: 1.25
   slashDamage: 1
   slashCooldown: 1
+  slashStopTime: 1
   bombGravityScale: 1
   minBombRange: 3.5
   maxBombRange: 20
@@ -68,12 +70,12 @@ MonoBehaviour:
   levitateSpeed: 2
   levitateHeight: 2
   hoverTime: 1
-  skyBeamCooldown: 10
+  skyBeamCooldown: 4
   minSkyBeamRange: 0
   maxSkyBeamRange: 20
   skyBeamWidth: 4
-  flightSpeed: 10
-  skyBeamDuration: 3
+  flightSpeed: 6.25
+  skyBeamDuration: 1.5
   skyBeamDamage: 1
   initialColorCooldown: 10
   minColorCooldown: 5

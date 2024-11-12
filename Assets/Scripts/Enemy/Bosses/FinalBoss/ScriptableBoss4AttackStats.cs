@@ -65,7 +65,7 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     [Header("CYM Skybeam")]
 
     [Tooltip("cooldown time for skybeam")]
-    public float skyBeamCooldown = 10f;    
+    public float skyBeamCooldown = 4f;    
     [Tooltip("minimum range ot initiate sky beam")]
     public float minSkyBeamRange = 0f;    
     [Tooltip("maximum range to initiate skybeam")]
@@ -73,9 +73,9 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     [Tooltip("thickness of the sky beam")]
     public float skyBeamWidth = 4f;
     [Tooltip("speed at which the boss flies through the air while attacking")]
-    public float flightSpeed = 10f;    
-    [Tooltip("speed at which the boss flies through the air while attacking")]
-    public float skyBeamDuration = 3f;    
+    public float flightSpeed = 6.25f;    
+    [Tooltip("how long the attack lasts for")]
+    public float skyBeamDuration = 1.5f;    
     [Tooltip("damage from sky beam")]
     public int skyBeamDamage = 1;
 
@@ -102,5 +102,5 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     [Tooltip("The amount of time the boss will remain in the sky for")]
     public float flightTime = 12f;
     [Tooltip("Chance following takeoff cooldown that the boss takes off again")]
-    public float takeoffChance = 0.1f;
+    public float takeoffChance = 0.1f;    
 }

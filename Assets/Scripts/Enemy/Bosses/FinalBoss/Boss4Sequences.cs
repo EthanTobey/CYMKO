@@ -515,13 +515,12 @@ namespace Boss4SequenceManager {
             {
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.skyBeamWidth / 2, Vector2.down, 20f, bossController.AttackStats.playerLayer);
                 
-                if (hit.collider != null && hit.collider.CompareTag("Player")) { playerHealthManager = hit.collider.GetComponent<PlayerHealth>(); }
+                if (hit.collider != null && hit.collider.CompareTag("Player")) 
+                { 
+                    playerHealthManager = hit.collider.GetComponent<PlayerHealth>(); 
 
-                // once player is hit, damage is registered + they enter iframes
-                if (playerHealthManager)
-                {
-                    playerHealthManager.takeDamage(bossController.AttackStats.skyBeamDamage);
-                    playerHealthManager.SetInvulnerable(true);
+                    // damage registered
+                    playerHealthManager?.takeDamage(bossController.AttackStats.skyBeamDamage);
 
                     playerHit = true;
                     Debug.Log("Skybeam Hit");
@@ -538,10 +537,7 @@ namespace Boss4SequenceManager {
                 elapsedTime += Time.deltaTime;
             }
 
-            // final handling of sequence -- player iframes end after 0.5 secs + boss state reverted
-            yield return new WaitForSeconds(0.5f);
-            if (playerHit) playerHealthManager.SetInvulnerable(false);
-
+            yield return new WaitForSeconds(0.25f);
             skyBeamPlaceholder.gameObject.SetActive(false);
             bossController.Beaming = false;
             bossController.LastSkyBeamTime = Time.time;

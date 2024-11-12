@@ -6,9 +6,9 @@ AnimationClip:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: lightningAnimationCLEAN
+  m_Name: LightningAnim
   serializedVersion: 7
-  m_Legacy: 1
+  m_Legacy: 0
   m_Compressed: 0
   m_UseHighQualityCurve: 1
   m_RotationCurves: []
@@ -36,8 +36,6 @@ AnimationClip:
       value: {fileID: 21300000, guid: 23f71387caaac5045adb935d92a83c30, type: 3}
     - time: 0.5833333
       value: {fileID: 21300000, guid: 89ecb1cd3cf8b164abbcbbc0dc7569b1, type: 3}
-    - time: 1
-      value: {fileID: 21300000, guid: e2bed683c4076ef40b287f3c6075ec3f, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
@@ -49,14 +47,31 @@ AnimationClip:
     m_Center: {x: 0, y: 0, z: 0}
     m_Extent: {x: 0, y: 0, z: 0}
   m_ClipBindingConstant:
-    genericBindings: []
-    pptrCurveMapping: []
+    genericBindings:
+    - serializedVersion: 2
+      path: 0
+      attribute: 0
+      script: {fileID: 0}
+      typeID: 212
+      customType: 23
+      isPPtrCurve: 1
+      isIntCurve: 0
+      isSerializeReferenceCurve: 0
+    pptrCurveMapping:
+    - {fileID: 21300000, guid: 0e2aebcc880c9434cb39b81b196c9ee8, type: 3}
+    - {fileID: 21300000, guid: 10dd44c9f13cb5e45b6134535629f2b4, type: 3}
+    - {fileID: 21300000, guid: 8186a948b4992b544afe9c6a2f49f061, type: 3}
+    - {fileID: 21300000, guid: d230b7795db76f44ba43d349821c974f, type: 3}
+    - {fileID: 21300000, guid: 825987eef7a2c424abaa5330a80caa80, type: 3}
+    - {fileID: 21300000, guid: abe00b862fc580e41968afa6d7e63fdc, type: 3}
+    - {fileID: 21300000, guid: 23f71387caaac5045adb935d92a83c30, type: 3}
+    - {fileID: 21300000, guid: 89ecb1cd3cf8b164abbcbbc0dc7569b1, type: 3}
   m_AnimationClipSettings:
     serializedVersion: 2
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.0833334
+    m_StopTime: 0.6666666
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

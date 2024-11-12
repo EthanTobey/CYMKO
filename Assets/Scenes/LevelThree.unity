@@ -7650,7 +7650,7 @@ MonoBehaviour:
   warningDuration: 2
   strikeRadius: 3
   strikeDamage: 2
-  strikeEffectDuration: 1
+  strikeEffectDuration: 0.6
   isStrikeQueued: 0
 --- !u!82 &1479765614
 AudioSource:

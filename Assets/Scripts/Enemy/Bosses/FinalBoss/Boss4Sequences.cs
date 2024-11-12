@@ -506,9 +506,13 @@ namespace Boss4SequenceManager {
 
             float elapsedTime = 0f;
             bool playerHit = false;
+<<<<<<< Updated upstream
             print("flight information:\n" + "Facing: " + bossController.Facing + "\n" + "Flight Speed: " + bossController.AttackStats.flightSpeed + "\n" + "Theoretical velocity: " + new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0));
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);  
             print("Actual velocity: " + bossController.BossRB.velocity);
+=======
+            bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);  
+>>>>>>> Stashed changes
 
             // accesses player health
             PlayerHealth playerHealthManager = null;     
@@ -527,6 +531,11 @@ namespace Boss4SequenceManager {
 
                     playerHit = true;
                     Debug.Log("Skybeam Hit");
+<<<<<<< Updated upstream
+=======
+
+                    continue;
+>>>>>>> Stashed changes
                 }
 
                 // if it hits a wall, reverese direction
@@ -542,7 +551,11 @@ namespace Boss4SequenceManager {
 
             // final handling of sequence -- player iframes end after 0.5 secs + boss state reverted
             yield return new WaitForSeconds(0.5f);
+<<<<<<< Updated upstream
             if (playerHit) playerHealthManager.SetInvulnerable(false);
+=======
+            playerHealthManager.SetInvulnerable(false);
+>>>>>>> Stashed changes
 
             skyBeamPlaceholder.gameObject.SetActive(false);
             bossController.Beaming = false;

@@ -391,6 +391,10 @@ PrefabInstance:
       propertyPath: independentColor
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: _independentColor
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6542753737071300800, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -659,7 +663,7 @@ PrefabInstance:
       objectReference: {fileID: 458807241}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.5966907
+      value: -3.6
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -866,7 +870,7 @@ GameObject:
   - component: {fileID: 1513306275}
   - component: {fileID: 1513306274}
   - component: {fileID: 1513306276}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}

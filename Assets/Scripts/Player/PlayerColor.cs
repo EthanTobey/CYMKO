@@ -143,7 +143,7 @@ public class PlayerColor : AbstractColorState {
         if (bulletController != null)
             bulletController.Initialize(shootDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
     }
-    private IEnumerator ClearProjectile(string triggerKey) { // temporary while running projectile animations are WIP
+    private IEnumerator ClearProjectile(string triggerKey) { // covers firing a projectile in the air where no animation plays
         yield return null;
         _anim.ResetTrigger(triggerKey);
     }

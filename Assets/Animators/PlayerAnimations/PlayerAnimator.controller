@@ -765,10 +765,10 @@ AnimatorStateMachine:
   - {fileID: -1702675466329677460}
   - {fileID: 630495393565252723}
   - {fileID: 2080395119993021083}
-  - {fileID: 1088581487276741655}
   - {fileID: -9073315211834186436}
   - {fileID: -5431897009257364319}
   - {fileID: -337963484807561620}
+  - {fileID: 1088581487276741655}
   m_EntryTransitions: []
   m_StateMachineTransitions: {}
   m_StateMachineBehaviours: []

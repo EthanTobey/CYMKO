@@ -79,7 +79,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   transitionPanel: {fileID: 1926016835432154868, guid: e96f846ca110f1e489bb0797a8ce8f60, type: 3}
   Level: {fileID: 0}
-  playerStart: {x: 0, y: 0}
   _whiteTiles: []
   levelNum: 0
 --- !u!61 &-4360251585837185154
@@ -111,7 +110,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 1
+  m_IsTrigger: 0
   m_UsedByEffector: 0
   m_UsedByComposite: 0
   m_Offset: {x: 0, y: -10}

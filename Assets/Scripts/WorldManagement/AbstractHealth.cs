@@ -7,7 +7,7 @@ public abstract class AbstractHealth : MonoBehaviour {
 
     [SerializeField] protected int maxHealth;
     protected int currentHealth;
-    protected bool alive;
+    public bool alive;
     protected AbstractColorState color;
 
     protected virtual void Start() {

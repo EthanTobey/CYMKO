@@ -94,6 +94,9 @@ GameObject:
   m_Component:
   - component: {fileID: 5941878499845870152}
   - component: {fileID: 7885426423203445193}
+  - component: {fileID: 4733855702634567085}
+  - component: {fileID: 7576457794366231790}
+  - component: {fileID: 2170985284498588996}
   m_Layer: 7
   m_Name: MeleeWeapon
   m_TagString: Untagged
@@ -109,13 +112,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5770110765877746283}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.9659258, w: 0.2588191}
-  m_LocalPosition: {x: 0.11, y: 0.17, z: 0}
-  m_LocalScale: {x: 0.001, y: -0.2, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0.57, y: 0.025, z: 0}
+  m_LocalScale: {x: 0.2, y: 0.2, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8654672284030310423}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 150}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &7885426423203445193
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -156,8 +159,8 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: 6fdf4fd032d88504ca3e41bf4099aa5d, type: 3}
+  m_SortingOrder: 3
+  m_Sprite: {fileID: 1098646246, guid: fb409ca9ccfc6ac4a92837fdf5b696f5, type: 3}
   m_Color: {r: 0.6862745, g: 0.6862745, b: 0.78431374, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -168,6 +171,52 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &4733855702634567085
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5770110765877746283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c29cff538c195c249b69c6f2236de67b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Library: []
+  m_SpriteLibraryAsset: {fileID: 7108339969198208228, guid: 356f83f6875722e4983374a14535e399, type: 3}
+--- !u!114 &7576457794366231790
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5770110765877746283}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_CategoryHash: 2.0501835e-30
+  m_labelHash: 2.850424e-14
+  m_SpriteKey: 0
+  m_SpriteHash: 855503915
+--- !u!111 &2170985284498588996
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5770110765877746283}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Animation: {fileID: 7400000, guid: 1bb16e047a99bec4196753ba0ddbcc64, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: 1bb16e047a99bec4196753ba0ddbcc64, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 0
+  m_AnimatePhysics: 0
+  m_CullingType: 0
 --- !u!1 &6968041233073892282
 GameObject:
   m_ObjectHideFlags: 0
@@ -298,6 +347,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 10
+  alive: 0
   maxStamina: 10
   stamRefillTime: 0.33
   stamLossTime: 1.5
@@ -685,8 +735,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_CategoryHash: 0.000024572162
-  m_labelHash: 2.538427e-25
+  m_CategoryHash: 0.80798626
+  m_labelHash: 8.200761e-36
   m_SpriteKey: 0
   m_SpriteHash: 991968980
 --- !u!95 &7277011555986398852
@@ -700,7 +750,7 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: 877d73b0d208e704bbb430e663de5bb3, type: 2}
-  m_CullingMode: 0
+  m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
   m_LinearVelocityBlending: 0

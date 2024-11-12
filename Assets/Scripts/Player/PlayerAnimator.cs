@@ -20,7 +20,7 @@ public class PlayerAnimator : MonoBehaviour {
     private AudioSource _audio;
 
 
-    private IPlayerController _player;
+    private PlayerController _player;
     private bool _grounded;
     private ParticleSystem.MinMaxGradient _currentGradient;
 
@@ -28,7 +28,7 @@ public class PlayerAnimator : MonoBehaviour {
         _anim = GetComponent<Animator>();
         _sprite = GetComponent<SpriteRenderer>();
         _audio = GetComponent<AudioSource>();
-        _player = GetComponentInParent<IPlayerController>();
+        _player = GetComponentInParent<PlayerController>();
     }
 
     private void OnEnable() {
@@ -40,6 +40,7 @@ public class PlayerAnimator : MonoBehaviour {
     }
 
     private void OnDisable() {
+        _player.Jumped -= OnJumped;
         _player.Fall -= OnFall;
         _player.GroundedChanged -= OnGroundedChanged;
 
@@ -56,7 +57,7 @@ public class PlayerAnimator : MonoBehaviour {
 
     private void HandleRunSpeed() {
         var inputStrength = Mathf.Abs(_player.FrameInput.x);
-        if (inputStrength > 0) {
+        if (inputStrength > 0 && _grounded && !_player._isDashing) {
             _anim.SetBool(RunKey, true);
             //_moveParticles.transform.localScale = Vector3.MoveTowards(_moveParticles.transform.localScale, Vector3.one * inputStrength, 2 * Time.deltaTime);
         } else
@@ -67,7 +68,6 @@ public class PlayerAnimator : MonoBehaviour {
         _anim.SetTrigger(JumpKey);
         _anim.ResetTrigger(GroundedKey);
 
-
         /* if (_grounded) { // Avoid coyote
             SetColor(_jumpParticles);
             SetColor(_launchParticles);
@@ -76,6 +76,7 @@ public class PlayerAnimator : MonoBehaviour {
     }
 
     private void OnFall() {
+        Debug.Log("fall");
         _anim.SetTrigger(FallKey);
         _anim.ResetTrigger(JumpKey);
     }

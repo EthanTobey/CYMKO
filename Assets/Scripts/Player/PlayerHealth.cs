@@ -10,6 +10,7 @@ public class PlayerHealth : AbstractHealth
     [SerializeField] float stamLossTime;
     private float stamTime;
     private bool invulnerable; 
+    private Animator animator;
 
     // Start is called before the first frame update
     protected override void Start() {
@@ -18,6 +19,7 @@ public class PlayerHealth : AbstractHealth
             ResetPlayerStats();
             StaticGameState.gameStarted = true;
         }
+        animator = GetComponentInChildren<Animator>();
     }
 
     // Update is called once per frame
@@ -61,10 +63,18 @@ public class PlayerHealth : AbstractHealth
             return;
 
         this.setCurrentHealth(this.getCurrentHealth() - damage);
-        //animations and sound fx here
+        animator.SetTrigger("Damage");
+        StartCoroutine(Damaged()); //iframes during damage animation
+        //sound fx here
 
         if (this.getCurrentHealth() <= 0)
             this.Die();
+    }
+
+    private IEnumerator Damaged() {
+        SetInvulnerable(true);
+        yield return new WaitForSeconds(0.2f);      //slightly longer than the animation for damage should be
+        SetInvulnerable(false);
     }
 
     //Used to give player I-Frames
@@ -86,6 +96,12 @@ public class PlayerHealth : AbstractHealth
 
     public override void Die(){
         base.Die();
+        StartCoroutine(AnimateDeath());
+    }
+
+    private IEnumerator AnimateDeath() {
+        animator.SetTrigger("Die");
+        yield return new WaitForSeconds(13 / 12f); //frames of animation/ sample framerate
         ResetPlayerStats();
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex); //resets to start of current level
     }

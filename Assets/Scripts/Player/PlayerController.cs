@@ -26,6 +26,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     //private float _lastScrollRead = -1f; //with the above -- this is annoying with detented scroll wheels though, so maybe those people just can't use the scroll wheel
     private float lastMeleeAttack = -1f;
     private float _meleeInterval = 0.5f;
+    private PlayerHealth _health;
 
 
     #region Interface
@@ -50,6 +51,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<CapsuleCollider2D>();
         _color = GetComponent<PlayerColor>();
+        _health = GetComponent<PlayerHealth>();
 
         _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
 
@@ -70,7 +72,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     }
 
     private void Update() {
-        if(_isDashing) //prevents player from executing any other input while dashing
+        if(_isDashing) //prevents player from executing any other input while animating
             return;
 
         _time += Time.deltaTime;
@@ -83,7 +85,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
         {
             JumpDown = Input.GetKeyDown(_stats.JumpKey),
             JumpHeld = Input.GetKey(_stats.JumpKey),
-            Move = new Vector2(Input.GetAxisRaw(HorzAxis),0),
+            Move = _health.alive ? new Vector2(Input.GetAxisRaw(HorzAxis),0) : Vector2.zero,
             Melee = Input.GetKey(_stats.MeleeKey),
             Color = Input.GetKeyDown(_stats.ColorKey),
             AimUp = Input.GetKey(AimVert)
@@ -319,8 +321,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
             var inAirGravity = _stats.FallAcceleration;
             if (_endedJumpEarly && _frameVelocity.y > 0) inAirGravity *= _stats.JumpEndEarlyGravityModifier;
             _frameVelocity.y = Mathf.MoveTowards(_frameVelocity.y, -_stats.MaxFallSpeed, inAirGravity * Time.fixedDeltaTime);
-            if (_frameVelocity.y < 0)
-                Fall?.Invoke();
+            if (_frameVelocity.y < 0) Fall?.Invoke();
         }
     }
 

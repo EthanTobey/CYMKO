@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3424067695916987626}
   - component: {fileID: 3475224470503468083}
+  - component: {fileID: -2910997705586279557}
   m_Layer: 0
   m_Name: LightningStrike
   m_TagString: Untagged
@@ -84,3 +85,19 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!111 &-2910997705586279557
+Animation:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1536567385329778184}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Animation: {fileID: 7400000, guid: be9a80d6b7d48aa4ca460ddb6222330c, type: 2}
+  m_Animations:
+  - {fileID: 7400000, guid: be9a80d6b7d48aa4ca460ddb6222330c, type: 2}
+  m_WrapMode: 0
+  m_PlayAutomatically: 1
+  m_AnimatePhysics: 0
+  m_CullingType: 0

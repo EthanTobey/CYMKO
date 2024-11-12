@@ -84,7 +84,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
             JumpDown = Input.GetKeyDown(_stats.JumpKey),
             JumpHeld = Input.GetKey(_stats.JumpKey),
             Move = new Vector2(Input.GetAxisRaw(HorzAxis),0),
-            Melee = Input.GetKeyDown(_stats.MeleeKey),
+            Melee = Input.GetKey(_stats.MeleeKey),
             Color = Input.GetKeyDown(_stats.ColorKey),
             AimUp = Input.GetKey(AimVert)
         };

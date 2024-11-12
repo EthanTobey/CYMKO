@@ -506,19 +506,32 @@ namespace Boss4SequenceManager {
 
             float elapsedTime = 0f;
             bool playerHit = false;
-            bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);           
+            print("flight information:\n" + "Facing: " + bossController.Facing + "\n" + "Flight Speed: " + bossController.AttackStats.flightSpeed + "\n" + "Theoretical velocity: " + new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0));
+            bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);  
+            print("Actual velocity: " + bossController.BossRB.velocity);
 
-            while (elapsedTime < bossController.AttackStats.skyBeamDuration && !playerHit) {
+            // accesses player health
+            PlayerHealth playerHealthManager = null;     
+
+            while (elapsedTime < bossController.AttackStats.skyBeamDuration && !playerHit) 
+            {
                 RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.skyBeamWidth / 2, Vector2.down, 20f, bossController.AttackStats.playerLayer);
                 
-                if (hit.collider != null && hit.collider.CompareTag("Player")) { 
-                    hit.collider.GetComponent<PlayerHealth>()?.takeDamage(bossController.AttackStats.skyBeamDamage); 
-                    playerHit = true; 
-                    Debug.Log("Skybeam Hit"); 
+                if (hit.collider != null && hit.collider.CompareTag("Player")) { playerHealthManager = hit.collider.GetComponent<PlayerHealth>(); }
+
+                // once player is hit, damage is registered + they enter iframes
+                if (playerHealthManager)
+                {
+                    playerHealthManager.takeDamage(bossController.AttackStats.skyBeamDamage);
+                    playerHealthManager.SetInvulnerable(true);
+
+                    playerHit = true;
+                    Debug.Log("Skybeam Hit");
                 }
 
                 // if it hits a wall, reverese direction
-                if (Physics2D.Raycast(bossController.WeaponPosition, Vector2.right * bossController.Facing, 0.1f, bossController.AttackStats.obstacleLayer).collider != null) {
+                if (Physics2D.Raycast(bossController.WeaponPosition, Vector2.right * bossController.Facing, 0.1f, bossController.AttackStats.obstacleLayer).collider) 
+                {
                     bossController.Facing *= -1;
                     bossController.transform.localScale = new Vector2(bossController.Facing, 1);
                     bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);
@@ -527,9 +540,13 @@ namespace Boss4SequenceManager {
                 elapsedTime += Time.deltaTime;
             }
 
-            yield return new WaitForSeconds(0.25f);
+            // final handling of sequence -- player iframes end after 0.5 secs + boss state reverted
+            yield return new WaitForSeconds(0.5f);
+            if (playerHit) playerHealthManager.SetInvulnerable(false);
+
             skyBeamPlaceholder.gameObject.SetActive(false);
             bossController.Beaming = false;
+            bossController.LastSkyBeamTime = Time.time;
         }
         #endregion
     }

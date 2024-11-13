@@ -45,7 +45,8 @@ public class EnemyHealth : AbstractHealth {
     public override void takeDamage(int damage) {
         if (isAlive()) { //if dead gameobject shouldn't even exist, but just in case
             setCurrentHealth(getCurrentHealth() - damage);
-            SFXManager.instance.playSoundFXClip(meleeSFX, transform, 1f);
+            if(meleeSFX != null)
+                SFXManager.instance.playSoundFXClip(meleeSFX, transform, 1f);
             StartCoroutine(DamageTaken());
             if (getCurrentHealth() <= 0) Die();
         }

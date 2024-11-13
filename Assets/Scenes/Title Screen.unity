@@ -763,7 +763,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 5.7781067, y: -1137.553}
+  m_AnchoredPosition: {x: 5.778076, y: -1137.553}
   m_SizeDelta: {x: -98.4439, y: 87.1061}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &404840491
@@ -1014,7 +1014,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000061035156, y: 116.100006}
+  m_AnchoredPosition: {x: 0, y: 116.099976}
   m_SizeDelta: {x: -488, y: -337.03256}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &656696834
@@ -1220,6 +1220,8 @@ GameObject:
   - component: {fileID: 747961993}
   - component: {fileID: 747961992}
   - component: {fileID: 747961991}
+  - component: {fileID: 747961995}
+  - component: {fileID: 747961994}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -1341,6 +1343,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 747961989}
   m_CullTransparentMesh: 1
+--- !u!114 &747961994
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747961989}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &747961995
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 747961989}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &775010888
 GameObject:
   m_ObjectHideFlags: 0
@@ -1915,7 +1957,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 5.421814, y: -70}
+  m_AnchoredPosition: {x: 5.421875, y: -70}
   m_SizeDelta: {x: -147.84119, y: 440.7891}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1064995239
@@ -1938,42 +1980,40 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Branden (Asset Creation, Character Design, 3D modeler)
+  m_text: 'Branden (Asset Creation, Character Design, 3D Modeling)
 
-    Cedar (Lead
-    Programmer, Story Lead)
+    Cedar (Programming
+    Lead, Story Lead, Asset Creation)
 
-    Ethan Tan (General Mechanics Programmer, Combat
-    Programmer)
+    Ethan Tan (General Mechanics Programming,
+    Combat Programming)
 
-    Ethan Tobey (General Mechanics, Combat Programmer, GitHub Manager)
+    Ethan Tobey (General Mechanics Programming, Combat Programming,
+    GitHub Management)
 
-    Gabrielle
-    (Level Design, Character Design, Asset Creation)
+    Gabrielle (Level Design, Character Design, Asset Creation)
 
-    Hilary (UI/UX Design, Asset
-    Creation)
+    Hilary
+    (UI/UX Design, Asset Creation)
 
-    Howey (Music Developer, Level Design)
+    Howey (Music Developement, Level Design)
 
-    Jacob Anderson (Lead
-    Programmer, Combat Programming, Boss AI Programming)
+    Jacob
+    Anderson (Combat Programming, Boss AI Programming)
 
-    Jacob R
+    Jacob R (Character Design
+    & Animation)
 
-    Joe
+    Joe (Menu Asset Creation)
 
-    Josh
-    (Boss AI Programming)
+    Joshua Aviles Kunnappilly (General
+    Mechanics Programming, Project Coordination)
 
-    Joshua Aviles Kunnappilly (General Mechanics Programmer,
-    Project Coordinator)
+    Maya Malavasi (Project Coordination,
+    UI/UX Programming, Hub Design + Asset Creation)
 
-    Maya Malavasi (Project Coordinator, UI/UX Programmer,
-    Hub Design + Asset Creation)
-
-    Ming Bian - (Level Creation + Testing, Combat
-    Programmer)
+    Ming Bian - (Level Creation
+    & Testing, Combat Programming)
 
 '
   m_isRightToLeft: 0
@@ -2280,6 +2320,8 @@ GameObject:
   - component: {fileID: 1203848522}
   - component: {fileID: 1203848521}
   - component: {fileID: 1203848520}
+  - component: {fileID: 1203848524}
+  - component: {fileID: 1203848523}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -2401,6 +2443,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1203848518}
   m_CullTransparentMesh: 1
+--- !u!114 &1203848523
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203848518}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &1203848524
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203848518}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &1243986868
 GameObject:
   m_ObjectHideFlags: 0
@@ -2574,8 +2656,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000030517578, y: -149}
-  m_SizeDelta: {x: -88.00006, y: 851}
+  m_AnchoredPosition: {x: 0, y: -149}
+  m_SizeDelta: {x: -88.00006, y: -149}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1282996621
 MonoBehaviour:
@@ -2845,7 +2927,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.000061035156, y: 87}
+  m_AnchoredPosition: {x: 0, y: 87}
   m_SizeDelta: {x: -240, y: -319.03256}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1360659311
@@ -3796,6 +3878,8 @@ GameObject:
   - component: {fileID: 1878118345}
   - component: {fileID: 1878118344}
   - component: {fileID: 1878118343}
+  - component: {fileID: 1878118347}
+  - component: {fileID: 1878118346}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -3917,6 +4001,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1878118341}
   m_CullTransparentMesh: 1
+--- !u!114 &1878118346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878118341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &1878118347
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1878118341}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &1928996453
 GameObject:
   m_ObjectHideFlags: 0
@@ -3956,7 +4080,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 1100}
   m_Pivot: {x: 0, y: 1}
 --- !u!1 &1969148531
 GameObject:
@@ -3970,6 +4094,8 @@ GameObject:
   - component: {fileID: 1969148535}
   - component: {fileID: 1969148534}
   - component: {fileID: 1969148533}
+  - component: {fileID: 1969148537}
+  - component: {fileID: 1969148536}
   m_Layer: 5
   m_Name: Back Button
   m_TagString: Untagged
@@ -4091,6 +4217,46 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1969148531}
   m_CullTransparentMesh: 1
+--- !u!114 &1969148536
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969148531}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!223 &1969148537
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1969148531}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
 --- !u!1 &2123845091
 GameObject:
   m_ObjectHideFlags: 0
@@ -5221,7 +5387,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -53.24312, y: -161.60002}
+  m_AnchoredPosition: {x: -53.243164, y: -161.60002}
   m_SizeDelta: {x: -514, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!224 &1273291762968245449
@@ -6842,7 +7008,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 13.056824, y: -358}
+  m_AnchoredPosition: {x: 13.056885, y: -358}
   m_SizeDelta: {x: -514, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2857379334411385434
@@ -7291,7 +7457,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 25.256866, y: -129.30002}
+  m_AnchoredPosition: {x: 25.256836, y: -129.30002}
   m_SizeDelta: {x: -514, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!223 &3287113291645565755
@@ -7776,7 +7942,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 23.003815, y: -18.8822}
+  m_AnchoredPosition: {x: 23.003784, y: -18.8822}
   m_SizeDelta: {x: -222.8581, y: 444.3054}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!222 &3788625823679709339
@@ -9054,7 +9220,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 240}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &5606784705019279189
 MonoBehaviour:
@@ -12117,7 +12283,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 10.356873, y: -61.600018}
+  m_AnchoredPosition: {x: 10.356934, y: -61.600018}
   m_SizeDelta: {x: -474, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &7975411251829787464

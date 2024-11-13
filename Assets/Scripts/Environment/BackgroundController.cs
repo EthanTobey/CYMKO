@@ -17,9 +17,10 @@ public class BackgroundController : MonoBehaviour {
         _cam = _camBrain.ActiveVirtualCamera;
         _baseY = transform.position.y - _camBrain.transform.position.y / _verticalDamping;
         _level = StaticGameState.colorsUnlocked - _level; //adjusts to index 0 for the first time backgrounds need to update and increments accordingly
-        if ( _backgrounds != null && _backgrounds.Length >= _level+1)
+        if ( _backgrounds != null && _backgrounds.Length >= _level+1 && _level >= 0) {
             foreach (SpriteRenderer s in GetComponentsInChildren<SpriteRenderer>())
                 s.sprite = _backgrounds[_level];
+        }
     }
 
     // Update is called once per frame

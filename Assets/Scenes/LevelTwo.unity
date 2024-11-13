@@ -833,7 +833,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 215b9feee3762aa4ca872b87bb40b886, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 34483fb769665fc4db0cbcb74078a7ce, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1527,8 +1527,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _level: 2
   _backgrounds:
-  - {fileID: 21300000, guid: 9329119d62e0e1a448d0339c74b92b90, type: 3}
-  - {fileID: 21300000, guid: 9329119d62e0e1a448d0339c74b92b90, type: 3}
+  - {fileID: 21300000, guid: a3b9a446085baeb48906ba5e83196951, type: 3}
+  - {fileID: 21300000, guid: a3b9a446085baeb48906ba5e83196951, type: 3}
 --- !u!1001 &613459543
 PrefabInstance:
   m_ObjectHideFlags: 0

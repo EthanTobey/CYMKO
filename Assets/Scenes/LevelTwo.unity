@@ -876,6 +876,10 @@ PrefabInstance:
       propertyPath: independentColor
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: _independentColor
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6542753737071300800, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -18886,7 +18890,7 @@ PrefabInstance:
     - target: {fileID: 1896274204278317175, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
       propertyPath: meleeSFX
       value: 
-      objectReference: {fileID: 8300000, guid: fe0b1f9aeb45b41b089175aeeabd5d95, type: 3}
+      objectReference: {fileID: 8300000, guid: 3becec1909f194046945d85ac1077772, type: 3}
     - target: {fileID: 1915250331092832092, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
       propertyPath: m_LocalPosition.x
       value: -248.69

@@ -13,6 +13,8 @@ public class EnemyHealth : AbstractHealth {
     [Tooltip ("Enable Debug.")]
     [SerializeField] protected bool enemyHealthDebug; // enables damage event test
 
+    [SerializeField] private AudioClip meleeSFX;
+
     /// <summary>
     /// Initializes relevant player and enemy health/color information
     /// </summary>
@@ -43,6 +45,7 @@ public class EnemyHealth : AbstractHealth {
     public override void takeDamage(int damage) {
         if (isAlive()) { //if dead gameobject shouldn't even exist, but just in case
             setCurrentHealth(getCurrentHealth() - damage);
+            SFXManager.instance.playSoundFXClip(meleeSFX, transform, 1f);
             StartCoroutine(DamageTaken());
             if (getCurrentHealth() <= 0) Die();
         }

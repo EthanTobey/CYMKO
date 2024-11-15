@@ -6,14 +6,15 @@ using System;
 using System.Reflection;
 using TMPro;
 
-public class MainMenu : PauseMenu {
+public class MainMenu : PauseMenu
+{
 
     [SerializeField] private ScriptableMoveStats moveStats;
     private static List<string> keyNames = new List<string> {"MeleeKey", "ColorKey", "JumpKey", "ColorCycleKey", "CyanKey", "YellowKey", "MagentaKey", };
     protected GameObject optionsMenu;
     protected GameObject creditsMenu;   
 
-    public void Awake() {
+    public void Awake(){
         //reset audio on game start
         if (!StaticGameState.gameStarted){
             StaticGameState.ResetAudio();
@@ -23,7 +24,7 @@ public class MainMenu : PauseMenu {
         }
     }
 
-    protected override void Start() {
+    protected override void Start(){
         //get the child menu pages from the main menu container 
         //DON'T MESS WITH THE MENU ORDER!!! This will be a prefab
         //so PLEASE don't mess with it
@@ -37,8 +38,12 @@ public class MainMenu : PauseMenu {
         pause();
     }
 
+    public void Update(){
 
-    public override void pause() {
+    }
+
+
+    public override void pause(){
         //Make the menu show up
         // later can add animations for this
         //set it to the main page and not a subpage
@@ -48,14 +53,14 @@ public class MainMenu : PauseMenu {
         Time.timeScale = 1f;
     }
 
-    public override void Back() {
+    public override void Back(){
         //go back to main pause menu page
         optionsMenu.SetActive(false);
         creditsMenu.SetActive(false);
         base.Back();
     }
 
-    public override void toAudio() {
+    public override void toAudio(){
         //go to audio subpage
         //can add transition animation here later
         optionsMenu.SetActive(false);
@@ -63,7 +68,7 @@ public class MainMenu : PauseMenu {
         base.toAudio();
     }
 
-    public override void toControls() {
+    public override void toControls(){
         //go to controls subpage
         //can add transition animation here later
         optionsMenu.SetActive(false);
@@ -71,7 +76,7 @@ public class MainMenu : PauseMenu {
         base.toControls();
     }
 
-    public void toOptions() {
+    public void toOptions(){
         //go to controls subpage
         //can add transition animation here later
         defaultMenu.SetActive(false);
@@ -81,7 +86,7 @@ public class MainMenu : PauseMenu {
         creditsMenu.SetActive(false);
     }
 
-    public void toCredits() {
+    public void toCredits(){
         //go to controls subpage
         //can add transition animation here later
         defaultMenu.SetActive(false);
@@ -93,7 +98,8 @@ public class MainMenu : PauseMenu {
 
 
 
-    public void PlayButton() {
+    public void PlayButton()
+    {
         //StaticGameState.gameStarted = true;
         Debug.Log("Play");
         if (StaticGameState.getBossRoomUnlocked(8) && StaticGameState.colorsUnlocked < 4) { // colorsUnlocked == 4 when game boss is defeated
@@ -103,13 +109,14 @@ public class MainMenu : PauseMenu {
         SceneManager.LoadScene("Hub");
     }
 
-    public void QuitButton() {
+    public void QuitButton()
+    {
         Debug.Log("Quit");
         Application.Quit();
     }
 
 
-    private void ResetKeybindings() {
+    private void ResetKeybindings(){
         for (int i=0; i<keyNames.Count; i++){
             FieldInfo field = moveStats.GetType().GetField(keyNames[i], BindingFlags.Public | BindingFlags.Instance);
 
@@ -128,7 +135,8 @@ public class MainMenu : PauseMenu {
     }
 
 
-    private KeyCode GetKeyCodeFromString(string keyName) {
+    private KeyCode GetKeyCodeFromString(string keyName)
+    {
         try {
             // Parse the string to a KeyCode
             return (KeyCode)System.Enum.Parse(typeof(KeyCode), keyName, true);
@@ -138,7 +146,7 @@ public class MainMenu : PauseMenu {
         }
     }
 
-    private KeyCode checkForSpecialKeys(string keyString) {
+    private KeyCode checkForSpecialKeys(string keyString){
         switch (keyString){
             case "L Mouse": return KeyCode.Mouse0;
             case "R Mouse": return KeyCode.Mouse1;
@@ -164,7 +172,7 @@ public class MainMenu : PauseMenu {
         }
     }
 
-    private void cycleDropReset() {
+    private void cycleDropReset(){
         int val = PlayerPrefs.GetInt("player.colorSwitching");
         switch (val){
             case 0: //cycle off, hotkeys on
@@ -186,7 +194,7 @@ public class MainMenu : PauseMenu {
         }
     }
 
-    public void controlSchemeReset() {
+    public void controlSchemeReset(){
         int val = PlayerPrefs.GetInt("player.controlSchemes");
         switch (val){
             case 0: //Arrow keys

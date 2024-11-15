@@ -76,6 +76,7 @@ public class PlayerAnimator : MonoBehaviour {
     }
 
     private void OnFall() {
+        Debug.Log("fall");
         _anim.SetTrigger(FallKey);
         _anim.ResetTrigger(JumpKey);
     }

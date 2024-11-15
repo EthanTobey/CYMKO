@@ -280,9 +280,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 4
-  alive: 0
   enemyHealthDebug: 0
-  meleeSFX: {fileID: 8300000, guid: 3becec1909f194046945d85ac1077772, type: 3}
   _stats: {fileID: 11400000, guid: fe2539fd910166543b1b92abfa4623d1, type: 2}
 --- !u!114 &-4716033431592016729
 MonoBehaviour:
@@ -327,7 +325,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_CategoryHash: 0.009161512
-  m_labelHash: 2.538427e-25
+  m_CategoryHash: 0
+  m_labelHash: 0
   m_SpriteKey: 0
   m_SpriteHash: 235981029

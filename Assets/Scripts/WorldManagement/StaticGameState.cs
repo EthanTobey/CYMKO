@@ -13,7 +13,6 @@ public static class StaticGameState {
     // world management
     public static Color worldColor = Color.black;
     public static bool[] cutscenesPlayed = new bool[10]; //size matches scenes in build
-    public static bool hubUpdated = true; //updated after bosses and such to trigger the camera pan to show any new things (portals/tutorials) in hub
 
     // player stat trackers
     public static int playerHealth;

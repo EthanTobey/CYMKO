@@ -170,10 +170,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     //player movement update loop
     private void FixedUpdate() {
-        if(_isDashing) { //prevents player from executing any other input while dashing
-            _frameVelocity.y = 0f; //prevents weird momentum persistance after dash when jumping
+        if(_isDashing) //prevents player from executing any other input while dashing
             return;
-        }
 
         CheckCollisions();
 

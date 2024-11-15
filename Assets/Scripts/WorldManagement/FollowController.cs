@@ -38,21 +38,11 @@ public class FollowController : MonoBehaviour {
     }
 
     private IEnumerator ZoomIn() {
-        if(_thisCam.m_Lens.Orthographic) {
-            float zoomRate = (_thisCam.m_Lens.OrthographicSize - _zoomTarget) / _zoomTime;
+        float zoomRate = (_thisCam.m_Lens.OrthographicSize - _zoomTarget) / _zoomTime;
 
-            while (_thisCam.m_Lens.OrthographicSize != _zoomTarget) {
-                _thisCam.m_Lens.OrthographicSize = Mathf.MoveTowards(_thisCam.m_Lens.OrthographicSize,_zoomTarget, zoomRate*Time.deltaTime);
-                yield return null;
-            }
-        } else {
-            CinemachineFramingTransposer follow = _thisCam.GetComponentInChildren<CinemachineFramingTransposer>();
-            float zoomRate = (follow.m_CameraDistance - _zoomTarget) / _zoomTime;
-
-            while (follow.m_CameraDistance != _zoomTarget) {
-                follow.m_CameraDistance = Mathf.MoveTowards(follow.m_CameraDistance, _zoomTarget, zoomRate * Time.deltaTime);
-                yield return null;
-            }
+        while (_thisCam.m_Lens.OrthographicSize != _zoomTarget) {
+            _thisCam.m_Lens.OrthographicSize = Mathf.MoveTowards(_thisCam.m_Lens.OrthographicSize,_zoomTarget, zoomRate*Time.deltaTime);
+            yield return null;
         }
     }
 }

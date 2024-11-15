@@ -261,10 +261,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 25ce2ebd487826d49818a3a6af215b33, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 5
-  alive: 0
+  maxHealth: 3
+  enemyStats: {fileID: 11400000, guid: 109ba1c4e3cc40849bafd53a36463e05, type: 2}
   enemyHealthDebug: 0
-  meleeSFX: {fileID: 0}
   dummyPrefab: {fileID: 3603344846782234235}
 --- !u!1 &8391184410225786529
 GameObject:

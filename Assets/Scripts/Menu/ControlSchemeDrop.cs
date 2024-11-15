@@ -20,11 +20,11 @@ public class ControlSchemeDrop : MonoBehaviour
 
     public void OnDropdownValueChanged(int val){
         switch (val){
-            case 0: //WAD
-                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.WAD;
-                break;
-            case 1: //Arrow keys
+            case 0: //Arrow keys
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;
+                break;
+            case 1: //WAD
+                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.WAD;
                 break;
             default:
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;

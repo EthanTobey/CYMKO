@@ -26,59 +26,66 @@ public class DisplayPopup : MonoBehaviour {
     private TextMeshProUGUI _popupText;
     private string _curText;
     private bool _closing; //used to prevent the coroutine from closing if player reenters trigger after leaving before it closed -- technically not necessary, but just in case
+    private int[] _displayedLevels; //a trimmed list of indecies to read from _textOptions using _levelsToDisplay without needing empty strings for unused levels
 
-    private string[] keyBindNames;
 
     void Start() {
-        _popupText = _popup.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
-        _popup.SetActive(false); //make sure it is inactive
-        _closing = false;
+        if (_levelsToDisplay[StaticGameState.colorsUnlocked]) {
+            _popupText = _popup.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
+            _popup.SetActive(false); //make sure it is inactive
+            _closing = false;
+            _displayedLevels = new int[_levelsToDisplay.Length];
+            int b = 0;
+            for (int i=0; i < _levelsToDisplay.Length; i++) {
+                if (_levelsToDisplay[i])
+                    _displayedLevels[i] = b;
+                b++;
+            }
+        } else
+            gameObject.SetActive(false);
     }
 
     private void OnTriggerEnter2D(Collider2D collision) {
-        if(!_popup.activeSelf && _levelsToDisplay[StaticGameState.colorsUnlocked]) {
-            fillKeyNames();
+        _closing = false;
+        if (_levelsToDisplay[StaticGameState.colorsUnlocked]) {
+            int index = 0;
+            if (_dynamicLevel)
+                index = _displayedLevels[StaticGameState.colorsUnlocked];
+            fillKeyNames(index);
+            _popupText.text = _textOptions[index];
+            _curText = _popupText.text;
             _popup.SetActive(true);
         }
     }
 
-    private void OnTriggerStay2D(Collider2D collision) {
-        if (_dynamicLevel && _levelsToDisplay[StaticGameState.colorsUnlocked])
-            _popupText.text = _textOptions[StaticGameState.colorsUnlocked];
-        else
-            _popupText.text = _textOptions[0];
-        _curText = _popupText.text;
-        _closing = false;
-    }
-
     private void OnTriggerExit2D(Collider2D collision) {
-        _closing = true;
-        StartCoroutine(ClosePopup());
+        if(_popup != null && gameObject.activeSelf) {
+            _closing = true;
+            StartCoroutine(ClosePopup());
+        }
     }
 
     private IEnumerator ClosePopup() {
         yield return new WaitForSeconds(_delay);
         if (_popup != null && _popup.activeSelf && _closing && _popupText.text == _curText) //checks that popup is active and using text from this trigger and not another
             _popup.SetActive(false);
-
     }
 
-    private void fillKeyNames() {
-        int level = StaticGameState.colorsUnlocked;
+    private void fillKeyNames(int index) {
         bool filling = false;
         int bindingStart = 0;
         int bindingLength = 0;
-        for (int j=0; j< _textOptions[level].Length; j++) {
-            if (_textOptions[level][j] == '[') {
+        for (int j=0; j< _textOptions[index].Length; j++) {
+            if (_textOptions[index][j] == '[') {
                 filling = true;
                 bindingStart = j + 1;
-            } else if (filling && _textOptions[level][j] == ']') {
+            } else if (filling && _textOptions[index][j] == ']') {
                 filling = false;
                 bindingLength = j - bindingStart;
-                string binding = _textOptions[level].Substring(bindingStart, bindingLength);
+                string binding = _textOptions[index].Substring(bindingStart, bindingLength);
                 if(_playerStats.GetType().GetField(binding) != null) {
                     KeyCode keyCode = (KeyCode)_playerStats.GetType().GetField(binding).GetValue(_playerStats);
-                    _textOptions[level] = _textOptions[level].Replace('[' + binding + ']', checkForSpecialKeys(keyCode, keyCode.ToString()).ToUpper());
+                    _textOptions[index] = _textOptions[index].Replace('[' + binding + ']', checkForSpecialKeys(keyCode, keyCode.ToString()).ToUpper());
                 }
             }
         }
@@ -87,21 +94,21 @@ public class DisplayPopup : MonoBehaviour {
     private string checkForSpecialKeys(KeyCode keyCode, String keyString) {
         switch (keyCode) {
             case KeyCode.Mouse0:
-                return "L Mouse";
+                return "Left Click";
             case KeyCode.Mouse1:
-                return "R Mouse";
+                return "Right Click";
             case KeyCode.Mouse2:
-                return "Mid Mouse";
+                return "Middle Mouse Button";
             case KeyCode.Space:
                 return "Space";
             case KeyCode.UpArrow:
-                return "U Arrow";
+                return "Up Arrow";
             case KeyCode.DownArrow:
-                return "D Arrow";
+                return "Down Arrow";
             case KeyCode.LeftArrow:
-                return "L Arrow";
+                return "Left Arrow";
             case KeyCode.RightArrow:
-                return "R Arrow";
+                return "Right Arrow";
             case KeyCode.Alpha1:
                 return "1";
             case KeyCode.Alpha2:

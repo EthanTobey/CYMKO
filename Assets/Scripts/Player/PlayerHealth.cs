@@ -47,10 +47,10 @@ public class PlayerHealth : AbstractHealth
        
 
         /* FOR DEBUG (or demo) PURPOSES ONLY!!! */
-        if (Input.GetKeyDown(KeyCode.J)){
-            takeDamage(1);
-        } else if (Input.GetKeyDown(KeyCode.N)) //toggle invincibility
-            invulnerable = !invulnerable; //to be clear, kill box/insta-kill still works, this only prevents direct damage
+        // if (Input.GetKeyDown(KeyCode.J)){
+        //     takeDamage(1);
+        // } else if (Input.GetKeyDown(KeyCode.N)) //toggle invincibility
+        //     invulnerable = !invulnerable; //to be clear, kill box/insta-kill still works, this only prevents direct damage
 
     }
 

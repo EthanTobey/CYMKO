@@ -13,6 +13,7 @@ public class Boss1Controller : AbstractBossController {
 
 
     [SerializeField] private ScriptableBoss1AttackStats _attackStats;   // attack stats data
+    [SerializeField] public TrailRenderer tr;
 
     # region State Info
     private Boss1Node _behaviorTree;     // behavior tree for boss actions

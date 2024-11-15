@@ -22,5 +22,7 @@ public class ScriptableBoss1AttackStats : AbstractScriptableBossAttackStats{ //u
     public float pushBack = 15f; //this will be a velocity set to the player (effectively forcing a backwards dash on the player)
     [Tooltip("The cooldown for the slam attack to be usable again")]
     public float slamCooldown = 4f;
+
+    
     
 }

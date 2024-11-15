@@ -16,6 +16,7 @@ public class Boss4Controller : AbstractBossController {
 
     [SerializeField] private GameObject _patrolLeftBound;
     [SerializeField] private GameObject _patrolRightBound;
+    [SerializeField] public TrailRenderer tr;
 
     # region State Info
     private Boss4Node _behaviorTree;    // behavior tree for boss actions

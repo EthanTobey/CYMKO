@@ -540,6 +540,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PortalToBossroom
       objectReference: {fileID: 0}
+    - target: {fileID: 4606780135765898401, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 4606780135765898401, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.041
+      objectReference: {fileID: 0}
     - target: {fileID: 6299553193292060409, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2

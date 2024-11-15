@@ -31,11 +31,6 @@ public class HubCamController : SwitchToFollowCam {
         }
     }
 
-    protected override void Update() {
-        if (_cart.m_Position == _cart.m_Path.MaxPos) //when camera reaches the end of its path
-            EndCutscene();
-    }
-
     private IEnumerator LingerOnPoster(float delay) {
         float baseRotation = _worldCam.eulerAngles.x;
         float speed = _cart.m_Speed;

@@ -32,7 +32,7 @@ public class SwitchToFollowCam : MonoBehaviour {
     }
 
     // Update is called once per frame
-    protected virtual void Update() {
+    protected void Update() {
         if (_cart.m_Position == _cart.m_Path.PathLength) //when camera reaches the end of its path
             EndCutscene();
     }

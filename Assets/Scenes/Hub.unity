@@ -34475,11 +34475,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3346063750517375790, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.0000005
+      value: -2.000001
       objectReference: {fileID: 0}
     - target: {fileID: 3346063750517375790, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.000002
+      value: -14.8
       objectReference: {fileID: 0}
     - target: {fileID: 3346063750517375790, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -34533,6 +34533,10 @@ PrefabInstance:
       propertyPath: _zoomTarget
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7105406754622662930, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
+      propertyPath: m_CameraDistance
+      value: 14.8
+      objectReference: {fileID: 0}
     - target: {fileID: 7803208144738684962, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_Name
       value: WorldCamera
@@ -34563,11 +34567,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8678253126649486151, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.0000005
+      value: -2
       objectReference: {fileID: 0}
     - target: {fileID: 8678253126649486151, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -10.000002
+      value: -14.8
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 3314031465093376012, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
@@ -34596,6 +34600,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _cart: {fileID: 1005154992}
+  firstDelay: 4
+  repeatDelay: 2.8
 --- !u!4 &1582001529 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1270138262618197062, guid: 8adf585dd27c2954389f555e901d804b, type: 3}

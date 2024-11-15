@@ -96,6 +96,7 @@ public class PlayerHealth : AbstractHealth
 
     public override void Die(){
         base.Die();
+        animator.ResetTrigger("Fall"); //this *really* shouldn't be necessary -- but somehow only isn't when stepping thru in the editor, but whatever
         StartCoroutine(AnimateDeath());
     }
 

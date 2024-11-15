@@ -68,7 +68,6 @@ public class PlayerColor : AbstractColorState {
 
                 //attempt to deal knockback - "?" operator will make it not call function if enemy doesn't have AbstractEnemyChaser (ie bosses)
                 hit.transform.GetComponent<AbstractEnemyChaser>()?.KnockBack(_atkStats.knockbackVel*direction, _atkStats.knockbackTime);
-                
             }
         }
     }
@@ -117,8 +116,7 @@ public class PlayerColor : AbstractColorState {
             _dashingDir = new Vector2(transform.localScale.x, 0);  //no need to collect inputs
             _rb.velocity = new Vector2(transform.localScale.x * _atkStats.dashingPower, 0f);             //dash
             StartCoroutine(StopDash());
-            if (_controller._isDashing)
-            {
+            if (_controller._isDashing) {
                 _rb.velocity = _dashingDir.normalized * _atkStats.dashingPower;  //continue applying dash velocity while still dashing
             }
         }
@@ -143,7 +141,7 @@ public class PlayerColor : AbstractColorState {
         if (bulletController != null)
             bulletController.Initialize(shootDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
     }
-    private IEnumerator ClearProjectile(string triggerKey) { // temporary while running projectile animations are WIP
+    private IEnumerator ClearProjectile(string triggerKey) { // covers firing a projectile in the air where no animation plays
         yield return null;
         _anim.ResetTrigger(triggerKey);
     }
@@ -175,8 +173,7 @@ public class PlayerColor : AbstractColorState {
         }
     }
 
-    public void PerformMagentaAttack()
-    {
+    public void PerformMagentaAttack() {
         //collect the colliders of everything in radius
         Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, _atkStats.aoeRadius, _atkStats.enemiesLayer);
         
@@ -185,11 +182,9 @@ public class PlayerColor : AbstractColorState {
 
         //temporary visual of the AOE attack 
         //for each enemy, get its HealthComponent --> attack/takeDamage
-        foreach (Collider2D enemy in colliders)
-        {
+        foreach (Collider2D enemy in colliders) {
             EnemyHealth EnemyHealth = enemy.GetComponent<EnemyHealth>();
-            if (EnemyHealth != null)
-            {     //check that it is a health that isn't PlayerHealth --> later just check that it is an EnemyHealth once that exists
+            if (EnemyHealth != null) {     //check that it is a health that isn't PlayerHealth --> later just check that it is an EnemyHealth once that exists
                 EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor], currentColor);   //deals color damage
             }
             //for proof of concept for now since enemies don't have a health class yet

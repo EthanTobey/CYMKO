@@ -56,9 +56,6 @@ public class PauseMenu : MonoBehaviour
     public void Home(string sceneID){
         //go back to main menu/title screen
         Time.timeScale = 1f;
-        if (sceneID == "Hub" && StaticGameState.getBossRoomUnlocked(8) && StaticGameState.colorsUnlocked < 4) { // colorsUnlocked == 4 when game boss is defeated
-            sceneID = "ScientistBossRoom"; // boss takes over the hub until defeated
-        }
         SceneManager.LoadScene(sceneID);
     }
 

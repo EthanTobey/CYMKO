@@ -383,7 +383,7 @@ BoxCollider2D:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7815530060085414854}
-  m_Enabled: 1
+  m_Enabled: 0
   m_Density: 1
   m_Material: {fileID: 0}
   m_IncludeLayers:
@@ -565,7 +565,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
   _attackStats: {fileID: 11400000, guid: 105fd88ed651bbd4885990c97fb829df, type: 2}
-  tr: {fileID: 0}
+  tr: {fileID: 915796938672212420}
 --- !u!114 &1110742948350780161
 MonoBehaviour:
   m_ObjectHideFlags: 0

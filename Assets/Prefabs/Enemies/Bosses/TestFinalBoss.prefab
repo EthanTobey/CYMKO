@@ -542,7 +542,7 @@ MonoBehaviour:
   _attackStats: {fileID: 11400000, guid: 43d31db5c4979f84a8a20eefb4c4bde9, type: 2}
   _patrolLeftBound: {fileID: 8195080818972872201}
   _patrolRightBound: {fileID: 7614360644189686347}
-  tr: {fileID: 0}
+  tr: {fileID: 2168211116639187436}
 --- !u!114 &8690420764532257136
 MonoBehaviour:
   m_ObjectHideFlags: 0

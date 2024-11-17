@@ -206,7 +206,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &389653915793477508
 Transform:
   m_ObjectHideFlags: 0
@@ -735,7 +735,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
   _attackStats: {fileID: 11400000, guid: 28d138752d33f0b46adf88c2ad194310, type: 2}
-  tr: {fileID: 0}
+  tr: {fileID: 584574880286087628}
 --- !u!114 &379768688666450197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -748,6 +748,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45db344a9f6deef408d5399cd8d7d057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  assessingOnBackCoroutine: 0
 --- !u!114 &8463991636823735000
 MonoBehaviour:
   m_ObjectHideFlags: 0

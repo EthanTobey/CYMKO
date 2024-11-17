@@ -391,7 +391,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
   _attackStats: {fileID: 11400000, guid: e70dd9a11ae6d3944b821f52cc982fba, type: 2}
-  tr: {fileID: 0}
+  tr: {fileID: 5429669996375118806}
 --- !u!114 &8741453907055483466
 MonoBehaviour:
   m_ObjectHideFlags: 0

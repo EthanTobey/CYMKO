@@ -10,7 +10,7 @@ public class MainMenu : PauseMenu {
 
     [SerializeField] private ScriptableMoveStats moveStats;
     private static List<string> keyNames = new List<string> {"MeleeKey", "ColorKey", "JumpKey", "ColorCycleKey", "CyanKey", "YellowKey", "MagentaKey", };
-    protected GameObject optionsMenu;
+    protected GameObject baseMenu;
     protected GameObject creditsMenu;   
 
     public void Awake() {
@@ -25,70 +25,54 @@ public class MainMenu : PauseMenu {
 
     protected override void Start() {
         //get the child menu pages from the main menu container 
-        //DON'T MESS WITH THE MENU ORDER!!! This will be a prefab
-        //so PLEASE don't mess with it
-        defaultMenu = this.transform.GetChild(0).gameObject;
+        //DON'T MESS WITH THE MENU ORDER!!!
+        defaultMenu = this.transform.GetChild(3).gameObject; //routes to the options menu to allow PauseMenu methods to work with less overriding
         audioMenu = this.transform.GetChild(1).gameObject;
         controlsMenu = this.transform.GetChild(2).gameObject;
-        optionsMenu = this.transform.GetChild(3).gameObject;
+        baseMenu = this.transform.GetChild(0).gameObject;
         creditsMenu = this.transform.GetChild(4).gameObject;
-        //we want the menu to start off hidden, and the timeScale to start off at 1
         menuActive = true;
-        pause();
-    }
-
-
-    public override void pause() {
-        //Make the menu show up
-        // later can add animations for this
-        //set it to the main page and not a subpage
-        optionsMenu.SetActive(false);
+        baseMenu.SetActive(true);
         creditsMenu.SetActive(false);
-        base.pause();
-        Time.timeScale = 1f;
-    }
-
-    public override void Back() {
-        //go back to main pause menu page
-        optionsMenu.SetActive(false);
-        creditsMenu.SetActive(false);
-        base.Back();
-    }
-
-    public override void toAudio() {
-        //go to audio subpage
-        //can add transition animation here later
-        optionsMenu.SetActive(false);
-        creditsMenu.SetActive(false);
-        base.toAudio();
-    }
-
-    public override void toControls() {
-        //go to controls subpage
-        //can add transition animation here later
-        optionsMenu.SetActive(false);
-        creditsMenu.SetActive(false);
-        base.toControls();
-    }
-
-    public void toOptions() {
-        //go to controls subpage
-        //can add transition animation here later
         defaultMenu.SetActive(false);
         audioMenu.SetActive(false);
         controlsMenu.SetActive(false);
-        optionsMenu.SetActive(true);
+        Time.timeScale = 1f;
+    }
+
+    protected override void Update() {
+        if (Input.GetKeyDown(KeyCode.Escape))
+            Back();
+    }
+
+    public override void Back() {
+        if (audioMenu.activeSelf || controlsMenu.activeSelf) //returns to options panel from controls or audio submenus
+            base.Back();
+        else { //returns to main menu from options or credits
+            baseMenu.SetActive(true);
+            defaultMenu.SetActive(false);
+            creditsMenu.SetActive(false);
+        }
+    }
+
+    public void toOptions() {
+        //go to options page
+        //can add transition animation here later
+        defaultMenu.SetActive(true);
+        baseMenu.SetActive(false);
+        audioMenu.SetActive(false);
+        controlsMenu.SetActive(false);
         creditsMenu.SetActive(false);
     }
 
     public void toCredits() {
-        //go to controls subpage
+        //go to credits page
         //can add transition animation here later
+        creditsMenu.SetActive(true);
         defaultMenu.SetActive(false);
         audioMenu.SetActive(false);
         controlsMenu.SetActive(false);
-        optionsMenu.SetActive(false);
-        creditsMenu.SetActive(true);
+        baseMenu.SetActive(false);
     }
 
 
@@ -96,10 +80,6 @@ public class MainMenu : PauseMenu {
     public void PlayButton() {
         //StaticGameState.gameStarted = true;
         Debug.Log("Play");
-        if (StaticGameState.getBossRoomUnlocked(8) && StaticGameState.colorsUnlocked < 4) { // colorsUnlocked == 4 when game boss is defeated
-            SceneManager.LoadScene("ScientistBossRoom"); // boss takes over the hub until defeated
-            return;
-        }
         SceneManager.LoadScene("Hub");
     }
 

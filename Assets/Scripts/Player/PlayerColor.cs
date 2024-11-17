@@ -9,6 +9,9 @@ public class PlayerColor : AbstractColorState {
     [SerializeField] private SpriteLibraryAsset[] _spriteLibraries;
     [SerializeField] private AudioClip _colorswitchingSFX;
     [SerializeField] private AudioClip _meleeSFX;
+    [SerializeField] private AudioClip _dashSFX;
+    [SerializeField] private AudioClip _projSFX;
+    [SerializeField] private AudioClip _aoeSFX;
 
     private PlayerController _controller;
     private PlayerHealth _health;
@@ -87,6 +90,8 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
                 if(ink >= _atkStats.dashInk && _canDash) {
                     PerformCyanAttack(); //dash
+                    if (_dashSFX != null)
+                        SFXManager.instance.playSoundFXClip(_dashSFX, transform, 0.6f);
                     _health.setStamina(ink - _atkStats.dashInk);
                 }
                 break;
@@ -94,6 +99,8 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.yellow:
                 if (ink >= _atkStats.projectileInk) {
                     PerformYellowAttack(AimingUp); //projectile
+                    if (_projSFX != null)
+                        SFXManager.instance.playSoundFXClip(_projSFX, transform, 0.6f);
                     _health.setStamina(ink - _atkStats.projectileInk);
                 }
                 break;
@@ -101,6 +108,8 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.magenta:
                 if (ink >= _atkStats.AOEInk) {
                     PerformMagentaAttack(); //aoe attack
+                    if (_aoeSFX != null)
+                        SFXManager.instance.playSoundFXClip(_aoeSFX, transform, 0.6f);
                     _health.setStamina(_health.getStamina() - _atkStats.AOEInk);
                 }
                 break;

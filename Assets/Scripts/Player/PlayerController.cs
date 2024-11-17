@@ -15,7 +15,7 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D), typeof(Collider2D))]
 public class PlayerController : MonoBehaviour, IPlayerController
 {
-    [SerializeField] private ScriptableMoveStats _stats;    //values for movement           
+    [SerializeField] private ScriptableMoveStats _stats;    //values for movement                                                  
     private Rigidbody2D _rb;                                //rigidbody component for movement
     private CapsuleCollider2D _col;                         //collider
     private FrameInput _frameInput;                         //gets input from keybinds
@@ -27,6 +27,10 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private float lastMeleeAttack = -1f;
     private float _meleeInterval = 0.5f;
     private PlayerHealth _health;
+    [SerializeField] private AudioClip _runningSFX;
+    [SerializeField] private AudioClip _landingSFX;
+    [SerializeField] private AudioClip _jumpSFX;
+
 
 
     #region Interface
@@ -97,6 +101,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _frameInput.Move.x = Mathf.Abs(_frameInput.Move.x) < _stats.HorizontalDeadZoneThreshold ? 0 : Mathf.Sign(_frameInput.Move.x);
 
         if (_frameInput.JumpDown) {
+            if (_jumpSFX != null)
+                SFXManager.instance.playSoundFXClip(_jumpSFX, transform, 0.5f);
             _jumpToConsume = true;
             _timeJumpWasPressed = _time;
         }
@@ -212,6 +218,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _bufferedJumpUsable = true;
             _endedJumpEarly = false;
             GroundedChanged?.Invoke(true, Mathf.Abs(_frameVelocity.y));
+            if (_landingSFX != null)
+                SFXManager.instance.playSoundFXClip(_landingSFX, transform, 0.5f);
         }
         // Left the Ground
         else if (_grounded && !groundHit)

@@ -8,6 +8,10 @@ public class PlayerColor : AbstractColorState {
     [SerializeField] private ScriptablePlayerAttackStats _atkStats;    //stat values for attack
     [SerializeField] private SpriteLibraryAsset[] _spriteLibraries;
     [SerializeField] private AudioClip _colorswitchingSFX;
+    [SerializeField] private AudioClip _meleeSFX;
+    [SerializeField] private AudioClip _dashSFX;
+    [SerializeField] private AudioClip _projSFX;
+    [SerializeField] private AudioClip _aoeSFX;
 
     private PlayerController _controller;
     private PlayerHealth _health;
@@ -45,13 +49,13 @@ public class PlayerColor : AbstractColorState {
     public override void colorShift(ColorStates color) {
         if(!_independentColor)
             colorsUnlocked = StaticGameState.colorsUnlocked;
-        if (_colorswitchingSFX != null)
-            SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform, 0.7f);
         if ((int)color <= colorsUnlocked && (int)color >= 0) {
             currentColor = color;
             Debug.Log("Current color state: " + currentColor);
             spriteLib.spriteLibraryAsset = _spriteLibraries[(int)currentColor];
         }
+        if (_colorswitchingSFX != null)
+            SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform, 0.6f);
     }
 
     public void melee() {
@@ -60,6 +64,8 @@ public class PlayerColor : AbstractColorState {
         _anim.SetTrigger("Melee");
         if(Mathf.Abs(_controller.FrameInput.x) > 0)
             _meleeAnim.Play();
+        if (_meleeSFX != null)
+            SFXManager.instance.playSoundFXClip(_meleeSFX, transform, 0.6f);
         StartCoroutine(ClearMelee());
         RaycastHit2D hit = Physics2D.CircleCast(meleePos, _col.size.y*0.45f, dir, _atkStats.meleeRange, _atkStats.enemiesLayer);  //hits first enemy in range in front of player
         if(hit.collider != null) {    
@@ -84,6 +90,8 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
                 if(ink >= _atkStats.dashInk && _canDash) {
                     PerformCyanAttack(); //dash
+                    if (_dashSFX != null)
+                        SFXManager.instance.playSoundFXClip(_dashSFX, transform, 0.6f);
                     _health.setStamina(ink - _atkStats.dashInk);
                 }
                 break;
@@ -91,6 +99,8 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.yellow:
                 if (ink >= _atkStats.projectileInk) {
                     PerformYellowAttack(AimingUp); //projectile
+                    if (_projSFX != null)
+                        SFXManager.instance.playSoundFXClip(_projSFX, transform, 0.6f);
                     _health.setStamina(ink - _atkStats.projectileInk);
                 }
                 break;
@@ -98,6 +108,8 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.magenta:
                 if (ink >= _atkStats.AOEInk) {
                     PerformMagentaAttack(); //aoe attack
+                    if (_aoeSFX != null)
+                        SFXManager.instance.playSoundFXClip(_aoeSFX, transform, 0.6f);
                     _health.setStamina(_health.getStamina() - _atkStats.AOEInk);
                 }
                 break;

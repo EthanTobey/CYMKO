@@ -371,6 +371,7 @@ MonoBehaviour:
   - {fileID: 7108339969198208228, guid: 3bb35f2025b5ee54780cac134e296bc9, type: 3}
   - {fileID: 7108339969198208228, guid: d778271b4c96b854c89cd63a09966dd3, type: 3}
   - {fileID: 7108339969198208228, guid: 97563c1b81d5b2e45a78f7d11f343f6d, type: 3}
+  _colorswitchingSFX: {fileID: 8300000, guid: 0e4a8cb27e83d2d46885c89994e4a0ab, type: 3}
   tr: {fileID: 566282093240926981}
 --- !u!70 &-4184141682008159474
 CapsuleCollider2D:

@@ -27,6 +27,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     private float lastMeleeAttack = -1f;
     private float _meleeInterval = 0.5f;
     private PlayerHealth _health;
+    private FollowController _followCam; //camera script controller, used to pan the camera when "looking down" or up
 
 
     #region Interface
@@ -40,7 +41,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     #region _movementControls
     private string HorzAxis;
-    private KeyCode AimVert;
+    private string LookAxis;
     #endregion
 
     private float _time;
@@ -52,6 +53,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
         _col = GetComponent<CapsuleCollider2D>();
         _color = GetComponent<PlayerColor>();
         _health = GetComponent<PlayerHealth>();
+        _followCam = GameObject.Find("WorldCamera/Follow Camera").GetComponent<FollowController>();
 
         _cachedQueryStartInColliders = Physics2D.queriesStartInColliders;
 
@@ -60,13 +62,13 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     public void SwitchControls() { // public call rather than checking every update
         switch (_stats.ControlScheme) {
-            case ScriptableMoveStats.controlSchemes.WAD:
-                HorzAxis = "HorizontalAD";
-                AimVert = KeyCode.W;
-                break;
             case ScriptableMoveStats.controlSchemes.ArrowKeys:
                 HorzAxis = "HorizontalArrows";
-                AimVert = KeyCode.UpArrow;
+                LookAxis = "VerticalArrows";
+                break;
+            case ScriptableMoveStats.controlSchemes.WAD:
+                HorzAxis = "HorizontalAD";
+                LookAxis = "VerticalWS";
                 break;
         }
     }
@@ -88,13 +90,15 @@ public class PlayerController : MonoBehaviour, IPlayerController
             Move = _health.alive ? new Vector2(Input.GetAxisRaw(HorzAxis),0) : Vector2.zero,
             Melee = Input.GetKey(_stats.MeleeKey),
             Color = Input.GetKeyDown(_stats.ColorKey),
-            AimUp = Input.GetKey(AimVert)
+            Look = Input.GetAxisRaw(LookAxis)
         };
 
         //if SnapInput is true, inputs from controller will be rounded to nearest integer
         // - this prevents varying movement speeds on controller
-        if (_stats.SnapInput) 
+        if (_stats.SnapInput) {
             _frameInput.Move.x = Mathf.Abs(_frameInput.Move.x) < _stats.HorizontalDeadZoneThreshold ? 0 : Mathf.Sign(_frameInput.Move.x);
+            _frameInput.Look = Mathf.Abs(_frameInput.Look) < _stats.VerticalDeadZoneThreshold ? 0 : Mathf.Sign(_frameInput.Look);
+        }
 
         if (_frameInput.JumpDown) {
             _jumpToConsume = true;
@@ -107,9 +111,11 @@ public class PlayerController : MonoBehaviour, IPlayerController
         }
 
         if (_frameInput.Color) {
-            _color.colorAttack(_frameInput.AimUp);
+            _color.colorAttack(_frameInput.Look > 0); // input bool is true if looking/aiming up
         }
 
+        if (_grounded && Math.Abs(_frameInput.Look) > _stats.VerticalDeadZoneThreshold && _followCam) //since _grounded has not yet been updated this will have a 1-frame lag but not that important
+            _followCam.Look(_frameInput.Look); // pans camera in look direction
 
         if (!_stats.SingleColorSwitch) {
             if (Input.GetKeyDown(_stats.CyanKey))
@@ -347,7 +353,7 @@ public struct FrameInput
     public Vector2 Move;
     public bool Melee;
     public bool Color;
-    public bool AimUp;
+    public float Look;
 }
 
 

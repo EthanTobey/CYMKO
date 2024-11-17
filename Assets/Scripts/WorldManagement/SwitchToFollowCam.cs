@@ -35,9 +35,11 @@ public class SwitchToFollowCam : MonoBehaviour {
     protected void Update() {
         if (_cart.m_Position == _cart.m_Path.PathLength) //when camera reaches the end of its path
             EndCutscene();
+        else if (Input.GetKey(KeyCode.Escape))
+            EndCutscene();
     }
 
-    protected void EndCutscene() { 
+    protected virtual void EndCutscene() { 
         _pC._isDashing = false;
         if (_boss)
             if (_boss.TryGetComponent<Boss3Controller>(out thirdBoss))

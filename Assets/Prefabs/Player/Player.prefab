@@ -298,6 +298,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _stats: {fileID: 11400000, guid: e1ca5c18121510a4f8fbec92b755a68e, type: 2}
+  _runningSFX: {fileID: 0}
+  _landingSFX: {fileID: 8300000, guid: 3fee6a910d9d1cc4fa2748e82543b71e, type: 3}
+  _jumpSFX: {fileID: 8300000, guid: 6a966b893e6d0e74a910c8d4765ac506, type: 3}
   _isDashing: 0
 --- !u!70 &3307245529344654028
 CapsuleCollider2D:
@@ -371,6 +374,11 @@ MonoBehaviour:
   - {fileID: 7108339969198208228, guid: 3bb35f2025b5ee54780cac134e296bc9, type: 3}
   - {fileID: 7108339969198208228, guid: d778271b4c96b854c89cd63a09966dd3, type: 3}
   - {fileID: 7108339969198208228, guid: 97563c1b81d5b2e45a78f7d11f343f6d, type: 3}
+  _colorswitchingSFX: {fileID: 8300000, guid: 0e4a8cb27e83d2d46885c89994e4a0ab, type: 3}
+  _meleeSFX: {fileID: 8300000, guid: 476b99d2e199fb046bc556e970582f23, type: 3}
+  _dashSFX: {fileID: 8300000, guid: ba5b8c588a3a76d4eafb244df7b31c85, type: 3}
+  _projSFX: {fileID: 8300000, guid: 0c1c6f273ff17df478987b26e9a9777f, type: 3}
+  _aoeSFX: {fileID: 8300000, guid: 67265f94bf753cc4b8124f25ca0fb5ca, type: 3}
   tr: {fileID: 566282093240926981}
 --- !u!70 &-4184141682008159474
 CapsuleCollider2D:

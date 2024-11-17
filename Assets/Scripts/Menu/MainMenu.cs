@@ -31,21 +31,18 @@ public class MainMenu : PauseMenu {
         controlsMenu = this.transform.GetChild(2).gameObject;
         baseMenu = this.transform.GetChild(0).gameObject;
         creditsMenu = this.transform.GetChild(4).gameObject;
-        resume();
         menuActive = true;
-    }
-
-    public override void pause() {
-        base.pause();
-        baseMenu.SetActive(false);
+        baseMenu.SetActive(true);
         creditsMenu.SetActive(false);
+        defaultMenu.SetActive(false);
+        audioMenu.SetActive(false);
+        controlsMenu.SetActive(false);
         Time.timeScale = 1f;
     }
 
-    public override void resume() { //this plays out a little wonky, better than leaving it default which just blanks the main menu, but we can make this do nothing if we want
-        baseMenu.SetActive(true);
-        creditsMenu.SetActive(false);
-        base.resume();
+    protected override void Update() {
+        if (Input.GetKeyDown(KeyCode.Escape))
+            Back();
     }
 
     public override void Back() {

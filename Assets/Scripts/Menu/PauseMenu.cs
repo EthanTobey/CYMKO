@@ -22,7 +22,7 @@ public class PauseMenu : MonoBehaviour
         resume();
     }
 
-    void Update(){
+    protected virtual void Update(){
         //wait for escape key to be pressed:
         if (Input.GetKeyDown(KeyCode.Escape)){
             if (menuActive){
@@ -34,7 +34,7 @@ public class PauseMenu : MonoBehaviour
         }
     }
 
-    public virtual void pause(){
+    public void pause(){
         //Make the menu show up
         // later can add animations for this
         //set it to the main page and not a subpage
@@ -45,7 +45,7 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    public virtual void resume(){
+    public void resume(){
         menuActive = false;
         defaultMenu.SetActive(false);
         audioMenu.SetActive(false);

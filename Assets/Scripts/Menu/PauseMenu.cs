@@ -45,7 +45,7 @@ public class PauseMenu : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    public void resume(){
+    public virtual void resume(){
         menuActive = false;
         defaultMenu.SetActive(false);
         audioMenu.SetActive(false);
@@ -66,7 +66,7 @@ public class PauseMenu : MonoBehaviour
         controlsMenu.SetActive(false);
     }
 
-    public virtual void toAudio(){
+    public void toAudio(){
         //go to audio subpage
         //can add transition animation here later
         defaultMenu.SetActive(false);
@@ -74,7 +74,7 @@ public class PauseMenu : MonoBehaviour
         controlsMenu.SetActive(false);
     }
 
-    public virtual void toControls(){
+    public void toControls(){
         //go to controls subpage
         //can add transition animation here later
         defaultMenu.SetActive(false);

@@ -8,6 +8,7 @@ public class PlayerColor : AbstractColorState {
     [SerializeField] private ScriptablePlayerAttackStats _atkStats;    //stat values for attack
     [SerializeField] private SpriteLibraryAsset[] _spriteLibraries;
     [SerializeField] private AudioClip _colorswitchingSFX;
+    [SerializeField] private AudioClip _meleeSFX;
 
     private PlayerController _controller;
     private PlayerHealth _health;
@@ -45,13 +46,13 @@ public class PlayerColor : AbstractColorState {
     public override void colorShift(ColorStates color) {
         if(!_independentColor)
             colorsUnlocked = StaticGameState.colorsUnlocked;
-        if (_colorswitchingSFX != null)
-            SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform, 0.7f);
         if ((int)color <= colorsUnlocked && (int)color >= 0) {
             currentColor = color;
             Debug.Log("Current color state: " + currentColor);
             spriteLib.spriteLibraryAsset = _spriteLibraries[(int)currentColor];
         }
+        if (_colorswitchingSFX != null)
+            SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform, 0.6f);
     }
 
     public void melee() {
@@ -60,6 +61,8 @@ public class PlayerColor : AbstractColorState {
         _anim.SetTrigger("Melee");
         if(Mathf.Abs(_controller.FrameInput.x) > 0)
             _meleeAnim.Play();
+        if (_meleeSFX != null)
+            SFXManager.instance.playSoundFXClip(_meleeSFX, transform, 0.6f);
         StartCoroutine(ClearMelee());
         RaycastHit2D hit = Physics2D.CircleCast(meleePos, _col.size.y*0.45f, dir, _atkStats.meleeRange, _atkStats.enemiesLayer);  //hits first enemy in range in front of player
         if(hit.collider != null) {    

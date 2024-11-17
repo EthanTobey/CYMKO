@@ -282,7 +282,7 @@ MonoBehaviour:
   maxHealth: 4
   alive: 0
   enemyHealthDebug: 0
-  meleeSFX: {fileID: 8300000, guid: 3becec1909f194046945d85ac1077772, type: 3}
+  meleeSFX: {fileID: 0}
   _stats: {fileID: 11400000, guid: fe2539fd910166543b1b92abfa4623d1, type: 2}
 --- !u!114 &-4716033431592016729
 MonoBehaviour:

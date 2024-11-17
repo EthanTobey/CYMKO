@@ -7,6 +7,7 @@ public class PlayerColor : AbstractColorState {
     [SerializeField] private bool _independentColor = false;
     [SerializeField] private ScriptablePlayerAttackStats _atkStats;    //stat values for attack
     [SerializeField] private SpriteLibraryAsset[] _spriteLibraries;
+    [SerializeField] private AudioClip _colorswitchingSFX;
 
     private PlayerController _controller;
     private PlayerHealth _health;
@@ -44,7 +45,8 @@ public class PlayerColor : AbstractColorState {
     public override void colorShift(ColorStates color) {
         if(!_independentColor)
             colorsUnlocked = StaticGameState.colorsUnlocked;
-
+        if (_colorswitchingSFX != null)
+            SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform, 0.7f);
         if ((int)color <= colorsUnlocked && (int)color >= 0) {
             currentColor = color;
             Debug.Log("Current color state: " + currentColor);

@@ -21,8 +21,10 @@ public class HubCamController : SwitchToFollowCam {
             if (StaticGameState.hubUpdated) { //if cutscene has played, but also something new in hub, play without the poster bit
                 StaticGameState.hubUpdated = false;
                 StartCoroutine(LingerOnPoster(repeatDelay));
-            } else // end cutscene if it has already played and nothing new in hub
+            } else { // end cutscene if it has already played and nothing new in hub
+                _worldCam.eulerAngles = Vector3.zero;
                 EndCutscene();
+            }
         } else {
             StaticGameState.cutscenesPlayed[level] = true;
             StartCoroutine(LingerOnPoster(firstDelay));
@@ -39,10 +41,5 @@ public class HubCamController : SwitchToFollowCam {
             yield return null;
         }
         _cart.m_Speed = speed;
-    }
-
-    protected override void EndCutscene() {
-        _worldCam.eulerAngles = Vector3.zero;
-        base.EndCutscene();
     }
 }

@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4606780135765898401}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: PortalParticles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 7761130681442101736}
   - component: {fileID: 4138830588119970740}
   - component: {fileID: 938637367388012375}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: PortalToHub
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -164,7 +164,7 @@ GameObject:
   - component: {fileID: 2895710335253437293}
   - component: {fileID: 8581241588094817060}
   - component: {fileID: 1963699036027726824}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: PortalSystem (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4994,7 +4994,7 @@ GameObject:
   - component: {fileID: 1073873278514281169}
   - component: {fileID: 2154198101394737666}
   - component: {fileID: 3923962903797232981}
-  m_Layer: 2
+  m_Layer: 0
   m_Name: PortalSystem (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}

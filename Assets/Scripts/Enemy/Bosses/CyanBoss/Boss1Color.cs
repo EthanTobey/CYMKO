@@ -106,14 +106,18 @@ namespace Boss1ColorState
         public class ChargeAction : ActionNode
         {
             private Vector2 _chargeDir;
+            private bool doWindup;
 
-            public ChargeAction(Boss1Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
+            public ChargeAction(Boss1Controller bossController, bool doWindup) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {
+                this.doWindup = doWindup;
+            }
 
+            //take boolean input of whether or not to skip windup
             public override bool Execute(Boss1Controller bossController) {
                 Debug.Log("Charging");
 
                 bossController.Charging = true;
-                bossController.GetComponent<Boss1Color>().ExecuteCharge(bossController);
+                bossController.GetComponent<Boss1Color>().ExecuteCharge(bossController, doWindup);
                 return true;
             }
         }
@@ -219,8 +223,8 @@ namespace Boss1ColorState
             StartCoroutine(SThrow(pC, flyTime));
         }
 
-        public void ExecuteCharge(Boss1Controller bossController) {
-            StartCoroutine(Charge(bossController));
+        public void ExecuteCharge(Boss1Controller bossController, bool doWindup) {
+            StartCoroutine(Charge(bossController, doWindup));
         }
 
         public void ExecuteOnBackLongEnough(Boss1Controller bossController) {
@@ -272,15 +276,20 @@ namespace Boss1ColorState
             GetComponent<Boss1Controller>().ControllingPlayer = false;
         }
 
-        private IEnumerator Charge(Boss1Controller bossController) {
+        private IEnumerator Charge(Boss1Controller bossController, bool doWindup) {
             float delay = bossController.AttackStats.chargeDelay;
-            bossController.BossRB.velocity = Vector2.zero;
-            for (int i=0; i<delay*2; i++) { //flashes the boss white a few times to telegraph the charge
-                bossController.BossSprite.color = Color.cyan;
-                yield return new WaitForSeconds(delay/4);
-                bossController.BossSprite.color = Color.white;
-                yield return new WaitForSeconds(delay/4);
+
+            //if we want to skip windup -- *implemented for player-on-back dashes which already have a delay
+            if (doWindup) {
+                bossController.BossRB.velocity = Vector2.zero;
+                for (int i=0; i<delay*2; i++) { //flashes the boss white a few times to telegraph the charge
+                    bossController.BossSprite.color = Color.cyan;
+                    yield return new WaitForSeconds(delay/4);
+                    bossController.BossSprite.color = Color.white;
+                    yield return new WaitForSeconds(delay/4);
+                }
             }
+
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
             bossController.tr.emitting=true;

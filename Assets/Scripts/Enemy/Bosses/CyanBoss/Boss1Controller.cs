@@ -52,7 +52,7 @@ public class Boss1Controller : AbstractBossController {
             new SequenceNode(new List<Boss1Node>
             {
                 new PlayerOnBackCondition(this),
-                new ChargeAction(this)
+                new ChargeAction(this, false)   //fasle to not do windup
             }),
             new SequenceNode(new List<Boss1Node> //claw (i.e. knockback attack) prioritized above basic attack where possible)
             {
@@ -67,7 +67,7 @@ public class Boss1Controller : AbstractBossController {
             new SequenceNode(new List<Boss1Node>
             {
                new ChargeCondition(this),
-               new ChargeAction(this)
+               new ChargeAction(this, true)  //true to do windup
             }),
             new SequenceNode(new List<Boss1Node>
             {

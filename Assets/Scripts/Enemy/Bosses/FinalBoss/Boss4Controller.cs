@@ -49,14 +49,17 @@ public class Boss4Controller : AbstractBossController {
     public float LastSummonTime { get { return _lastSummonTime; } set { _lastSummonTime = value; } }
     public float LastRainTime { get { return _lastRainTime; } set { _lastRainTime = value; } }
     public float LastSkyBeamTime { get { return _lastSkyBeamTime; } set { _lastSkyBeamTime = value; } }
+    public float LastTakeoff { get { return _lastTakeoff; } set { _lastTakeoff = value; } }
     public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
     public bool Slashing { get { return _slashing; } set { _slashing = value; }}
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public bool BombLobbing { get { return _bombLobbing; } set { _bombLobbing = value; }}
     public bool Beaming { get { return _beaming; } set { _beaming = value; }}
+    public bool TransitioningFlight { get { return _transitioningFlight; } set { _transitioningFlight = value; }}
     public Boss4Color ColorState { get { return _colorState; } }
     public float LastColorSwitch { get { return _lastColorSwitch; } set { _lastColorSwitch = value; } }
     public float ColorSwitchCooldown { get { return _colorSwitchCooldown; } set { _colorSwitchCooldown = value; } }
+    public float TakeoffCooldown { get { return _takeoffCooldown; } set { _takeoffCooldown = value; } }
     public bool Raining { get { return _raining; } set { _raining = value; } }
     public GameObject PatrolLeftBound {get {return _patrolLeftBound; } set { _patrolLeftBound = value; }}
     public GameObject PatrolRightBound {get {return _patrolRightBound; } set { _patrolRightBound = value; }}
@@ -84,6 +87,10 @@ public class Boss4Controller : AbstractBossController {
         _lastRainTime = startTime - 10;
 
         _behaviorTree = new SelectorNode(new List<Boss4Node> {
+            new SequenceNode(new List<Boss4Node> {
+                new TakeoffCondition(this),
+                new TakeoffAction(this)
+            }),
             new SequenceNode(new List<Boss4Node> {
                 new SwitchColorCondition(this),
                 new SwitchColorAction(this)
@@ -129,46 +136,13 @@ public class Boss4Controller : AbstractBossController {
     void Update() {
 
         _animating = _slashing || _charging || _spitting || _bombLobbing || _raining || _transitioningFlight || _beaming;   //if we are animating an attack, don't do next action
-
-        // handle takeoff
-        if (!_animating && Time.time >= _lastTakeoff + _takeoffCooldown && Random.Range(0f, 1f) < _attackStats.takeoffChance) { _animating = true; StartCoroutine(Takeoff()); }
-
+    
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;
         _attackPosition = (Vector2)transform.position + new Vector2(_localScaleX*_colliderShift, -0.1f);
         _distanceToPlayer = Vector2.Distance(_attackPosition, _playerPosition);
 
-        if (!_animating) {
-            // execute the behavior tree
-            _behaviorTree.Execute(this);
-        }
-    }
-
-    public IEnumerator Takeoff() 
-    {
-        _transitioningFlight = true; //setting _animating directly gets overwritten by the Update method
-        _lastTakeoff = Time.time;
-        _takeoffCooldown = Random.Range(_attackStats.minTakeoffCooldown, _attackStats.maxTakeoffCooldown);
-
-        Debug.Log("Going Up");
-        _bossRB.gravityScale = -2.0f;
-        _isGrounded = false;
-        while (_attackPosition.y < _attackStats.maxAltitude) yield return null;
-
-        Debug.Log("Floating");
-        _transitioningFlight = false; 
-        _bossRB.gravityScale = 0f;
-        yield return new WaitForSeconds(_attackStats.flightTime);
-
-        Debug.Log("Going Down");
-        _transitioningFlight = true;
-        _bossRB.gravityScale = 2.0f;
-        while (!Boss4Sequences.IsGrounded(this)) yield return null;
-
-        Debug.Log("Landed");
-        _transitioningFlight = false;
-        _isGrounded = true;
-        _bossRB.gravityScale = 10.0f; //gravity once landed
-        _bossRB.velocity = Vector2.zero;
+        // execute the behavior tree
+        if (!_animating) _behaviorTree.Execute(this);
     }
 }

@@ -98,9 +98,11 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     [Tooltip("The maximum time between takeoffs")]
     public float maxTakeoffCooldown = 45f;
     [Tooltip("Max height above the player")]
-    public float maxAltitude = 4.5f;
+    public float maxAltitude = 10f;
     [Tooltip("The amount of time the boss will remain in the sky for")]
     public float flightTime = 12f;
     [Tooltip("Chance following takeoff cooldown that the boss takes off again")]
-    public float takeoffChance = 0.1f;    
+    public float takeoffChance = 0.1f;
+    [Tooltip("Speed of ascension and descension")]
+    public float takeoffSpeed = 4.0f;     
 }

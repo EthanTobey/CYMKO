@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.AI;
 using static Boss4AI.Boss4Node;
 
 namespace Boss4SequenceManager {
@@ -248,6 +247,34 @@ namespace Boss4SequenceManager {
         }
         #endregion
 
+        #region Takeoff
+        public class TakeoffAction : ActionNode 
+        {
+            public TakeoffAction(Boss4Controller bossController) : base(boss => boss.GetComponent<TakeoffAction>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) 
+            {
+                Debug.Log("Taking off");
+                bossController.TransitioningFlight = true;
+                bossController.GetComponent<Boss4Sequences>().ExecuteTakeoff(bossController);   
+
+                return true;            
+            }
+        }
+
+        public class TakeoffCondition : ConditionNode 
+        {
+            public TakeoffCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<TakeoffCondition>().Execute(bossController)) { }
+
+            public override bool Execute(Boss4Controller bossController) 
+            {
+                return !bossController.Animating && 
+                        Time.time >= bossController.LastTakeoff + bossController.TakeoffCooldown && 
+                        UnityEngine.Random.Range(0f, 1f) < bossController.AttackStats.takeoffChance;
+            }
+        }
+        #endregion
+
         #region Pursuit
         /// <summary>
         /// Represents the pursuit action for the boss whenever an attack cannot be completed.
@@ -324,6 +351,7 @@ namespace Boss4SequenceManager {
         public void ExecuteSpit(Boss4Controller bossController) { StartCoroutine(Spit(bossController)); }
         public void ExecuteBombLob(Boss4Controller bossController) { StartCoroutine(BombLob(bossController)); }
         public void ExecuteSkyBeam(Boss4Controller bossController) { StartCoroutine(SkyBeam(bossController)); }
+        public void ExecuteTakeoff(Boss4Controller bossController) { StartCoroutine(Takeoff(bossController)); }
 
         #endregion
 
@@ -543,6 +571,35 @@ namespace Boss4SequenceManager {
             bossController.Beaming = false;
             bossController.LastSkyBeamTime = Time.time;
         }
+
+        public IEnumerator Takeoff(Boss4Controller bossController) 
+        {
+            bossController.LastTakeoff = Time.time;
+            bossController.TakeoffCooldown = UnityEngine.Random.Range(bossController.AttackStats.minTakeoffCooldown, bossController.AttackStats.maxTakeoffCooldown);
+            float originalGravityScale = bossController.BossRB.gravityScale;
+
+            Debug.Log("Going Up");
+            bossController.BossRB.gravityScale = 0f;
+            bossController.BossRB.velocity = bossController.AttackStats.takeoffSpeed * Vector2.up;
+            bossController.IsGrounded = false;
+            while (bossController.AttackPosition.y < bossController.AttackStats.maxAltitude) yield return null;
+
+            Debug.Log("Floating");
+            bossController.BossRB.velocity = Vector2.zero;
+            bossController.TransitioningFlight = false;
+            yield return new WaitForSeconds(bossController.AttackStats.flightTime);
+
+            Debug.Log("Going Down");
+            bossController.TransitioningFlight = true;
+            bossController.BossRB.velocity = bossController.AttackStats.takeoffSpeed * Vector2.down;
+            while (!bossController.IsGrounded) yield return null;
+
+            Debug.Log("Landed");
+            bossController.TransitioningFlight = false;
+            bossController.IsGrounded = true;
+            bossController.BossRB.gravityScale = originalGravityScale;
+            bossController.BossRB.velocity = Vector2.zero;
+        }
         #endregion
     }
-}
+}   

@@ -25,11 +25,13 @@ public abstract class AbstractBossController : MonoBehaviour {
     public GameObject Player { get { return _player; } }
     public Collider2D BossCol { get { return _col; } }
     public Vector2 PlayerPosition { get { return _playerPosition; } }
+    public Vector2 AttackPosition { get { return _attackPosition; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
     public int Facing { get { return _localScaleX; } set { _localScaleX = value; } }
     public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
+    public bool Animating { get { return _animating; } set { _animating = value; }}
     public bool Charging { get { return _charging; } set { _charging = value; }}
     public bool NewCharge { get { return _chargeCanDamage; } set { _chargeCanDamage = value; } }
     public bool ControllingPlayer { get { return _controllingPlayer; } set { _controllingPlayer = value; } }

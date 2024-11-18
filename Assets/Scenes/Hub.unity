@@ -31001,6 +31001,10 @@ MonoBehaviour:
   cyanCartridge: {fileID: 919132148660889923}
   yellowCartridge: {fileID: 919132149471497365}
   magentaCartridge: {fileID: 919132148644141081}
+  cyanPortal: {fileID: 315425720}
+  yellowPortal: {fileID: 332425867}
+  magentaPortal: {fileID: 7121082}
+  blackPortal: {fileID: 1414441496}
   speedX: -0.8
   speedY: 0
   delay: 1.5
@@ -53603,11 +53607,11 @@ SceneRoots:
   m_Roots:
   - {fileID: 2046848701}
   - {fileID: 983988735}
-  - {fileID: 371743940}
   - {fileID: 315425724}
   - {fileID: 332425871}
   - {fileID: 7121086}
   - {fileID: 1414441500}
+  - {fileID: 371743940}
   - {fileID: 1752387270}
   - {fileID: 1574535442}
   - {fileID: 718979902}

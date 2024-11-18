@@ -17,6 +17,10 @@ public class SFXManager : MonoBehaviour
         }
     }
 
+    void Start() {
+        Debug.Log("SFX Manager attached to: " + gameObject.name);
+    }
+
     public void playSoundFXClip(AudioClip audioClip, Transform spawnTransform, float volume)
     {
 

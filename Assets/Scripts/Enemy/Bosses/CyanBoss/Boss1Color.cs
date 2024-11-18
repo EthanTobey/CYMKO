@@ -11,7 +11,7 @@ namespace Boss1ColorState
     /// </summary>
     public class Boss1Color : AbstractColorState {
 
-        public bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
+        private bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
         void Start() {
             currentColor = ColorStates.cyan; //defines boss as cyan
         }

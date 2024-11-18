@@ -660,7 +660,7 @@ GameObject:
   - component: {fileID: 1287672680}
   - component: {fileID: 1287672679}
   - component: {fileID: 1287672678}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3329,11 +3329,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6299553193292060409, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 22.16
+      value: 8.08
       objectReference: {fileID: 0}
     - target: {fileID: 6299553193292060409, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.49
+      value: -1.97
       objectReference: {fileID: 0}
     - target: {fileID: 6299553193292060409, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: m_LocalPosition.z

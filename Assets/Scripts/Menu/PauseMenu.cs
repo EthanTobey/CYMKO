@@ -22,19 +22,13 @@ public class PauseMenu : MonoBehaviour
         resume();
     }
 
-    void Update(){
+    private void Update(){
         //wait for escape key to be pressed:
-        if (Input.GetKeyDown(KeyCode.Escape)){
-            if (menuActive){
-                resume();
-            }
-            else {
-                pause();
-            }
-        }
+        if (Input.GetKeyDown(KeyCode.Escape))
+            Back();
     }
 
-    public virtual void pause(){
+    public void pause(){
         //Make the menu show up
         // later can add animations for this
         //set it to the main page and not a subpage
@@ -59,14 +53,20 @@ public class PauseMenu : MonoBehaviour
         SceneManager.LoadScene(sceneID);
     }
 
-    public virtual void Back(){
-        //go back to main pause menu page
-        defaultMenu.SetActive(true);
-        audioMenu.SetActive(false);
-        controlsMenu.SetActive(false);
+    public virtual void Back() {
+        if (!menuActive)
+            pause();
+        else if (defaultMenu.activeSelf)
+            resume();
+        else {
+            //go back to main pause menu page
+            defaultMenu.SetActive(true);
+            audioMenu.SetActive(false);
+            controlsMenu.SetActive(false);
+        }
     }
 
-    public virtual void toAudio(){
+    public void toAudioVideo(){
         //go to audio subpage
         //can add transition animation here later
         defaultMenu.SetActive(false);
@@ -74,7 +74,7 @@ public class PauseMenu : MonoBehaviour
         controlsMenu.SetActive(false);
     }
 
-    public virtual void toControls(){
+    public void toControls(){
         //go to controls subpage
         //can add transition animation here later
         defaultMenu.SetActive(false);

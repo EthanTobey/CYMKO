@@ -11,6 +11,7 @@ using static Boss2AI.Boss2Node;
 public class Boss2Controller : AbstractBossController {
 
     [SerializeField] private ScriptableBoss2AttackStats _attackStats;   // attack stats data
+    [SerializeField] public TrailRenderer tr;
 
     # region State Info
     private Boss2Node _behaviorTree;    // behavior tree for boss actions

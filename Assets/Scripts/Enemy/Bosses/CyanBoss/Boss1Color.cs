@@ -10,6 +10,8 @@ namespace Boss1ColorState
     /// Contains attack sequences for the boss.
     /// </summary>
     public class Boss1Color : AbstractColorState {
+
+        public bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
         void Start() {
             currentColor = ColorStates.cyan; //defines boss as cyan
         }
@@ -47,6 +49,7 @@ namespace Boss1ColorState
             public override bool Execute(Boss1Controller bossController) {
                 return Time.time > bossController.LastBiteTime + bossController.AttackStats.biteCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.biteRange;
             }
+            
         }
         #endregion
 
@@ -126,6 +129,30 @@ namespace Boss1ColorState
                  return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange;
             }
         }
+
+        //triggers if player is standing on boss' back
+        public class PlayerOnBackCondition : ConditionNode
+        {
+            public PlayerOnBackCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<PlayerOnBackCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss1Controller bossController) {
+                bool betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||  
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+                bool onBackLevel = bossController.PlayerPosition.y > bossController.HeadPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
+
+                bool alreadyAssessingOnBack = bossController.GetComponent<Boss1Color>().assessingOnBackCoroutine;
+
+                if (betweenHeadAndTail && onBackLevel && !alreadyAssessingOnBack) {
+                    //start coroutine to check if player on back for long enough
+                    bossController.GetComponent<Boss1Color>().ExecuteOnBackLongEnough(bossController);
+                }
+                else {
+                    bossController.PlayerOnBackLongEnough = false;
+                }
+
+                return bossController.PlayerOnBackLongEnough;
+            }
+        }
         #endregion
 
         #region Pursuit
@@ -195,6 +222,10 @@ namespace Boss1ColorState
         public void ExecuteCharge(Boss1Controller bossController) {
             StartCoroutine(Charge(bossController));
         }
+
+        public void ExecuteOnBackLongEnough(Boss1Controller bossController) {
+            StartCoroutine(OnBackLongEnough(bossController));
+        }
         #endregion
 
         #region Coroutines
@@ -252,6 +283,7 @@ namespace Boss1ColorState
             }
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
+            bossController.tr.emitting=true;
 
             float timeCharged = 0;
             Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
@@ -272,12 +304,41 @@ namespace Boss1ColorState
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
+            bossController.tr.emitting=false;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
             bossController.BossSprite.color = Color.white;
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.LastChargeTime = Time.time;
+        }
+
+        private IEnumerator OnBackLongEnough(Boss1Controller bossController) {
+            Debug.Log("assessing");
+            //make sure not to call multiple instances of coroutine
+            assessingOnBackCoroutine = true;
+
+            float endTime = Time.time + bossController.AttackStats.backStandTimer;
+
+            bool betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||  
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+            bool onBackLevel = bossController.PlayerPosition.y > bossController.HeadPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
+
+            while (Time.time < endTime && betweenHeadAndTail && onBackLevel) {
+                //update booleans
+                betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||  
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+                onBackLevel = bossController.PlayerPosition.y > bossController.HeadPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
+                yield return null;
+            }
+
+            //if we made it to end time, set OnBackLongEnough to true
+            if (Time.time >= endTime) 
+                bossController.PlayerOnBackLongEnough = true;
+            else 
+                bossController.PlayerOnBackLongEnough = false;
+
+            assessingOnBackCoroutine = false;  //no longer assessing on back coroutine
         }
         #endregion
 

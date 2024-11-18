@@ -459,7 +459,7 @@ namespace Boss3SequenceManager {
 
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
-
+            bossController.tr.emitting=true;
             float timeCharged = 0;
             Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
             while (timeCharged < bossController.AttackStats.chargeAttackDuration) { //knockback + damage on player hit
@@ -479,6 +479,7 @@ namespace Boss3SequenceManager {
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
+            bossController.tr.emitting=false;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
             bossController.BossSprite.color = Color.magenta;

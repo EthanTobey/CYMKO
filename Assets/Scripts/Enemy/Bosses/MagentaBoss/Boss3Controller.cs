@@ -14,6 +14,7 @@ using Boss3SequenceManager;
 public class Boss3Controller : AbstractBossController {
 
     [SerializeField] private ScriptableBoss3AttackStats _attackStats;   // attack stats data
+    [SerializeField] public TrailRenderer tr;
 
     # region State Info
     private Boss3Node _behaviorTree;    // behavior tree for boss actions

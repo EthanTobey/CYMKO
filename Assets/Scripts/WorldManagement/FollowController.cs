@@ -49,6 +49,7 @@ public class FollowController : MonoBehaviour {
     }
 
     private IEnumerator ZoomIn() {
+        transform.eulerAngles = Vector2.zero; //accounts for potential issues with skipping the hub cutscene
         if(_thisCam.m_Lens.Orthographic) {
             float zoomRate = (_thisCam.m_Lens.OrthographicSize - _zoomTarget) / _zoomTime;
 

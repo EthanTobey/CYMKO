@@ -3,37 +3,34 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI; 
 
-public class MainMenuBackground : MonoBehaviour
-{
+public class MainMenuBackground : MonoBehaviour {
 
     public float maxTime;
-    public float xmin;
-    public float xmax;
+    public float ymin;
+    public float ymax;
     public float delay;
     private RectTransform transf;
 
     // Start is called before the first frame update
-    void Start()
-    {
+    void Start() {
         transf = GetComponent<RectTransform>();
         StartCoroutine(MoveBackAndForth());
     }
 
-    private IEnumerator MoveBackAndForth(){
-        while (true) // Infinite loop to keep moving back and forth
-        {
+    private IEnumerator MoveBackAndForth() {
+        while (true) { // Infinite loop to keep moving back and forth
             // Moving from startX to endX
-            yield return StartCoroutine(MoveBox(xmin, xmax, maxTime));
+            yield return StartCoroutine(MoveBox(ymin, ymax, maxTime));
 
             yield return new WaitForSeconds(delay);
             // Moving from endX back to startX
-            yield return StartCoroutine(MoveBox(xmax, xmin, maxTime));
+            yield return StartCoroutine(MoveBox(ymax, ymin, maxTime));
 
             yield return new WaitForSeconds(delay);
         }
     }
 
-    protected virtual IEnumerator MoveBox(float start, float end, float duration){
+    protected virtual IEnumerator MoveBox(float start, float end, float duration) {
             float startTime = Time.time;
             
             // Loop from 0 to 1 over the duration using a for loop

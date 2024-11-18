@@ -279,7 +279,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &7121083
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -374,7 +374,7 @@ Transform:
   m_GameObject: {fileID: 7121082}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.376495, y: 2.7700005, z: 0}
+  m_LocalPosition: {x: 27.709997, y: 2.5, z: 0}
   m_LocalScale: {x: 1.0253, y: 2.2908, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6427,6 +6427,131 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ad40924bbd59e334ea4861226c067d9f, type: 3}
+--- !u!1001 &290859844
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1229818974}
+    m_Modifications:
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _popup
+      value: 
+      objectReference: {fileID: 718979903}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[0]
+      value: 'Amazing! Careful though, being in a colored state consumes ink. You
+        can see your ink gauge on the top right of your screen. To turn back to white,
+        press [WhiteKey] (or cycle back if you selected that option). To change how
+        you switch colors, press ESC and check out the Controls menu. '
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[1]
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[2]
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[3]
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[4]
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[0]
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[1]
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[2]
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[3]
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[4]
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2897817729764284755, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_Name
+      value: Popup (5)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -23.73
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 2.88
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7298200294422112899, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1660210167}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+--- !u!4 &290859845 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+  m_PrefabInstance: {fileID: 290859844}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &301343860
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6523,7 +6648,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &315425721
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6618,7 +6743,7 @@ Transform:
   m_GameObject: {fileID: 315425720}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.6764946, y: 2.78, z: 0}
+  m_LocalPosition: {x: 34.51, y: 2.5, z: 0}
   m_LocalScale: {x: 1.0253, y: 2.2908, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6935,7 +7060,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &332425868
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7030,7 +7155,7 @@ Transform:
   m_GameObject: {fileID: 332425867}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 10.136494, y: 2.7100005, z: 0}
+  m_LocalPosition: {x: 30.909996, y: 2.5, z: 0}
   m_LocalScale: {x: 1.0253, y: 2.2908, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12787,134 +12912,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!1001 &478479852
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 1229818974}
-    m_Modifications:
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _popup
-      value: 
-      objectReference: {fileID: 718979903}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _textOptions.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _textOptions.Array.data[0]
-      value: Practice attacking these training dummies with the [MeleeKey] key. Pause
-        the game with the ESC key to check out the full controls and even change
-        them any time.
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _textOptions.Array.data[1]
-      value: 'Congratulations on beating your first boss! You can now switch your
-        color to cyan and then perform a dash attack with the Special Attack key.
-        In this form you will also be immune to any cyan attacks that come your way!
-        Take care because melee attacks will still hurt though... To change how you
-        switch colors, press ESC and check out the Controls menu. '
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _textOptions.Array.data[2]
-      value: Well done, only one more of those big bad bosses to go! Remember to
-        try out your new projectile attack - switch your color to yellow and press
-        the Special Attack key. You can even fire upwards by pressing the up arrow
-        while firing!
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _textOptions.Array.data[3]
-      value: How did you manage to find this? That shouldn't be possible...
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _textOptions.Array.data[4]
-      value: WOW!!! Congratulations on beating the game! You can now wander the levels
-        and see the world as it was meant to be -- in full color! Thanks for playing
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _levelsToDisplay.Array.size
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _levelsToDisplay.Array.data[0]
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _levelsToDisplay.Array.data[1]
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _levelsToDisplay.Array.data[2]
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _levelsToDisplay.Array.data[3]
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: _levelsToDisplay.Array.data[4]
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2897817729764284755, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_Name
-      value: Popup (5)
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -47.52
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 8.96
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7298200294422112899, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-      propertyPath: m_Camera
-      value: 
-      objectReference: {fileID: 1660210167}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
---- !u!4 &478479853 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
-  m_PrefabInstance: {fileID: 478479852}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &481298002
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12929,28 +12926,22 @@ PrefabInstance:
       objectReference: {fileID: 718979903}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Practice attacking these training dummies with the [MeleeKey] key. Pause
-        the game with the ESC key to check out the full controls and even change
-        them any time.
+      value: Congratulations, you've collected all the cartridges! Try out your new
+        special attack by switching your color to magenta and pressing the Special
+        Attack key. Careful! These test enemies can attack a wide area.
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
-      value: 'Congratulations on beating your first boss! You can now switch your
-        color to cyan and then perform a dash attack with the Special Attack key.
-        In this form you will also be immune to any cyan attacks that come your way!
-        Take care because melee attacks will still hurt though... To change how you
-        switch colors, press ESC and check out the Controls menu. '
+      value: How did you manage to find this? That shouldn't be possible...
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[2]
-      value: Well done, only one more of those big bad bosses to go! Remember to
-        try out your new projectile attack - switch your color to yellow and press
-        the Special Attack key. You can even fire upwards by pressing the up arrow
-        while firing!
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[3]
@@ -13500,7 +13491,7 @@ Transform:
   m_GameObject: {fileID: 573402609}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 17.9497, y: 0, z: 0}
+  m_LocalPosition: {x: 33.4197, y: 0, z: 0}
   m_LocalScale: {x: -1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -14158,7 +14149,7 @@ Transform:
   m_GameObject: {fileID: 701051446}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.7065559, w: 0.70765734}
-  m_LocalPosition: {x: 12.8741, y: -1.7179, z: 0}
+  m_LocalPosition: {x: 28.344099, y: -1.7179, z: 0}
   m_LocalScale: {x: 1.3074287, y: 27.164082, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14288,7 +14279,7 @@ Transform:
   m_GameObject: {fileID: 703485288}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.0019007, y: -3.6424, z: 0}
+  m_LocalPosition: {x: 13.468099, y: -3.6424, z: 0}
   m_LocalScale: {x: 1.675679, y: 0.28905255, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -14880,7 +14871,7 @@ Transform:
   m_GameObject: {fileID: 757918063}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 29.082901, y: -5.7224, z: 0}
+  m_LocalPosition: {x: 44.552902, y: -5.7224, z: 0}
   m_LocalScale: {x: 3.8216171, y: 1.0355039, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25507,7 +25498,7 @@ Transform:
   m_GameObject: {fileID: 914297709}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.3567933, w: 0.93418336}
-  m_LocalPosition: {x: -1.4103003, y: -2.25, z: 0}
+  m_LocalPosition: {x: 14.059699, y: -2.25, z: 0}
   m_LocalScale: {x: 1.3431567, y: 1.0284867, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -25756,7 +25747,7 @@ Transform:
   m_GameObject: {fileID: 932886970}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.0067005, y: -5.6629, z: 0}
+  m_LocalPosition: {x: 12.463299, y: -5.6629, z: 0}
   m_LocalScale: {x: 3.8349748, y: 1.154436, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -31051,7 +31042,7 @@ Transform:
   m_GameObject: {fileID: 1005799880}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.4209003, y: -3.9982, z: 0}
+  m_LocalPosition: {x: 13.049099, y: -3.9982, z: 0}
   m_LocalScale: {x: 2.692481, y: 0.28904894, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -31207,7 +31198,7 @@ PrefabInstance:
       objectReference: {fileID: 718979903}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
@@ -31347,8 +31338,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1078434013}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 14.7065115}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -31372,8 +31363,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxTime: 1.4
-  xmin: -25
-  xmax: 15
+  xmin: 0
+  xmax: 38
   delay: 0.1
 --- !u!1001 &1115965744
 PrefabInstance:
@@ -32397,7 +32388,7 @@ Transform:
   m_GameObject: {fileID: 1216040587}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0.58295274, w: 0.81250614}
-  m_LocalPosition: {x: -0.76030064, y: -1.81, z: 0}
+  m_LocalPosition: {x: 14.709699, y: -1.81, z: 0}
   m_LocalScale: {x: 1.3431567, y: 1.0284867, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -32928,15 +32919,16 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1720032653}
   - {fileID: 620148859}
   - {fileID: 1070636543}
   - {fileID: 1062333079}
   - {fileID: 1986671162}
   - {fileID: 2142437203}
+  - {fileID: 290859845}
   - {fileID: 1793483639}
   - {fileID: 1622437576}
   - {fileID: 889202570}
-  - {fileID: 478479853}
   - {fileID: 481298003}
   - {fileID: 1814144100}
   m_Father: {fileID: 0}
@@ -38491,7 +38483,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1414441497
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -38586,7 +38578,7 @@ Transform:
   m_GameObject: {fileID: 1414441496}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 16.666492, y: 2.7700005, z: 0}
+  m_LocalPosition: {x: 24.409998, y: 2.5, z: 0}
   m_LocalScale: {x: 1.0253, y: 2.2908, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -39906,32 +39898,29 @@ PrefabInstance:
       objectReference: {fileID: 718979903}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Practice attacking these training dummies with the [MeleeKey] key. Pause
-        the game with the ESC key to check out the full controls and even change
-        them any time.
+      value: Well done, only one more of those big bad bosses to go! Remember to
+        try out your new projectile attack - switch your color to yellow and press
+        the Special Attack Key, [ColorKey]. You can even fire upwards by pressing
+        the up arrow while firing!
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
-      value: 'Congratulations on beating your first boss! You can now switch your
-        color to cyan and then perform a dash attack with the Special Attack key.
-        In this form you will also be immune to any cyan attacks that come your way!
-        Take care because melee attacks will still hurt though... To change how you
-        switch colors, press ESC and check out the Controls menu. '
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[2]
-      value: Well done, only one more of those big bad bosses to go! Remember to
-        try out your new projectile attack - switch your color to yellow and press
-        the Special Attack key. You can even fire upwards by pressing the up arrow
-        while firing!
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[3]
-      value: How did you manage to find this? That shouldn't be possible...
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[4]
@@ -40047,7 +40036,7 @@ Transform:
   m_GameObject: {fileID: 1625685600}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -1.7462006, y: -2.8921, z: 0}
+  m_LocalPosition: {x: 13.723799, y: -2.8921, z: 0}
   m_LocalScale: {x: 1.3431567, y: 1.0284867, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -40177,7 +40166,7 @@ Transform:
   m_GameObject: {fileID: 1630709734}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 41.22, y: 1.0334, z: 0}
+  m_LocalPosition: {x: 56.690002, y: 1.0334, z: 0}
   m_LocalScale: {x: 0.8207928, y: 14.330864, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -40452,6 +40441,139 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 3bd885f408cbbe94fbb3e8da6fb7eac2, type: 3}
   m_PrefabInstance: {fileID: 1702146409}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1720032652
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1229818974}
+    m_Modifications:
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _popup
+      value: 
+      objectReference: {fileID: 718979903}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[0]
+      value: Practice attacking these training dummies with the [MeleeKey] key. Pause
+        the game with the ESC key to check out the full controls and even change
+        them any time.
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[1]
+      value: 'Congratulations on beating your first boss! You can now switch your
+        color to cyan and then perform a dash attack with the Special Attack key.
+        In this form you will also be immune to any cyan attacks that come your way!
+        Take care because melee attacks will still hurt though... To change how you
+        switch colors, press ESC and check out the Controls menu. '
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[2]
+      value: Well done, only one more of those big bad bosses to go! Remember to
+        try out your new projectile attack - switch your color to yellow and press
+        the Special Attack key. You can even fire upwards by pressing the up arrow
+        while firing!
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[3]
+      value: Good luck with the final Boss, you can train here until you feel ready
+        to enter the portal.
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _textOptions.Array.data[4]
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.size
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[0]
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[1]
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[2]
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[3]
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: _levelsToDisplay.Array.data[4]
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2897817729764284755, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_Name
+      value: Popup Default
+      objectReference: {fileID: 0}
+    - target: {fileID: 2897817729764284755, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 19.849998
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.84
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7298200294422112899, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+      propertyPath: m_Camera
+      value: 
+      objectReference: {fileID: 1660210167}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+--- !u!4 &1720032653 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 5543254735271076989, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
+  m_PrefabInstance: {fileID: 1720032652}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1734458276
 GameObject:
@@ -40737,7 +40859,7 @@ Transform:
   m_GameObject: {fileID: 1747922189}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 12.17, y: -6.745, z: 0}
+  m_LocalPosition: {x: 27.64, y: -6.745, z: 0}
   m_LocalScale: {x: 55.20871, y: 1.5651433, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -41899,8 +42021,8 @@ Transform:
   m_GameObject: {fileID: 1906179924}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -55.1267, y: -8.1851, z: 0}
-  m_LocalScale: {x: 82.38759, y: 1.3054948, z: 1}
+  m_LocalPosition: {x: -13.384, y: -8.1257, z: 0}
+  m_LocalScale: {x: 165.87093, y: 1.1866947, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 818506340}
@@ -51917,13 +52039,12 @@ PrefabInstance:
       objectReference: {fileID: 718979903}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Practice attacking these training dummies with the [MeleeKey] key. Pause
-        the game with the ESC key to check out the full controls and even change
-        them any time.
+      value: Did you know that you can double jump? Try it out by pressing [JumpKey]
+        quickly.
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
@@ -52480,7 +52601,7 @@ Transform:
   m_GameObject: {fileID: 2038358854}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -2.8554, y: -4.6995, z: 0}
+  m_LocalPosition: {x: 12.614599, y: -4.6995, z: 0}
   m_LocalScale: {x: 3.5613563, y: 1.0654311, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -52691,11 +52812,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.64
+      value: 2.88
       objectReference: {fileID: 0}
     - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4.01712
+      value: -2.52
       objectReference: {fileID: 0}
     - target: {fileID: 5741492133208811796, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x
@@ -53001,9 +53122,9 @@ Transform:
   m_Children:
   - {fileID: 450384813}
   - {fileID: 995169845}
-  - {fileID: 1078434014}
   - {fileID: 1995126294}
   - {fileID: 1115965745}
+  - {fileID: 1078434014}
   m_Father: {fileID: 371743940}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &2142437202
@@ -53020,32 +53141,30 @@ PrefabInstance:
       objectReference: {fileID: 718979903}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.size
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Practice attacking these training dummies with the [MeleeKey] key. Pause
-        the game with the ESC key to check out the full controls and even change
-        them any time.
+      value: 'Congratulations on beating your first boss! You can now switch your
+        color to cyan and then perform a dash attack with the Special Attack Key,
+        [ColorKey]. In this form you will also be immune to any cyan attacks that
+        come your way! Take care because melee attacks will still hurt though...
+        To change how you switch colors, press ESC and check out the Controls menu. '
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
-      value: 'Congratulations on beating your first boss! You can now switch your
-        color to cyan and then perform a dash attack with the Special Attack key.
-        In this form you will also be immune to any cyan attacks that come your way!
-        Take care because melee attacks will still hurt though... To change how you
-        switch colors, press ESC and check out the Controls menu. '
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[2]
-      value: Well done, only one more of those big bad bosses to go! Remember to
-        try out your new projectile attack - switch your color to yellow and press
-        the Special Attack key. You can even fire upwards by pressing the up arrow
-        while firing!
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[3]
-      value: How did you manage to find this? That shouldn't be possible...
+      value: WOW!!! Congratulations on beating the game! You can now wander the levels
+        and see the world as it was meant to be -- in full color! Thanks for playing
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[4]

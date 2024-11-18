@@ -52,7 +52,7 @@ public class Boss1Controller : AbstractBossController {
             new SequenceNode(new List<Boss1Node>
             {
                 new PlayerOnBackCondition(this),
-                new ChargeAction(this, false)   //fasle to not do windup
+                new ChargeAction(this, false)   //false to not do windup
             }),
             new SequenceNode(new List<Boss1Node> //claw (i.e. knockback attack) prioritized above basic attack where possible)
             {
@@ -87,7 +87,7 @@ public class Boss1Controller : AbstractBossController {
         _playerPosition = _player.transform.position;
         _attackPosition = (Vector2)transform.position + new Vector2(_localScaleX * _colliderShift, -0.2f);
         _tailPosition = (Vector2)transform.position - new Vector2(_localScaleX * _colliderShift, -0.2f);
-        _backTopPosition = (Vector2)transform.position + new Vector2(0, transform.localScale.y * _col.bounds.extents.y + 0.55f);
+        _backTopPosition = (Vector2)transform.position + new Vector2(0, transform.localScale.y * _col.bounds.extents.y + 0.55f);  
         _distanceToPlayer = Vector2.Distance(_attackPosition, _playerPosition);
 
         if (!_animating)

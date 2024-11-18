@@ -28,10 +28,15 @@ public class Boss3Controller : AbstractBossController {
     private bool _spitting = false;
     private bool _isGrounded;
     private int _hitCount;
+    private bool _playerOnBackLongEnough = false;
+    private Vector2 _tailPosition;
+    private Vector2 _backTopPosition;
     # endregion
 
     # region Accessors
     public Vector2 HeadPosition { get { return _attackPosition ; } set { _attackPosition = value; } }
+    public Vector2 TailPosition { get { return _tailPosition ; } set { _tailPosition = value; } }
+    public Vector2 BossTopPosition { get { return _backTopPosition ; } }
     public Vector2 ClawPosition { get { return _clawPosition ; } }
     public Vector2 BombPosition { get { return _bombPosition ; } }
     public float ColliderShift { get { return _colliderShift; } }
@@ -45,6 +50,7 @@ public class Boss3Controller : AbstractBossController {
     public int HitCount { get { return _hitCount; } set { _hitCount = value; } }
     public bool Animating { get { return _animating; } set { _animating = value; } }
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
+    public bool PlayerOnBackLongEnough { get { return _playerOnBackLongEnough; } set { _playerOnBackLongEnough = value; } }
     # endregion
 
 
@@ -62,6 +68,11 @@ public class Boss3Controller : AbstractBossController {
         _hitCount = 0;
 
         _behaviorTree = new SelectorNode(new List<Boss3Node> {
+            new SequenceNode(new List<Boss3Node>
+            {
+                new PlayerOnBackCondition(this),
+                new ChargeAction(this, false)   //false to not do windup
+            }),
             new SequenceNode(new List<Boss3Node> {
                 new ClawCondition(this),
                 new ClawAction(this)
@@ -76,7 +87,7 @@ public class Boss3Controller : AbstractBossController {
             }),
             new SequenceNode(new List<Boss3Node> {
                 new ChargeCondition(this),
-                new ChargeAction(this),
+                new ChargeAction(this, true),   //true to do windup
             }),
             new SequenceNode(new List<Boss3Node> {
                new InkSpitCondition(this),
@@ -105,6 +116,8 @@ public class Boss3Controller : AbstractBossController {
         _playerPosition = _player.transform.position;
         _bossPosition = transform.position;
         _attackPosition = (Vector2)transform.position + new Vector2(_localScaleX * _colliderShift, -0.2f);  //-0.2f is tuned height offset 
+        _tailPosition = (Vector2)transform.position - new Vector2(_localScaleX * _colliderShift, -0.2f);
+        _backTopPosition = (Vector2)transform.position + new Vector2(0, transform.localScale.y * _col.bounds.extents.y + 0.55f);
         _clawPosition = new Vector2(transform.position.x + _localScaleX * _colliderShift, _col.bounds.min.y);
         _bombPosition = new Vector2(transform.position.x, _col.bounds.min.y);
         _distanceToPlayer = Vector2.Distance(_attackPosition, _playerPosition);

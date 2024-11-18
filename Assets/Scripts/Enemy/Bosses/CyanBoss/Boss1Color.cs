@@ -278,10 +278,10 @@ namespace Boss1ColorState
 
         private IEnumerator Charge(Boss1Controller bossController, bool doWindup) {
             float delay = bossController.AttackStats.chargeDelay;
-
+            bossController.BossRB.velocity = Vector2.zero;
+            
             //if we want to skip windup -- *implemented for player-on-back dashes which already have a delay
             if (doWindup) {
-                bossController.BossRB.velocity = Vector2.zero;
                 for (int i=0; i<delay*2; i++) { //flashes the boss white a few times to telegraph the charge
                     bossController.BossSprite.color = Color.cyan;
                     yield return new WaitForSeconds(delay/4);

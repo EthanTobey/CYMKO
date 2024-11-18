@@ -59,4 +59,8 @@ public class ScriptableBoss3AttackStats : AbstractScriptableBossAttackStats {
 
     [Tooltip("The speed the boss moves while grounded")]
     public float walkSpeed = 3f; 
+
+    [Header("Other")]
+    [Tooltip("How long the player needs to be on boss' back to trigger a charge")]
+    public float backStandTimer = 1f;
 }

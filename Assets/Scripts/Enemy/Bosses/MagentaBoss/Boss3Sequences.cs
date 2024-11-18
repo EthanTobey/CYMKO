@@ -10,6 +10,8 @@ namespace Boss3SequenceManager {
     /// </summary>
     public class Boss3Sequences : MonoBehaviour {
         // damage event trigger for debugging
+
+        private bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
         #region Action Nodes
@@ -166,15 +168,18 @@ namespace Boss3SequenceManager {
         /// </summary>
         public class ChargeAction : ActionNode {
             private Vector2 _chargeDir;
+            private bool doWindup;
 
-            public ChargeAction(Boss3Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
+            public ChargeAction(Boss3Controller bossController, bool doWindup) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {
+                this.doWindup = doWindup;
+            }
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Bird Charge");
 
                 bossController.Charging = true;
                 bossController.Animating = true;   //uopdate animating to match charging
-                bossController.GetComponent<Boss3Sequences>().ExecuteCharge(bossController);
+                bossController.GetComponent<Boss3Sequences>().ExecuteCharge(bossController, doWindup);
                 return true;
             }
         }
@@ -187,10 +192,33 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 return Time.time > bossController.LastChargeTime + bossController.AttackStats.chargeCooldown && bossController.DistanceToPlayer <= bossController.AttackStats.chargeRange &&
-                        bossController.IsGrounded;   //must be grounded to charge
+                        bossController.IsGrounded;   //must be grounded to charge normally
             }
         }
 
+        //triggers if player is standing on boss' back
+        public class PlayerOnBackCondition : ConditionNode
+        {
+            public PlayerOnBackCondition(Boss3Controller bossController) : base(boss => boss.GetComponent<PlayerOnBackCondition>().Execute(bossController)) {}
+
+            public override bool Execute(Boss3Controller bossController) {
+                bool betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||  
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+                bool onBackLevel = bossController.PlayerPosition.y > bossController.HeadPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
+
+                bool alreadyAssessingOnBack = bossController.GetComponent<Boss3Sequences>().assessingOnBackCoroutine;
+
+                if (betweenHeadAndTail && onBackLevel && !alreadyAssessingOnBack) {
+                    //start coroutine to check if player on back for long enough
+                    bossController.GetComponent<Boss3Sequences>().ExecuteOnBackLongEnough(bossController);
+                }
+                else {
+                    bossController.PlayerOnBackLongEnough = false;
+                }
+
+                return bossController.PlayerOnBackLongEnough;
+            }
+        }
         #endregion
 
         #region Pursuit
@@ -290,8 +318,11 @@ namespace Boss3SequenceManager {
             StartCoroutine(Spit(bossController));
         }
 
-        public void ExecuteCharge(Boss3Controller bossController) {
-            StartCoroutine(Charge(bossController));
+        public void ExecuteCharge(Boss3Controller bossController, bool doWindup) {
+            StartCoroutine(Charge(bossController, doWindup));
+        }
+        public void ExecuteOnBackLongEnough(Boss3Controller bossController) {
+            StartCoroutine(OnBackLongEnough(bossController));
         }
         #endregion
 
@@ -443,18 +474,20 @@ namespace Boss3SequenceManager {
             }
         }
 
-        private IEnumerator Charge(Boss3Controller bossController) 
+        private IEnumerator Charge(Boss3Controller bossController, bool doWindup) 
         {
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
             
-            //flashes the boss white a few times to telegraph the charge
-            for (int i = 0; i < delay * 2; i++) 
-            {
-                bossController.BossSprite.color = Color.cyan;
-                yield return new WaitForSeconds(delay/4);
-                bossController.BossSprite.color = Color.magenta;   //for the boss 3, do magenta
-                yield return new WaitForSeconds(delay/4);
+            if (doWindup) {
+                //flashes the boss white a few times to telegraph the charge
+                for (int i = 0; i < delay * 2; i++) 
+                {
+                    bossController.BossSprite.color = Color.cyan;
+                    yield return new WaitForSeconds(delay/4);
+                    bossController.BossSprite.color = Color.magenta;   //for the boss 3, do magenta
+                    yield return new WaitForSeconds(delay/4);
+                }
             }
 
             bossController.NewCharge = true; //can now deal damage
@@ -487,6 +520,34 @@ namespace Boss3SequenceManager {
             bossController.Charging = false;
             bossController.Animating = false;  //update animating to match charging
             bossController.LastChargeTime = Time.time;
+        }
+
+        private IEnumerator OnBackLongEnough(Boss3Controller bossController) {
+            Debug.Log("assessing");
+            //make sure not to call multiple instances of coroutine
+            assessingOnBackCoroutine = true;
+
+            float endTime = Time.time + bossController.AttackStats.backStandTimer;
+
+            bool betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||  
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+            bool onBackLevel = bossController.PlayerPosition.y > bossController.HeadPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
+
+            while (Time.time < endTime && betweenHeadAndTail && onBackLevel) {
+                //update booleans
+                betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||  
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
+                onBackLevel = bossController.PlayerPosition.y > bossController.HeadPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
+                yield return null;
+            }
+
+            //if we made it to end time, set OnBackLongEnough to true
+            if (Time.time >= endTime) 
+                bossController.PlayerOnBackLongEnough = true;
+            else 
+                bossController.PlayerOnBackLongEnough = false;
+
+            assessingOnBackCoroutine = false;  //no longer assessing on back coroutine
         }
         #endregion
     }

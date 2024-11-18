@@ -1358,7 +1358,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3346063750517375790, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.4
+      value: 6.495124
       objectReference: {fileID: 0}
     - target: {fileID: 3346063750517375790, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -1418,7 +1418,7 @@ PrefabInstance:
       objectReference: {fileID: 2071314567}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 6.4
+      value: 6.495124
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -2878,6 +2878,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1839019118166506513, guid: 50d458dc0ecdc5c4cb71856685ad486d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 28.00003
+      objectReference: {fileID: 0}
     - target: {fileID: 3413589701853624386, guid: 50d458dc0ecdc5c4cb71856685ad486d, type: 3}
       propertyPath: m_Name
       value: PauseMenu
@@ -3262,7 +3266,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3744965022977908306, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6474801780460861070, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -3722,7 +3726,7 @@ PrefabInstance:
       objectReference: {fileID: 2071314555}
     - target: {fileID: 3744965022977908306, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3982144711313439441, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: m_DrawMode

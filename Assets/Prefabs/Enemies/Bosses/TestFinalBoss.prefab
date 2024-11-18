@@ -513,7 +513,6 @@ MonoBehaviour:
   maxHealth: 15
   alive: 0
   enemyHealthDebug: 0
-  meleeSFX: {fileID: 0}
 --- !u!114 &3534564890153184679
 MonoBehaviour:
   m_ObjectHideFlags: 0

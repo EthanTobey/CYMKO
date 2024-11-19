@@ -465,14 +465,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 7437779458363526092, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 608050651}
+      addedObject: {fileID: 608050657}
   m_SourcePrefab: {fileID: 100100000, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
 --- !u!1 &608050650 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7437779458363526092, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
   m_PrefabInstance: {fileID: 608050649}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &608050651
+--- !u!114 &608050657
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -481,10 +481,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 608050650}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 34ce1f2fa47e78b4b8fa72f876e0d59f, type: 3}
+  m_Script: {fileID: 11500000, guid: 24a2525c3d222784985b3c641b0cb44e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _cyanBoss: {fileID: 1349436090}
+  _bossNumber: 1
+  _boss: {fileID: 1349436090}
   _hubPortal: {fileID: 1728518806}
 --- !u!1001 &676382092
 PrefabInstance:
@@ -624,6 +625,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 878203624}
+  - component: {fileID: 878203625}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -647,6 +649,18 @@ Transform:
   - {fileID: 1529404348}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &878203625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 878203623}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fa7ad08ff38b464ebdf2e16c0866fda, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1287672674
 GameObject:
   m_ObjectHideFlags: 0

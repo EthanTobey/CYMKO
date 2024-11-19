@@ -228,11 +228,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 224307826}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 60bc175dcac1c5c44a509b8b37ba3263, type: 3}
+  m_Script: {fileID: 11500000, guid: 24a2525c3d222784985b3c641b0cb44e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _magentaBoss: {fileID: 1414091957}
+  _bossNumber: 3
+  _boss: {fileID: 1414091957}
   _hubPortal: {fileID: 1685174522}
+  _bgRenderer: {fileID: 0}
+  _winBG: {fileID: 0}
 --- !u!1001 &268787740
 PrefabInstance:
   m_ObjectHideFlags: 0

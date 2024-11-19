@@ -21,7 +21,8 @@ public class WorldManager : MonoBehaviour {
     private PlayerColor _playerColor;
     private GameObject _playerSpawnPoint;
 
-    private SpriteRenderer[] worldSprites;
+    private SpriteRenderer[] _worldSprites;
+    private Tilemap _tilemap;
     private TileBase[] _usedTiles = new TileBase[16]; //size large enought to accomdate all tiles (we currently have 15)
 
 
@@ -40,10 +41,10 @@ public class WorldManager : MonoBehaviour {
         //move player to spawnpoint
         _player.transform.position = _playerSpawnPoint.transform.position;    //OLD: playerStart;
 
-        worldSprites = Level.GetComponentsInChildren<SpriteRenderer>();
+        _worldSprites = Level.GetComponentsInChildren<SpriteRenderer>();
         Color startColor = StaticGameState.worldColor; // honestly don't know enough abt statics to know if this is really worth doing
         if (startColor != Color.black && levelNum > 1) { //for now, in the editor, this will make all sprites black when opening levels 2+ without editing staticgamestate
-            foreach (SpriteRenderer s in worldSprites) {
+            foreach (SpriteRenderer s in _worldSprites) {
                 s.color = startColor; 
             }
         } else {
@@ -53,12 +54,12 @@ public class WorldManager : MonoBehaviour {
             }
             */
             /* commented out until tilemaps are implemented for Hub and LevelOne -- can be adjusted if tilemaps are never implemented
-            Tilemap tilemap = Level.transform.Find("Grid").Find("Tilemap").GetComponent<Tilemap>();
-            if (tilemap != null) {
-                int numTiles = tilemap.GetUsedTilesNonAlloc(_usedTiles);
+            _tilemap = GameObject.Find("Grid/Tilemap").GetComponent<Tilemap>();
+            if (_tilemap != null) {
+                int numTiles = _tilemap.GetUsedTilesNonAlloc(_usedTiles);
                 for (int t=0; t < numTiles; t++) {
                     if (_usedTiles[t] != null)
-                        tilemap.SwapTile(_usedTiles[t], _whiteTiles[t]);
+                        _tilemap.SwapTile(_usedTiles[t], _whiteTiles[t]);
                 } //could also just make a second game object for the white tilemap and swap which is active
             } */
         } 
@@ -80,9 +81,9 @@ public class WorldManager : MonoBehaviour {
             case 4: return; // game is ending
         }
 
-        worldSprites = Level.GetComponentsInChildren<SpriteRenderer>(); //Victory Chamber was not previously active, must reload sprites
+        _worldSprites = Level.GetComponentsInChildren<SpriteRenderer>(); //Victory Chamber was not previously active, must reload sprites
         Color newColor = StaticGameState.worldColor;
-        foreach (SpriteRenderer s in worldSprites) {
+        foreach (SpriteRenderer s in _worldSprites) {
             s.color = newColor;
         }
 
@@ -90,7 +91,7 @@ public class WorldManager : MonoBehaviour {
             Tilemap tilemap = Level.transform.Find("Grid").Find("Tilemap").GetComponent<Tilemap>();
             for (int t=0; t < _whiteTiles.Length; t++) {
                 if (_usedTiles[t] != null)
-                    tilemap.SwapTile(_whiteTiles[t], _usedTiles[t]);
+                    _tilemap.SwapTile(_whiteTiles[t], _usedTiles[t]);
             } //could also just make a second game object for the white tilemap and swap which is active
         }*/
     }

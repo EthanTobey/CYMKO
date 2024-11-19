@@ -11,7 +11,7 @@ public class DisplayPopup : MonoBehaviour {
     [Tooltip("The delay (in seconds) before the popup disappears after leaving the trigger box")]
     [SerializeField] private float _delay = 2f;
 
-    [Tooltip("For hub tutorial popups, defines whether the text changes based on levels completed")]
+    [Tooltip("For hub tutorial popups, defines whether the text changes based on levels completed \n NOTE: Requires a unique text option for each enabled level to display")]
     [SerializeField] private bool _dynamicLevel = true;
     [Tooltip("Defines after which levels the popup will display (i.e. if index 2 is false, no popup will display after beating the second boss")]
     [SerializeField] private bool[] _levelsToDisplay;
@@ -37,10 +37,14 @@ public class DisplayPopup : MonoBehaviour {
             _displayedLevels = new int[_levelsToDisplay.Length];
             int b = 0;
             for (int i=0; i < _levelsToDisplay.Length; i++) {
-                if (_levelsToDisplay[i])
+                if (_levelsToDisplay[i]) {
                     _displayedLevels[i] = b;
-                b++;
+                    b++;
+                }
             }
+            if (_dynamicLevel && _textOptions.Length < b)
+                Debug.LogWarning("When Dynamic Level is enabled, there must be a unique text option for each level enabled in Levels to Display. Too few text options will likely cause errors" +
+                    "\n Check " + gameObject.name + " to ensure there are enough text options");
         } else
             gameObject.SetActive(false);
     }

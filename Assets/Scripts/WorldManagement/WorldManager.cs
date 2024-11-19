@@ -86,13 +86,13 @@ public class WorldManager : MonoBehaviour {
             s.color = newColor;
         }
 
-        if (level == 1) {
+        /*if (level == 1) {
             Tilemap tilemap = Level.transform.Find("Grid").Find("Tilemap").GetComponent<Tilemap>();
             for (int t=0; t < _whiteTiles.Length; t++) {
                 if (_usedTiles[t] != null)
                     tilemap.SwapTile(_whiteTiles[t], _usedTiles[t]);
             } //could also just make a second game object for the white tilemap and swap which is active
-        }
+        }*/
     }
 
     private void OnTriggerEnter2D(Collider2D other) {

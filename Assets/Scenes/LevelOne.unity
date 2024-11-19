@@ -427,6 +427,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PortalToBossroom
       objectReference: {fileID: 0}
+    - target: {fileID: 2440524464876449452, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4606780135765898401, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.402
@@ -507,10 +511,7 @@ PrefabInstance:
     m_RemovedGameObjects:
     - {fileID: 5907559242395218060, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 2440524464876449452, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1084613277}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
 --- !u!1 &217894703
 GameObject:
@@ -1906,46 +1907,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 512537258}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1084613272 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 2440524464876449452, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
-  m_PrefabInstance: {fileID: 200559018}
-  m_PrefabAsset: {fileID: 0}
---- !u!70 &1084613277
-CapsuleCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1084613272}
-  m_Enabled: 0
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
-  m_Size: {x: 1.7, y: 1.7}
-  m_Direction: 0
 --- !u!1 &1087184326
 GameObject:
   m_ObjectHideFlags: 0
@@ -2007,7 +1968,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1140217719
 SpriteRenderer:
   m_ObjectHideFlags: 0

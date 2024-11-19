@@ -10,7 +10,7 @@ public class HubBarrier : MonoBehaviour
     void Start()
     {
         if (color <= StaticGameState.colorsUnlocked){
-            Destroy(this);
+            Destroy(this.gameObject);
         }
     }
 

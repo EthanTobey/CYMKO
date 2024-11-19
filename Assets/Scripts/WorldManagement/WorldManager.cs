@@ -2,28 +2,31 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro.Examples;
 using UnityEngine;
-using UnityEngine.Tilemaps;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 
 public class WorldManager : MonoBehaviour {
 
     [Tooltip("The image to display during scene transition")]
     [SerializeField] TransitionScreen transitionPanel;
-    [Tooltip("The game object whose children are all the environment/level assets")]
-    [SerializeField] GameObject Level; 
-    
-    [Tooltip("Used for Hub and LevelOne to accomdate initially white tilemaps")]
-    [SerializeField] TileBase[] _whiteTiles;
 
-    [SerializeField] int levelNum; //for editor to check if the level has white sprites since staticgamestate is unreliable in editor
+
+    [SerializeField] int _levelNum; //for editor to check if the level has white sprites since staticgamestate is unreliable in editor
 
     private GameObject _player;
     private PlayerColor _playerColor;
     private GameObject _playerSpawnPoint;
-
-    private SpriteRenderer[] _worldSprites;
-    private Tilemap _tilemap;
-    private TileBase[] _usedTiles = new TileBase[16]; //size large enought to accomdate all tiles (we currently have 15)
+    private TextureCurveParameter _hueVsSat;
+    [Tooltip("The hue vs saturation curves for each color level (grayscale, cyan, cyan+yellow, full color) -- not really meant to be edited as serialized, but useful to see")]
+    [SerializeField] TextureCurve[] _hues = {new TextureCurve(new Keyframe[] {new Keyframe(0, 0)}, 0 ,false, new Vector2(1,1) ), //black and white saturation
+                                                new TextureCurve(new Keyframe[] {new Keyframe(0, 0), new Keyframe(0.3f,0), new Keyframe(0.5f,0.5f), new Keyframe(0.7f,0)}, 0 ,false, new Vector2(1,1) ), //cyan only saturation
+                                                new TextureCurve(new Keyframe[] {new Keyframe(0, 0.5f), new Keyframe(0.7f,0)}, 0 ,false, new Vector2(1,1) ), //cyan + yellow saturation
+                                                new TextureCurve(new Keyframe[] {new Keyframe(0, 0.5f)}, 0 ,false, new Vector2(1,1) ),}; //full color saturation
+    [Tooltip("Used the same way as independent color on player, allows the level color to display independent of static colors unlocked")]
+    [SerializeField] bool _colorDebug;
+    [Tooltip("The number of colors to include in the level render (0=gray/white, 3=full color), only used when Color Debug is enabled")]
+    [SerializeField] int _colorsToShow;
 
 
     void Start() {
@@ -39,30 +42,16 @@ public class WorldManager : MonoBehaviour {
             Debug.LogWarning("WorldManager must have a GameObject child named PlayerSpawnPoint");
 
         //move player to spawnpoint
-        _player.transform.position = _playerSpawnPoint.transform.position;    //OLD: playerStart;
+        _player.transform.position = _playerSpawnPoint.transform.position;
 
-        _worldSprites = Level.GetComponentsInChildren<SpriteRenderer>();
-        Color startColor = StaticGameState.worldColor; // honestly don't know enough abt statics to know if this is really worth doing
-        if (startColor != Color.black && levelNum > 1) { //for now, in the editor, this will make all sprites black when opening levels 2+ without editing staticgamestate
-            foreach (SpriteRenderer s in _worldSprites) {
-                s.color = startColor; 
-            }
-        } else {
-            /* commented out until white environment sprites are implemented for Hub LevelOne and CyanBossRoom
-            foreach (SpriteRenderer s in worldSprites) {
-                s.sprite = Resources.Load("Sprites/WorldSprites/" + s.sprite.name + "_White") as Sprite; //requires standardized naming convention for white sprites
-            }
-            */
-            /* commented out until tilemaps are implemented for Hub and LevelOne -- can be adjusted if tilemaps are never implemented
-            _tilemap = GameObject.Find("Grid/Tilemap").GetComponent<Tilemap>();
-            if (_tilemap != null) {
-                int numTiles = _tilemap.GetUsedTilesNonAlloc(_usedTiles);
-                for (int t=0; t < numTiles; t++) {
-                    if (_usedTiles[t] != null)
-                        _tilemap.SwapTile(_usedTiles[t], _whiteTiles[t]);
-                } //could also just make a second game object for the white tilemap and swap which is active
-            } */
-        } 
+
+        if (FindObjectOfType<Volume>().profile.TryGet<ColorCurves>(out ColorCurves curves)) {
+            _hueVsSat = curves.hueVsSat;
+            if(_colorDebug)   
+                _hueVsSat.value = _hues[_colorsToShow];
+            else
+                _hueVsSat.value = _hues[StaticGameState.colorsUnlocked];
+        }
     }
 
     public void changingScenes(){
@@ -74,26 +63,6 @@ public class WorldManager : MonoBehaviour {
     public void beatLevel(int level) {
         _playerColor.colorsUnlocked = level;
         StaticGameState.colorsUnlocked = level;
-        switch (level) {
-            case 1: StaticGameState.worldColor += Color.cyan; break;
-            case 2: StaticGameState.worldColor += Color.yellow; break;
-            case 3: StaticGameState.worldColor += Color.magenta; break;
-            case 4: return; // game is ending
-        }
-
-        _worldSprites = Level.GetComponentsInChildren<SpriteRenderer>(); //Victory Chamber was not previously active, must reload sprites
-        Color newColor = StaticGameState.worldColor;
-        foreach (SpriteRenderer s in _worldSprites) {
-            s.color = newColor;
-        }
-
-        /*if (level == 1) {
-            Tilemap tilemap = Level.transform.Find("Grid").Find("Tilemap").GetComponent<Tilemap>();
-            for (int t=0; t < _whiteTiles.Length; t++) {
-                if (_usedTiles[t] != null)
-                    _tilemap.SwapTile(_whiteTiles[t], _usedTiles[t]);
-            } //could also just make a second game object for the white tilemap and swap which is active
-        }*/
     }
 
     private void OnTriggerEnter2D(Collider2D other) {

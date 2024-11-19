@@ -54,6 +54,9 @@ namespace Boss2SequenceManager
 
             public override bool Execute(Boss2Controller bossController) {
                 Debug.Log("Snake TailWhip");
+
+                
+
                 float hitboxHeight = 0.5f;     // Radius of the capsule
                 float detectionHeightOffset = 0.5f; // Vertical offset from the object's position
 
@@ -79,7 +82,9 @@ namespace Boss2SequenceManager
                 foreach (var hitCollider in backHitColliders) {
                     assessTailWhipHit(bossController, hitCollider, ref playerHit);
                 }
-
+                //animation
+                bossController.animator.SetTrigger("HitOff");
+               
 
                 bossController.LastWhipTime = Time.time;
                 return true;   
@@ -328,6 +333,7 @@ namespace Boss2SequenceManager
             yield return new WaitForSeconds(flyTime);        //wait for player to stop flying backward
             pC._isDashing = false;                     //set current dashing state to false
             GetComponent<Boss2Controller>().ControllingPlayer = false;
+           
         }
 
         private IEnumerator Charge(Boss2Controller bossController) {
@@ -342,9 +348,12 @@ namespace Boss2SequenceManager
                 yield return new WaitForSeconds(delay/4);
             }
 
+            bossController.animator.SetTrigger("HitOff");  //animation
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
             bossController.tr.emitting = true;
+
+          
 
             float timeCharged = 0;
             Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
@@ -381,7 +390,9 @@ namespace Boss2SequenceManager
 
             //wait one third of delay time before shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
-
+           
+            bossController.animator.SetTrigger("SnakeShot");  //ANIMATION
+           
             //create three vectors for inkspit targets adjusted by error margin
             Vector2[] targets = new Vector2[] { 
                 new Vector2(bossController.PlayerPosition.x * (1 - bossController.AttackStats.spitErrorMargin), bossController.PlayerPosition.y),
@@ -405,9 +416,12 @@ namespace Boss2SequenceManager
             }
             bossController.LastSpitTime = Time.time;
 
+
             //stand still for remaining 2/3 delay time after shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 1.5f);
             bossController.Spitting = false;  //spit action done --> allow movement again
+
+        
         }
 
         //helper method for shooting attacks to make sure boss faces player

@@ -1,0 +1,677 @@
+fileFormatVersion: 2
+guid: 1dc97a2508855944cafdb877dcc1f3f2
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SnakeShotNoBG_0
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 6827
+        width: 1805
+        height: 196
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ce1a62f4e5977b148be02e400271ad07
+      internalID: 665449146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_1
+      rect:
+        serializedVersion: 2
+        x: 1969
+        y: 6825
+        width: 1785
+        height: 195
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 101e1090221eeba4fa6a2b572a246260
+      internalID: 1658774270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_2
+      rect:
+        serializedVersion: 2
+        x: 3903
+        y: 6823
+        width: 1765
+        height: 213
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ee10eb40284f6a3438d162803dcd0f00
+      internalID: 116252680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_3
+      rect:
+        serializedVersion: 2
+        x: 5838
+        y: 6821
+        width: 1744
+        height: 237
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cdbaab995c3e23249ab154f0018b3aca
+      internalID: 212763100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_4
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 5739
+        width: 1725
+        height: 260
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0919ca972966a274fbe2886ad4ab5772
+      internalID: 969070316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_5
+      rect:
+        serializedVersion: 2
+        x: 2026
+        y: 5738
+        width: 1705
+        height: 282
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 986e7efdd2436c84ab345903bde76415
+      internalID: 231609089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_6
+      rect:
+        serializedVersion: 2
+        x: 3960
+        y: 5734
+        width: 1685
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0d932a407a71824480eeef55a460312
+      internalID: -457074499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_7
+      rect:
+        serializedVersion: 2
+        x: 5895
+        y: 5730
+        width: 1664
+        height: 333
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16046e55d1a4e954580676d6a703f4a1
+      internalID: -1520220341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_8
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 4645
+        width: 1644
+        height: 359
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d47a5eb575343e42a63d991e6eeb91f
+      internalID: 1437411657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_9
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 4638
+        width: 1625
+        height: 387
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f206aeb82ab3c654d80e62d31c72ad69
+      internalID: 699909505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_10
+      rect:
+        serializedVersion: 2
+        x: 4087
+        y: 4661
+        width: 1538
+        height: 386
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 18027ff6d9fca1942bdc464fc476af23
+      internalID: -1836224970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_11
+      rect:
+        serializedVersion: 2
+        x: 6090
+        y: 4679
+        width: 1452
+        height: 388
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 014ad260e009531479a96ec3d053681c
+      internalID: -2092048624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_12
+      rect:
+        serializedVersion: 2
+        x: 403
+        y: 3597
+        width: 1376
+        height: 409
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af2121923bd1a79409608e8508dd5cc5
+      internalID: -1720440199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_13
+      rect:
+        serializedVersion: 2
+        x: 2399
+        y: 3594
+        width: 1297
+        height: 435
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f960186f68e40c24aa15502a2138749f
+      internalID: -198463123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_14
+      rect:
+        serializedVersion: 2
+        x: 4396
+        y: 3592
+        width: 1217
+        height: 467
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa10c55f80a7a074195b4aed23da7f19
+      internalID: -1297490860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_15
+      rect:
+        serializedVersion: 2
+        x: 6332
+        y: 3590
+        width: 1199
+        height: 480
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 43943ebb52790d6418de74f7e633fd8c
+      internalID: 1447305074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_16
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 2509
+        width: 1182
+        height: 493
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 514632a1f6cc02740bf89327f51d3ebf
+      internalID: 2135722497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_17
+      rect:
+        serializedVersion: 2
+        x: 2524
+        y: 2507
+        width: 1165
+        height: 506
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bda56eae592549c46a49602d296e681b
+      internalID: 855821126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_18
+      rect:
+        serializedVersion: 2
+        x: 4460
+        y: 2506
+        width: 1149
+        height: 518
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4540837103fc5fe45a88aba5b6c8307c
+      internalID: -161711962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_19
+      rect:
+        serializedVersion: 2
+        x: 6396
+        y: 2504
+        width: 1132
+        height: 531
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 393a57c3847d48745bd7cafd05a1b21f
+      internalID: -1801649762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_20
+      rect:
+        serializedVersion: 2
+        x: 609
+        y: 1425
+        width: 1151
+        height: 523
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 676e8a5793124b64a8d366ef14e6f78d
+      internalID: -1882657764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_21
+      rect:
+        serializedVersion: 2
+        x: 2504
+        y: 1425
+        width: 1168
+        height: 515
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 03610e45375863b479324fd99835f583
+      internalID: 1435923449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_22
+      rect:
+        serializedVersion: 2
+        x: 4401
+        y: 1426
+        width: 1182
+        height: 507
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 682906866bcd4734e98cb09cfdd71563
+      internalID: 758004497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_23
+      rect:
+        serializedVersion: 2
+        x: 6301
+        y: 1426
+        width: 1194
+        height: 500
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 51a4fe85ca32dbe4e99b21d56daba323
+      internalID: -890089971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeShotNoBG_24
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 346
+        width: 1214
+        height: 492
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0aa5cd46ff00223498d58196ec48dfef
+      internalID: -730112676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SnakeShotNoBG_0: 665449146
+      SnakeShotNoBG_1: 1658774270
+      SnakeShotNoBG_10: -1836224970
+      SnakeShotNoBG_11: -2092048624
+      SnakeShotNoBG_12: -1720440199
+      SnakeShotNoBG_13: -198463123
+      SnakeShotNoBG_14: -1297490860
+      SnakeShotNoBG_15: 1447305074
+      SnakeShotNoBG_16: 2135722497
+      SnakeShotNoBG_17: 855821126
+      SnakeShotNoBG_18: -161711962
+      SnakeShotNoBG_19: -1801649762
+      SnakeShotNoBG_2: 116252680
+      SnakeShotNoBG_20: -1882657764
+      SnakeShotNoBG_21: 1435923449
+      SnakeShotNoBG_22: 758004497
+      SnakeShotNoBG_23: -890089971
+      SnakeShotNoBG_24: -730112676
+      SnakeShotNoBG_3: 212763100
+      SnakeShotNoBG_4: 969070316
+      SnakeShotNoBG_5: 231609089
+      SnakeShotNoBG_6: -457074499
+      SnakeShotNoBG_7: -1520220341
+      SnakeShotNoBG_8: 1437411657
+      SnakeShotNoBG_9: 699909505
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

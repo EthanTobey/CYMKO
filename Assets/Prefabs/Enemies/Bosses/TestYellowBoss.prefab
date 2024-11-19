@@ -84,6 +84,7 @@ GameObject:
   - component: {fileID: 7345075373716988072}
   - component: {fileID: 578046306433592508}
   - component: {fileID: 5429669996375118806}
+  - component: {fileID: 5937174263744438537}
   m_Layer: 9
   m_Name: Sprite
   m_TagString: Untagged
@@ -262,6 +263,27 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
+--- !u!95 &5937174263744438537
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1228749886868051798}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: e4085d9a00eceda4a97c1731e3a5966a, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1536159681371284588
 GameObject:
   m_ObjectHideFlags: 0
@@ -391,6 +413,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
   _attackStats: {fileID: 11400000, guid: e70dd9a11ae6d3944b821f52cc982fba, type: 2}
+  _animator: {fileID: 5937174263744438537}
   tr: {fileID: 5429669996375118806}
 --- !u!114 &8741453907055483466
 MonoBehaviour:
@@ -407,7 +430,6 @@ MonoBehaviour:
   maxHealth: 20
   alive: 0
   enemyHealthDebug: 0
-  meleeSFX: {fileID: 0}
 --- !u!114 &5155464050501822671
 MonoBehaviour:
   m_ObjectHideFlags: 0

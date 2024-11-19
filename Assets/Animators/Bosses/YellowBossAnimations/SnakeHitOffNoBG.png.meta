@@ -1,0 +1,787 @@
+fileFormatVersion: 2
+guid: 716a61a0a78d2914e9242b9e9a5cfc94
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 3
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 3
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_0
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 7920
+        width: 1795
+        height: 205
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5f85704a8b9d1e843ae1c048c9da2607
+      internalID: 1181957122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_1
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 7913
+        width: 1795
+        height: 223
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8667431d423356e4788390261c0b2d80
+      internalID: -692841218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_2
+      rect:
+        serializedVersion: 2
+        x: 3871
+        y: 7905
+        width: 1795
+        height: 271
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a314eb84cbec064fadbb6eb0554b265
+      internalID: 2098105701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_3
+      rect:
+        serializedVersion: 2
+        x: 5791
+        y: 7898
+        width: 1795
+        height: 293
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb40a23184cb83442938105579e81ba9
+      internalID: -1292226466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_4
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 6811
+        width: 1794
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9ad4d7de31ff65d4489cc0fd02fcafca
+      internalID: 1172588130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_5
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 6821
+        width: 1794
+        height: 300
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d6206ddc5f28c7b4980446dc4f490e7c
+      internalID: 385644277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_6
+      rect:
+        serializedVersion: 2
+        x: 3871
+        y: 6830
+        width: 1794
+        height: 284
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 07586246f28af724dacae05cfe7835bd
+      internalID: 1728311241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_7
+      rect:
+        serializedVersion: 2
+        x: 5791
+        y: 6840
+        width: 1794
+        height: 270
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 73a5a42953758ef4d8f104aa121a5731
+      internalID: -966555314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_8
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 5754
+        width: 1794
+        height: 286
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c56ba15bcbcda394ab814718ecd065a0
+      internalID: 1473829292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_9
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 5748
+        width: 1794
+        height: 309
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 93cd20253520e0142aab6bdf0a6a9e84
+      internalID: -1147786036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_10
+      rect:
+        serializedVersion: 2
+        x: 3871
+        y: 5742
+        width: 1794
+        height: 313
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49f15539fe5bf294d8d462764bdf9967
+      internalID: -794197170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_11
+      rect:
+        serializedVersion: 2
+        x: 5791
+        y: 5737
+        width: 1794
+        height: 315
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2afb9ad044e9d714aaab0db409ad54a2
+      internalID: 2119363532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_12
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 4651
+        width: 1793
+        height: 316
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a0b67ae97b2963846ac0a5c1a35c95bd
+      internalID: 135856401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_13
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 4658
+        width: 1793
+        height: 311
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b154b61cce28a074d9ca67b0b8716712
+      internalID: 466584201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_14
+      rect:
+        serializedVersion: 2
+        x: 3871
+        y: 4665
+        width: 1792
+        height: 351
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76f108355f75cb446ab20499c531f08b
+      internalID: -1370974900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_15
+      rect:
+        serializedVersion: 2
+        x: 5791
+        y: 4673
+        width: 1792
+        height: 342
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6203a7657572da04e90356975ebcba16
+      internalID: 659751514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_16
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 3600
+        width: 1792
+        height: 325
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 44066c3798c028a4e8442ee59367a9ee
+      internalID: -429637550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_17
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 3600
+        width: 1792
+        height: 326
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 304cb96a99590ae4e91194413593f4c3
+      internalID: 917900299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_18
+      rect:
+        serializedVersion: 2
+        x: 3871
+        y: 3600
+        width: 1792
+        height: 325
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d581663362d67d347b1bdd55e45ad134
+      internalID: 1792260890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_19
+      rect:
+        serializedVersion: 2
+        x: 5791
+        y: 3600
+        width: 1777
+        height: 322
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c768454ae0b30dd4fa1f87e75b248ecf
+      internalID: 1933536068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_20
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 2520
+        width: 1778
+        height: 320
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fa2fceff6e5b29b44ad503f52d2692bc
+      internalID: -770773773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_21
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 2520
+        width: 1780
+        height: 314
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 346194f46400cf54b89520b7b048a540
+      internalID: -465615387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_22
+      rect:
+        serializedVersion: 2
+        x: 3871
+        y: 2520
+        width: 1781
+        height: 336
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ad9f59ec914c4cc44951299092d2c013
+      internalID: -2080562058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_23
+      rect:
+        serializedVersion: 2
+        x: 5791
+        y: 2520
+        width: 1782
+        height: 287
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0f833460bb761224da2ff726bc6f20d9
+      internalID: -672076175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_24
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 1440
+        width: 1784
+        height: 267
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef7b026a29a1b7440a5f31b0b2e12cdc
+      internalID: -1882125473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_25
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 1440
+        width: 1784
+        height: 248
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9c4d6e1b69102a14788116930caf598b
+      internalID: 2083758848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_26
+      rect:
+        serializedVersion: 2
+        x: 3871
+        y: 1440
+        width: 1786
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab35e549285dccd40ad03ca157ba68f7
+      internalID: 123383077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_27
+      rect:
+        serializedVersion: 2
+        x: 5791
+        y: 1440
+        width: 1790
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a7a50982dc483014e9865a750b3c4e1c
+      internalID: -871089607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_28
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 360
+        width: 1790
+        height: 214
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 14934a8bb04cf18488262b9a3b019219
+      internalID: 701490557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeHitOffNoBG_29
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 360
+        width: 1790
+        height: 209
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c796262e5e1b9904db486b1703baba60
+      internalID: 420438456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    nameFileIdTable:
+      SnakeHitOffNoBG_0: 1181957122
+      SnakeHitOffNoBG_1: -692841218
+      SnakeHitOffNoBG_10: -794197170
+      SnakeHitOffNoBG_11: 2119363532
+      SnakeHitOffNoBG_12: 135856401
+      SnakeHitOffNoBG_13: 466584201
+      SnakeHitOffNoBG_14: -1370974900
+      SnakeHitOffNoBG_15: 659751514
+      SnakeHitOffNoBG_16: -429637550
+      SnakeHitOffNoBG_17: 917900299
+      SnakeHitOffNoBG_18: 1792260890
+      SnakeHitOffNoBG_19: 1933536068
+      SnakeHitOffNoBG_2: 2098105701
+      SnakeHitOffNoBG_20: -770773773
+      SnakeHitOffNoBG_21: -465615387
+      SnakeHitOffNoBG_22: -2080562058
+      SnakeHitOffNoBG_23: -672076175
+      SnakeHitOffNoBG_24: -1882125473
+      SnakeHitOffNoBG_25: 2083758848
+      SnakeHitOffNoBG_26: 123383077
+      SnakeHitOffNoBG_27: -871089607
+      SnakeHitOffNoBG_28: 701490557
+      SnakeHitOffNoBG_29: 420438456
+      SnakeHitOffNoBG_3: -1292226466
+      SnakeHitOffNoBG_4: 1172588130
+      SnakeHitOffNoBG_5: 385644277
+      SnakeHitOffNoBG_6: 1728311241
+      SnakeHitOffNoBG_7: -966555314
+      SnakeHitOffNoBG_8: 1473829292
+      SnakeHitOffNoBG_9: -1147786036
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

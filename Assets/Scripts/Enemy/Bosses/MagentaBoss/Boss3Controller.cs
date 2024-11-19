@@ -48,7 +48,6 @@ public class Boss3Controller : AbstractBossController {
     public float LastInkBombTime { get { return _lastInkBombTime; } set { _lastInkBombTime = value;}}
     public bool IsGrounded { get { return _isGrounded; } set { _isGrounded = value; } }
     public int HitCount { get { return _hitCount; } set { _hitCount = value; } }
-    public bool Animating { get { return _animating; } set { _animating = value; } }
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public bool PlayerOnBackLongEnough { get { return _playerOnBackLongEnough; } set { _playerOnBackLongEnough = value; } }
     # endregion

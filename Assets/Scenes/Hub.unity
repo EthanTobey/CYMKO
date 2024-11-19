@@ -31129,9 +31129,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   grayMat: {fileID: 2100000, guid: 3769a4bed25ea3d40aad70130fad8d72, type: 2}
-  cyanMat: {fileID: 2100000, guid: 9e55fbaf366be6e418dbd8c2d8aecf23, type: 2}
-  yellowMat: {fileID: 2100000, guid: f86917564fbac214dbe2033770474436, type: 2}
-  magentaMat: {fileID: 2100000, guid: c6ab73c74546c3549b0345895b881b30, type: 2}
+  cyanMat: {fileID: 2100000, guid: 1ff342ba3016a5442b460ec9d663eb8a, type: 2}
+  yellowMat: {fileID: 2100000, guid: 61587450203ec2f40b5b99ef1b9494bd, type: 2}
+  magentaMat: {fileID: 2100000, guid: b2b59553d74b2b942ac95b6cb1199592, type: 2}
   blackCartridge: {fileID: 919132148572531911}
   cyanCartridge: {fileID: 919132148660889923}
   yellowCartridge: {fileID: 919132149471497365}
@@ -39742,7 +39742,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.1327815
+      value: -5.1301756
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y

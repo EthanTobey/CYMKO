@@ -1097,6 +1097,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: _independentColor
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1411,7 +1415,7 @@ GameObject:
   - component: {fileID: 545972771}
   - component: {fileID: 545972770}
   - component: {fileID: 545972769}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: CrumblingPlatform4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -3318,7 +3322,7 @@ GameObject:
   - component: {fileID: 1225698685}
   - component: {fileID: 1225698684}
   - component: {fileID: 1225698683}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: CrumblingPlatform6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19515,7 +19519,7 @@ GameObject:
   - component: {fileID: 1896775632}
   - component: {fileID: 1896775631}
   - component: {fileID: 1896775630}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: CrumblingPlatform7
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -20327,7 +20331,7 @@ GameObject:
   - component: {fileID: 2091164533}
   - component: {fileID: 2091164532}
   - component: {fileID: 2091164531}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: CrumblingPlatform5
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -19,7 +19,7 @@ public class CBL_Controller : MonoBehaviour {
 
     // Update is called once per frame
     void Update() {
-        if(_cyanBoss == null && StaticGameState.inBossFight){
+        if(_cyanBoss == null && StaticGameState.inBossFight == false){
             _hubPortal.SetActive(true);
             _worldManager.beatLevel(1);
         }

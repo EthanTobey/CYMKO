@@ -11,9 +11,6 @@ public class WorldManager : MonoBehaviour {
     [Tooltip("The image to display during scene transition")]
     [SerializeField] TransitionScreen transitionPanel;
 
-
-    [SerializeField] int _levelNum; //for editor to check if the level has white sprites since staticgamestate is unreliable in editor
-
     private GameObject _player;
     private PlayerColor _playerColor;
     private GameObject _playerSpawnPoint;
@@ -21,12 +18,12 @@ public class WorldManager : MonoBehaviour {
     [Tooltip("The hue vs saturation curves for each color level (grayscale, cyan, cyan+yellow, full color) -- not really meant to be edited as serialized, but useful to see")]
     [SerializeField] TextureCurve[] _hues = {new TextureCurve(new Keyframe[] {new Keyframe(0, 0)}, 0 ,false, new Vector2(1,1) ), //black and white saturation
                                                 new TextureCurve(new Keyframe[] {new Keyframe(0, 0), new Keyframe(0.3f,0), new Keyframe(0.5f,0.5f), new Keyframe(0.7f,0)}, 0 ,false, new Vector2(1,1) ), //cyan only saturation
-                                                new TextureCurve(new Keyframe[] {new Keyframe(0, 0.5f), new Keyframe(0.7f,0)}, 0 ,false, new Vector2(1,1) ), //cyan + yellow saturation
+                                                new TextureCurve(new Keyframe[] {new Keyframe(0, 0.5f), new Keyframe(0.5f,0.5f), new Keyframe(0.7f,0)}, 0 ,false, new Vector2(1,1) ), //cyan + yellow saturation
                                                 new TextureCurve(new Keyframe[] {new Keyframe(0, 0.5f)}, 0 ,false, new Vector2(1,1) ),}; //full color saturation
-    [Tooltip("Used the same way as independent color on player, allows the level color to display independent of static colors unlocked")]
-    [SerializeField] bool _colorDebug;
+    [Tooltip("Used the same way as independent color on player, allows the level color to display independent of static colors unlocked -- should be used for bosses")]
+    [SerializeField] bool _customColors;
     [Tooltip("The number of colors to include in the level render (0=gray/white, 3=full color), only used when Color Debug is enabled")]
-    [SerializeField] int _colorsToShow;
+    [SerializeField] int _colorsToShow = 3;
 
 
     void Start() {
@@ -47,7 +44,7 @@ public class WorldManager : MonoBehaviour {
 
         if (FindObjectOfType<Volume>().profile.TryGet<ColorCurves>(out ColorCurves curves)) {
             _hueVsSat = curves.hueVsSat;
-            if(_colorDebug)   
+            if(_customColors)   
                 _hueVsSat.value = _hues[_colorsToShow];
             else
                 _hueVsSat.value = _hues[StaticGameState.colorsUnlocked];

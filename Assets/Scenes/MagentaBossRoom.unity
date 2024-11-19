@@ -147,6 +147,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 458807242}
     - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: _customColors
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: playerStart.x
       value: -10
       objectReference: {fileID: 0}

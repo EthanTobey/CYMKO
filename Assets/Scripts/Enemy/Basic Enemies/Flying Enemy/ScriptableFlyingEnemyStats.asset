@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: ScriptableFlyingEnemyStats
   m_EditorClassIdentifier: 
   patrolSpeed: 1
-  chaseSpeed: 3
+  chaseSpeed: 2.25
   minimumChaseDistance: 0.5
-  maximumChaseDistance: 6
+  maximumChaseDistance: 5.5
   maximumHeightDifference: 5
   obstacleLayer:
     serializedVersion: 2

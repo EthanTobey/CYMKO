@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: ScriptableMeleeEnemyStats
   m_EditorClassIdentifier: 
   patrolSpeed: 1
-  chaseSpeed: 2.5
+  chaseSpeed: 2
   minimumChaseDistance: 1
-  maximumChaseDistance: 7
+  maximumChaseDistance: 5.75
   maximumHeightDifference: 1
   obstacleLayer:
     serializedVersion: 2

@@ -184,28 +184,38 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Summoning Minions");
+                
+                bool hasSpawnedFlyingMinion = false;
+
                 for (int i = 0; i < bossController.AttackStats.minionCount; i++) {
                     int randomIndex = UnityEngine.Random.Range(0, 3);
-                    int randY = 0; // so that melee/projectile enemies don't spawn in the air
-                    if (randomIndex == 2) //if minion is a flyer
-                        randY = 1;
-                    Vector2 spawnPosition = (Vector2)bossController.transform.position + new Vector2(UnityEngine.Random.Range(-2f, 2f), -1f + randY*UnityEngine.Random.Range(1f, 3f));
+                    
+                    if (randomIndex == 2 && hasSpawnedFlyingMinion) randomIndex = (randomIndex + ((UnityEngine.Random.Range(0, 2) == 0) ? -1 : 1)) / 3;
+                    
+                    if (randomIndex == 2 && !hasSpawnedFlyingMinion) hasSpawnedFlyingMinion = true;
+
+                    int randY = 0; // So that melee/projectile enemies don't spawn in the air
+                    if (randomIndex == 2) randY = 1; // If minion is a flyer
+                    
+                    Vector2 spawnPosition = (Vector2)bossController.transform.position + new Vector2(UnityEngine.Random.Range(-2f, 2f), -1f + randY * UnityEngine.Random.Range(1f, 3f));
                     GameObject minionPrefab = bossController.AttackStats.minionPrefabs[randomIndex];
                     GameObject minion = GameObject.Instantiate(minionPrefab, spawnPosition, Quaternion.identity);
+
                     IBoundSetter boundSetter = minion.GetComponent<IBoundSetter>();
                     if (boundSetter != null) {
                         boundSetter.PatrolLeftBound = bossController.PatrolLeftBound;
                         boundSetter.PatrolRightBound = bossController.PatrolRightBound;
                     }
+
                     EnemyColor minionColor = minion.GetComponent<EnemyColor>();
-                    if (minionColor != null)
-                        minionColor.colorShift(bossController.ColorState.getColor());
+                    if (minionColor != null) minionColor.colorShift(bossController.ColorState.getColor());
                 }
 
                 bossController.LastSummonTime = Time.time;
                 return true;
             }
         }
+
 
         public class SummoningCondition : ConditionNode {
             public SummoningCondition(Boss4Controller bossController) : base(boss => boss.GetComponent<SummoningCondition>().Execute(bossController)) { }
@@ -256,6 +266,7 @@ namespace Boss4SequenceManager {
             {
                 Debug.Log("Taking off");
                 bossController.TransitioningFlight = true;
+                //print("Start takeoff animation (expect true): " + bossController.TransitioningFlight);
                 bossController.GetComponent<Boss4Sequences>().ExecuteTakeoff(bossController);   
 
                 return true;            
@@ -288,6 +299,7 @@ namespace Boss4SequenceManager {
             /// <param name="bossController">Reference to the boss' controller script.</param>
             /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
             public override bool Execute(Boss4Controller bossController) {
+
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.WeaponPosition.x;
 
@@ -307,6 +319,7 @@ namespace Boss4SequenceManager {
                 } 
 
                 else bossController.BossRB.velocity = Vector2.zero; // won't trap player against walls
+
                 return true;
             }
         }
@@ -334,7 +347,7 @@ namespace Boss4SequenceManager {
         public static bool IsGrounded(Boss4Controller bossController) 
         {
             Vector2 rayOrigin = new Vector2(bossController.transform.position.x, bossController.GetComponent<Collider2D>().bounds.min.y);
-            RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, 0.1f, bossController.AttackStats.obstacleLayer);
+            RaycastHit2D hit = Physics2D.Raycast(rayOrigin, Vector2.down, Mathf.Infinity, bossController.AttackStats.obstacleLayer);
             bossController.IsGrounded = hit.collider != null && hit.collider.tag != "Player" && hit.collider.tag != "Enemy";
             return bossController.IsGrounded;   
         }
@@ -587,18 +600,19 @@ namespace Boss4SequenceManager {
             Debug.Log("Floating");
             bossController.BossRB.velocity = Vector2.zero;
             bossController.TransitioningFlight = false;
+            //print("In the air, takeoff animation stopped (expect false): " + bossController.TransitioningFlight);
             yield return new WaitForSeconds(bossController.AttackStats.flightTime);
 
             Debug.Log("Going Down");
             bossController.TransitioningFlight = true;
+            //print("In the air, takeoff animation stopped (expect false): " + bossController.TransitioningFlight);
             bossController.BossRB.velocity = bossController.AttackStats.takeoffSpeed * Vector2.down;
-            while (!bossController.IsGrounded) yield return null;
+            while (!IsGrounded(bossController)) yield return null;
 
             Debug.Log("Landed");
-            bossController.TransitioningFlight = false;
             bossController.IsGrounded = true;
             bossController.BossRB.gravityScale = originalGravityScale;
-            bossController.BossRB.velocity = Vector2.zero;
+            bossController.TransitioningFlight = false;
         }
         #endregion
     }

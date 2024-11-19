@@ -704,9 +704,21 @@ PrefabInstance:
       propertyPath: sceneID
       value: YellowBossRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 2154198101394737666, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154198101394737666, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2440524464876449452, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: m_Name
       value: PortalToBossroom
+      objectReference: {fileID: 0}
+    - target: {fileID: 2440524464876449452, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4606780135765898401, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1292,7 +1304,7 @@ PrefabInstance:
       objectReference: {fileID: 458807241}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 413.49512
+      value: 413.4
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3121,7 +3133,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!212 &1140217719
 SpriteRenderer:
   m_ObjectHideFlags: 0

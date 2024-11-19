@@ -46,7 +46,7 @@ GameObject:
   - component: {fileID: 4138830588119970740}
   - component: {fileID: 938637367388012375}
   m_Layer: 2
-  m_Name: PortalToHub
+  m_Name: Portal
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

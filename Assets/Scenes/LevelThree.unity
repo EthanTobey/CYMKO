@@ -6532,7 +6532,7 @@ PrefabInstance:
       objectReference: {fileID: 2014834127}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.935124
+      value: 4.84
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7927,9 +7927,25 @@ PrefabInstance:
       propertyPath: sceneID
       value: MagentaBossRoom
       objectReference: {fileID: 0}
+    - target: {fileID: 2154198101394737666, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154198101394737666, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2154198101394737666, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2440524464876449452, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: m_Name
       value: bossRoomPortal
+      objectReference: {fileID: 0}
+    - target: {fileID: 2440524464876449452, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 4606780135765898401, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -9128,7 +9144,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &2061143124
 Transform:
   m_ObjectHideFlags: 0

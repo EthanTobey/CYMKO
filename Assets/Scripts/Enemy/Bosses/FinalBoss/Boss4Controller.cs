@@ -135,7 +135,8 @@ public class Boss4Controller : AbstractBossController {
     /// </summary>
     void Update() {
 
-        _animating = _slashing || _charging || _spitting || _bombLobbing || _raining || _transitioningFlight || _beaming;   //if we are animating an attack, don't do next action
+        //if we are animating an attack, don't do next action
+        _animating = _slashing || _charging || _spitting || _bombLobbing || _raining || _transitioningFlight || _beaming;
     
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;

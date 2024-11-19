@@ -17,5 +17,12 @@ public class Boss4Color : AbstractColorState {
     public override void colorShift(ColorStates newColor) {
         base.colorShift(newColor); //sets currentColor to newColor
         //color switching animation if desired
+        foreach (SpriteRenderer s in _sprites)
+            switch (currentColor) {
+                case ColorStates.cyan: s.color = Color.cyan; break;
+                case ColorStates.yellow: s.color = Color.yellow; break;
+                case ColorStates.magenta: s.color = Color.magenta; break;
+                default: s.color = Color.cyan; break;
+            }
     }
 }

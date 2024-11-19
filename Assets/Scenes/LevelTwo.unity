@@ -2581,51 +2581,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 1915250331092832092, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
   m_PrefabInstance: {fileID: 889803860}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &917043121
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 917043123}
-  - component: {fileID: 917043122}
-  m_Layer: 0
-  m_Name: SoundFXManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &917043122
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 917043121}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f9b7357de9003af4784c63c4d2bfec5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  soundFXObject: {fileID: 4388688463788596698, guid: a6bbbc7ac244ee04d8e7ae8141fb314c, type: 3}
---- !u!4 &917043123
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 917043121}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -12.44171, y: -4.653508, z: 0.15121578}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &932426102
 GameObject:
   m_ObjectHideFlags: 0
@@ -20654,7 +20609,6 @@ SceneRoots:
   - {fileID: 597417368}
   - {fileID: 78371083}
   - {fileID: 1140217720}
-  - {fileID: 917043123}
   - {fileID: 4013206051574019556}
   - {fileID: 1037827736}
   - {fileID: 813633654}

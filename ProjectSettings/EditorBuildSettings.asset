@@ -33,6 +33,6 @@ EditorBuildSettings:
     path: Assets/Scenes/ScientistBossRoom.unity
     guid: c07024054d64c4943a869fbfabc577b3
   - enabled: 0
-    path: Assets/Scenes/TestScene.unity
+    path: Assets/Scenes/TestScene/TestScene.unity
     guid: bb17f44d268221448bca0e8b0b342d01
   m_configObjects: {}

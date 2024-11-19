@@ -301,8 +301,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _bossNumber: 4
-  _boss: {fileID: 0}
-  _hubPortal: {fileID: 0}
+  _boss: {fileID: 787401527}
+  _hubPortal: {fileID: 342934880}
 --- !u!1001 &315402935
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -388,6 +388,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+--- !u!1 &342934880 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2440524464876449452, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
+  m_PrefabInstance: {fileID: 315402935}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &451303107
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -769,6 +774,11 @@ PrefabInstance:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
   m_PrefabInstance: {fileID: 458807240}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &787401527 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3744965022977908306, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
+  m_PrefabInstance: {fileID: 451303107}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1087184326
 GameObject:

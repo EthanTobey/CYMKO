@@ -43,7 +43,6 @@ GameObject:
   - component: {fileID: 3780113328841281556}
   - component: {fileID: -4360251585837185154}
   - component: {fileID: 3235392123477345326}
-  - component: {fileID: 1470826936967296204}
   m_Layer: 0
   m_Name: WorldManager
   m_TagString: Untagged
@@ -141,17 +140,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   soundFXObject: {fileID: 4388688463788596698, guid: a6bbbc7ac244ee04d8e7ae8141fb314c, type: 3}
---- !u!114 &1470826936967296204
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7437779458363526092}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 077b46c4da58711478b8c673928568fd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _finalBoss: {fileID: 3744965022977908306, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
-  _hubPortal: {fileID: 2440524464876449452, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}

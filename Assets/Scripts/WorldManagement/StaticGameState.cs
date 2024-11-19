@@ -27,7 +27,6 @@ public static class StaticGameState {
     public static bool bossRoomUnlockedM = false;
     public static bool bossRoomUnlockedS = false;
 
-    public static bool inBossFight = false;
 
     public static void UpdateGeneralAudio(float value){
         StaticGameState.generalAudio = value;
@@ -55,12 +54,12 @@ public static class StaticGameState {
         }
     }
 
-    public static bool getBossRoomUnlocked(int sceneID){
-        if(sceneID == 5){
+    public static bool getBossRoomUnlocked(int bossNum){
+        if(bossNum == 1){
             return bossRoomUnlockedC;
-        } else if (sceneID == 6){
+        } else if (bossNum == 2){
             return bossRoomUnlockedY;
-        } else if (sceneID == 7){
+        } else if (bossNum == 3){
             return bossRoomUnlockedM;
         } else {
             return bossRoomUnlockedS;

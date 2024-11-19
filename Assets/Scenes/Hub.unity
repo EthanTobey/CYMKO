@@ -30835,10 +30835,6 @@ PrefabInstance:
       propertyPath: dashingSFX
       value: 
       objectReference: {fileID: 8300000, guid: 0e4a8cb27e83d2d46885c89994e4a0ab, type: 3}
-    - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
-      propertyPath: _independentColor
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Name
       value: Player

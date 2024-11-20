@@ -9,13 +9,14 @@ public class MeleeEnemyBehavior : MonoBehaviour
     private float nextAttackTime = 0f;
     private GameObject player;
     private SpriteRenderer meleeWeapon;
+    private EnemyColor color;
 
 
     // Start is called before the first frame update
-    void Start()
-    {
+    void Start() {
         player = GameObject.FindWithTag("Player");
         meleeWeapon = transform.Find("MeleeWeapon").GetComponent<SpriteRenderer>();
+        color = GetComponent<EnemyColor>();
     }
 
     // Update is called once per frame
@@ -38,7 +39,7 @@ public class MeleeEnemyBehavior : MonoBehaviour
             StartCoroutine(ShowMelee());
             if (playerHealth != null)
             {
-                playerHealth.takeDamage(meleeStats.AttackDamage);
+                playerHealth.takeDamage(meleeStats.AttackDamage, color.getColor());
             }
             nextAttackTime = Time.time + meleeStats.AttackCooldown;
         }

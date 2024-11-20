@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class BossLevelController : MonoBehaviour {
 
@@ -25,6 +26,8 @@ public class BossLevelController : MonoBehaviour {
             _worldManager.beatLevel(_bossNumber);
             if (_bossNumber == 3)
                 StaticGameState.setBossRoomUnlocked(4);
+            if (_bossNumber == 4)
+                SceneManager.LoadScene("GameFinished");
         }
     }
 }

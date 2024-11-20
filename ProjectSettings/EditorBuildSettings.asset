@@ -22,7 +22,7 @@ EditorBuildSettings:
     guid: 8d35b5196653efe41bcd58f693471ecc
   - enabled: 1
     path: Assets/Scenes/CyanBossRoom.unity
-    guid: e544250efc80cf54e9458326881a7bf8
+    guid: 2333d09bc06f8c345965003c3c1c26a3
   - enabled: 1
     path: Assets/Scenes/YellowBossRoom.unity
     guid: e4bc5aa889e15414aabcf864a6b72862
@@ -32,6 +32,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/ScientistBossRoom.unity
     guid: c07024054d64c4943a869fbfabc577b3
+  - enabled: 1
+    path: Assets/Scenes/GameFinished.unity
+    guid: f650fdfab296f504e9e12a8bc64d21fd
   - enabled: 0
     path: Assets/Scenes/TestScene/TestScene.unity
     guid: bb17f44d268221448bca0e8b0b342d01

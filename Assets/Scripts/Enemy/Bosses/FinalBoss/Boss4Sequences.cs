@@ -438,9 +438,11 @@ namespace Boss4SequenceManager {
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
             for (int i = 0; i < delay * 2; i++) { //flashes the boss white a few times to telegraph the charge
-                bossController.BossSprite.color = Color.gray;   
+                foreach (SpriteRenderer s in bossController.BossSprites)
+                    s.color = Color.gray;   
                 yield return new WaitForSeconds(delay / 4);
-                bossController.BossSprite.color = Color.white;
+                foreach (SpriteRenderer s in bossController.BossSprites)
+                    s.color = Color.white;
                 yield return new WaitForSeconds(delay / 4);
             }
             bossController.NewCharge = true; //can now deal damage

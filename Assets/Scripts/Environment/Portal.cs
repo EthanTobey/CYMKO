@@ -39,7 +39,10 @@ public class Portal : MonoBehaviour
                 sceneID = "MagentaBossRoom";
             } 
             
-        }
+        } else if ((sceneID == "CyanBossRoom" && StaticGameState.colorsUnlocked > 0) ||
+                 (sceneID == "YellowBossRoom" && StaticGameState.colorsUnlocked > 1) ||
+                 (sceneID == "MagentaBossRoom" && StaticGameState.colorsUnlocked > 2))
+            sceneID = "Hub"; //redirects portal to hub if boss room already beaten for current level
 
         if (other.GetComponent<PlayerController>() != null){
             other.gameObject.SetActive(false); //disappears when teleporting

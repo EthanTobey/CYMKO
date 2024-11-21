@@ -822,7 +822,7 @@ PrefabInstance:
       objectReference: {fileID: 458807241}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.004711151
+      value: -0.86000013
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -959,6 +959,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -4103556102924711210, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1536159681371284588, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
       propertyPath: m_Name
       value: TestYellowBoss

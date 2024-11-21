@@ -174,7 +174,7 @@ namespace Boss1ColorState
             public override bool Execute(Boss1Controller bossController) 
             {
                 // boss 2D position + relative horizontal position of the player
-                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
+                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.AttackPosition.x;
 
                 if(Math.Abs(horizontalPlayerDistance) > bossController.AttackStats.biteRange) { //tolerance to prevent over-pursuing
                     // calculates a new position for the boss and applies a vector to the RB
@@ -296,8 +296,8 @@ namespace Boss1ColorState
 
             float timeCharged = 0;
             Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
-            while (timeCharged < bossController.AttackStats.chargeAttackDuration) { //knockback + damage on player hit
-                if (bossController.NewCharge && bossController.DistanceToPlayer < 1 && bossController.BossCol.IsTouching(playerCol)) {
+            while (timeCharged < bossController.AttackStats.chargeAttackDuration && bossController.BossRB.velocity.x > bossController.Facing*0.5f) { //cut short if hit a wall
+                if (bossController.NewCharge && bossController.DistanceToPlayer < 1 && bossController.BossCol.IsTouching(playerCol)) { //knockback + damage on player hit
                     bossController.Player.GetComponent<PlayerHealth>().takeDamage(bossController.AttackStats.chargeDamage, bossController.AttackStats.chargeColor); //deals color damage to player if in contact during the charge
                     bossController.NewCharge = false;
                     bossController.ControllingPlayer = true;

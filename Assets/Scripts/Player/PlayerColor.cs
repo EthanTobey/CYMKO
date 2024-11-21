@@ -128,11 +128,8 @@ public class PlayerColor : AbstractColorState {
             IgnoreEnemyCollisions(true); // basic enemy collisions already disabled, but this is still needed for bosses
             _health.SetInvulnerable(true);  //start I-Frames
             _dashingDir = new Vector2(transform.localScale.x, 0);  //no need to collect inputs
-            _rb.velocity = new Vector2(transform.localScale.x * _atkStats.dashingPower, 0f);             //dash
-            StartCoroutine(StopDash());
-            if (_controller._isDashing) {
-                _rb.velocity = _dashingDir.normalized * _atkStats.dashingPower;  //continue applying dash velocity while still dashing
-            }
+            _rb.velocity = _dashingDir.normalized * _atkStats.dashingPower;  //dash
+            StartCoroutine(Dash());
         }
 
     }
@@ -161,16 +158,22 @@ public class PlayerColor : AbstractColorState {
     }
 
     //helper method to terminate dash
-    private IEnumerator StopDash() {
+    private IEnumerator Dash() {
         yield return new WaitForSeconds(_atkStats.dashingTime);        //wait for dash to finish
-        IgnoreEnemyCollisions(false);                               //re-enable enemy collisions
-        _health.SetInvulnerable(false);                              //end I-Frames
-        _anim.SetBool("Dashing", false);
-        _dashing = false;                                           //disables damage
-        tr.emitting = false;                                        //turn off trail
+        StartCoroutine(StopDash());
+    }
+
+    private IEnumerator StopDash() {
+        if (_dashing) { //as opposed to when 
+            IgnoreEnemyCollisions(false);                               //re-enable enemy collisions
+            _health.SetInvulnerable(false);                              //end I-Frames
+            _anim.SetBool("Dashing", false);
+            _dashing = false;                                           //disables damage
+            tr.emitting = false;                                        //turn off trail
+            yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
+            _canDash = true;                                            // set candash to true after cooldown finish
+        }
         _controller._isDashing = false;                                         //set current dashing state to false
-        yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
-        _canDash = true;                                            // set candash to true after cooldown finish
     }
 
     //helper method to disable or re-enable collisions with enemies
@@ -229,5 +232,7 @@ public class PlayerColor : AbstractColorState {
                 EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor], currentColor); //deals color damage (cyan type)
             }
         }
+        if (_controller._isDashing && Mathf.Abs(_rb.velocity.x) < 0.5f) // if the dash has lost momentum (colliding with something)
+            StartCoroutine(StopDash()); //hitting a wall stops the dash (or knockback)
     }
 }

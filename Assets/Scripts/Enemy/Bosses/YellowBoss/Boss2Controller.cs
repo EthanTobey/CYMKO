@@ -47,8 +47,9 @@ public class Boss2Controller : AbstractBossController {
         base.Start();
         _colliderShift = _col.bounds.extents.x;
         _lastBiteTime = 0;
-        _lastSpitTime = 0;
         _lastWhipTime = 0;
+
+        _lastSpitTime = Time.time - _attackStats.spitCooldown/2; //prevents it from launching the attack as the player respawns, but still allows it to fire earlier than usual
 
         _behaviorTree = new SelectorNode(new List<Boss2Node>
         {

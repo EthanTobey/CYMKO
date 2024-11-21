@@ -69,7 +69,8 @@ public class SpitProjectileController : AbstractProjectileController {
         //if hit anything else that is not enemy
         else if (!collision.CompareTag("Enemy")) {  
             //instantiate the spit puddle
-            GameObject spitPuddle = Instantiate(_attackStats.spitPuddlePrefab, transform.position, Quaternion.identity);
+            Vector2 puddlePos = (Vector2)transform.position - _rb.velocity*Time.deltaTime; //shifts the puddle spawn a bit back to help prevent the puddle spawning in walls/ceilings/floors
+            GameObject spitPuddle = Instantiate(_attackStats.spitPuddlePrefab, puddlePos, Quaternion.identity);
             SpitPuddleController puddleController = spitPuddle.GetComponent<SpitPuddleController>();
  
             //run the Initialize method for the spit puddle

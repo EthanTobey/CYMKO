@@ -35,7 +35,6 @@ public class SpitPuddleController : MonoBehaviour
 
     private void Start() {
         //rb.velocity = Vector2.down * 5;  //make sure puddle moves down
-        IgnorePlayerCollision();
         StartCoroutine("Disappear");   //must be in start so that all fields are initialized first
         _puddleSprite.color = _visibleColor;
     }
@@ -57,15 +56,6 @@ public class SpitPuddleController : MonoBehaviour
         //check if player is the leaving object
         if (exitingObject.CompareTag("Player")) {
             playerInPuddle = false;
-        }
-    }
-
-    //set to let player pass through
-    private void IgnorePlayerCollision() {
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
-        if (player != null) {
-            Collider2D playerCollider = player.GetComponent<Collider2D>();
-            Physics2D.IgnoreCollision(physColider, playerCollider, true);
         }
     }
 

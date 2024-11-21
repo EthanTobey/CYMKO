@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 48481d2e4697474469e95258813276f0
+guid: 45b6d02cf302f414381295e8dba57bcd
 TextureImporter:
   internalIDToNameTable: []
   externalObjects: {}
@@ -34,7 +34,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -43,7 +43,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -69,10 +69,10 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 3
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 16384
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -106,35 +106,1017 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 3
-    buildTarget: Windows Store Apps
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_0
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 12220
+        width: 1797
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f3b639f380a5876499e7eaeca8901e15
+      internalID: -1140105564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_1
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 12226
+        width: 1791
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ec84bf5ce4cc1347a1c89f3fcbc1729
+      internalID: -1729797480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_2
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 12226
+        width: 1791
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9aeb27c4b73c34544b88f8c398f077e3
+      internalID: 1722235443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_3
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 12226
+        width: 1784
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34eab1a38b1515d4da255411a628ebdf
+      internalID: -1032830836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_4
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 11138
+        width: 1791
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2518bec54cea85949b9dc4a7dbf753e9
+      internalID: -1371789602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_5
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 11138
+        width: 1784
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 014223bd81851904d9fd11726472c7af
+      internalID: 625508087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_6
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 11131
+        width: 1784
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 360d2aac101a36540a9c3c6d9ac11452
+      internalID: -489223105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_7
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 11138
+        width: 1797
+        height: 227
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6643f15cc90abcf4cb069737877eecd4
+      internalID: 700438342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_8
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 10055
+        width: 1803
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4972cfe3014ea6842a0e6fd913962f2d
+      internalID: 990361311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_9
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 10049
+        width: 1803
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0900a0ff4a013540904446449bc943d
+      internalID: 1234090351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_10
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 10049
+        width: 1810
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cb1e5ccbd95b0e44297e6ea7e87ccf05
+      internalID: 1217161869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_11
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 10049
+        width: 1810
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 00fd52d81868b954bbc444251d83927c
+      internalID: -1827318801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_12
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 8967
+        width: 1810
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41b427b0827330342a413abaea48c497
+      internalID: -379737432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_13
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 8967
+        width: 1803
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0e67826a461a5ca41a40a0a69604aed7
+      internalID: 1406466424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_14
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 8973
+        width: 1803
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 303015bacc582e04c8bf1895a7475cd6
+      internalID: -978915843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_15
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 8973
+        width: 1797
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 685a9ee3969c342489491b3cf9b2f89a
+      internalID: 1085381400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_16
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 7898
+        width: 1797
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d42b361bb76ed934f8727fc044dab3c6
+      internalID: -1695288091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_17
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 7898
+        width: 1797
+        height: 221
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8ee508a0cf381b847bb7ae9a5da2d54d
+      internalID: 1335327906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_18
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 7898
+        width: 1797
+        height: 227
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9953836b11e17404ebacf93024f9a9c4
+      internalID: -740117264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_19
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 7904
+        width: 1791
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f95e1836abfa2844886e03a287c77fda
+      internalID: -1236003455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_20
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 6815
+        width: 1797
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cd8253e7de135aa4a8b75408a86ba6ac
+      internalID: -494348783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_21
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 6809
+        width: 1791
+        height: 247
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 266500e2d18c1b340967f856465e2f13
+      internalID: 84122443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_22
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 6803
+        width: 1791
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49de6d887272ad548a87534920876e07
+      internalID: -885090015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_23
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 6790
+        width: 1791
+        height: 272
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 92645df134474d94791eb619f968559d
+      internalID: 1830750378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_24
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 5721
+        width: 1791
+        height: 259
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c31d315587e1f0a499622c1b839cb686
+      internalID: -1872926751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_25
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 5727
+        width: 1791
+        height: 253
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0569998450da4c04aa11c54cfaf49ac1
+      internalID: -1197980976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_26
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 5733
+        width: 1797
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d08f8b25bc5406941969202ab0a20789
+      internalID: -2037717148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_27
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 5740
+        width: 1791
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d0233224b307600458a5acc45723aaf0
+      internalID: -1045845674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_28
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 4664
+        width: 1797
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28828b81c28aa624f90dcbf2f7899372
+      internalID: 1835566290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_29
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 4658
+        width: 1797
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26f943c9d1773b1479ef8797b2bc2375
+      internalID: 1672920215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_30
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 4658
+        width: 1803
+        height: 227
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3e46b5f1b1b5afe43b1c65cb16194633
+      internalID: -857289294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_31
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 4664
+        width: 1791
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bd077d3bc2cb53f459d3ef83a9df48cc
+      internalID: -142898816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_32
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 3582
+        width: 1791
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1813ec75450026f49a7a2ea567520dd0
+      internalID: -601103414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_33
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 3575
+        width: 1791
+        height: 235
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 24f9017c638da364c992964bd791f8bc
+      internalID: 900246813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_34
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 3575
+        width: 1797
+        height: 235
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 472d9b667db55a9499b933eec552617b
+      internalID: -1599074454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_35
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 3569
+        width: 1797
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c92b1886d2ba21f42ac05a3a0a2188c3
+      internalID: -1227116797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_36
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 2487
+        width: 1803
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f45bb10b6e4e0cd42a4ed13c5bf98cbb
+      internalID: 1027234834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_37
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 2487
+        width: 1803
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85962c7c2a1805b4a81658d3a291141b
+      internalID: 390326162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_38
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 2487
+        width: 1803
+        height: 240
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b4b2fe63a557c0942b5d9baa8951e765
+      internalID: -1657704225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_39
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 2493
+        width: 1797
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4e49329cfab754645877688208536f47
+      internalID: -355167182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_40
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 1418
+        width: 1803
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71c92642ee2d3c04087efcb75a2cc4b0
+      internalID: -580063832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_41
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 1418
+        width: 1797
+        height: 234
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0554a32064c9bbd4fb8a2a5e02db13fd
+      internalID: -2108042291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_42
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 1424
+        width: 1797
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 74b32e64ff36dde4ea2f1b7670a45772
+      internalID: 1014345973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_43
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 1411
+        width: 1784
+        height: 247
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 22707eb948908d54793b57708551ba04
+      internalID: -942989787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_44
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 335
+        width: 1784
+        height: 241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 305bca70637c15547aa96a46c1b9044f
+      internalID: -875579858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_45
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 342
+        width: 1784
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53209afd854a2ee408f0d729ac8d38a9
+      internalID: 465624091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_46
+      rect:
+        serializedVersion: 2
+        x: 3865
+        y: 348
+        width: 1791
+        height: 222
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c97ce0e62330f5444a38510dd99203b5
+      internalID: -935641113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SnakeMoveNoBG_47
+      rect:
+        serializedVersion: 2
+        x: 5788
+        y: 342
+        width: 1784
+        height: 228
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 09bf5083ddcc8914bbc9f001421d86bd
+      internalID: -903118130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -145,7 +1127,55 @@ TextureImporter:
     edges: []
     weights: []
     secondaryTextures: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      SnakeMoveNoBG_0: -1140105564
+      SnakeMoveNoBG_1: -1729797480
+      SnakeMoveNoBG_10: 1217161869
+      SnakeMoveNoBG_11: -1827318801
+      SnakeMoveNoBG_12: -379737432
+      SnakeMoveNoBG_13: 1406466424
+      SnakeMoveNoBG_14: -978915843
+      SnakeMoveNoBG_15: 1085381400
+      SnakeMoveNoBG_16: -1695288091
+      SnakeMoveNoBG_17: 1335327906
+      SnakeMoveNoBG_18: -740117264
+      SnakeMoveNoBG_19: -1236003455
+      SnakeMoveNoBG_2: 1722235443
+      SnakeMoveNoBG_20: -494348783
+      SnakeMoveNoBG_21: 84122443
+      SnakeMoveNoBG_22: -885090015
+      SnakeMoveNoBG_23: 1830750378
+      SnakeMoveNoBG_24: -1872926751
+      SnakeMoveNoBG_25: -1197980976
+      SnakeMoveNoBG_26: -2037717148
+      SnakeMoveNoBG_27: -1045845674
+      SnakeMoveNoBG_28: 1835566290
+      SnakeMoveNoBG_29: 1672920215
+      SnakeMoveNoBG_3: -1032830836
+      SnakeMoveNoBG_30: -857289294
+      SnakeMoveNoBG_31: -142898816
+      SnakeMoveNoBG_32: -601103414
+      SnakeMoveNoBG_33: 900246813
+      SnakeMoveNoBG_34: -1599074454
+      SnakeMoveNoBG_35: -1227116797
+      SnakeMoveNoBG_36: 1027234834
+      SnakeMoveNoBG_37: 390326162
+      SnakeMoveNoBG_38: -1657704225
+      SnakeMoveNoBG_39: -355167182
+      SnakeMoveNoBG_4: -1371789602
+      SnakeMoveNoBG_40: -580063832
+      SnakeMoveNoBG_41: -2108042291
+      SnakeMoveNoBG_42: 1014345973
+      SnakeMoveNoBG_43: -942989787
+      SnakeMoveNoBG_44: -875579858
+      SnakeMoveNoBG_45: 465624091
+      SnakeMoveNoBG_46: -935641113
+      SnakeMoveNoBG_47: -903118130
+      SnakeMoveNoBG_5: 625508087
+      SnakeMoveNoBG_6: -489223105
+      SnakeMoveNoBG_7: 700438342
+      SnakeMoveNoBG_8: 990361311
+      SnakeMoveNoBG_9: 1234090351
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

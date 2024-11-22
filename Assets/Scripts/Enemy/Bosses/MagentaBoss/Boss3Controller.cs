@@ -15,6 +15,7 @@ public class Boss3Controller : AbstractBossController {
 
     [SerializeField] private ScriptableBoss3AttackStats _attackStats;   // attack stats data
     [SerializeField] public TrailRenderer tr;
+    private SpriteRenderer[] _bossSprites;
 
     # region State Info
     private Boss3Node _behaviorTree;    // behavior tree for boss actions
@@ -50,6 +51,7 @@ public class Boss3Controller : AbstractBossController {
     public int HitCount { get { return _hitCount; } set { _hitCount = value; } }
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public bool PlayerOnBackLongEnough { get { return _playerOnBackLongEnough; } set { _playerOnBackLongEnough = value; } }
+    public SpriteRenderer[] BossParts { get { return _bossSprites; } }
     # endregion
 
 
@@ -57,7 +59,11 @@ public class Boss3Controller : AbstractBossController {
     /// Initializes the behavior tree on start.
     /// </summary>
     protected override void Start() {
-        base.Start();
+        _bossRB = GetComponent<Rigidbody2D>();
+        _bossSprites = transform.Find("Sprite").GetComponentsInChildren<SpriteRenderer>();
+        _col = GetComponent<Collider2D>();
+        _localScaleX = (int)transform.localScale.x;
+        _lastChargeTime = 0;
         _colliderShift = _col.bounds.extents.x;
         _lastClawTime = 0;
         _lastBeakTime = 0;

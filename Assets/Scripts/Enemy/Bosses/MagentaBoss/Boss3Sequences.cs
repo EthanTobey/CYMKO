@@ -423,11 +423,12 @@ namespace Boss3SequenceManager {
             //wait one third of delay time before shooting
             //yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
             //flashes the boss white a few times to telegraph the charge
-            for (int i = 0; i < bossController.AttackStats.spitStopMoveDuration; i++) 
-            {
-                bossController.BossSprite.color = Color.yellow;
+            for (int i = 0; i < bossController.AttackStats.spitStopMoveDuration; i++) {
+                foreach (SpriteRenderer s in bossController.BossParts)
+                    s.color = Color.yellow;
                 yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration/12);
-                bossController.BossSprite.color = Color.magenta;   //for the boss 3, do magenta
+                foreach (SpriteRenderer s in bossController.BossParts)
+                    s.color = Color.white;
                 yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration/12);
             }
 
@@ -483,9 +484,11 @@ namespace Boss3SequenceManager {
                 //flashes the boss white a few times to telegraph the charge
                 for (int i = 0; i < delay * 2; i++) 
                 {
-                    bossController.BossSprite.color = Color.cyan;
+                    foreach (SpriteRenderer s in bossController.BossParts)
+                        s.color = Color.cyan;
                     yield return new WaitForSeconds(delay/4);
-                    bossController.BossSprite.color = Color.magenta;   //for the boss 3, do magenta
+                    foreach (SpriteRenderer s in bossController.BossParts)
+                        s.color = Color.white;
                     yield return new WaitForSeconds(delay/4);
                 }
             }
@@ -508,14 +511,16 @@ namespace Boss3SequenceManager {
                 yield return null;
             }
 
-            bossController.BossSprite.color = Color.gray;
+            foreach (SpriteRenderer s in bossController.BossParts) 
+                 s.color = Color.gray;
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
             bossController.tr.emitting=false;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
-            bossController.BossSprite.color = Color.magenta;
+            foreach (SpriteRenderer s in bossController.BossParts) 
+                s.color = Color.magenta;
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.Animating = false;  //update animating to match charging

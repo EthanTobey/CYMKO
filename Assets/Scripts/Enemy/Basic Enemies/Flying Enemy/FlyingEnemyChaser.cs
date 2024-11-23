@@ -89,7 +89,7 @@ public class FlyingEnemyChaser : AbstractEnemyChaser {
         Vector2 direction = distToTarget.normalized;
 
         if (horizDistanceToEntity > flyingEnemyStats.minHorizChaseDist)
-            spriteRenderer.flipX = direction.x < 0;
+            spriteRenderer.flipX = direction.x > 0;
 
         //the normal amount to move based on move speed
         Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? flyingEnemyStats.patrolSpeed : flyingEnemyStats.chaseSpeed) * Time.deltaTime;  //move full distance

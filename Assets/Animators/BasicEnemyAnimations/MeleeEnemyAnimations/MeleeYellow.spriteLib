@@ -19,11 +19,53 @@ MonoBehaviour:
     m_OverrideEntries:
     - m_Name: idle_0
       m_Hash: 379395835
-      m_Sprite: {fileID: 0}
+      m_Sprite: {fileID: 21300000, guid: 34faa4beb3fa9b44283428f0bc3ba9ee, type: 3}
       m_FromMain: 1
       m_SpriteOverride: {fileID: 21300000, guid: ee65e803ea3750b418db1c5e40e7278d, type: 3}
     m_FromMain: 1
     m_EntryOverrideCount: 1
+  - m_Name: Moving
+    m_Hash: 949806512
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: New Label
+      m_Hash: 259326342
+      m_Sprite: {fileID: 21300000, guid: a3e11f43083bc1e4b970b01442ec15f9, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: 431eba00532e51643ac1697e891bda7d, type: 3}
+    - m_Name: New Label_0
+      m_Hash: 16589798
+      m_Sprite: {fileID: 21300000, guid: 6b2dadf675a03644d96e0493045a20c3, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: afb1042475967524a8ef23e13de7b08c, type: 3}
+    - m_Name: New Label_1
+      m_Hash: 939135856
+      m_Sprite: {fileID: 21300000, guid: d722783b2d3d94243be935451db4870b, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: aba8355626a4e684dbe16e6b40c68166, type: 3}
+    - m_Name: New Label_2
+      m_Hash: 787694282
+      m_Sprite: {fileID: 21300000, guid: c53854dd71de72e429835011408609ba, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: f3f45f8e544c3964f987f60d292e0a14, type: 3}
+    - m_Name: New Label_3
+      m_Hash: 435450460
+      m_Sprite: {fileID: 21300000, guid: 58d41fd0537a2ba4688360444e06ed13, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: 6943b5e141f9943438f5ea6d5f44d7d4, type: 3}
+    - m_Name: New Label_4
+      m_Hash: 126937087
+      m_Sprite: {fileID: 21300000, guid: 43591ec272c818e49aa1b3575f4d37b6, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: 917c586e3afdee54181a9a28ef4903ff, type: 3}
+    m_FromMain: 1
+    m_EntryOverrideCount: 6
+  - m_Name: Attack
+    m_Hash: 7088141
+    m_CategoryList: []
+    m_OverrideEntries: []
+    m_FromMain: 1
+    m_EntryOverrideCount: 0
   m_PrimaryLibraryGUID: 216e5497a43d153429290c88f5b4caac
-  m_ModificationHash: 638664431646306854
+  m_ModificationHash: 638678984030629640
   m_Version: 1

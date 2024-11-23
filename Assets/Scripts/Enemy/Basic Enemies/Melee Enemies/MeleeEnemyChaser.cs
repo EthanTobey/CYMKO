@@ -73,7 +73,7 @@ public class MeleeEnemyChaser : AbstractEnemyChaser {
         Vector2 distToTarget = new Vector2(target.x - chaserPosition.x, 0);
         Vector2 direction = distToTarget.normalized;
 
-        spriteRenderer.flipX = direction.x < 0;
+        spriteRenderer.flipX = direction.x > 0;
         
         //the normal amount to move based on move speed
         Vector2 maxMoveAmount = direction * (currentState == ChaserState.Patrolling ? meleeEnemyStats.patrolSpeed : meleeEnemyStats.chaseSpeed) * Time.deltaTime;

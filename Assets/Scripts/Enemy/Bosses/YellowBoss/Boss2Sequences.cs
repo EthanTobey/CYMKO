@@ -386,11 +386,12 @@ namespace Boss2SequenceManager
         private IEnumerator Spit(Boss2Controller bossController) {
             //stop moving - remove all momentum
             bossController.BossRB.velocity = Vector2.zero;
+            bossController.animator.SetTrigger("SnakeShot");  //ANIMATION
 
             //wait one third of delay time before shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
            
-            bossController.animator.SetTrigger("SnakeShot");  //ANIMATION
+           
            
             //create three vectors for inkspit targets adjusted by error margin
             Vector2[] targets = new Vector2[] { 

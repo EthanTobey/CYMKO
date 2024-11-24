@@ -43,7 +43,7 @@ MonoBehaviour:
   bombFlySpeed: 10
   bombExplosionRadius: 2
   bombDuration: 5
-  bombPrefab: {fileID: 8874404444765057285, guid: 2201e8c8284d63541be3e370abb58249, type: 3}
+  bombPrefab: {fileID: 8874404444765057285, guid: 9f8b71d4a256b664999bf53b75cb4a32, type: 3}
   obstacleLayer:
     serializedVersion: 2
     m_Bits: 8

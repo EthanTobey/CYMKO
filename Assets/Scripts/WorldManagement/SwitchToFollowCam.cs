@@ -39,7 +39,7 @@ public class SwitchToFollowCam : MonoBehaviour {
             EndCutscene();
     }
 
-    protected virtual void EndCutscene() { 
+    protected virtual void EndCutscene() {
         _pC._isDashing = false;
         if (_boss)
             if (_boss.TryGetComponent<Boss3Controller>(out thirdBoss))

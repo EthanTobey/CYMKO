@@ -5,12 +5,10 @@ public abstract class AbstractColorState : MonoBehaviour { // abstract class for
     protected ColorStates currentColor;
     protected Rigidbody2D _rb;             //rigidbody component for movement
     protected CapsuleCollider2D _col;      //collider
-    protected SpriteLibrary spriteLib;
 
     protected virtual void Awake() { //used Awake so Start can be used in derived without overriding/duplicating -- check in builds to make sure this doesn't break anything
         _rb = GetComponent<Rigidbody2D>();
         _col = GetComponent<CapsuleCollider2D>();
-        spriteLib = transform.Find("Sprite").GetComponent<SpriteLibrary>();
     }
     public ColorStates getColor() {
         return currentColor;

@@ -442,7 +442,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 483272d1779663c4d806366028221350, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossColor: 2
+  _boss: 1
+  _color: 2
 --- !u!82 &-4103556102924711210
 AudioSource:
   m_ObjectHideFlags: 0

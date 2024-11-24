@@ -39,7 +39,7 @@ public abstract class AbstractHealth : MonoBehaviour {
 
     public abstract void takeDamage(int damage); //for simple colorless attacks or cheats
 
-    public virtual void takeDamage(int damage, ColorStates attackColor) { //does a damage check for color attacks
+    public void takeDamage(int damage, ColorStates attackColor) { //does a damage check for color attacks
         if(!color.isInvincibleAgainst(attackColor)) {
             Debug.Log("Taking damage from color: " + attackColor);
             takeDamage(damage);  //deal the damage the normal way

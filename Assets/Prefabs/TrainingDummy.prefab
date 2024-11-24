@@ -110,8 +110,9 @@ GameObject:
   - component: {fileID: 1270138262618197062}
   - component: {fileID: 683294172303620255}
   - component: {fileID: 7201852747706134958}
-  - component: {fileID: 8458062426703335943}
   - component: {fileID: 5124390308355469412}
+  - component: {fileID: 8458062426703335943}
+  - component: {fileID: -7334331825089067290}
   m_Layer: 6
   m_Name: TrainingDummy
   m_TagString: Enemy
@@ -197,22 +198,6 @@ CapsuleCollider2D:
   m_Offset: {x: -0.0000000061522565, y: -0.44855794}
   m_Size: {x: 6.264298, y: 11.010217}
   m_Direction: 0
---- !u!114 &8458062426703335943
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3603344846782234235}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 25ce2ebd487826d49818a3a6af215b33, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  maxHealth: 5
-  alive: 0
-  enemyHealthDebug: 0
-  dummyPrefab: {fileID: 3603344846782234235}
 --- !u!212 &5124390308355469412
 SpriteRenderer:
   m_ObjectHideFlags: 0
@@ -265,6 +250,37 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &8458062426703335943
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3603344846782234235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25ce2ebd487826d49818a3a6af215b33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  maxHealth: 5
+  alive: 0
+  enemyHealthDebug: 0
+  dummyPrefab: {fileID: 3603344846782234235}
+  respawnInterval: 0.5
+--- !u!114 &-7334331825089067290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3603344846782234235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 483272d1779663c4d806366028221350, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _boss: 0
+  _color: 0
 --- !u!1 &8391184410225786529
 GameObject:
   m_ObjectHideFlags: 0

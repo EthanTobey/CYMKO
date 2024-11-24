@@ -15,6 +15,7 @@ public class PlayerColor : AbstractColorState {
 
     private PlayerController _controller;
     private PlayerHealth _health;
+    private SpriteLibrary _spriteLib;
 
     private SpriteRenderer _aoeSprite;  //temporary until aoe animation
     private Animation _meleeAnim;
@@ -31,6 +32,7 @@ public class PlayerColor : AbstractColorState {
 
     //this will have access to the sprites and animator as needed
     private void Start() {
+        _spriteLib = transform.Find("Sprite").GetComponent<SpriteLibrary>();
         _controller = GetComponent<PlayerController>();
         _health = GetComponent<PlayerHealth>();
 
@@ -43,7 +45,7 @@ public class PlayerColor : AbstractColorState {
         _aoeSprite = transform.Find("AOE-Circle").gameObject.GetComponent<SpriteRenderer>();  //get the explosionSprite
         _aoeSprite.enabled = false;  //make sure the explosion starts hidden
 
-        _anim = spriteLib.GetComponent<Animator>();
+        _anim = _spriteLib.GetComponent<Animator>();
     }
 
     public override void colorShift(ColorStates color) {
@@ -52,7 +54,7 @@ public class PlayerColor : AbstractColorState {
         if ((int)color <= colorsUnlocked && (int)color >= 0) {
             currentColor = color;
             Debug.Log("Current color state: " + currentColor);
-            spriteLib.spriteLibraryAsset = _spriteLibraries[(int)currentColor];
+            _spriteLib.spriteLibraryAsset = _spriteLibraries[(int)currentColor];
         }
         if (_colorswitchingSFX != null)
             SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform, 0.6f);

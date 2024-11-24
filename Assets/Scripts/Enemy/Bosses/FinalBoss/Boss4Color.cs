@@ -11,7 +11,7 @@ public class Boss4Color : AbstractColorState {
 
     public Color VisualColor{ get { return _visualColor; } }
 
-    protected void Start() {
+    private void Start() {
         _bossController = GetComponent<Boss4Controller>();
         currentColor = bossColor;
         _colorSprites = GetComponentsInChildren<SpriteRenderer>().ToList();

@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7745881770500857097}
   - component: {fileID: 5733138707538708127}
+  - component: {fileID: 1221333717829466155}
+  - component: {fileID: 1377459162917963055}
   m_Layer: 8
   m_Name: Explosion
   m_TagString: Untagged
@@ -73,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 8620bcf7fa769e94fa548c2fc0325ef4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c214b2fe107f2eb4c8c4f955fc7987d9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -84,6 +86,45 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &1221333717829466155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197508048223605977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c29cff538c195c249b69c6f2236de67b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Library:
+  - m_Name: Explosion
+    m_Hash: 0
+    m_CategoryList:
+    - m_Name: Frame1
+      m_Hash: 0
+      m_Sprite: {fileID: 21300000, guid: c214b2fe107f2eb4c8c4f955fc7987d9, type: 3}
+    - m_Name: Frame2
+      m_Hash: 0
+      m_Sprite: {fileID: 21300000, guid: 026c8e03fa4340842b09edb338fd0142, type: 3}
+  m_SpriteLibraryAsset: {fileID: 0}
+--- !u!114 &1377459162917963055
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8197508048223605977}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_CategoryHash: 0
+  m_labelHash: 0
+  m_SpriteKey: 0
+  m_SpriteHash: 477046514
 --- !u!1 &8874404444765057285
 GameObject:
   m_ObjectHideFlags: 0
@@ -161,7 +202,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 19fcdb2f1eacbe34292129c327829bac, type: 3}
   m_Color: {r: 0.88235295, g: 0.88235295, b: 0.88235295, a: 0.88235295}
   m_FlipX: 0
   m_FlipY: 0

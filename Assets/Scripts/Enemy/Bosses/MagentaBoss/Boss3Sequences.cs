@@ -167,7 +167,6 @@ namespace Boss3SequenceManager {
         /// COLORED Attack - Cyan
         /// </summary>
         public class ChargeAction : ActionNode {
-            private Vector2 _chargeDir;
             private bool doWindup;
 
             public ChargeAction(Boss3Controller bossController, bool doWindup) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {
@@ -495,7 +494,7 @@ namespace Boss3SequenceManager {
             bossController.tr.emitting=true;
             float timeCharged = 0;
             Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
-            while (timeCharged < bossController.AttackStats.chargeAttackDuration && bossController.BossRB.velocity.x > bossController.Facing*0.5f) { //cut short if hit a wall
+            while (timeCharged < bossController.AttackStats.chargeAttackDuration && Mathf.Abs(bossController.BossRB.velocity.x) > 0.5f) { //cut short if hit a wall
                 if (bossController.NewCharge && bossController.DistanceToPlayer < 1.5 && bossController.BossCol.IsTouching(playerCol)) { //knockback + damage on player hit
                     bossController.Player.GetComponent<PlayerHealth>().takeDamage(bossController.AttackStats.chargeDamage, bossController.AttackStats.chargeColor); //deals color damage to player if in contact during the charge
                     bossController.NewCharge = false;

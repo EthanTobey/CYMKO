@@ -167,7 +167,6 @@ namespace Boss2SequenceManager
         /// COLORED Attack - Cyan
         /// </summary>
         public class ChargeAction : ActionNode {
-            private Vector2 _chargeDir;
 
             public ChargeAction(Boss2Controller bossController) : base(boss => boss.GetComponent<ChargeAction>().Execute(bossController)) {}
 
@@ -340,11 +339,11 @@ namespace Boss2SequenceManager
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
             
-            //flashes the boss white a few times to telegraph the charge
+            //flashes the boss cyan a few times to telegraph the charge
             for (int i = 0; i < delay * 2; i++) {
                 bossController.BossSprite.color = Color.cyan;
                 yield return new WaitForSeconds(delay/4);
-                bossController.BossSprite.color = Color.white;   //for the snake, do yellow
+                bossController.BossSprite.color = Color.white;
                 yield return new WaitForSeconds(delay/4);
             }
 
@@ -357,7 +356,7 @@ namespace Boss2SequenceManager
 
             float timeCharged = 0;
             Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
-            while (timeCharged < bossController.AttackStats.chargeAttackDuration && bossController.BossRB.velocity.x > bossController.Facing*0.5f) { //cut short if hit a wall
+            while (timeCharged < bossController.AttackStats.chargeAttackDuration && Mathf.Abs(bossController.BossRB.velocity.x) > 0.5f) { //cut short if hit a wall
                 if (bossController.NewCharge && bossController.DistanceToPlayer < 1.5 && bossController.BossCol.IsTouching(playerCol)) { //knockback + damage on player hit
                     bossController.Player.GetComponent<PlayerHealth>().takeDamage(bossController.AttackStats.chargeDamage, bossController.AttackStats.chargeColor); //deals color damage to player if in contact during the charge
                     bossController.NewCharge = false;
@@ -427,7 +426,7 @@ namespace Boss2SequenceManager
         //helper method for shooting attacks to make sure boss faces player
         private void facePlayerDuringAttack(Boss2Controller bossController)
         {
-            Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.HeadPosition.x, 0).normalized;
+            Vector2 direction = new Vector2(bossController.PlayerPosition.x - bossController.HeadPosition.x - 0.5f*bossController.Facing, 0).normalized;
 
             if (direction.x != bossController.Facing)
             { // if the player has moved behind the boss
@@ -445,7 +444,7 @@ namespace Boss2SequenceManager
             
             yield return new WaitForSeconds(bossController.AttackStats.turnReactionTime);
             bossController.transform.localScale = new Vector2((((bossController.PlayerPosition.x - bossController.transform.position.x) > 0) ? 1 : -1), 1); // flips the boss to face the player visually
-            bossController.Facing *= -1; // update Facing state of the boss
+            bossController.Facing = (int)transform.localScale.x; // update Facing state of the boss
             
             bossController.IsTurning = false; // indicate that boss is done turning around
         }

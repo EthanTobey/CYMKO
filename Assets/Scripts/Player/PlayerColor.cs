@@ -166,7 +166,8 @@ public class PlayerColor : AbstractColorState {
     }
 
     private IEnumerator StopDash() {
-        if (_dashing) { //as opposed to when 
+        _controller._isDashing = false;                                         //set current dashing state to false
+        if (_dashing) { //as opposed to knockback
             IgnoreEnemyCollisions(false);                               //re-enable enemy collisions
             _health.SetInvulnerable(false);                              //end I-Frames
             _anim.SetBool("Dashing", false);
@@ -175,7 +176,6 @@ public class PlayerColor : AbstractColorState {
             yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
             _canDash = true;                                            // set candash to true after cooldown finish
         }
-        _controller._isDashing = false;                                         //set current dashing state to false
     }
 
     //helper method to disable or re-enable collisions with enemies

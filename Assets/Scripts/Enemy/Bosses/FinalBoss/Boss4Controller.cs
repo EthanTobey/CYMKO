@@ -65,8 +65,7 @@ public class Boss4Controller : AbstractBossController {
     public GameObject PatrolLeftBound {get {return _patrolLeftBound; } set { _patrolLeftBound = value; }}
     public GameObject PatrolRightBound {get {return _patrolRightBound; } set { _patrolRightBound = value; }}
     public float ColliderShift { get { return _colliderShift; } }
-    public SpriteRenderer[] BossSprites { get { return _partSprites; } }
-
+    public SpriteRenderer[] BossSprites { get { return _partSprites; } set { _partSprites = value; } }
     # endregion
 
 
@@ -75,7 +74,6 @@ public class Boss4Controller : AbstractBossController {
     /// </summary>
     protected override void Start() {
         base.Start();
-        _partSprites = GetComponentsInChildren<SpriteRenderer>();
         _colorState = GetComponent<Boss4Color>();
         _colliderShift = _col.bounds.size.x/2 + _col.offset.x;
         _lastSlashTime = 0;

@@ -376,13 +376,16 @@ namespace Boss4SequenceManager {
         }
         private IEnumerator RainCone() {
             Boss4Controller bossController = GetComponent<Boss4Controller>();
-            Vector2 newPos = new Vector2(bossController.transform.position.x, bossController.transform.position.y + bossController.AttackStats.levitateHeight);
-            bossController.BossRB.gravityScale = 0f;
-            bossController.BossRB.velocity = bossController.AttackStats.levitateSpeed * Vector2.up;
+            Vector2 newPos = bossController.transform.position;
+            if(bossController.IsGrounded) {
+                newPos.y += bossController.AttackStats.levitateHeight;
+                bossController.BossRB.gravityScale = 0f;
+                bossController.BossRB.velocity = bossController.AttackStats.levitateSpeed * Vector2.up;
 
-            //go up to hover height
-            while (bossController.transform.position.y < newPos.y)
-                yield return null;
+                //go up to hover height
+                while (bossController.transform.position.y < newPos.y)
+                    yield return null;
+            }
 
             //once reached hover height, delay for half of hover time
             yield return new WaitForSeconds(bossController.AttackStats.hoverTime / 2);
@@ -439,7 +442,7 @@ namespace Boss4SequenceManager {
             bossController.BossRB.velocity = Vector2.zero;
             for (int i = 0; i < delay * 2; i++) { //flashes the boss white a few times to telegraph the charge
                 foreach (SpriteRenderer s in bossController.BossSprites)
-                    s.color = Color.gray;   
+                    s.color = bossController.ColorState.VisualColor;
                 yield return new WaitForSeconds(delay / 4);
                 foreach (SpriteRenderer s in bossController.BossSprites)
                     s.color = Color.white;

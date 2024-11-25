@@ -239,7 +239,7 @@ namespace Boss1ColorState
             //stop moving - remove all velocity
             bossController.BossRB.velocity = Vector2.zero;
 
-            SFXManager.instance.playSoundFXClip(boss1Bite, bossController.AttackPosition, 0.7f);
+            SFXManager.instance.playSoundFXClip(boss1Bite, bossController.AttackPosition, 1.0f);
             
             //wait 2/3 of stop time for windup
             yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 1.5f);
@@ -269,6 +269,7 @@ namespace Boss1ColorState
                 transform.RotateAround(backFoot, Vector3.forward, facingDir*20 * Time.deltaTime/delay); //rotates for the delay time
                 yield return null;
             }
+            SFXManager.instance.playSoundFXClip(boss1Slam, bossController.AttackPosition, 1.0f);
             transform.localEulerAngles = Vector3.zero; //resets to normal rotation
             SlamNode.CompleteExecution(); //executes the slam attack damage/knockback
         }
@@ -294,7 +295,7 @@ namespace Boss1ColorState
                 }
             }
 
-            SFXManager.instance.playSoundFXClip(boss1Dash, bossController.AttackPosition, 0.8f);
+            SFXManager.instance.playSoundFXClip(boss1Dash, bossController.AttackPosition, 1.0f);
 
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
@@ -317,6 +318,7 @@ namespace Boss1ColorState
 
             bossController.BossSprite.color = Color.gray;
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
+            SFXManager.instance.playSoundFXClip(boss1Crash, bossController.AttackPosition, 1.0f);
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
             bossController.tr.emitting=false;

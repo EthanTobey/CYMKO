@@ -10123,7 +10123,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 54943315527212187, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: m_Volume
-      value: 0.471
+      value: 0.4
       objectReference: {fileID: 0}
     - target: {fileID: 54943315527212187, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: m_audioClip
@@ -10137,6 +10137,14 @@ PrefabInstance:
       propertyPath: boss1Dash
       value: 
       objectReference: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
+    - target: {fileID: 379768688666450197, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: boss1Slam
+      value: 
+      objectReference: {fileID: 8300000, guid: 5e528626f99317a4b8c2152581930bb2, type: 3}
+    - target: {fileID: 379768688666450197, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: boss1Crash
+      value: 
+      objectReference: {fileID: 8300000, guid: 91e93696e6681b24b80f2e658b7bad75, type: 3}
     - target: {fileID: 3409761754448223121, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: _player
       value: 

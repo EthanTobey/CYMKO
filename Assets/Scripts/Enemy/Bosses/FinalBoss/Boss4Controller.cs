@@ -16,7 +16,6 @@ public class Boss4Controller : AbstractBossController {
 
     [SerializeField] private GameObject _patrolLeftBound;
     [SerializeField] private GameObject _patrolRightBound;
-    [SerializeField] public TrailRenderer tr;
 
     # region State Info
     private Boss4Node _behaviorTree;    // behavior tree for boss actions
@@ -72,8 +71,7 @@ public class Boss4Controller : AbstractBossController {
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    protected override void Start() {
-        base.Start();
+    private void Start() {
         _colorState = GetComponent<Boss4Color>();
         _colliderShift = _col.bounds.size.x/2 + _col.offset.x;
         _lastSlashTime = 0;

@@ -36,7 +36,7 @@ public class Boss4Color : AbstractColorState {
         }
         foreach (SpriteRenderer s in _colorSprites)
             s.color = _visualColor;
-        _bossController.tr.startColor = _visualColor;
-        _bossController.tr.endColor = _visualColor;
+        _bossController.TR.startColor = _visualColor;
+        _bossController.TR.endColor = _visualColor;
     }
 }

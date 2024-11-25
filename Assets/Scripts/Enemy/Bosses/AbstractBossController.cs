@@ -7,8 +7,10 @@ public abstract class AbstractBossController : MonoBehaviour {
     protected Rigidbody2D _bossRB;
     protected SpriteRenderer _bossSprite;
     protected Collider2D _col;
+    protected Animator _animator;
+    protected TrailRenderer _tr;
 
-    # region State Info
+    #region State Info
     protected Vector2 _playerPosition;    // current position of the player
     protected Vector2 _attackPosition;     // current position of the boss's mouth (i.e. where it attacks from)
     protected float _distanceToPlayer;    // distance from the boss to the player
@@ -29,6 +31,8 @@ public abstract class AbstractBossController : MonoBehaviour {
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
+    public Animator BossAnimator { get { return _animator; } }
+    public TrailRenderer TR { get { return _tr; } }
     public int Facing { get { return _localScaleX; } set { _localScaleX = value; } }
     public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
     public bool Animating { get { return _animating; } set { _animating = value; }}
@@ -40,10 +44,12 @@ public abstract class AbstractBossController : MonoBehaviour {
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    protected virtual void Start() {
+    protected void Awake() { //runs before derived start methods -- initializes some variables (namely _tr) to be used in other start methods
         _bossRB = GetComponent<Rigidbody2D>();
-        _bossSprite = transform.Find("Sprite").GetComponent<SpriteRenderer>();
         _col = GetComponent<Collider2D>();
+        _animator = transform.Find("Sprite").GetComponent<Animator>();
+        _tr = _animator.GetComponent<TrailRenderer>();
+        _bossSprite = _animator.GetComponent<SpriteRenderer>();
         _localScaleX = (int)transform.localScale.x;
         _lastChargeTime = 0;
     }

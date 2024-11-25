@@ -13,7 +13,6 @@ public class Boss1Controller : AbstractBossController {
 
 
     [SerializeField] private ScriptableBoss1AttackStats _attackStats;   // attack stats data
-    [SerializeField] public TrailRenderer tr;
 
     # region State Info
     private Boss1Node _behaviorTree;     // behavior tree for boss actions
@@ -42,8 +41,7 @@ public class Boss1Controller : AbstractBossController {
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    protected override void Start() {
-        base.Start();
+    private void Start() {
         _colliderShift = _col.bounds.extents.x;
         _lastBiteTime = 0;
         _lastSlamTime = 0;

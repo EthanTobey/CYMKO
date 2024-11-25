@@ -83,7 +83,7 @@ namespace Boss2SequenceManager
                     assessTailWhipHit(bossController, hitCollider, ref playerHit);
                 }
                 //animation
-                bossController.animator.SetTrigger("HitOff");
+                bossController.BossAnimator.SetTrigger("HitOff");
                
 
                 bossController.LastWhipTime = Time.time;
@@ -347,10 +347,10 @@ namespace Boss2SequenceManager
                 yield return new WaitForSeconds(delay/4);
             }
 
-            bossController.animator.SetTrigger("HitOff");  //animation
+            bossController.BossAnimator.SetTrigger("HitOff");  //animation
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
-            bossController.tr.emitting = true;
+            bossController.TR.emitting = true;
 
           
 
@@ -373,7 +373,7 @@ namespace Boss2SequenceManager
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
-            bossController.tr.emitting = false;
+            bossController.TR.emitting = false;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
             bossController.BossSprite.color = Color.white;
@@ -386,7 +386,7 @@ namespace Boss2SequenceManager
         private IEnumerator Spit(Boss2Controller bossController) {
             //stop moving - remove all momentum
             bossController.BossRB.velocity = Vector2.zero;
-            bossController.animator.SetTrigger("SnakeShot");  //ANIMATION
+            bossController.BossAnimator.SetTrigger("SnakeShot");  //ANIMATION
 
             //wait one third of delay time before shooting
             yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);

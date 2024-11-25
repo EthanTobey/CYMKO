@@ -31477,6 +31477,8 @@ MonoBehaviour:
   xmin: 0
   xmax: 38
   delay: 0.1
+  _inkloopsfx: {fileID: 8300000, guid: 8c608ffc51cace8439e1562f0ffa5487, type: 3}
+  _inkreversesfx: {fileID: 8300000, guid: 9794dac3bc13bd74b82c123d17844abf, type: 3}
 --- !u!1001 &1115965744
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -53166,11 +53168,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.88
+      value: 2.96
       objectReference: {fileID: 0}
     - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -4
+      value: -4.32
       objectReference: {fileID: 0}
     - target: {fileID: 5741492133208811796, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x

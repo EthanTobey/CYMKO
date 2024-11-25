@@ -22,6 +22,8 @@ public class LightningStrike : MonoBehaviour
     public int strikeDamage = 2; 
     public float strikeEffectDuration = 7/12f;
 
+    [SerializeField] private AudioClip _strikesound;
+
    
     
     private GameObject player;
@@ -80,10 +82,10 @@ public class LightningStrike : MonoBehaviour
          * Checks for hitting player
          * applies damages
          * called after a delay from initiate strike
-         * 
          */
 
         GameObject lightningStrike = Instantiate(lightningEffect, targetStrikePosition, Quaternion.identity);
+        SFXManager.instance.playSoundFXClip(_strikesound, transform, 0.6f);
         Destroy(lightningStrike, strikeEffectDuration);
 
         //check if player is within strike radius
@@ -99,7 +101,7 @@ public class LightningStrike : MonoBehaviour
 
         isStrikeQueued = false;
 
-        Debug.Log($"Lightning has struck at {targetStrikePosition}");
+
 
     }
 

@@ -10,6 +10,10 @@ public class InkBox : MonoBehaviour
     public float xmin;
     public float xmax;
     public float delay;
+    public bool isInkMoving = false;
+
+    [SerializeField] private AudioClip _inkloopsfx;
+    //[SerializeField] private AudioClip _inkreversesfx;
 
     private float currentXPos;
 
@@ -17,7 +21,9 @@ public class InkBox : MonoBehaviour
     void Start()
     {
         StartCoroutine(MoveBackAndForth());
+        playProtectedSFX(isInkMoving);
     }
+
 
     private IEnumerator MoveBackAndForth(){
         while (true) // Infinite loop to keep moving back and forth
@@ -28,9 +34,26 @@ public class InkBox : MonoBehaviour
             yield return new WaitForSeconds(delay);
             // Moving from endX back to startX
             yield return StartCoroutine(MoveBox(xmax, xmin));
+            //SFXManager.instance.playSoundFXClip(_inkreversesfx, transform, 0.6f);
 
             yield return new WaitForSeconds(delay);
+
         }
+
+    }
+
+    private void playProtectedSFX(bool isInkMoving)
+    {
+
+        while (true)
+        {
+            if (isInkMoving)
+            {
+                SFXManager.instance.playSoundFXClip(_inkloopsfx, transform, 0.6f);
+            }
+
+        }
+
     }
 
     protected virtual IEnumerator MoveBox(float start, float end){
@@ -48,9 +71,13 @@ public class InkBox : MonoBehaviour
                 // Update the object's position along the x-axis
                 transform.position = new Vector3(currentX, transform.position.y, transform.position.z);
 
+            isInkMoving = true;
+
                 yield return null;
             }
+
             // Ensure the position is exactly at the end after the loop completes
             transform.position = new Vector3(end, transform.position.y, transform.position.z);
+        isInkMoving= false;
     }
 }

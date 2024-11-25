@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public class SpitProjectileController : AbstractProjectileController {
@@ -10,6 +11,7 @@ public class SpitProjectileController : AbstractProjectileController {
     private Color _visibleColor;
     private AbstractScriptableBossAttackStats _attackStats;
     private SpriteRenderer _spitProjSprite;
+    [SerializeField] private AudioClip spitImpact;
 
 
 
@@ -60,6 +62,7 @@ public class SpitProjectileController : AbstractProjectileController {
 
         //if hit player, do damage
         if (collision.CompareTag("Player")) {       //CURRENTLY works where gives no puddle if direct hit
+            SFXManager.instance.playSoundFXClip(spitImpact, _playerPos, 1.0f);
             if (playerHealth != null  && !playerHit) {
                 playerHealth.takeDamage(_damage, _spitColor); //deals yellow color-type damage
                 playerHit = true;
@@ -72,7 +75,8 @@ public class SpitProjectileController : AbstractProjectileController {
             Vector2 puddlePos = (Vector2)transform.position - _rb.velocity*Time.deltaTime; //shifts the puddle spawn a bit back to help prevent the puddle spawning in walls/ceilings/floors
             GameObject spitPuddle = Instantiate(_attackStats.spitPuddlePrefab, puddlePos, Quaternion.identity);
             SpitPuddleController puddleController = spitPuddle.GetComponent<SpitPuddleController>();
- 
+            SFXManager.instance.playSoundFXClip(spitImpact, _playerPos, 1.0f);
+
             //run the Initialize method for the spit puddle
             if (puddleController != null) {
                 puddleController.Initialize(_attackStats.spitTickDamage, _attackStats.spitTimePerTick, _attackStats.spitDuration, _spitColor, _visibleColor);

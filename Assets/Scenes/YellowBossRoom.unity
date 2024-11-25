@@ -963,6 +963,26 @@ PrefabInstance:
       propertyPath: Loop
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -4103556102924711210, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
+      propertyPath: m_Volume
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 988608754177695309, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
+      propertyPath: boss2Bite
+      value: 
+      objectReference: {fileID: 8300000, guid: b9b790856c74f0e418cb2983718f8d84, type: 3}
+    - target: {fileID: 988608754177695309, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
+      propertyPath: boss2Dash
+      value: 
+      objectReference: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
+    - target: {fileID: 988608754177695309, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
+      propertyPath: boss2Spit
+      value: 
+      objectReference: {fileID: 8300000, guid: 767146837b0581b4abcc766077c155d2, type: 3}
+    - target: {fileID: 988608754177695309, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
+      propertyPath: boss2Crash
+      value: 
+      objectReference: {fileID: 8300000, guid: 91e93696e6681b24b80f2e658b7bad75, type: 3}
     - target: {fileID: 1536159681371284588, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
       propertyPath: m_Name
       value: TestYellowBoss
@@ -1015,6 +1035,10 @@ PrefabInstance:
       propertyPath: maxHealth
       value: 13
       objectReference: {fileID: 0}
+    - target: {fileID: 8741453907055483466, guid: 5838585fb45a74c439d46723b6b49b61, type: 3}
+      propertyPath: _bossDefeated
+      value: 
+      objectReference: {fileID: 8300000, guid: 51e8c4d0a631af24885d01e47437c772, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

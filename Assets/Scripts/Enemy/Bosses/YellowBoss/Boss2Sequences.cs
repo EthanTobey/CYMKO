@@ -12,6 +12,9 @@ namespace Boss2SequenceManager
     /// Contains attack sequences for the boss.
     /// </summary>
     public class Boss2Sequences : MonoBehaviour {
+
+        [SerializeField] private AudioClip boss2Dash, boss2Bite, boss2Spit, boss2tailWhip, boss2Crash;
+
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
@@ -315,7 +318,8 @@ namespace Boss2SequenceManager
 
 
             RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
-            if(hit.collider != null && hit.collider.tag == "Player") {
+            SFXManager.instance.playSoundFXClip(boss2Bite, bossController.AttackPosition, 1.0f);
+            if (hit.collider != null && hit.collider.tag == "Player") {
                 PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                 if(PlayerHealth != null)
                     PlayerHealth.takeDamage(bossController.AttackStats.biteDamage);
@@ -346,6 +350,7 @@ namespace Boss2SequenceManager
                 bossController.BossSprite.color = Color.white;
                 yield return new WaitForSeconds(delay/4);
             }
+            SFXManager.instance.playSoundFXClip(boss2Dash, bossController.AttackPosition, 1.0f);
 
             bossController.animator.SetTrigger("HitOff");  //animation
             bossController.NewCharge = true; //can now deal damage
@@ -371,6 +376,7 @@ namespace Boss2SequenceManager
 
             bossController.BossSprite.color = Color.gray;
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
+            SFXManager.instance.playSoundFXClip(boss2Crash, bossController.AttackPosition, 1.0f);
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
             bossController.tr.emitting = false;
@@ -414,6 +420,7 @@ namespace Boss2SequenceManager
                 }
                 yield return new WaitForSeconds(0.1f);
             }
+            SFXManager.instance.playSoundFXClip(boss2Spit, bossController.AttackPosition, 1.0f);
             bossController.LastSpitTime = Time.time;
 
 

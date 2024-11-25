@@ -28,7 +28,7 @@ public class BossHealth : EnemyHealth {
     public override void Die() {
         if (GetComponent<AbstractBossController>().ControllingPlayer) // if the boss was ccing the player when it died, disable this
             _pC._isDashing = false;
-        SFXManager.instance.playSoundFXClip(_bossDefeated, transform.position, 0.7f);
+        SFXManager.instance.playSoundFXClip(_bossDefeated, transform.position, 1.0f);
         base.Die();
     }
 }

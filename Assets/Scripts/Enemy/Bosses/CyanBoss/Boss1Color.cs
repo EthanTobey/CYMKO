@@ -10,6 +10,8 @@ namespace Boss1ColorState
     /// Contains attack sequences for the boss.
     /// </summary>
     public class Boss1Color : AbstractColorState {
+        [SerializeField] private AudioClip boss1Bite;
+
 
         private bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
         void Start() {
@@ -235,6 +237,8 @@ namespace Boss1ColorState
         private IEnumerator Bite(Boss1Controller bossController) {
             //stop moving - remove all velocity
             bossController.BossRB.velocity = Vector2.zero;
+
+            SFXManager.instance.playSoundFXClip(boss1Bite, transform, 0.7f);
             
             //wait 2/3 of stop time for windup
             yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 1.5f);

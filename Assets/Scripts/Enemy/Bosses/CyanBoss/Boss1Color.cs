@@ -10,7 +10,8 @@ namespace Boss1ColorState
     /// Contains attack sequences for the boss.
     /// </summary>
     public class Boss1Color : AbstractColorState {
-        [SerializeField] private AudioClip boss1Bite;
+        [SerializeField] private AudioClip boss1Bite, boss1Dash, boss1Crash, boss1Slam;
+
 
 
         private bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
@@ -281,6 +282,7 @@ namespace Boss1ColorState
         private IEnumerator Charge(Boss1Controller bossController, bool doWindup) {
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
+   
             
             //if we want to skip windup -- *implemented for player-on-back dashes which already have a delay
             if (doWindup) {
@@ -291,6 +293,8 @@ namespace Boss1ColorState
                     yield return new WaitForSeconds(delay/4);
                 }
             }
+
+            SFXManager.instance.playSoundFXClip(boss1Dash, bossController.AttackPosition, 0.8f);
 
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);

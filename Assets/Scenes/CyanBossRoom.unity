@@ -10123,12 +10123,20 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 54943315527212187, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: m_Volume
-      value: 0.525
+      value: 0.471
       objectReference: {fileID: 0}
+    - target: {fileID: 54943315527212187, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: dbcc59ed9f68cc34482be4252e297605, type: 3}
     - target: {fileID: 379768688666450197, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: boss1Bite
       value: 
       objectReference: {fileID: 8300000, guid: 7f9816e1209987343aba7e88dbec55c9, type: 3}
+    - target: {fileID: 379768688666450197, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: boss1Dash
+      value: 
+      objectReference: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
     - target: {fileID: 3409761754448223121, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: _player
       value: 

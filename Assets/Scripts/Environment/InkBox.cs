@@ -65,6 +65,5 @@ public class InkBox : MonoBehaviour
 
             // Ensure the position is exactly at the end after the loop completes
             transform.position = new Vector3(end, transform.position.y, transform.position.z);
-        isInkMoving= false;
     }
 }

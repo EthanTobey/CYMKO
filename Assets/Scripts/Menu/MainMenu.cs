@@ -77,7 +77,7 @@ public class MainMenu : PauseMenu {
     public void PlayButton() {
         //StaticGameState.gameStarted = true;
         Debug.Log("Play");
-        SceneManager.LoadScene("Hub");
+        SceneManager.LoadScene("IntroAnimation");
     }
 
     public void QuitButton() {

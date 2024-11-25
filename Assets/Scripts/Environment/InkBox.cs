@@ -26,7 +26,7 @@ public class InkBox : MonoBehaviour
         while (true) // Infinite loop to keep moving back and forth
         {
             // Moving from startX to endX
-            SFXManager.instance.playSoundFXClip(_inkloopsfx, transform, 0.6f);
+            SFXManager.instance.playSoundFXClip(_inkloopsfx, transform.position, 0.6f);
             yield return StartCoroutine(MoveBox(xmin, xmax));
 
             yield return new WaitForSeconds(delay);

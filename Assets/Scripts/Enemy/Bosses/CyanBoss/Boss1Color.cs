@@ -238,7 +238,7 @@ namespace Boss1ColorState
             //stop moving - remove all velocity
             bossController.BossRB.velocity = Vector2.zero;
 
-            SFXManager.instance.playSoundFXClip(boss1Bite, transform, 0.7f);
+            SFXManager.instance.playSoundFXClip(boss1Bite, bossController.AttackPosition, 0.7f);
             
             //wait 2/3 of stop time for windup
             yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 1.5f);

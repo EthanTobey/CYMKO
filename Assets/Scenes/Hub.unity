@@ -30796,10 +30796,6 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
-      propertyPath: _dashSFX
-      value: 
-      objectReference: {fileID: 8300000, guid: ba5b8c588a3a76d4eafb244df7b31c85, type: 3}
-    - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: dashingSFX
       value: 
       objectReference: {fileID: 8300000, guid: 0e4a8cb27e83d2d46885c89994e4a0ab, type: 3}
@@ -31478,7 +31474,6 @@ MonoBehaviour:
   xmax: 38
   delay: 0.1
   _inkloopsfx: {fileID: 8300000, guid: 8c608ffc51cace8439e1562f0ffa5487, type: 3}
-  _inkreversesfx: {fileID: 8300000, guid: 9794dac3bc13bd74b82c123d17844abf, type: 3}
 --- !u!1001 &1115965744
 PrefabInstance:
   m_ObjectHideFlags: 0

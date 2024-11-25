@@ -7784,6 +7784,7 @@ MonoBehaviour:
   strikeDamage: 2
   strikeEffectDuration: 0.6
   _strikesound: {fileID: 8300000, guid: 53c62f544ab11e2429082c4d4182c533, type: 3}
+  _warningSFX: {fileID: 8300000, guid: 8a1216c503ae3c949838b13a8016eca7, type: 3}
   isStrikeQueued: 0
 --- !u!82 &1479765614
 AudioSource:

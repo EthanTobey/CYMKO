@@ -16,6 +16,7 @@ public class InkBox : MonoBehaviour
     //[SerializeField] private AudioClip _inkreversesfx;
 
     private float currentXPos;
+    [SerializeField] private AudioClip _printerloopsfx;
 
     // Start is called before the first frame update
     void Start()
@@ -29,6 +30,7 @@ public class InkBox : MonoBehaviour
         while (true) // Infinite loop to keep moving back and forth
         {
             // Moving from startX to endX
+            SFXManager.instance.playSoundFXClip(_printerloopsfx, transform, 0.6f);
             yield return StartCoroutine(MoveBox(xmin, xmax));
 
             yield return new WaitForSeconds(delay);
@@ -57,7 +59,10 @@ public class InkBox : MonoBehaviour
     }
 
     protected virtual IEnumerator MoveBox(float start, float end){
+
             float startTime = Time.time;
+        
+
             
             // Loop from 0 to 1 over the duration using a for loop
             while (Time.time - startTime < maxTime){

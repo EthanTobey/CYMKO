@@ -23,6 +23,8 @@ public class LightningStrike : MonoBehaviour
     public float strikeEffectDuration = 7/12f;
 
     [SerializeField] private AudioClip _strikesound;
+    [SerializeField] private AudioClip _warningSFX;
+
 
    
     
@@ -62,6 +64,7 @@ public class LightningStrike : MonoBehaviour
     {
 
         GameObject indicator = Instantiate(lightningIndicator, strikePosition, Quaternion.identity);
+        SFXManager.instance.playSoundFXClip(_warningSFX, transform, 0.6f);
 
         Destroy(indicator, warningDuration);
 

@@ -361,7 +361,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 483272d1779663c4d806366028221350, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  bossColor: 3
+  _boss: 1
+  _color: 3
 --- !u!114 &3268590242785728080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -389,6 +390,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a0554596f739f34aa5c7629b07bee60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  boss3Beak: {fileID: 8300000, guid: caca3782c33a4d9459986f4297a4dda4, type: 3}
+  boss3Swoop: {fileID: 8300000, guid: df163233c8ef2ce4baf30bdf423d84ef, type: 3}
+  boss3Dash: {fileID: 8300000, guid: df163233c8ef2ce4baf30bdf423d84ef, type: 3}
 --- !u!114 &-7209912920679283573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -404,6 +408,7 @@ MonoBehaviour:
   maxHealth: 15
   alive: 0
   enemyHealthDebug: 0
+  _bossDefeated: {fileID: 0}
 --- !u!82 &8488282118171751567
 AudioSource:
   m_ObjectHideFlags: 0

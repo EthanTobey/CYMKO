@@ -11,7 +11,7 @@ public class InkBox : MonoBehaviour
     public float xmax;
     public float delay;
 
-    [SerializeField] private AudioClip _inkloopsfx;
+    [SerializeField] private AudioClip _inkloopsfx, _inkreversesfx;
 
     private float currentXPos;
 
@@ -26,13 +26,13 @@ public class InkBox : MonoBehaviour
         while (true) // Infinite loop to keep moving back and forth
         {
             // Moving from startX to endX
-            SFXManager.instance.playSoundFXClip(_inkloopsfx, transform.position, 0.6f);
             yield return StartCoroutine(MoveBox(xmin, xmax));
 
             yield return new WaitForSeconds(delay);
             // Moving from endX back to startX
             yield return StartCoroutine(MoveBox(xmax, xmin));
-            //SFXManager.instance.playSoundFXClip(_inkreversesfx, transform, 0.6f);
+
+            SFXManager.instance.playSoundFXClip(_inkreversesfx, transform.position, 1.0f);
 
             yield return new WaitForSeconds(delay);
 
@@ -44,11 +44,14 @@ public class InkBox : MonoBehaviour
     protected virtual IEnumerator MoveBox(float start, float end){
 
             float startTime = Time.time;
-        
 
-            
-            // Loop from 0 to 1 over the duration using a for loop
-            while (Time.time - startTime < maxTime){
+
+
+        SFXManager.instance.playSoundFXClip(_inkloopsfx, transform.position, 1.0f);
+
+        // Loop from 0 to 1 over the duration using a for loop
+        while (Time.time - startTime < maxTime){
+
                 // Calculate the elapsed time as a fraction of the duration
                 float t = (Time.time - startTime) / maxTime;
                 t = Mathf.Clamp01(t); // Ensure t doesn't exceed 1

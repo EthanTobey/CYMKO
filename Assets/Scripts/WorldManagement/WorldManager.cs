@@ -16,9 +16,9 @@ public class WorldManager : MonoBehaviour {
     private GameObject _playerSpawnPoint;
     private TextureCurveParameter _hueVsSat;
     [Tooltip("The hue vs saturation curves for each color level (grayscale, cyan, cyan+yellow, full color) -- not really meant to be edited as serialized, but useful to see")]
-    [SerializeField] TextureCurve[] _hues = {new TextureCurve(new Keyframe[] {new Keyframe(0, 0)}, 0 ,false, new Vector2(1,1) ), //black and white saturation
-                                                new TextureCurve(new Keyframe[] {new Keyframe(0, 0), new Keyframe(0.3f,0), new Keyframe(0.5f,0.5f), new Keyframe(0.7f,0)}, 0 ,false, new Vector2(1,1) ), //cyan only saturation
-                                                new TextureCurve(new Keyframe[] {new Keyframe(0, 0.5f), new Keyframe(0.5f,0.5f), new Keyframe(0.7f,0)}, 0 ,false, new Vector2(1,1) ), //cyan + yellow saturation
+    [SerializeField] TextureCurve[] _hues = {new TextureCurve(new Keyframe[] {new Keyframe(0, 0.15f)}, 0 ,false, new Vector2(1,1) ), //black and white saturation
+                                                new TextureCurve(new Keyframe[] {new Keyframe(0, 0.15f), new Keyframe(0.3f,0.15f), new Keyframe(0.5f,0.5f), new Keyframe(0.7f,0.15f)}, 0 ,false, new Vector2(1,1) ), //cyan only saturation
+                                                new TextureCurve(new Keyframe[] {new Keyframe(0, 0.5f), new Keyframe(0.5f,0.5f), new Keyframe(0.7f,0.15f)}, 0 ,false, new Vector2(1,1) ), //cyan + yellow saturation
                                                 new TextureCurve(new Keyframe[] {new Keyframe(0, 0.5f)}, 0 ,false, new Vector2(1,1) ),}; //full color saturation
     [Tooltip("Used the same way as independent color on player, allows the level color to display independent of static colors unlocked -- should be used for bosses")]
     [SerializeField] bool _customColors;

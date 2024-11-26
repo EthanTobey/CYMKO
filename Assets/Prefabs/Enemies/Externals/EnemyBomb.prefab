@@ -287,3 +287,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7c9c8d2ccc40a9458a0f639ef3c03be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  boss3BombDrop: {fileID: 8300000, guid: ba541a8396912824a94690511f490cc0, type: 3}
+  boss3BombExplosion: {fileID: 8300000, guid: fa9bf896b0a014245a131ff96dc16026, type: 3}
+  boss3BombCrack: {fileID: 8300000, guid: 584a034de1468ad4790971400c8741ce, type: 3}

@@ -10,6 +10,8 @@ namespace Boss3SequenceManager {
     /// </summary>
     public class Boss3Sequences : MonoBehaviour {
         // damage event trigger for debugging
+        [SerializeField] private AudioClip boss3Beak, boss3Swoop, boss3Dash;
+        private bool swoopFXPlayed = false;
 
         private bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
@@ -339,6 +341,7 @@ namespace Boss3SequenceManager {
             bossController.BossRB.velocity = Vector2.zero;
             //wait 2/3 of stop time for windup
             yield return new WaitForSeconds(bossController.AttackStats.beakStopTime / 1.5f);
+            SFXManager.instance.playSoundFXClip(boss3Beak, bossController.AttackPosition, 1.0f);
 
             if (bossController.PlayerPosition.x < bossController.BossPosition.x)
                 bossController.Facing = -1;  // Face left
@@ -365,6 +368,12 @@ namespace Boss3SequenceManager {
 
             while (!IsGrounded(bossController)) {
                 Vector2 swoopDirection = (bossController.PlayerPosition - bossController.ClawPosition).normalized;
+                if (!swoopFXPlayed)
+                {
+                    SFXManager.instance.playSoundFXClip(boss3Swoop, bossController.AttackPosition, 1.0f);
+                    swoopFXPlayed = true;
+                }
+
 
                  bossController.BossRB.velocity = swoopDirection * bossController.AttackStats.swoopSpeed;     
 
@@ -488,6 +497,8 @@ namespace Boss3SequenceManager {
                     yield return new WaitForSeconds(delay/4);
                 }
             }
+
+            SFXManager.instance.playSoundFXClip(boss3Dash, bossController.AttackPosition, 1.0f);
 
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);

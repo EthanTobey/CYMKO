@@ -75,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 8e5f474fabd595343b490b934d72b92d, type: 3}
+  m_Sprite: {fileID: 21300000, guid: c214b2fe107f2eb4c8c4f955fc7987d9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -287,3 +287,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7c9c8d2ccc40a9458a0f639ef3c03be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  boss3BombDrop: {fileID: 8300000, guid: ecb186ccca606d441bbfaf47f19ada93, type: 3}
+  boss3BombExplosion: {fileID: 8300000, guid: 584a034de1468ad4790971400c8741ce, type: 3}
+  boss3BombCrack: {fileID: 8300000, guid: 584a034de1468ad4790971400c8741ce, type: 3}

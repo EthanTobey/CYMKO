@@ -579,6 +579,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3a0554596f739f34aa5c7629b07bee60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  boss3Beak: {fileID: 8300000, guid: caca3782c33a4d9459986f4297a4dda4, type: 3}
+  boss3Swoop: {fileID: 8300000, guid: df163233c8ef2ce4baf30bdf423d84ef, type: 3}
+  boss3Dash: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
+  boss3DropBomb: {fileID: 8300000, guid: ba541a8396912824a94690511f490cc0, type: 3}
 --- !u!114 &-7209912920679283573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -594,6 +598,7 @@ MonoBehaviour:
   maxHealth: 15
   alive: 0
   enemyHealthDebug: 0
+  _bossDefeated: {fileID: 8300000, guid: 51e8c4d0a631af24885d01e47437c772, type: 3}
 --- !u!82 &8488282118171751567
 AudioSource:
   m_ObjectHideFlags: 0
@@ -606,9 +611,9 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -7386033803951331134, guid: 56bba4ca5a039ad47b8ebe1cbfb142b4, type: 2}
   m_audioClip: {fileID: 8300000, guid: 5030327c4fc09ad4d92a0d2949045e81, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.4
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

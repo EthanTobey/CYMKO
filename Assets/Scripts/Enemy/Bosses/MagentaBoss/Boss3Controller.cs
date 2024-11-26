@@ -140,6 +140,8 @@ public class Boss3Controller : AbstractBossController {
         float groundTime = UnityEngine.Random.Range(_attackStats.minGroundTime, _attackStats.maxGroundTime);  //randomize amount of ground time
         yield return new WaitForSeconds(groundTime);
 
+
+        //insert sfx of wing flapping here
         Debug.Log("Taking flight");
         _isGrounded = false;
         _animating = true;
@@ -149,6 +151,6 @@ public class Boss3Controller : AbstractBossController {
         Debug.Log("Cruising Altitude");
         _animating = false;
         _bossRB.gravityScale = 0;
-        _bossRB.velocity = Vector2.zero; //otherwise it keeps its momemtnum and flots away if player not moving
+        _bossRB.velocity = Vector2.zero; //otherwise it keeps its momemtnum and floats away if player not moving
     }
 }

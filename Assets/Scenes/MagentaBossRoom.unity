@@ -1008,6 +1008,10 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 3268590242785728080, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
+      propertyPath: tr
+      value: 
+      objectReference: {fileID: 1462639230}
+    - target: {fileID: 3268590242785728080, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
       propertyPath: _player
       value: 
       objectReference: {fileID: 718141198}
@@ -1064,6 +1068,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
+--- !u!96 &1462639230 stripped
+TrailRenderer:
+  m_CorrespondingSourceObject: {fileID: 5143424612233790425, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
+  m_PrefabInstance: {fileID: 1462639229}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1513306272
 GameObject:
   m_ObjectHideFlags: 0

@@ -1300,6 +1300,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -7209912920679283573, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
+      propertyPath: _bossDefeated
+      value: 
+      objectReference: {fileID: 8300000, guid: 51e8c4d0a631af24885d01e47437c772, type: 3}
+    - target: {fileID: 1110742948350780161, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
+      propertyPath: boss3Dash
+      value: 
+      objectReference: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
     - target: {fileID: 3268590242785728080, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
       propertyPath: tr
       value: 

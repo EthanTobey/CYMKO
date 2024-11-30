@@ -9,7 +9,7 @@ namespace Boss4SequenceManager {
     /// </summary>
     public class Boss4Sequences : MonoBehaviour {
 
-        [SerializeField] private AudioClip beamSFX;
+        [SerializeField] private AudioClip beamSFX, bombDrop, slashSFX, chargeSFX;
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
@@ -424,6 +424,7 @@ namespace Boss4SequenceManager {
 
              RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.slashRange,
                                                     Vector2.right, 0f, bossController.AttackStats.playerLayer); //direction vector is irrelevant since it goes 0f distance
+            SFXManager.instance.playSoundFXClip(slashSFX, bossController.AttackPosition, 1.0f);
             //if we hit the player
             if (hit.collider != null && hit.collider.tag == "Player") {
                 PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
@@ -449,6 +450,8 @@ namespace Boss4SequenceManager {
                     s.color = Color.white;
                 yield return new WaitForSeconds(delay / 4);
             }
+
+            SFXManager.instance.playSoundFXClip(chargeSFX, bossController.AttackPosition, 1.0f);
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower, 0);
             bossController.tr.emitting = true;
@@ -534,6 +537,7 @@ namespace Boss4SequenceManager {
 
             //stand still for remaining 2/3 delay time before shooting
             yield return new WaitForSeconds(bossController.AttackStats.bombStopMoveDuration / 1.5f);
+            SFXManager.instance.playSoundFXClip(bombDrop, bossController.AttackPosition, 1.0f);
             bossController.BombLobbing = false;
         }
 

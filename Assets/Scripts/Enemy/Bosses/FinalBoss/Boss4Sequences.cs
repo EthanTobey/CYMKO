@@ -286,7 +286,10 @@ namespace Boss4SequenceManager {
                 if (Mathf.Abs(horizontalPlayerDistance) > bossController.AttackStats.slashRange*0.75f) 
                 {
                     if (IsGrounded(bossController) && !bossController.BossAnimator.GetCurrentAnimatorStateInfo(0).IsName("Boss4Walk")) //don't set trigger if already walking
+                    {
                         bossController.BossAnimator.SetTrigger("Walk");
+                        Debug.Log($"Just set to walk | Currently isGrounded is {IsGrounded(bossController)}");
+                    }
                     // calculates a new position for the boss and applies a vector to the RB
                     Vector2 direction = new Vector2(horizontalPlayerDistance, 0).normalized;
                     bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;

@@ -61,6 +61,7 @@ MonoBehaviour:
   - {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
   minionCount: 2
   summonCooldown: 15
+  summonStopMoveDuration: 1.25
   rainPrefab: {fileID: 5295318216042315459, guid: 39de7405ae33c9c4097e831e03276db7, type: 3}
   rainCount: 20
   rainCooldown: 20

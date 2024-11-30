@@ -187,34 +187,8 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Summoning Minions");
-                
-                bool hasSpawnedFlyingMinion = false;
-
-                for (int i = 0; i < bossController.AttackStats.minionCount; i++) {
-                    int randomIndex = UnityEngine.Random.Range(0, 3);
-                    
-                    if (randomIndex == 2 && hasSpawnedFlyingMinion) randomIndex = (randomIndex + ((UnityEngine.Random.Range(0, 2) == 0) ? -1 : 1)) / 3;
-                    
-                    if (randomIndex == 2 && !hasSpawnedFlyingMinion) hasSpawnedFlyingMinion = true;
-
-                    int randY = 0; // So that melee/projectile enemies don't spawn in the air
-                    if (randomIndex == 2) randY = 1; // If minion is a flyer
-                    
-                    Vector2 spawnPosition = (Vector2)bossController.transform.position + new Vector2(UnityEngine.Random.Range(-2f, 2f), -1f + randY * UnityEngine.Random.Range(1f, 3f));
-                    GameObject minionPrefab = bossController.AttackStats.minionPrefabs[randomIndex];
-                    GameObject minion = GameObject.Instantiate(minionPrefab, spawnPosition, Quaternion.identity);
-
-                    IBoundSetter boundSetter = minion.GetComponent<IBoundSetter>();
-                    if (boundSetter != null) {
-                        boundSetter.PatrolLeftBound = bossController.PatrolLeftBound;
-                        boundSetter.PatrolRightBound = bossController.PatrolRightBound;
-                    }
-
-                    EnemyColor minionColor = minion.GetComponent<EnemyColor>();
-                    if (minionColor != null) minionColor.colorShift(bossController.ColorState.getColor());
-                }
-
-                bossController.LastSummonTime = Time.time;
+                bossController.Summoning = true;
+                bossController.GetComponent<Boss4Sequences>().ExecuteSummon(bossController);
                 return true;
             }
         }
@@ -372,6 +346,7 @@ namespace Boss4SequenceManager {
         public void ExecuteBombLob(Boss4Controller bossController) { StartCoroutine(BombLob(bossController)); }
         public void ExecuteSkyBeam(Boss4Controller bossController) { StartCoroutine(SkyBeam(bossController)); }
         public void ExecuteTakeoff(Boss4Controller bossController) { StartCoroutine(Takeoff(bossController)); }
+        public void ExecuteSummon(Boss4Controller bossController) { StartCoroutine(SummonMinions(bossController)); }
 
         #endregion
 
@@ -632,6 +607,46 @@ namespace Boss4SequenceManager {
             bossController.IsGrounded = true;
             bossController.BossRB.gravityScale = originalGravityScale;
             bossController.TransitioningFlight = false;
+        }
+
+        private IEnumerator SummonMinions(Boss4Controller bossController) {
+            bool hasSpawnedFlyingMinion = false;
+            //start animation
+            bossController.BossAnimator.SetTrigger("Summon");
+
+            //wait 2/5 of delay time before beginning summon loop
+            yield return new WaitForSeconds(bossController.AttackStats.summonStopMoveDuration);
+
+            for (int i = 0; i < bossController.AttackStats.minionCount; i++) {
+
+                int randomIndex = UnityEngine.Random.Range(0, 3);
+                
+                if (randomIndex == 2 && hasSpawnedFlyingMinion) randomIndex = (randomIndex + ((UnityEngine.Random.Range(0, 2) == 0) ? -1 : 1)) / 3;
+                
+                if (randomIndex == 2 && !hasSpawnedFlyingMinion) hasSpawnedFlyingMinion = true;
+
+                int randY = 0; // So that melee/projectile enemies don't spawn in the air
+                if (randomIndex == 2) randY = 1; // If minion is a flyer
+                
+                Vector2 spawnPosition = (Vector2)bossController.transform.position + new Vector2(UnityEngine.Random.Range(-2f, 2f), -1f + randY * UnityEngine.Random.Range(1f, 3f));
+                GameObject minionPrefab = bossController.AttackStats.minionPrefabs[randomIndex];
+                GameObject minion = GameObject.Instantiate(minionPrefab, spawnPosition, Quaternion.identity);
+
+                IBoundSetter boundSetter = minion.GetComponent<IBoundSetter>();
+                if (boundSetter != null) {
+                    boundSetter.PatrolLeftBound = bossController.PatrolLeftBound;
+                    boundSetter.PatrolRightBound = bossController.PatrolRightBound;
+                }
+
+                EnemyColor minionColor = minion.GetComponent<EnemyColor>();
+                if (minionColor != null) minionColor.colorShift(bossController.ColorState.getColor());
+
+                //wait 1/5 stopMoveDuration between summons
+                yield return new WaitForSeconds(bossController.AttackStats.summonStopMoveDuration / 5);
+            }
+
+            bossController.LastSummonTime = Time.time;
+            bossController.Summoning = false;
         }
         #endregion
     }

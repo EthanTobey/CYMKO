@@ -540,6 +540,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 2924667186050979050, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3497013719980150952, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3744965022977908306, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
       propertyPath: m_Name
       value: TestFinalBoss
@@ -588,6 +596,10 @@ PrefabInstance:
       propertyPath: _player
       value: 
       objectReference: {fileID: 718141198}
+    - target: {fileID: 8463991636823735000, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
+      propertyPath: _bossDefeated
+      value: 
+      objectReference: {fileID: 8300000, guid: 51e8c4d0a631af24885d01e47437c772, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2335825240622081574, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
@@ -1945,7 +1957,6 @@ MonoBehaviour:
   _attackStats: {fileID: 11400000, guid: 43d31db5c4979f84a8a20eefb4c4bde9, type: 2}
   _patrolLeftBound: {fileID: 1705138906}
   _patrolRightBound: {fileID: 1800685231}
-  tr: {fileID: 0}
 --- !u!114 &1656308896
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1973,6 +1984,7 @@ MonoBehaviour:
   maxHealth: 15
   alive: 0
   enemyHealthDebug: 0
+  _bossDefeated: {fileID: 0}
 --- !u!70 &1656308898
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

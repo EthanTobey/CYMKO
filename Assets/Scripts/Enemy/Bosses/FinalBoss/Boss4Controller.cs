@@ -30,6 +30,7 @@ public class Boss4Controller : AbstractBossController {
     private bool _spitting = false;  //to stop the boss movement while spitting
     private bool _bombLobbing = false;
     private bool _raining = false;
+    private bool _summoning = false;
     private bool _transitioningFlight = false;
     private bool _beaming = false;
     private float _lastBombTime;
@@ -61,6 +62,7 @@ public class Boss4Controller : AbstractBossController {
     public float ColorSwitchCooldown { get { return _colorSwitchCooldown; } set { _colorSwitchCooldown = value; } }
     public float TakeoffCooldown { get { return _takeoffCooldown; } set { _takeoffCooldown = value; } }
     public bool Raining { get { return _raining; } set { _raining = value; } }
+    public bool Summoning { get { return _summoning; } set { _summoning = value; } }
     public GameObject PatrolLeftBound {get {return _patrolLeftBound; } set { _patrolLeftBound = value; }}
     public GameObject PatrolRightBound {get {return _patrolRightBound; } set { _patrolRightBound = value; }}
     public float ColliderShift { get { return _colliderShift; } }
@@ -135,7 +137,7 @@ public class Boss4Controller : AbstractBossController {
     void Update() {
 
         //if we are animating an attack, don't do next action
-        _animating = _slashing || _charging || _spitting || _bombLobbing || _raining || _transitioningFlight || _beaming;
+        _animating = _slashing || _charging || _spitting || _bombLobbing || _raining || _transitioningFlight || _beaming || _summoning;
     
         // update positions and calculate distance to the player
         _playerPosition = _player.transform.position;

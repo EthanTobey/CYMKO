@@ -60,7 +60,8 @@ public class EnemyHealth : AbstractHealth {
     protected IEnumerator DamageTaken() {
         float a = 0.5f;
         for (int i = 0; i < 2; i++) {
-            sprite.color = new Color(sprite.color.r, sprite.color.g, sprite.color.b, 1 - a);
+            if (sprite != null)
+                sprite.color = new Color(sprite.color.r, sprite.color.g, sprite.color.b, 1 - a);
             a = Mathf.Abs(a - 0.5f);
             yield return new WaitForSeconds(0.3f);
         }

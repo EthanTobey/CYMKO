@@ -8,6 +8,8 @@ namespace Boss4SequenceManager {
     /// Contains attack sequences for the boss.
     /// </summary>
     public class Boss4Sequences : MonoBehaviour {
+
+        [SerializeField] private AudioClip beamSFX;
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
@@ -549,6 +551,7 @@ namespace Boss4SequenceManager {
         private IEnumerator SkyBeam(Boss4Controller bossController) {
             Transform skyBeamPlaceholder = transform.Find("SkyBeamPlaceholder");
             skyBeamPlaceholder.gameObject.SetActive(true);
+            SFXManager.instance.playSoundFXClip(beamSFX, bossController.AttackPosition, 1.0f);
 
             float elapsedTime = 0f;
             bool playerHit = false;

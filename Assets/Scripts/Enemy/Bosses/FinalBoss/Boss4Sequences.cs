@@ -224,12 +224,13 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) 
             {
-                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.WeaponPosition.x;
+                float horizontalPlayerDistance = Math.Abs(bossController.PlayerPosition.x - bossController.WeaponPosition.x);
 
                 return Time.time > bossController.LastSkyBeamTime + bossController.AttackStats.skyBeamCooldown &&
                        horizontalPlayerDistance >= bossController.AttackStats.minSkyBeamRange &&
                        horizontalPlayerDistance <= bossController.AttackStats.maxSkyBeamRange && 
-                       !bossController.IsGrounded && bossController.BossRB.gravityScale == 0;
+                       !bossController.IsGrounded && bossController.BossRB.gravityScale == 0 && 
+                       bossController.TransitioningFlight == false;
             }
         }
         #endregion
@@ -541,6 +542,7 @@ namespace Boss4SequenceManager {
         private IEnumerator SkyBeam(Boss4Controller bossController) {
             Transform skyBeamPlaceholder = transform.Find("SkyBeamPlaceholder");
             skyBeamPlaceholder.gameObject.SetActive(true);
+            bossController.BossAnimator.SetBool("Beaming", true);   //start beam animation cycle
 
             float elapsedTime = 0f;
             bool playerHit = false;
@@ -574,6 +576,8 @@ namespace Boss4SequenceManager {
                 yield return null;
                 elapsedTime += Time.deltaTime;
             }
+
+            bossController.BossAnimator.SetBool("Beaming", false);   //end beam animation cycle
 
             yield return new WaitForSeconds(0.25f);
             skyBeamPlaceholder.gameObject.SetActive(false);

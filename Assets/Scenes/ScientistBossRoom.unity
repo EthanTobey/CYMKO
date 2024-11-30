@@ -746,7 +746,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: _independentColor
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6968041233073892282, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Name
@@ -2619,6 +2619,7 @@ MonoBehaviour:
   maxHealth: 15
   alive: 0
   enemyHealthDebug: 0
+  _bossDefeated: {fileID: 0}
 --- !u!70 &1656308898
 CapsuleCollider2D:
   m_ObjectHideFlags: 0

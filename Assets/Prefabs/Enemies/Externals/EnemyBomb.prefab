@@ -121,8 +121,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed8b1ae4e4e52b34ea557c1c11e076fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_CategoryHash: 0
-  m_labelHash: 0
+  m_CategoryHash: 0.000000053758182
+  m_labelHash: 4.901765e-19
   m_SpriteKey: 0
   m_SpriteHash: 477046514
 --- !u!1 &8874404444765057285
@@ -272,7 +272,7 @@ CircleCollider2D:
   m_IsTrigger: 1
   m_UsedByEffector: 0
   m_UsedByComposite: 0
-  m_Offset: {x: 0, y: 0}
+  m_Offset: {x: 0.71, y: -1.05}
   serializedVersion: 2
   m_Radius: 0.5
 --- !u!114 &-4317788674205359233

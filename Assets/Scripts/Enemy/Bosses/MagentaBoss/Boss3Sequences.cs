@@ -35,7 +35,7 @@ namespace Boss3SequenceManager {
                     bossController.BossRB.velocity = Vector2.zero;
 
                     // Attack
-                    RaycastHit2D hit = Physics2D.CircleCast(bossController.ClawPosition, bossController.AttackStats.beakRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
+                    RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition/*ClawPosition*/, bossController.AttackStats.beakRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
                     if (hit.collider != null && hit.collider.tag == "Player") {
                         PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
                         if (playerHealth != null)

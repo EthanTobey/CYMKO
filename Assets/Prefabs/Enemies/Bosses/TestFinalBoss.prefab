@@ -292,6 +292,7 @@ MonoBehaviour:
   maxHealth: 15
   alive: 0
   enemyHealthDebug: 0
+  _bossDefeated: {fileID: 8300000, guid: 51e8c4d0a631af24885d01e47437c772, type: 3}
 --- !u!114 &3534564890153184679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -304,6 +305,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 817a5495e154ec642ad45bc32ddcf9af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  beamSFX: {fileID: 8300000, guid: 064a1b42a21ec49429491b15f2be9e07, type: 3}
 --- !u!114 &7972832402967436262
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -15,11 +15,14 @@ public class FlyingEnemyChaser : AbstractEnemyChaser {
     private float horizDistanceToEntity;      //the distance to an entity (the player) horizontally 
     private float vertDistanceToEntity;        //the distance to an entitity (the player) vertically 
 
+    private Animator animator;
+
     private enum ChaserState { Patrolling, Chasing }    // states of the chaser
 
     void Awake() {
         base.enemyStats = this.flyingEnemyStats;
         currentState = ChaserState.Patrolling;
+        animator = GetComponent<Animator>();
     }
 
     //use FixedUpdate for things like movement
@@ -39,14 +42,23 @@ public class FlyingEnemyChaser : AbstractEnemyChaser {
             {
                 case ChaserState.Patrolling:
                     // conditions for if chaser should chase
-                    if (ShouldChase()) { currentState = ChaserState.Chasing; }
-                    else { Patrol(); }
+                    if (ShouldChase()) { 
+                        currentState = ChaserState.Chasing;
+                        animator.SetBool("IsAttacking", true);
+                    }
+                    else { 
+                        Patrol();
+                        animator.SetBool("IsAttacking", false);
+                    }
                     break;
 
                 case ChaserState.Chasing:
                     // conditions for if chaser should patrol
                     if (ShouldPatrol()) { currentState = ChaserState.Patrolling; }
-                    else { Chase(); }
+                    else {
+
+                        Chase(); 
+                    }
                     break;
             }
         }

@@ -30,7 +30,7 @@ MonoBehaviour:
   AttackRange: 1.35
   AttackCooldown: 2
   bombDamage: 2
-  bombCooldown: 2
+  bombCooldown: 1
   maxBombHeight: 4
   targetBombHeight: 2
   minBombHeight: 1

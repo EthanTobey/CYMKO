@@ -306,6 +306,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   beamSFX: {fileID: 8300000, guid: 064a1b42a21ec49429491b15f2be9e07, type: 3}
+  bombDrop: {fileID: 8300000, guid: 584a034de1468ad4790971400c8741ce, type: 3}
+  slashSFX: {fileID: 8300000, guid: 9910c329ba7d33440ac67a3c02d0021f, type: 3}
+  chargeSFX: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
+  summonSFX: {fileID: 8300000, guid: f0f1f8b95661bdf43a73c5a4beea2b2f, type: 3}
 --- !u!114 &7972832402967436262
 MonoBehaviour:
   m_ObjectHideFlags: 0

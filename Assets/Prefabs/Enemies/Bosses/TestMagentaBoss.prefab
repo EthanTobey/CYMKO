@@ -392,7 +392,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   boss3Beak: {fileID: 8300000, guid: caca3782c33a4d9459986f4297a4dda4, type: 3}
   boss3Swoop: {fileID: 8300000, guid: df163233c8ef2ce4baf30bdf423d84ef, type: 3}
-  boss3Dash: {fileID: 8300000, guid: df163233c8ef2ce4baf30bdf423d84ef, type: 3}
+  boss3Dash: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
 --- !u!114 &-7209912920679283573
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -408,7 +408,7 @@ MonoBehaviour:
   maxHealth: 15
   alive: 0
   enemyHealthDebug: 0
-  _bossDefeated: {fileID: 0}
+  _bossDefeated: {fileID: 8300000, guid: 51e8c4d0a631af24885d01e47437c772, type: 3}
 --- !u!82 &8488282118171751567
 AudioSource:
   m_ObjectHideFlags: 0

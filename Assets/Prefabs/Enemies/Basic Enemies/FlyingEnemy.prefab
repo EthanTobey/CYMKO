@@ -184,6 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   flyingStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
+  bombSFX: {fileID: 8300000, guid: ecb186ccca606d441bbfaf47f19ada93, type: 3}
 --- !u!114 &1129659160881750823
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -23,7 +23,7 @@ public class FlyingBombController : MonoBehaviour {
 
     //initialize the bomb in basic state (drop straight down)
     public void InitializeDroppedBomb(float speed, int damage, float radius, ColorStates color, float duration)  {
-        SFXManager.instance.playSoundFXClip(boss3BombDrop, _launchPos, 1.0f);
+        //SFXManager.instance.playSoundFXClip(boss3BombDrop, _launchPos, 1.0f);
         _speed = speed;
         _damage = damage;
         _explosionRadius = radius;

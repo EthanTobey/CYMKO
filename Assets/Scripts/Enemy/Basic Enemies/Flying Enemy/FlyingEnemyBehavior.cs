@@ -9,6 +9,7 @@ public class FlyingEnemyBehavior : MonoBehaviour
     private float nextBombAttackTime = 0f;
     private GameObject player;
     private EnemyColor color;
+    [SerializeField] private AudioClip bombSFX;
 
     void Start()  {
         player = GameObject.FindWithTag("Player");
@@ -30,6 +31,7 @@ public class FlyingEnemyBehavior : MonoBehaviour
             //run the Initialize method for the bomb
             if (bombController != null) {
                 bombController.InitializeDroppedBomb(flyingStats.bombFlySpeed, flyingStats.bombDamage, flyingStats.bombExplosionRadius, color.getColor(), flyingStats.bombDuration);
+                SFXManager.instance.playSoundFXClip(bombSFX, new Vector2(player.transform.position.x, player.transform.position.y), 1.0f);
             }
             nextBombAttackTime = Time.time + flyingStats.bombCooldown;
             //set bomb attack on cooldown

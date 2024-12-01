@@ -96,7 +96,7 @@ public class ProjectileEnemyChaser : AbstractEnemyChaser {
 
     private void StopAndShoot() {
         Vector2 direction = new Vector2((entityPosition.x - chaserPosition.x), 0).normalized;
-        spriteRenderer.flipX = direction.x < 0; //faces enemy toward player
+        spriteRenderer.flipX = direction.x > 0; //faces enemy toward player
     }
 
     private bool CheckGravity() {

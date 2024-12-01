@@ -393,7 +393,7 @@ MonoBehaviour:
   boss3Beak: {fileID: 8300000, guid: caca3782c33a4d9459986f4297a4dda4, type: 3}
   boss3Swoop: {fileID: 8300000, guid: df163233c8ef2ce4baf30bdf423d84ef, type: 3}
   boss3Dash: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
-  boss3Bomb: {fileID: 8300000, guid: ba541a8396912824a94690511f490cc0, type: 3}
+  boss3Bomb: {fileID: 8300000, guid: 6d0efc40c58720240ba50725a9f7518a, type: 3}
 --- !u!114 &-7209912920679283573
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -1,3 +1,4 @@
+using Boss3SequenceManager;
 using System;
 using System.Collections;
 using UnityEngine;
@@ -9,7 +10,7 @@ namespace Boss4SequenceManager {
     /// </summary>
     public class Boss4Sequences : MonoBehaviour {
 
-        [SerializeField] private AudioClip beamSFX, bombDrop, slashSFX, chargeSFX;
+        [SerializeField] private AudioClip beamSFX, bombDrop, slashSFX, chargeSFX, summonSFX;
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
@@ -181,12 +182,16 @@ namespace Boss4SequenceManager {
 
         #region Summon Minions
         public class SummonningAction : ActionNode {
+            
             public SummonningAction(Boss4Controller bossController) : base(boss => boss.GetComponent<SummonningAction>().Execute(bossController)) { }
+
 
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Summoning Minions");
                 
                 bool hasSpawnedFlyingMinion = false;
+
+                SFXManager.instance.playSoundFXClip(bossController.GetComponent<Boss4Sequences>().summonSFX, bossController.transform.position, 1.0f);
 
                 for (int i = 0; i < bossController.AttackStats.minionCount; i++) {
                     int randomIndex = UnityEngine.Random.Range(0, 3);
@@ -211,6 +216,8 @@ namespace Boss4SequenceManager {
                     EnemyColor minionColor = minion.GetComponent<EnemyColor>();
                     if (minionColor != null) minionColor.colorShift(bossController.ColorState.getColor());
                 }
+
+               
 
                 bossController.LastSummonTime = Time.time;
                 return true;

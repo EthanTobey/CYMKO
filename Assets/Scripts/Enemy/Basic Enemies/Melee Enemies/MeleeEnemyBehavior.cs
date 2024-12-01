@@ -10,6 +10,7 @@ public class MeleeEnemyBehavior : MonoBehaviour
     private GameObject player;
     private SpriteRenderer meleeWeapon;
     private EnemyColor color;
+    [SerializeField] private AudioClip meleeSFX;
 
 
     // Start is called before the first frame update
@@ -37,6 +38,7 @@ public class MeleeEnemyBehavior : MonoBehaviour
         //check if can melee attack player
         if (PlayerInMeleeRange() && Time.time >= nextAttackTime) {
             StartCoroutine(ShowMelee());
+            SFXManager.instance.playSoundFXClip(meleeSFX, new Vector2(player.transform.position.x, player.transform.position.y), 1.0f);
             if (playerHealth != null)
             {
                 playerHealth.takeDamage(meleeStats.AttackDamage, color.getColor());

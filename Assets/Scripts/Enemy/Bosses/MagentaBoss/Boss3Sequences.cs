@@ -10,8 +10,7 @@ namespace Boss3SequenceManager {
     /// </summary>
     public class Boss3Sequences : MonoBehaviour {
         // damage event trigger for debugging
-        [SerializeField] private AudioClip boss3Beak, boss3Swoop, boss3Dash;
-        [SerializeField] private static AudioClip boss3Bomb;
+        [SerializeField] private AudioClip boss3Beak, boss3Swoop, boss3Dash, boss3Bomb;
         private bool swoopFXPlayed = false;
 
         private bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
@@ -109,11 +108,12 @@ namespace Boss3SequenceManager {
                 Debug.Log("Ink Bomb");
                 GameObject bomb = Instantiate(bossController.AttackStats.bombPrefab, bossController.BombPosition, Quaternion.identity);  //create a bomb
                 FlyingBombController bombController = bomb.GetComponent<FlyingBombController>();  //get the bomb controller
+                var bossSequences = bossController.GetComponent<Boss3Sequences>();
 
                 //run the Initialize method for the bomb
                 if (bombController != null) {
                     bombController.InitializeDroppedBomb(bossController.AttackStats.bombFlySpeed, bossController.AttackStats.bombDamage, bossController.AttackStats.bombExplosionRadius, ColorStates.magenta ,bossController.AttackStats.bombDuration); //magenta bomb
-                    SFXManager.instance.playSoundFXClip(Boss3Sequences.boss3Bomb, bossController.BombPosition, 1.0f);
+                    SFXManager.instance.playSoundFXClip(bossSequences.boss3Bomb, bossController.BombPosition, 1.0f);
                 }
                 bossController.LastInkBombTime = Time.time;
                 //set bomb attack on cooldown

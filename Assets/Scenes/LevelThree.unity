@@ -5773,6 +5773,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 319240496}
     m_Modifications:
+    - target: {fileID: -5972805078290555851, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: m_SpriteHash
+      value: 225561373
+      objectReference: {fileID: 0}
     - target: {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_Name
       value: FlyingEnemy2
@@ -5785,6 +5789,10 @@ PrefabInstance:
       propertyPath: patrolRightBound
       value: 
       objectReference: {fileID: 880282499}
+    - target: {fileID: 4960404521723506154, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 60d69efef541c234e9a714e1ad28f016, type: 3}
     - target: {fileID: 4960404521723506154, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_SortingOrder
       value: 1

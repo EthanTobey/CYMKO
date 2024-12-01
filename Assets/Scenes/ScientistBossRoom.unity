@@ -540,6 +540,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 673334559199464715, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2924667186050979050, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -551,6 +555,10 @@ PrefabInstance:
     - target: {fileID: 3744965022977908306, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
       propertyPath: m_Name
       value: TestFinalBoss
+      objectReference: {fileID: 0}
+    - target: {fileID: 4292663899587557137, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6474801780460861070, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
       propertyPath: m_LocalPosition.x
@@ -600,6 +608,10 @@ PrefabInstance:
       propertyPath: _bossDefeated
       value: 
       objectReference: {fileID: 8300000, guid: 51e8c4d0a631af24885d01e47437c772, type: 3}
+    - target: {fileID: 9169441769928356339, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: 3322d4368ec41ea43aa34b8f317b2637, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2335825240622081574, guid: 497661aaa37d63e49885a04ab5199f6d, type: 3}

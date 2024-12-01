@@ -76,7 +76,7 @@ MonoBehaviour:
   maxSkyBeamRange: 20
   skyBeamWidth: 4
   flightSpeed: 6.25
-  skyBeamDuration: 1.5
+  skyBeamDuration: 5
   skyBeamDamage: 1
   initialColorCooldown: 10
   minColorCooldown: 5

@@ -541,7 +541,10 @@ namespace Boss4SequenceManager {
 
         private IEnumerator SkyBeam(Boss4Controller bossController) {
             Transform skyBeamPlaceholder = transform.Find("SkyBeamPlaceholder");
+            Animator skyBeamAnimator = skyBeamPlaceholder.gameObject.GetComponent<Animator>();//get its animation controller
+
             skyBeamPlaceholder.gameObject.SetActive(true);
+            skyBeamAnimator.SetTrigger("BeamStart");  //start beam sprite animation cycle
             bossController.BossAnimator.SetBool("Beaming", true);   //start beam animation cycle
 
             float elapsedTime = 0f;
@@ -576,10 +579,11 @@ namespace Boss4SequenceManager {
                 yield return null;
                 elapsedTime += Time.deltaTime;
             }
-
-            bossController.BossAnimator.SetBool("Beaming", false);   //end beam animation cycle
+            //end beam animation cycle
+            bossController.BossAnimator.SetBool("Beaming", false);   
 
             yield return new WaitForSeconds(0.25f);
+            skyBeamAnimator.SetTrigger("BeamEnd");
             skyBeamPlaceholder.gameObject.SetActive(false);
             bossController.Beaming = false;
             bossController.LastSkyBeamTime = Time.time;
@@ -606,6 +610,7 @@ namespace Boss4SequenceManager {
             Debug.Log("Going Down");
             bossController.BossAnimator.SetBool("Flying", false);
             bossController.TransitioningFlight = true;
+            transform.Find("SkyBeamPlaceholder").gameObject.SetActive(false);   //make sure if beaming, beam is disabled
             //print("In the air, takeoff animation stopped (expect false): " + bossController.TransitioningFlight);
             bossController.BossRB.velocity = bossController.AttackStats.takeoffSpeed * Vector2.down;
             while (!IsGrounded(bossController)) yield return null;

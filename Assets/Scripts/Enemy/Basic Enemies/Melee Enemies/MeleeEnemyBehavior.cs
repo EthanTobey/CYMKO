@@ -10,6 +10,7 @@ public class MeleeEnemyBehavior : MonoBehaviour
     private GameObject player;
     private SpriteRenderer meleeWeapon;
     private EnemyColor color;
+    private Animator animator;
     [SerializeField] private AudioClip meleeSFX;
 
 
@@ -18,6 +19,7 @@ public class MeleeEnemyBehavior : MonoBehaviour
         player = GameObject.FindWithTag("Player");
         meleeWeapon = transform.Find("MeleeWeapon").GetComponent<SpriteRenderer>();
         color = GetComponent<EnemyColor>();
+        animator = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -38,6 +40,7 @@ public class MeleeEnemyBehavior : MonoBehaviour
         //check if can melee attack player
         if (PlayerInMeleeRange() && Time.time >= nextAttackTime) {
             StartCoroutine(ShowMelee());
+            animator.SetBool("IsAttacking", true);
             SFXManager.instance.playSoundFXClip(meleeSFX, new Vector2(player.transform.position.x, player.transform.position.y), 1.0f);
             if (playerHealth != null)
             {
@@ -45,6 +48,8 @@ public class MeleeEnemyBehavior : MonoBehaviour
             }
             nextAttackTime = Time.time + meleeStats.AttackCooldown;
         }
+
+        animator.SetBool("IsAttacking", false);
     }
 
     

@@ -26,6 +26,8 @@ namespace Boss3SequenceManager {
             public ClawAction(Boss3Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss3Controller bossController) {
+                bossController.Animator.SetTrigger("isClaw");
+
                 if (Vector2.Distance(bossController.ClawPosition, bossController.PlayerPosition) > bossController.AttackStats.minClawRange) {
                     Debug.Log("Swoop Claw Attack");
                     // Swoop down towards the player
@@ -70,6 +72,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Beak Attack");
+                bossController.Animator.SetTrigger("isBeak");
                 bossController.Animating = true;
                 bossController.GetComponent<Boss3Sequences>().ExecuteBeak(bossController);
                 return true;
@@ -106,6 +109,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Ink Bomb");
+                bossController.Animator.SetTrigger("isInkBomb");
                 GameObject bomb = Instantiate(bossController.AttackStats.bombPrefab, bossController.BombPosition, Quaternion.identity);  //create a bomb
                 FlyingBombController bombController = bomb.GetComponent<FlyingBombController>();  //get the bomb controller
                 var bossSequences = bossController.GetComponent<Boss3Sequences>();
@@ -142,6 +146,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Bird InkSpit");
+                bossController.Animator.SetTrigger("isInkSpit");
                 bossController.Spitting = true;
                 bossController.Animating = true;
                 bossController.GetComponent<Boss3Sequences>().ExecuteSpit(bossController);
@@ -179,7 +184,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Bird Charge");
-
+                bossController.Animator.SetTrigger("isCharge");
                 bossController.Charging = true;
                 bossController.Animating = true;   //uopdate animating to match charging
                 bossController.GetComponent<Boss3Sequences>().ExecuteCharge(bossController, doWindup);
@@ -237,6 +242,8 @@ namespace Boss3SequenceManager {
             /// <param name="bossController">Reference to the boss' controller script.</param>
             /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
             public override bool Execute(Boss3Controller bossController)  {
+
+                bossController.Animator.SetTrigger("isPursuit");
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 

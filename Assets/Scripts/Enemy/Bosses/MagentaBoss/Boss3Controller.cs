@@ -71,6 +71,7 @@ public class Boss3Controller : AbstractBossController {
         _lastSpitTime = Time.time; //bosses have a delay after scene is loaded -- this prevents insta-kills from the spit
         _isGrounded = false; //starts out flying
         _hitCount = 0;
+        Animator = GetComponentInChildren<Animator>();
 
         _behaviorTree = new SelectorNode(new List<Boss3Node> {
             new SequenceNode(new List<Boss3Node>
@@ -127,10 +128,8 @@ public class Boss3Controller : AbstractBossController {
         _bombPosition = new Vector2(transform.position.x, _col.bounds.min.y);
         _distanceToPlayer = Vector2.Distance(_attackPosition, _playerPosition);
 
-        if(!_animating) {
-            _behaviorTree.Execute(this); // execute the behavior tree
-        }
-    }
+        if(!_animating) _behaviorTree.Execute(this); // execute the behavior tree
+   }
 
     private IEnumerator Ground() {
         Debug.Log("Falling from the sky");

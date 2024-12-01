@@ -19,6 +19,7 @@ public abstract class AbstractBossController : MonoBehaviour {
     protected bool _animating = false;
     protected bool _chargeCanDamage = false;  //charge will set this to true once started
     protected bool _controllingPlayer = false; // used to track cc over the player to disable when it dies if necessary
+    private Animator _animator;
     #endregion
 
     # region Accessors
@@ -29,6 +30,7 @@ public abstract class AbstractBossController : MonoBehaviour {
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
     public Rigidbody2D BossRB { get { return _bossRB; } }
     public SpriteRenderer BossSprite { get { return _bossSprite; } }
+    public Animator Animator { get { return _animator; } set { _animator = value; } }
     public int Facing { get { return _localScaleX; } set { _localScaleX = value; } }
     public float LastChargeTime { get { return _lastChargeTime; } set { _lastChargeTime = value; } }
     public bool Animating { get { return _animating; } set { _animating = value; }}

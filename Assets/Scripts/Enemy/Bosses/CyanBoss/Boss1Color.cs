@@ -38,6 +38,7 @@ namespace Boss1ColorState
                 Debug.Log("Bite");
                 //animator call
                 bossController.Biting = true;   //for animations
+                bossController.BossAnimator.SetTrigger("Bite");
                 bossController.GetComponent<Boss1Color>().ExecuteBite(bossController);
                 return true;
             }
@@ -69,6 +70,7 @@ namespace Boss1ColorState
                 Debug.Log("Slam");
                 this.bossController = bossController; //for the CompleteExecution, instead of passing it through a chain of method inputs
                 bossController.Slamming = true;
+                bossController.BossAnimator.SetTrigger("Slam");
                 bossController.GetComponent<Boss1Color>().SlamDelay(bossController, this); //initial delay
                 return true;
             }
@@ -118,6 +120,7 @@ namespace Boss1ColorState
                 Debug.Log("Charging");
 
                 bossController.Charging = true;
+                bossController.BossAnimator.SetTrigger("PrimeCharge");
                 bossController.GetComponent<Boss1Color>().ExecuteCharge(bossController, doWindup);
                 return true;
             }
@@ -178,6 +181,8 @@ namespace Boss1ColorState
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.AttackPosition.x;
 
                 if(Math.Abs(horizontalPlayerDistance) > bossController.AttackStats.biteRange) { //tolerance to prevent over-pursuing
+                    if (!bossController.BossAnimator.GetCurrentAnimatorStateInfo(0).IsName("Boss1Run")) //don't set trigger if already walking
+                        bossController.BossAnimator.SetTrigger("Pursue");
                     // calculates a new position for the boss and applies a vector to the RB
                     Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
                     bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
@@ -238,11 +243,11 @@ namespace Boss1ColorState
         private IEnumerator Bite(Boss1Controller bossController) {
             //stop moving - remove all velocity
             bossController.BossRB.velocity = Vector2.zero;
+            
+            //wait 1/2 of stop time for windup
+            yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 2);
 
             SFXManager.instance.playSoundFXClip(boss1Bite, bossController.AttackPosition, 1.0f);
-            
-            //wait 2/3 of stop time for windup
-            yield return new WaitForSeconds(bossController.AttackStats.biteStopTime / 1.5f);
 
             RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
@@ -260,15 +265,7 @@ namespace Boss1ColorState
 
         //magic number warning - what are all these floating point numbers?? - where do they come from?? 
         private IEnumerator SDelay(Boss1Controller bossController, SlamAction SlamNode) {
-            float delay = bossController.AttackStats.slamDelay;
-            int facingDir = bossController.Facing;
-            Vector2 backFoot = (Vector2)transform.position + new Vector2(-1.34f*facingDir, -1.41f); //vector position of the current sprite's back foot to rotate about
-            transform.RotateAround(backFoot, Vector3.forward, facingDir*20 * Time.deltaTime/delay); //rotates from 0 around to just under 360 for facingDir = -1
-            while ((facingDir == -1 && transform.localEulerAngles.z > 340) || (facingDir == 1 && transform.localEulerAngles.z < 20)) { //rotates until at 20 above horizontal
-                backFoot = (Vector2)transform.position + new Vector2(-1.34f*facingDir, -1.41f);
-                transform.RotateAround(backFoot, Vector3.forward, facingDir*20 * Time.deltaTime/delay); //rotates for the delay time
-                yield return null;
-            }
+            yield return new WaitForSeconds(bossController.AttackStats.slamDelay);
             SFXManager.instance.playSoundFXClip(boss1Slam, bossController.AttackPosition, 1.0f);
             transform.localEulerAngles = Vector3.zero; //resets to normal rotation
             SlamNode.CompleteExecution(); //executes the slam attack damage/knockback
@@ -284,7 +281,6 @@ namespace Boss1ColorState
             float delay = bossController.AttackStats.chargeDelay;
             bossController.BossRB.velocity = Vector2.zero;
    
-            
             //if we want to skip windup -- *implemented for player-on-back dashes which already have a delay
             if (doWindup) {
                 for (int i=0; i<delay*2; i++) { //flashes the boss white a few times to telegraph the charge
@@ -296,7 +292,7 @@ namespace Boss1ColorState
             }
 
             SFXManager.instance.playSoundFXClip(boss1Dash, bossController.AttackPosition, 1.0f);
-
+            bossController.BossAnimator.SetTrigger("Charge");
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
             bossController.TR.emitting=true;
@@ -318,12 +314,14 @@ namespace Boss1ColorState
 
             bossController.BossSprite.color = Color.gray;
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
+            bossController.BossAnimator.SetTrigger("EndCharge");
             SFXManager.instance.playSoundFXClip(boss1Crash, bossController.AttackPosition, 1.0f);
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
             bossController.TR.emitting=false;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
+            bossController.BossAnimator.SetTrigger("EndStun");
             bossController.BossSprite.color = Color.white;
             bossController.NewCharge = false;
             bossController.Charging = false;

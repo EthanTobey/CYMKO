@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2694556784001810925}
   - component: {fileID: 1564920084127594624}
   - component: {fileID: 584574880286087628}
+  - component: {fileID: 5990639030305926895}
   m_Layer: 9
   m_Name: Sprite
   m_TagString: Untagged
@@ -28,7 +29,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -0.698, y: 0, z: 0}
-  m_LocalScale: {x: -0.2, y: 0.2, z: 1}
+  m_LocalScale: {x: -0.44, y: 0.44, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6474801780460861070}
@@ -74,7 +75,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 21300000, guid: bf96616640fd75f44ad37a6092260ca6, type: 3}
+  m_Sprite: {fileID: -8167117, guid: 73733dc9eda3a964f8cc3a4d123a46f5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -189,6 +190,27 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 0
   m_ApplyActiveColorSpace: 1
+--- !u!95 &5990639030305926895
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2335825240622081574}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a9c9bfe6d3f951a4ba1b535f2800986b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &2352078330687271716
 GameObject:
   m_ObjectHideFlags: 0
@@ -381,90 +403,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &2620833513569714149
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 5360492745973468252}
-  - component: {fileID: 8554759726589447934}
-  m_Layer: 9
-  m_Name: BiteSprite
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &5360492745973468252
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2620833513569714149}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.8, y: -0.2, z: 0}
-  m_LocalScale: {x: 0.21739131, y: 0.21739131, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6474801780460861070}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &8554759726589447934
-SpriteRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2620833513569714149}
-  m_Enabled: 0
-  m_CastShadows: 0
-  m_ReceiveShadows: 0
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 0
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 0
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 10686a65e5dc3b341aef72dc18dd900a, type: 3}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_FlipX: 0
-  m_FlipY: 0
-  m_DrawMode: 0
-  m_Size: {x: 1, y: 1}
-  m_AdaptiveModeThreshold: 0.5
-  m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
-  m_MaskInteraction: 0
-  m_SpriteSortPoint: 0
 --- !u!1 &2741399531920007422
 GameObject:
   m_ObjectHideFlags: 0
@@ -655,7 +593,6 @@ Transform:
   m_Children:
   - {fileID: 5082044798118292796}
   - {fileID: 2694556784001810925}
-  - {fileID: 5360492745973468252}
   - {fileID: 389653915793477508}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -735,7 +672,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _player: {fileID: 0}
   _attackStats: {fileID: 11400000, guid: 28d138752d33f0b46adf88c2ad194310, type: 2}
-  tr: {fileID: 584574880286087628}
 --- !u!114 &379768688666450197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -748,6 +684,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45db344a9f6deef408d5399cd8d7d057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  boss1Bite: {fileID: 8300000, guid: 7f9816e1209987343aba7e88dbec55c9, type: 3}
+  boss1Dash: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
+  boss1Crash: {fileID: 8300000, guid: 91e93696e6681b24b80f2e658b7bad75, type: 3}
+  boss1Slam: {fileID: 8300000, guid: 5e528626f99317a4b8c2152581930bb2, type: 3}
 --- !u!114 &8463991636823735000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -760,9 +700,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 56491dbae5e49814abded9f80d124e8b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 22
+  maxHealth: 20
   alive: 0
   enemyHealthDebug: 0
+  _bossDefeated: {fileID: 8300000, guid: 51e8c4d0a631af24885d01e47437c772, type: 3}
 --- !u!82 &54943315527212187
 AudioSource:
   m_ObjectHideFlags: 0
@@ -773,11 +714,11 @@ AudioSource:
   m_Enabled: 1
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: -7386033803951331134, guid: 56bba4ca5a039ad47b8ebe1cbfb142b4, type: 2}
-  m_audioClip: {fileID: 8300000, guid: 96837d9fb411b3044b3b8669fbfffbd5, type: 3}
+  m_audioClip: {fileID: 8300000, guid: dbcc59ed9f68cc34482be4252e297605, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.4
   m_Pitch: 1
-  Loop: 0
+  Loop: 1
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0

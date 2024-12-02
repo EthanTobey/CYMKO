@@ -87,7 +87,7 @@ public class ProjectileEnemyChaser : AbstractEnemyChaser {
     protected override void MoveTowards(Vector2 target) {
         Vector2 direction = new Vector2((target.x - chaserPosition.x), 0).normalized;
 
-        spriteRenderer.flipX = direction.x < 0;
+        spriteRenderer.flipX = direction.x > 0;
 
         Vector2 moveAmount = direction * (currentState == ChaserState.Patrolling ? projectileEnemyStats.patrolSpeed : projectileEnemyStats.chaseSpeed) * Time.deltaTime;
 

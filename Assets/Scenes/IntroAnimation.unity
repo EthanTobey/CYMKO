@@ -641,10 +641,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ' Press Tab to skip'
+  m_text: ' Press Tab to Skip'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8fa8881d17e992149a68f49a0beb0c18, type: 2}
-  m_sharedMaterial: {fileID: -4540992486160555857, guid: 8fa8881d17e992149a68f49a0beb0c18, type: 2}
+  m_sharedMaterial: {fileID: 2100000, guid: 2904254bbb40e244796eb7a6b3d97218, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []

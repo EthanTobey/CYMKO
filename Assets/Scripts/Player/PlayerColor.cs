@@ -29,6 +29,8 @@ public class PlayerColor : AbstractColorState {
     private Vector2 _dashingDir;
     //end dashing variables
 
+    private bool _starting = true; //set to false once inputs become available -- used to freeze player for cutscene
+    public bool Starting { get { return _starting; } set { _starting = value; } }
 
     //this will have access to the sprites and animator as needed
     private void Start() {
@@ -237,7 +239,7 @@ public class PlayerColor : AbstractColorState {
                 EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor], currentColor); //deals color damage (cyan type)
             }
         }
-        if (_controller._isDashing && Mathf.Abs(_rb.velocity.x) < 0.5f) // if the dash has lost momentum (colliding with something)
+        if (!_starting && _controller._isDashing && Mathf.Abs(_rb.velocity.x) < 0.5f) // if the dash has lost momentum (colliding with something)
             StartCoroutine(StopDash()); //hitting a wall stops the dash (or knockback)
     }
 }

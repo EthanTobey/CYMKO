@@ -21,7 +21,7 @@ public class PlayerAnimator : MonoBehaviour {
 
 
     private PlayerController _player;
-    private bool _grounded;
+    private bool _grounded = true;
     private ParticleSystem.MinMaxGradient _currentGradient;
 
     private void Awake() {

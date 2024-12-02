@@ -163,8 +163,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
                 }
             }
 
-        //if (_frameInput.color)
-        //    _color.colorAttack(_frameInput.Move);
+        if (_color.Starting)
+            _color.Starting = false;
     }
 
     // Method to get the next enum value, wrapping around if needed

@@ -13177,8 +13177,7 @@ PrefabInstance:
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
       value: Congratulations, you've collected all the cartridges! Try out your new
-        special attack by switching your color to magenta and pressing the Special
-        Attack key. Careful! These test enemies can attack a wide area.
+        special attack by switching your color to magenta and pressing [ColorKey].
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
@@ -32595,6 +32594,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 127171514282452064, guid: 50d458dc0ecdc5c4cb71856685ad486d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 4.200012
+      objectReference: {fileID: 0}
     - target: {fileID: 3413589701853624386, guid: 50d458dc0ecdc5c4cb71856685ad486d, type: 3}
       propertyPath: m_Name
       value: PauseMenu
@@ -40309,7 +40312,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.919324
+      value: -5.134923
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -41348,17 +41351,16 @@ PrefabInstance:
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
       value: 'Congratulations on beating your first boss! You can now switch your
-        color to cyan and then perform a dash attack with the Special Attack key.
-        In this form you will also be immune to any cyan attacks that come your way!
-        Take care because melee attacks will still hurt though... To change how you
-        switch colors, press ESC and check out the Controls menu. '
+        color to cyan and then perform a dash attack with the Special Attack Key,
+        [ColorKey]. In this form you will also be immune to any cyan attacks that
+        come your way! To change how you switch colors, press ESC and check out the
+        Controls menu. '
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[2]
       value: Well done, only one more of those big bad bosses to go! Remember to
         try out your new projectile attack - switch your color to yellow and press
-        the Special Attack key. You can even fire upwards by pressing the up arrow
-        while firing!
+        [ColorKey]. You can even fire upwards by pressing the up arrow while firing!
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[3]
@@ -54330,10 +54332,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Bet it didn't do anything, huh?  For the duration that you are of a
-        certain color, no attacks of that color can damage you. The only exception
-        is the default white form, where all colors can damage you, and the melee
-        attack as the default white attack.
+      value: Bet you only hurt one of them, huh?  For the duration that you are of
+        a certain color, no attacks of that color can damage you. The only exception
+        is the default white form, where all colors can damage you.
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
@@ -54458,8 +54459,8 @@ PrefabInstance:
       value: 'Congratulations on beating your first boss! You can now switch your
         color to cyan and then perform a dash attack with the Special Attack Key,
         [ColorKey]. In this form you will also be immune to any cyan attacks that
-        come your way! Take care because melee attacks will still hurt though...
-        To change how you switch colors, press ESC and check out the Controls menu. '
+        come your way! To change how you switch colors, press ESC and check out the
+        Controls menu. '
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]

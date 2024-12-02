@@ -393,11 +393,14 @@ namespace Boss4SequenceManager {
             //wait for second half of hover time after doing attack
             yield return new WaitForSeconds(bossController.AttackStats.hoverTime / 2);
 
-            //now move boss back down to ground
-            bossController.BossRB.gravityScale = 10f;
-            newPos -= bossController.AttackStats.levitateHeight * Vector2.up; // boss's initial position
-            while (bossController.transform.position.y > newPos.y) // can replace with proper grounded function later
-                yield return null;
+            if (!bossController.BossAnimator.GetBool("Flying")) {
+                //now move boss back down to ground if it levitated
+                bossController.BossRB.gravityScale = 10f;
+                newPos -= bossController.AttackStats.levitateHeight * Vector2.up; // boss's initial position
+                while (bossController.transform.position.y > newPos.y) // can replace with proper grounded function later
+                    yield return null;
+            }
+
 
             bossController.Raining = false;
 
@@ -545,7 +548,6 @@ namespace Boss4SequenceManager {
 
             skyBeamPlaceholder.gameObject.SetActive(true);
             skyBeamAnimator.SetTrigger("BeamStart");  //start beam sprite animation cycle
-            bossController.BossAnimator.SetBool("Beaming", true);   //start beam animation cycle
 
             float elapsedTime = 0f;
             bool playerHit = false;
@@ -579,10 +581,9 @@ namespace Boss4SequenceManager {
                 yield return null;
                 elapsedTime += Time.deltaTime;
             }
-            //end beam animation cycle
-            bossController.BossAnimator.SetBool("Beaming", false);   
 
             yield return new WaitForSeconds(0.25f);
+            //end beam animation cycle
             skyBeamAnimator.SetTrigger("BeamEnd");
             skyBeamPlaceholder.gameObject.SetActive(false);
             bossController.Beaming = false;

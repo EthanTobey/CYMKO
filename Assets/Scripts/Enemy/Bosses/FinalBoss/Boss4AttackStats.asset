@@ -85,6 +85,6 @@ MonoBehaviour:
   minTakeoffCooldown: 15
   maxTakeoffCooldown: 45
   maxAltitude: 2
-  flightTime: 12
+  flightTime: 10
   takeoffChance: 0.1
   takeoffSpeed: 4

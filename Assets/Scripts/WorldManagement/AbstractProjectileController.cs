@@ -16,7 +16,7 @@ public abstract class AbstractProjectileController : MonoBehaviour {
     private LayerMask obstacleLayer;
 
     public void Initialize(Vector2 direction, float speed, int damage) { //given the relevant stats by the script that summons the projectile
-        this._direction = direction.normalized;  
+        this._direction = direction.normalized; 
         this._speed = speed;
         this._damage = damage;
     }
@@ -28,6 +28,10 @@ public abstract class AbstractProjectileController : MonoBehaviour {
 
     protected virtual void Start() {
         _rb.velocity = _direction * _speed;
+        if(_direction.x < 0)
+            transform.localScale = new Vector2(-transform.localScale.x, transform.localScale.y);
+        if (_direction.y != 0)
+            transform.eulerAngles += Vector3.forward * 90*_direction.y*Mathf.Sign(_direction.x);
         _selfDestructTime = 3;
         StartCoroutine("SelfDestruct");
     }

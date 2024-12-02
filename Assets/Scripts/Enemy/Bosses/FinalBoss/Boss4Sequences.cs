@@ -249,7 +249,6 @@ namespace Boss4SequenceManager {
                 bossController.BossAnimator.SetTrigger("TakeOff");
                 bossController.BossAnimator.SetBool("Flying", true);
                 bossController.TransitioningFlight = true;
-                //print("Start takeoff animation (expect true): " + bossController.TransitioningFlight);
                 bossController.GetComponent<Boss4Sequences>().ExecuteTakeoff(bossController);   
 
                 return true;            
@@ -609,17 +608,19 @@ namespace Boss4SequenceManager {
             while (bossController.AttackPosition.y < bossController.AttackStats.maxAltitude) yield return null;
 
             Debug.Log("Floating");
+            bossController.BossCol.direction = CapsuleDirection2D.Horizontal; //animation goes horizontal, collider must too
+            bossController.BossCol.size = new Vector2(bossController.BossCol.size.y, bossController.BossCol.size.x);
             bossController.BossRB.velocity = Vector2.zero;
             bossController.TransitioningFlight = false;
-            //print("In the air, takeoff animation stopped (expect false): " + bossController.TransitioningFlight);
             yield return new WaitForSeconds(bossController.AttackStats.flightTime);
 
             Debug.Log("Going Down");
             bossController.BossAnimator.SetBool("Flying", false);
             bossController.TransitioningFlight = true;
             transform.Find("SkyBeamPlaceholder").gameObject.SetActive(false);   //make sure if beaming, beam is disabled
-            //print("In the air, takeoff animation stopped (expect false): " + bossController.TransitioningFlight);
             bossController.BossRB.velocity = bossController.AttackStats.takeoffSpeed * Vector2.down;
+            bossController.BossCol.direction = CapsuleDirection2D.Vertical; //return collider to standing orientation
+            bossController.BossCol.size = new Vector2(bossController.BossCol.size.y, bossController.BossCol.size.x);
             while (!IsGrounded(bossController)) yield return null;
 
             Debug.Log("Landed");

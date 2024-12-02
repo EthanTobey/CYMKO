@@ -49,6 +49,10 @@ public class SpitProjectileController : AbstractProjectileController {
     protected override void Start() {
         _rb.gravityScale = _attackStats.spitGravityScale;  //NOTE - must be called before CalculateLaunchVelocity!!!
         _rb.velocity = CalculateLaunchVelocity();
+        if (_rb.velocity.x < 0)
+            transform.localScale = new Vector2(-transform.localScale.x, transform.localScale.y);
+        if (_rb.velocity.y != 0)
+            transform.eulerAngles += Vector3.forward * 45 * _rb.velocity.normalized.y * Mathf.Sign(_rb.velocity.x);
         _selfDestructTime = 10;
         _spitProjSprite.color = _visibleColor;
 
@@ -96,6 +100,7 @@ public class SpitProjectileController : AbstractProjectileController {
         float xVelo = xDist / Mathf.Abs(xDist) * _speed;  //xDist / abs(xDist) targets left or right
         //calculate yVelo: Vy = (dy + 0.5gt^2) / t
         float yVelo = (yDist + -0.5f * Physics2D.gravity.y * _rb.gravityScale * Mathf.Pow(timeToTarget, 2)) / timeToTarget;
+        yVelo = Mathf.Clamp(yVelo,-2*_speed, 2*_speed); //limits angle of projectiles
 
         //return the launch vector
         return new Vector2(xVelo, yVelo);

@@ -6,7 +6,7 @@ public abstract class AbstractBossController : MonoBehaviour {
     [SerializeField] protected GameObject _player;                        // player reference for distance checks
     protected Rigidbody2D _bossRB;
     protected SpriteRenderer _bossSprite;
-    protected Collider2D _col;
+    protected CapsuleCollider2D _col;
     private Animator _animator;
     private TrailRenderer _tr;
 
@@ -25,7 +25,7 @@ public abstract class AbstractBossController : MonoBehaviour {
 
     # region Accessors
     public GameObject Player { get { return _player; } }
-    public Collider2D BossCol { get { return _col; } }
+    public CapsuleCollider2D BossCol { get { return _col; } }
     public Vector2 PlayerPosition { get { return _playerPosition; } }
     public Vector2 AttackPosition { get { return _attackPosition; } }
     public float DistanceToPlayer { get { return _distanceToPlayer; } }
@@ -46,7 +46,7 @@ public abstract class AbstractBossController : MonoBehaviour {
     /// </summary>
     protected void Awake() { //runs before derived start methods -- initializes some variables (namely _tr) to be used in other start methods
         _bossRB = GetComponent<Rigidbody2D>();
-        _col = GetComponent<Collider2D>();
+        _col = GetComponent<CapsuleCollider2D>();
         _animator = transform.Find("Sprite").GetComponent<Animator>();
         _tr = _animator.GetComponent<TrailRenderer>();
         _bossSprite = _animator.GetComponent<SpriteRenderer>();

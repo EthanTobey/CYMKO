@@ -26,7 +26,7 @@ namespace Boss3SequenceManager {
             public ClawAction(Boss3Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss3Controller bossController) {
-                bossController.Animator.SetTrigger("isClaw");
+                bossController.BossAnimator.SetTrigger("isClaw");
 
                 if (Vector2.Distance(bossController.ClawPosition, bossController.PlayerPosition) > bossController.AttackStats.minClawRange) {
                     Debug.Log("Swoop Claw Attack");
@@ -72,7 +72,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Beak Attack");
-                bossController.Animator.SetTrigger("isBeak");
+                bossController.BossAnimator.SetTrigger("isBeak");
                 bossController.Animating = true;
                 bossController.GetComponent<Boss3Sequences>().ExecuteBeak(bossController);
                 return true;
@@ -109,7 +109,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Ink Bomb");
-                bossController.Animator.SetTrigger("isInkBomb");
+                bossController.BossAnimator.SetTrigger("isInkBomb");
                 GameObject bomb = Instantiate(bossController.AttackStats.bombPrefab, bossController.BombPosition, Quaternion.identity);  //create a bomb
                 FlyingBombController bombController = bomb.GetComponent<FlyingBombController>();  //get the bomb controller
                 var bossSequences = bossController.GetComponent<Boss3Sequences>();
@@ -146,7 +146,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Bird InkSpit");
-                bossController.Animator.SetTrigger("isInkSpit");
+                bossController.BossAnimator.SetTrigger("isInkSpit");
                 bossController.Spitting = true;
                 bossController.Animating = true;
                 bossController.GetComponent<Boss3Sequences>().ExecuteSpit(bossController);
@@ -184,7 +184,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Bird Charge");
-                bossController.Animator.SetTrigger("isCharge");
+                bossController.BossAnimator.SetTrigger("isCharge");
                 bossController.Charging = true;
                 bossController.Animating = true;   //uopdate animating to match charging
                 bossController.GetComponent<Boss3Sequences>().ExecuteCharge(bossController, doWindup);
@@ -243,7 +243,7 @@ namespace Boss3SequenceManager {
             /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
             public override bool Execute(Boss3Controller bossController)  {
 
-                bossController.Animator.SetTrigger("isPursuit");
+                bossController.BossAnimator.SetTrigger("isPursuit");
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 
@@ -514,7 +514,7 @@ namespace Boss3SequenceManager {
 
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
-            bossController.tr.emitting=true;
+            bossController.TR.emitting=true;
             float timeCharged = 0;
             Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
             while (timeCharged < bossController.AttackStats.chargeAttackDuration && Mathf.Abs(bossController.BossRB.velocity.x) > 0.5f) { //cut short if hit a wall
@@ -535,7 +535,7 @@ namespace Boss3SequenceManager {
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
-            bossController.tr.emitting=false;
+            bossController.TR.emitting=false;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
             foreach (SpriteRenderer s in bossController.BossParts) 

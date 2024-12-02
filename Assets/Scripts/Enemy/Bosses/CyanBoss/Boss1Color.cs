@@ -299,7 +299,7 @@ namespace Boss1ColorState
 
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
-            bossController.tr.emitting=true;
+            bossController.TR.emitting=true;
 
             float timeCharged = 0;
             Collider2D playerCol = bossController.Player.GetComponent<Collider2D>();
@@ -321,7 +321,7 @@ namespace Boss1ColorState
             SFXManager.instance.playSoundFXClip(boss1Crash, bossController.AttackPosition, 1.0f);
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
-            bossController.tr.emitting=false;
+            bossController.TR.emitting=false;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
             bossController.BossSprite.color = Color.white;

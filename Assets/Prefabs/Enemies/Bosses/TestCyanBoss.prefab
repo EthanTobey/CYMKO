@@ -149,8 +149,8 @@ TrailRenderer:
       m_RotationOrder: 4
     colorGradient:
       serializedVersion: 2
-      key0: {r: 1, g: 1, b: 1, a: 1}
-      key1: {r: 1, g: 1, b: 1, a: 1}
+      key0: {r: 0, g: 0.8235294, b: 0.8235294, a: 1}
+      key1: {r: 0, g: 0.8235294, b: 0.8235294, a: 0.6862745}
       key2: {r: 0, g: 0, b: 0, a: 0}
       key3: {r: 0, g: 0, b: 0, a: 0}
       key4: {r: 0, g: 0, b: 0, a: 0}
@@ -748,7 +748,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45db344a9f6deef408d5399cd8d7d057, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  assessingOnBackCoroutine: 0
 --- !u!114 &8463991636823735000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -764,7 +763,6 @@ MonoBehaviour:
   maxHealth: 22
   alive: 0
   enemyHealthDebug: 0
-  meleeSFX: {fileID: 0}
 --- !u!82 &54943315527212187
 AudioSource:
   m_ObjectHideFlags: 0

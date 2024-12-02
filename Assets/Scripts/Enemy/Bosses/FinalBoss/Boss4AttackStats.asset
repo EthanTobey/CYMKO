@@ -61,6 +61,7 @@ MonoBehaviour:
   - {fileID: 144797626931299202, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
   minionCount: 2
   summonCooldown: 15
+  summonStopMoveDuration: 1.25
   rainPrefab: {fileID: 5295318216042315459, guid: 39de7405ae33c9c4097e831e03276db7, type: 3}
   rainCount: 20
   rainCooldown: 20
@@ -75,7 +76,7 @@ MonoBehaviour:
   maxSkyBeamRange: 20
   skyBeamWidth: 4
   flightSpeed: 6.25
-  skyBeamDuration: 1.5
+  skyBeamDuration: 5
   skyBeamDamage: 1
   initialColorCooldown: 10
   minColorCooldown: 5
@@ -84,6 +85,6 @@ MonoBehaviour:
   minTakeoffCooldown: 15
   maxTakeoffCooldown: 45
   maxAltitude: 2
-  flightTime: 12
+  flightTime: 10
   takeoffChance: 0.1
   takeoffSpeed: 4

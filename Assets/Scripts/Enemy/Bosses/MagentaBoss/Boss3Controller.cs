@@ -14,7 +14,6 @@ using Boss3SequenceManager;
 public class Boss3Controller : AbstractBossController {
 
     [SerializeField] private ScriptableBoss3AttackStats _attackStats;   // attack stats data
-    [SerializeField] public TrailRenderer tr;
     private SpriteRenderer[] _bossSprites;
 
     # region State Info
@@ -58,12 +57,8 @@ public class Boss3Controller : AbstractBossController {
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    protected override void Start() {
-        _bossRB = GetComponent<Rigidbody2D>();
+    private void Start() {
         _bossSprites = transform.Find("Sprite").GetComponentsInChildren<SpriteRenderer>();
-        _col = GetComponent<Collider2D>();
-        _localScaleX = (int)transform.localScale.x;
-        _lastChargeTime = 0;
         _colliderShift = _col.bounds.extents.x;
         _lastClawTime = 0;
         _lastBeakTime = 0;
@@ -71,7 +66,6 @@ public class Boss3Controller : AbstractBossController {
         _lastSpitTime = Time.time; //bosses have a delay after scene is loaded -- this prevents insta-kills from the spit
         _isGrounded = false; //starts out flying
         _hitCount = 0;
-        Animator = GetComponentInChildren<Animator>();
 
         _behaviorTree = new SelectorNode(new List<Boss3Node> {
             new SequenceNode(new List<Boss3Node>

@@ -11,8 +11,6 @@ using static Boss2AI.Boss2Node;
 public class Boss2Controller : AbstractBossController {
 
     [SerializeField] private ScriptableBoss2AttackStats _attackStats;   // attack stats data
-    [SerializeField] private Animator _animator; 
-    [SerializeField] public TrailRenderer tr;
 
     # region State Info
     private Boss2Node _behaviorTree;    // behavior tree for boss actions
@@ -30,7 +28,6 @@ public class Boss2Controller : AbstractBossController {
     public float ColliderShift { get { return _colliderShift; } }
     public Vector2 TailPosition { get { return _tailPosition ; } }
     public ScriptableBoss2AttackStats AttackStats { get { return _attackStats; } }
-    public Animator animator { get { return _animator; } }
     public bool Biting { get { return _biting; } set { _biting = value; } }
     public float LastBiteTime { get { return _lastBiteTime; } set { _lastBiteTime = value;}}
     public float LastSpitTime { get { return _lastSpitTime; } set { _lastSpitTime = value;}}
@@ -43,8 +40,7 @@ public class Boss2Controller : AbstractBossController {
     /// <summary>
     /// Initializes the behavior tree on start.
     /// </summary>
-    protected override void Start() {
-        base.Start();
+    private void Start() {
         _colliderShift = _col.bounds.extents.x;
         _lastBiteTime = 0;
         _lastWhipTime = 0;

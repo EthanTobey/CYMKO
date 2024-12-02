@@ -29,6 +29,8 @@ public class PlayerColor : AbstractColorState {
     private Vector2 _dashingDir;
     //end dashing variables
 
+    private bool _starting = true; //set to false once inputs become available -- used to freeze player for cutscene
+    public bool Starting { get { return _starting; } set { _starting = value; } }
 
     //this will have access to the sprites and animator as needed
     private void Start() {
@@ -57,7 +59,7 @@ public class PlayerColor : AbstractColorState {
             _spriteLib.spriteLibraryAsset = _spriteLibraries[(int)currentColor];
         }
         if (_colorswitchingSFX != null)
-            SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform, 0.6f);
+            SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform.position, 0.6f);
     }
 
     public void melee() {
@@ -67,7 +69,7 @@ public class PlayerColor : AbstractColorState {
         if(Mathf.Abs(_controller.FrameInput.x) > 0)
             _meleeAnim.Play();
         if (_meleeSFX != null)
-            SFXManager.instance.playSoundFXClip(_meleeSFX, transform, 0.6f);
+            SFXManager.instance.playSoundFXClip(_meleeSFX, meleePos, 0.6f);
         StartCoroutine(ClearMelee());
         RaycastHit2D hit = Physics2D.CircleCast(meleePos, _col.size.y*0.45f, dir, _atkStats.meleeRange, _atkStats.enemiesLayer);  //hits first enemy in range in front of player
         if(hit.collider != null) {    
@@ -92,8 +94,6 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.cyan: // a projectile attack, which should call another script to operate the projectile
                 if(ink >= _atkStats.dashInk && _canDash) {
                     PerformCyanAttack(); //dash
-                    if (_dashSFX != null)
-                        SFXManager.instance.playSoundFXClip(_dashSFX, transform, 0.6f);
                     _health.setStamina(ink - _atkStats.dashInk);
                 }
                 break;
@@ -101,8 +101,6 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.yellow:
                 if (ink >= _atkStats.projectileInk) {
                     PerformYellowAttack(AimingUp); //projectile
-                    if (_projSFX != null)
-                        SFXManager.instance.playSoundFXClip(_projSFX, transform, 0.6f);
                     _health.setStamina(ink - _atkStats.projectileInk);
                 }
                 break;
@@ -110,8 +108,6 @@ public class PlayerColor : AbstractColorState {
             case ColorStates.magenta:
                 if (ink >= _atkStats.AOEInk) {
                     PerformMagentaAttack(); //aoe attack
-                    if (_aoeSFX != null)
-                        SFXManager.instance.playSoundFXClip(_aoeSFX, transform, 0.6f);
                     _health.setStamina(_health.getStamina() - _atkStats.AOEInk);
                 }
                 break;
@@ -132,6 +128,9 @@ public class PlayerColor : AbstractColorState {
             _dashingDir = new Vector2(transform.localScale.x, 0);  //no need to collect inputs
             _rb.velocity = _dashingDir.normalized * _atkStats.dashingPower;  //dash
             StartCoroutine(Dash());
+
+            if (_dashSFX != null)
+                SFXManager.instance.playSoundFXClip(_dashSFX, transform.position, 0.6f);
         }
 
     }
@@ -140,10 +139,10 @@ public class PlayerColor : AbstractColorState {
         Vector2 shootDir; // vector to aim the projectile
         string triggerKey; //corresponding trigger for animator call
         if (ShootUp) {
-            shootDir = Vector2.up; //shoot up if player is aiming up
+            shootDir = Vector2.up*_col.size.y/2; //shoot up if player is aiming up
             triggerKey = "ProjUp";
         } else {
-            shootDir = new Vector2(transform.localScale.x, 0);  //shoot in horizontal direction player is facing if not aiming up
+            shootDir = new Vector2(transform.localScale.x*_col.size.x/2, 0);  //shoot in horizontal direction player is facing if not aiming up
             triggerKey = "ProjFwd";
         }
         _anim.SetTrigger(triggerKey);
@@ -153,6 +152,9 @@ public class PlayerColor : AbstractColorState {
 
         if (bulletController != null)
             bulletController.Initialize(shootDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
+
+        if (_projSFX != null)
+            SFXManager.instance.playSoundFXClip(_projSFX, (Vector2)transform.position + shootDir, 0.6f);
     }
     private IEnumerator ClearProjectile(string triggerKey) { // covers firing a projectile in the air where no animation plays
         yield return null;
@@ -199,6 +201,9 @@ public class PlayerColor : AbstractColorState {
         //show AOE sprite
         StartCoroutine("ShowAOE");
 
+        if (_aoeSFX != null)
+            SFXManager.instance.playSoundFXClip(_aoeSFX, transform.position, 0.6f);
+
         //temporary visual of the AOE attack 
         //for each enemy, get its HealthComponent --> attack/takeDamage
         foreach (Collider2D enemy in colliders) {
@@ -234,7 +239,7 @@ public class PlayerColor : AbstractColorState {
                 EnemyHealth.takeDamage(_atkStats.damage[(int)currentColor], currentColor); //deals color damage (cyan type)
             }
         }
-        if (_controller._isDashing && Mathf.Abs(_rb.velocity.x) < 0.5f) // if the dash has lost momentum (colliding with something)
+        if (!_starting && _controller._isDashing && Mathf.Abs(_rb.velocity.x) < 0.5f) // if the dash has lost momentum (colliding with something)
             StartCoroutine(StopDash()); //hitting a wall stops the dash (or knockback)
     }
 }

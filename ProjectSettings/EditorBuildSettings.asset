@@ -30,11 +30,14 @@ EditorBuildSettings:
     path: Assets/Scenes/MagentaBossRoom.unity
     guid: ea098f388a3a97e4a931a655c80c3177
   - enabled: 1
-    path: Assets/Scenes/ScientistBossRoom.unity
+    path: Assets/Scenes/FinalBossRoom.unity
     guid: c07024054d64c4943a869fbfabc577b3
   - enabled: 1
     path: Assets/Scenes/GameFinished.unity
     guid: f650fdfab296f504e9e12a8bc64d21fd
+  - enabled: 1
+    path: Assets/Scenes/IntroAnimation.unity
+    guid: e0643b9d4bdb9354e91b801dcb41b930
   - enabled: 0
     path: Assets/Scenes/TestScene/TestScene.unity
     guid: bb17f44d268221448bca0e8b0b342d01

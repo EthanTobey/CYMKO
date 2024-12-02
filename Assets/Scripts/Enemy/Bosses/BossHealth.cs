@@ -22,15 +22,13 @@ public class BossHealth : EnemyHealth {
 
     public override void takeDamage(int damage) {
         base.takeDamage(damage);
-        Debug.Log($"Boss taking {damage} damage");
         _healthBar.UpdateHealth(currentHealth, maxHealth);
     }
 
     public override void Die() {
         if (GetComponent<AbstractBossController>().ControllingPlayer) // if the boss was ccing the player when it died, disable this
             _pC._isDashing = false;
-        if (SFXManager.instance != null)
-            SFXManager.instance.playSoundFXClip(_bossDefeated, transform, 0.7f);
+        SFXManager.instance.playSoundFXClip(_bossDefeated, transform.position, 1.0f);
         base.Die();
     }
 }

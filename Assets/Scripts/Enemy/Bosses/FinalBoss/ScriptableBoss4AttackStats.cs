@@ -38,8 +38,7 @@ public class ScriptableBoss4AttackStats : AbstractScriptableBossAttackStats {
     public int minionCount = 3;
     [Tooltip("Cooldown time for summoning")]
     public float summonCooldown = 15f;
-    
-    [Tooltip("How long boss shold stand still while summoning enemies")]
+    [Tooltip("How long boss should stand still while summoning enemies")]
     public float summonStopMoveDuration = 1.25f;
 
 

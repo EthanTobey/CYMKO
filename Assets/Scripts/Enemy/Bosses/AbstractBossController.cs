@@ -7,8 +7,8 @@ public abstract class AbstractBossController : MonoBehaviour {
     protected Rigidbody2D _bossRB;
     protected SpriteRenderer _bossSprite;
     protected Collider2D _col;
-    protected Animator _animator;
-    protected TrailRenderer _tr;
+    private Animator _animator;
+    private TrailRenderer _tr;
 
     #region State Info
     protected Vector2 _playerPosition;    // current position of the player

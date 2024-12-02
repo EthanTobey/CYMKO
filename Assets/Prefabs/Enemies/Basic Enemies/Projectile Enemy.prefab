@@ -18,6 +18,7 @@ GameObject:
   - component: {fileID: 749804929109549867}
   - component: {fileID: -4514515155797750703}
   - component: {fileID: 1422172809524442713}
+  - component: {fileID: 8653518652342698318}
   m_Layer: 6
   m_Name: Projectile Enemy
   m_TagString: Enemy
@@ -143,7 +144,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: f502bcb30a5a4b84b9fb637e812a738b, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 3adb2acbadd642b4a821bd67770d2757, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -169,7 +170,6 @@ MonoBehaviour:
   maxHealth: 2
   alive: 0
   enemyHealthDebug: 0
-  meleeSFX: {fileID: 0}
   _stats: {fileID: 11400000, guid: 7d0bbfd77075f6641ac0bf5ebe814f63, type: 2}
 --- !u!114 &-6918494956087865887
 MonoBehaviour:
@@ -246,4 +246,25 @@ MonoBehaviour:
   m_CategoryHash: 0.009161512
   m_labelHash: 2.538427e-25
   m_SpriteKey: 0
-  m_SpriteHash: 235981029
+  m_SpriteHash: 225561373
+--- !u!95 &8653518652342698318
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1444731740582356081}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2a16db36021be2448ba97c7e7e78efc7, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

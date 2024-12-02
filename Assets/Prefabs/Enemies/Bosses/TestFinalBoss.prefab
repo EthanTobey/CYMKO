@@ -292,7 +292,7 @@ MonoBehaviour:
   maxHealth: 15
   alive: 0
   enemyHealthDebug: 0
-  _bossDefeated: {fileID: 0}
+  _bossDefeated: {fileID: 8300000, guid: 51e8c4d0a631af24885d01e47437c772, type: 3}
 --- !u!114 &3534564890153184679
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -305,6 +305,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 817a5495e154ec642ad45bc32ddcf9af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  beamSFX: {fileID: 8300000, guid: 064a1b42a21ec49429491b15f2be9e07, type: 3}
+  bombDrop: {fileID: 8300000, guid: 584a034de1468ad4790971400c8741ce, type: 3}
+  slashSFX: {fileID: 8300000, guid: 9910c329ba7d33440ac67a3c02d0021f, type: 3}
+  chargeSFX: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
+  summonSFX: {fileID: 8300000, guid: f0f1f8b95661bdf43a73c5a4beea2b2f, type: 3}
 --- !u!114 &7972832402967436262
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -346,7 +351,7 @@ AudioSource:
   OutputAudioMixerGroup: {fileID: -7386033803951331134, guid: 56bba4ca5a039ad47b8ebe1cbfb142b4, type: 2}
   m_audioClip: {fileID: 8300000, guid: 65e5f7db2146bf849b9f34e4e6507e0e, type: 3}
   m_PlayOnAwake: 1
-  m_Volume: 1
+  m_Volume: 0.1
   m_Pitch: 1
   Loop: 0
   Mute: 0
@@ -578,19 +583,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1269020204338516899, guid: ac9e97ea32b7959499192d95c973b5d5, type: 3}
       propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3659228486484152871, guid: ac9e97ea32b7959499192d95c973b5d5, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 0.35
-      objectReference: {fileID: 0}
-    - target: {fileID: 3659228486484152871, guid: ac9e97ea32b7959499192d95c973b5d5, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 1.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3659228486484152871, guid: ac9e97ea32b7959499192d95c973b5d5, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -4.29
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3659228486484152871, guid: ac9e97ea32b7959499192d95c973b5d5, type: 3}
       propertyPath: m_LocalPosition.z

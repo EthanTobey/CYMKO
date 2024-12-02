@@ -82,7 +82,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 4b03ac75534df9a4da3a48f32243eef3, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 60d69efef541c234e9a714e1ad28f016, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 1
   m_FlipY: 0
@@ -184,6 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   flyingStats: {fileID: 11400000, guid: 3dbc5bce09c3a824392b0401a32f511a, type: 2}
+  bombSFX: {fileID: 8300000, guid: ecb186ccca606d441bbfaf47f19ada93, type: 3}
 --- !u!114 &1129659160881750823
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -245,7 +246,7 @@ MonoBehaviour:
   m_CategoryHash: 9.398528e-31
   m_labelHash: 1.3423732e-23
   m_SpriteKey: 0
-  m_SpriteHash: 833729261
+  m_SpriteHash: 225561373
 --- !u!95 &5255335473426303218
 Animator:
   serializedVersion: 5

@@ -21,10 +21,10 @@ public class SFXManager : MonoBehaviour
         Debug.Log("SFX Manager attached to: " + gameObject.name);
     }
 
-    public void playSoundFXClip(AudioClip audioClip, Transform spawnTransform, float volume)
+    public void playSoundFXClip(AudioClip audioClip, Vector2 spawnPosition, float volume)
     {
 
-        AudioSource source = Instantiate(soundFXObject, spawnTransform.position, Quaternion.identity);
+        AudioSource source = Instantiate(soundFXObject, spawnPosition, Quaternion.identity);
 
         source.clip = audioClip;
 

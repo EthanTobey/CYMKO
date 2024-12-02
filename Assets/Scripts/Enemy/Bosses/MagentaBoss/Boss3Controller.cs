@@ -14,6 +14,7 @@ using Boss3SequenceManager;
 public class Boss3Controller : AbstractBossController {
 
     [SerializeField] private ScriptableBoss3AttackStats _attackStats;   // attack stats data
+    private SpriteRenderer[] _bossSprites;
 
     # region State Info
     private Boss3Node _behaviorTree;    // behavior tree for boss actions
@@ -49,6 +50,7 @@ public class Boss3Controller : AbstractBossController {
     public int HitCount { get { return _hitCount; } set { _hitCount = value; } }
     public bool Spitting { get { return _spitting; } set { _spitting = value; }}
     public bool PlayerOnBackLongEnough { get { return _playerOnBackLongEnough; } set { _playerOnBackLongEnough = value; } }
+    public SpriteRenderer[] BossParts { get { return _bossSprites; } }
     # endregion
 
 
@@ -56,6 +58,7 @@ public class Boss3Controller : AbstractBossController {
     /// Initializes the behavior tree on start.
     /// </summary>
     private void Start() {
+        _bossSprites = transform.Find("Sprite").GetComponentsInChildren<SpriteRenderer>();
         _colliderShift = _col.bounds.extents.x;
         _lastClawTime = 0;
         _lastBeakTime = 0;
@@ -119,10 +122,8 @@ public class Boss3Controller : AbstractBossController {
         _bombPosition = new Vector2(transform.position.x, _col.bounds.min.y);
         _distanceToPlayer = Vector2.Distance(_attackPosition, _playerPosition);
 
-        if(!_animating) {
-            _behaviorTree.Execute(this); // execute the behavior tree
-        }
-    }
+        if(!_animating) _behaviorTree.Execute(this); // execute the behavior tree
+   }
 
     private IEnumerator Ground() {
         Debug.Log("Falling from the sky");
@@ -138,6 +139,8 @@ public class Boss3Controller : AbstractBossController {
         float groundTime = UnityEngine.Random.Range(_attackStats.minGroundTime, _attackStats.maxGroundTime);  //randomize amount of ground time
         yield return new WaitForSeconds(groundTime);
 
+
+        //insert sfx of wing flapping here
         Debug.Log("Taking flight");
         _isGrounded = false;
         _animating = true;
@@ -147,6 +150,6 @@ public class Boss3Controller : AbstractBossController {
         Debug.Log("Cruising Altitude");
         _animating = false;
         _bossRB.gravityScale = 0;
-        _bossRB.velocity = Vector2.zero; //otherwise it keeps its momemtnum and flots away if player not moving
+        _bossRB.velocity = Vector2.zero; //otherwise it keeps its momemtnum and floats away if player not moving
     }
 }

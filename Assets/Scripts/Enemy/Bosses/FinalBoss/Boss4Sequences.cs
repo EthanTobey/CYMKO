@@ -8,6 +8,8 @@ namespace Boss4SequenceManager {
     /// Contains attack sequences for the boss.
     /// </summary>
     public class Boss4Sequences : MonoBehaviour {
+
+        [SerializeField] private AudioClip beamSFX, bombDrop, slashSFX, chargeSFX, summonSFX;
         // damage event trigger for debugging
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
@@ -187,6 +189,7 @@ namespace Boss4SequenceManager {
 
             public override bool Execute(Boss4Controller bossController) {
                 Debug.Log("Summoning Minions");
+                SFXManager.instance.playSoundFXClip(bossController.GetComponent<Boss4Sequences>().summonSFX, bossController.transform.position, 1.0f);
                 bossController.Summoning = true;
                 bossController.GetComponent<Boss4Sequences>().ExecuteSummon(bossController);
                 return true;
@@ -289,7 +292,6 @@ namespace Boss4SequenceManager {
                     if (IsGrounded(bossController) && !bossController.BossAnimator.GetCurrentAnimatorStateInfo(0).IsName("Boss4Walk")) //don't set trigger if already walking
                     {
                         bossController.BossAnimator.SetTrigger("Walk");
-                        Debug.Log($"Just set to walk | Currently isGrounded is {IsGrounded(bossController)}");
                     }
                     // calculates a new position for the boss and applies a vector to the RB
                     Vector2 direction = new Vector2(horizontalPlayerDistance, 0).normalized;
@@ -415,6 +417,7 @@ namespace Boss4SequenceManager {
 
              RaycastHit2D hit = Physics2D.CircleCast(bossController.WeaponPosition, bossController.AttackStats.slashRange,
                                                     Vector2.right, 0f, bossController.AttackStats.playerLayer); //direction vector is irrelevant since it goes 0f distance
+            SFXManager.instance.playSoundFXClip(slashSFX, bossController.AttackPosition, 1.0f);
             //if we hit the player
             if (hit.collider != null && hit.collider.tag == "Player") {
                 PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
@@ -441,6 +444,7 @@ namespace Boss4SequenceManager {
                 yield return new WaitForSeconds(delay / 4);
             }
 
+            SFXManager.instance.playSoundFXClip(chargeSFX, bossController.AttackPosition, 1.0f);
             bossController.BossAnimator.SetTrigger("Charge");
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower, 0);
@@ -528,6 +532,7 @@ namespace Boss4SequenceManager {
 
             //stand still for remaining 2/3 delay time before shooting
             yield return new WaitForSeconds(bossController.AttackStats.bombStopMoveDuration / 1.5f);
+            SFXManager.instance.playSoundFXClip(bombDrop, bossController.AttackPosition, 1.0f);
             bossController.BombLobbing = false;
         }
 
@@ -547,6 +552,7 @@ namespace Boss4SequenceManager {
             Animator skyBeamAnimator = skyBeamPlaceholder.gameObject.GetComponent<Animator>();//get its animation controller
 
             skyBeamPlaceholder.gameObject.SetActive(true);
+            SFXManager.instance.playSoundFXClip(beamSFX, bossController.AttackPosition, 1.0f);
             skyBeamAnimator.SetTrigger("BeamStart");  //start beam sprite animation cycle
 
             float elapsedTime = 0f;

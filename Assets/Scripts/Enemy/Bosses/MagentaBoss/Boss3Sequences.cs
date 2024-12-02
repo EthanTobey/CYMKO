@@ -10,6 +10,8 @@ namespace Boss3SequenceManager {
     /// </summary>
     public class Boss3Sequences : MonoBehaviour {
         // damage event trigger for debugging
+        [SerializeField] private AudioClip boss3Beak, boss3Swoop, boss3Dash, boss3Bomb;
+        private bool swoopFXPlayed = false;
 
         private bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
         void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
@@ -24,6 +26,8 @@ namespace Boss3SequenceManager {
             public ClawAction(Boss3Controller bossController) : base(boss => boss.GetComponent<ClawAction>().Execute(bossController)) {}
 
             public override bool Execute(Boss3Controller bossController) {
+                bossController.BossAnimator.SetTrigger("isClaw");
+
                 if (Vector2.Distance(bossController.ClawPosition, bossController.PlayerPosition) > bossController.AttackStats.minClawRange) {
                     Debug.Log("Swoop Claw Attack");
                     // Swoop down towards the player
@@ -33,7 +37,7 @@ namespace Boss3SequenceManager {
                     bossController.BossRB.velocity = Vector2.zero;
 
                     // Attack
-                    RaycastHit2D hit = Physics2D.CircleCast(bossController.ClawPosition, bossController.AttackStats.beakRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
+                    RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition/*ClawPosition*/, bossController.AttackStats.beakRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
                     if (hit.collider != null && hit.collider.tag == "Player") {
                         PlayerHealth playerHealth = hit.collider.GetComponent<PlayerHealth>();
                         if (playerHealth != null)
@@ -68,6 +72,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Beak Attack");
+                bossController.BossAnimator.SetTrigger("isBeak");
                 bossController.Animating = true;
                 bossController.GetComponent<Boss3Sequences>().ExecuteBeak(bossController);
                 return true;
@@ -104,12 +109,15 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Ink Bomb");
+                bossController.BossAnimator.SetTrigger("isInkBomb");
                 GameObject bomb = Instantiate(bossController.AttackStats.bombPrefab, bossController.BombPosition, Quaternion.identity);  //create a bomb
                 FlyingBombController bombController = bomb.GetComponent<FlyingBombController>();  //get the bomb controller
+                var bossSequences = bossController.GetComponent<Boss3Sequences>();
 
                 //run the Initialize method for the bomb
                 if (bombController != null) {
                     bombController.InitializeDroppedBomb(bossController.AttackStats.bombFlySpeed, bossController.AttackStats.bombDamage, bossController.AttackStats.bombExplosionRadius, ColorStates.magenta ,bossController.AttackStats.bombDuration); //magenta bomb
+                    SFXManager.instance.playSoundFXClip(bossSequences.boss3Bomb, bossController.BombPosition, 1.0f);
                 }
                 bossController.LastInkBombTime = Time.time;
                 //set bomb attack on cooldown
@@ -138,6 +146,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Bird InkSpit");
+                bossController.BossAnimator.SetTrigger("isInkSpit");
                 bossController.Spitting = true;
                 bossController.Animating = true;
                 bossController.GetComponent<Boss3Sequences>().ExecuteSpit(bossController);
@@ -175,7 +184,7 @@ namespace Boss3SequenceManager {
 
             public override bool Execute(Boss3Controller bossController) {
                 Debug.Log("Bird Charge");
-
+                bossController.BossAnimator.SetTrigger("isCharge");
                 bossController.Charging = true;
                 bossController.Animating = true;   //uopdate animating to match charging
                 bossController.GetComponent<Boss3Sequences>().ExecuteCharge(bossController, doWindup);
@@ -233,6 +242,8 @@ namespace Boss3SequenceManager {
             /// <param name="bossController">Reference to the boss' controller script.</param>
             /// <returns>True if boss successfully completes its pursuit action; false otherwise.</returns>
             public override bool Execute(Boss3Controller bossController)  {
+
+                bossController.BossAnimator.SetTrigger("isPursuit");
                 // boss 2D position + relative horizontal position of the player
                 float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
 
@@ -339,6 +350,7 @@ namespace Boss3SequenceManager {
             bossController.BossRB.velocity = Vector2.zero;
             //wait 2/3 of stop time for windup
             yield return new WaitForSeconds(bossController.AttackStats.beakStopTime / 1.5f);
+            SFXManager.instance.playSoundFXClip(boss3Beak, bossController.AttackPosition, 1.0f);
 
             if (bossController.PlayerPosition.x < bossController.BossPosition.x)
                 bossController.Facing = -1;  // Face left
@@ -365,6 +377,12 @@ namespace Boss3SequenceManager {
 
             while (!IsGrounded(bossController)) {
                 Vector2 swoopDirection = (bossController.PlayerPosition - bossController.ClawPosition).normalized;
+                if (!swoopFXPlayed)
+                {
+                    SFXManager.instance.playSoundFXClip(boss3Swoop, bossController.AttackPosition, 1.0f);
+                    swoopFXPlayed = true;
+                }
+
 
                  bossController.BossRB.velocity = swoopDirection * bossController.AttackStats.swoopSpeed;     
 
@@ -422,11 +440,12 @@ namespace Boss3SequenceManager {
             //wait one third of delay time before shooting
             //yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration / 3f);
             //flashes the boss white a few times to telegraph the charge
-            for (int i = 0; i < bossController.AttackStats.spitStopMoveDuration; i++) 
-            {
-                bossController.BossSprite.color = Color.yellow;
+            for (int i = 0; i < bossController.AttackStats.spitStopMoveDuration; i++) {
+                foreach (SpriteRenderer s in bossController.BossParts)
+                    s.color = Color.yellow;
                 yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration/12);
-                bossController.BossSprite.color = Color.magenta;   //for the boss 3, do magenta
+                foreach (SpriteRenderer s in bossController.BossParts)
+                    s.color = Color.white;
                 yield return new WaitForSeconds(bossController.AttackStats.spitStopMoveDuration/12);
             }
 
@@ -482,12 +501,16 @@ namespace Boss3SequenceManager {
                 //flashes the boss white a few times to telegraph the charge
                 for (int i = 0; i < delay * 2; i++) 
                 {
-                    bossController.BossSprite.color = Color.cyan;
+                    foreach (SpriteRenderer s in bossController.BossParts)
+                        s.color = Color.cyan;
                     yield return new WaitForSeconds(delay/4);
-                    bossController.BossSprite.color = Color.magenta;   //for the boss 3, do magenta
+                    foreach (SpriteRenderer s in bossController.BossParts)
+                        s.color = Color.white;
                     yield return new WaitForSeconds(delay/4);
                 }
             }
+
+            SFXManager.instance.playSoundFXClip(boss3Dash, bossController.AttackPosition, 1.0f);
 
             bossController.NewCharge = true; //can now deal damage
             bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.chargingPower,0);
@@ -507,14 +530,16 @@ namespace Boss3SequenceManager {
                 yield return null;
             }
 
-            bossController.BossSprite.color = Color.gray;
+            foreach (SpriteRenderer s in bossController.BossParts) 
+                 s.color = Color.gray;
             bossController.BossRB.velocity = Vector2.left*bossController.Facing*3.5f; //slight bounce back to stop player from getting pinned
             yield return new WaitForSeconds(0.3f); //yes it looks a bit awkward, but I think better than getting stuck
             bossController.BossRB.velocity = Vector2.zero;
             bossController.TR.emitting=false;
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
-            bossController.BossSprite.color = Color.magenta;
+            foreach (SpriteRenderer s in bossController.BossParts) 
+                s.color = Color.magenta;
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.Animating = false;  //update animating to match charging

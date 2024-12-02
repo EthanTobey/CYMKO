@@ -18,9 +18,12 @@ public class FlyingBombController : MonoBehaviour {
     private bool playerHit = false;
     private SpriteRenderer explosionSprite;
 
+    [SerializeField] private AudioClip boss3BombDrop, boss3BombExplosion, boss3BombCrack;
+
 
     //initialize the bomb in basic state (drop straight down)
     public void InitializeDroppedBomb(float speed, int damage, float radius, ColorStates color, float duration)  {
+        //SFXManager.instance.playSoundFXClip(boss3BombDrop, _launchPos, 1.0f);
         _speed = speed;
         _damage = damage;
         _explosionRadius = radius;
@@ -125,7 +128,8 @@ public class FlyingBombController : MonoBehaviour {
         }
 
         //show explosion and despawn the bomb object
-        StartCoroutine(ShowExplosion());        
+        StartCoroutine(ShowExplosion());
+        
     }
 
     //coroutine to show explosion sprite for a moment & then despawn bomb
@@ -137,6 +141,7 @@ public class FlyingBombController : MonoBehaviour {
             yield return new WaitForSeconds(_duration); //only delays if player not hit directly
 
         explosionSprite.enabled = true;  //show the explosion
+        SFXManager.instance.playSoundFXClip(boss3BombExplosion, _launchPos, 1.0f);
         yield return new WaitForSeconds(0.15f);
         Destroy(gameObject);  //despawn the bomb
     }

@@ -63,9 +63,39 @@ MonoBehaviour:
   - m_Name: Attack
     m_Hash: 7088141
     m_CategoryList: []
-    m_OverrideEntries: []
+    m_OverrideEntries:
+    - m_Name: New Label
+      m_Hash: 259326342
+      m_Sprite: {fileID: 21300000, guid: 94b41a60d63cb56459dfee47029c29e4, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: 5053746e18bb8584a808729790b0f1e6, type: 3}
+    - m_Name: New Label_0
+      m_Hash: 16589798
+      m_Sprite: {fileID: 21300000, guid: f68954a73d5d1d548a27f139b1ec9d9f, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: f904a56d98b8ff54fa786f400d60a195, type: 3}
+    - m_Name: New Label_1
+      m_Hash: 939135856
+      m_Sprite: {fileID: 21300000, guid: a6fdf5f7bd2c67f429b04198834c8ea5, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: 9df47d84018410847b460dbbdc9e861c, type: 3}
+    - m_Name: New Label_2
+      m_Hash: 787694282
+      m_Sprite: {fileID: 21300000, guid: 17fc6905f3ad32841ba16fea17eb5e60, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: 95e5bb39dac747c42bd4b9fc9a944e60, type: 3}
+    - m_Name: New Label_3
+      m_Hash: 435450460
+      m_Sprite: {fileID: 21300000, guid: ce453873ecfb2bb468ad2eb9c7c8a815, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: e084f5b5718187645a1d4a48cd54c20d, type: 3}
+    - m_Name: New Label_4
+      m_Hash: 126937087
+      m_Sprite: {fileID: 21300000, guid: 1ca3bc98b6d2b284791e41959ab3ed69, type: 3}
+      m_FromMain: 1
+      m_SpriteOverride: {fileID: 21300000, guid: 0b6c3667ceec6de4a8ffea15828448e8, type: 3}
     m_FromMain: 1
-    m_EntryOverrideCount: 0
+    m_EntryOverrideCount: 6
   m_PrimaryLibraryGUID: 216e5497a43d153429290c88f5b4caac
-  m_ModificationHash: 638678984030629640
+  m_ModificationHash: 638685955331897430
   m_Version: 1

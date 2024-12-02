@@ -106,7 +106,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
         if (_frameInput.JumpDown) {
             if (_jumpSFX != null)
-                SFXManager.instance.playSoundFXClip(_jumpSFX, transform, 0.5f);
+                SFXManager.instance.playSoundFXClip(_jumpSFX, _col.bounds.min + Vector3.right*_col.bounds.extents.x, 0.5f);
             _jumpToConsume = true;
             _timeJumpWasPressed = _time;
         }
@@ -163,8 +163,8 @@ public class PlayerController : MonoBehaviour, IPlayerController
                 }
             }
 
-        //if (_frameInput.color)
-        //    _color.colorAttack(_frameInput.Move);
+        if (_color.Starting)
+            _color.Starting = false;
     }
 
     // Method to get the next enum value, wrapping around if needed
@@ -202,7 +202,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     #region Collisions
     
     private float _frameLeftGrounded = float.MinValue;
-    private bool _grounded;
+    private bool _grounded = true;
 
     //checks for collisions between player and environment
     private void CheckCollisions()
@@ -225,7 +225,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
             _endedJumpEarly = false;
             GroundedChanged?.Invoke(true, Mathf.Abs(_frameVelocity.y));
             if (_landingSFX != null)
-                SFXManager.instance.playSoundFXClip(_landingSFX, transform, 0.5f);
+                SFXManager.instance.playSoundFXClip(_landingSFX, _col.bounds.min + Vector3.right*_col.bounds.extents.x, 0.5f);
         }
         // Left the Ground
         else if (_grounded && !groundHit)

@@ -330,7 +330,7 @@ PrefabInstance:
       objectReference: {fileID: 859633887}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.2599998
+      value: -3.265297
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -353,22 +353,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
-      propertyPath: Level
-      value: 
-      objectReference: {fileID: 241858241}
-    - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
-      propertyPath: levelNum
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
-      propertyPath: _colorsToShow
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
-      propertyPath: _customColors
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 4755734119881266121, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: m_LocalPosition.x
       value: -10.11
@@ -10118,9 +10102,33 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 54943315527212187, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
-      propertyPath: m_Volume
-      value: 0.459
+      propertyPath: Loop
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 54943315527212187, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: m_Volume
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 54943315527212187, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: m_audioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: dbcc59ed9f68cc34482be4252e297605, type: 3}
+    - target: {fileID: 379768688666450197, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: boss1Bite
+      value: 
+      objectReference: {fileID: 8300000, guid: 7f9816e1209987343aba7e88dbec55c9, type: 3}
+    - target: {fileID: 379768688666450197, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: boss1Dash
+      value: 
+      objectReference: {fileID: 8300000, guid: b88552d93cfe6124b84c0a9d46e43017, type: 3}
+    - target: {fileID: 379768688666450197, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: boss1Slam
+      value: 
+      objectReference: {fileID: 8300000, guid: 5e528626f99317a4b8c2152581930bb2, type: 3}
+    - target: {fileID: 379768688666450197, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
+      propertyPath: boss1Crash
+      value: 
+      objectReference: {fileID: 8300000, guid: 91e93696e6681b24b80f2e658b7bad75, type: 3}
     - target: {fileID: 3409761754448223121, guid: ec9bf7976896d364bb74b6715bc77af1, type: 3}
       propertyPath: _player
       value: 

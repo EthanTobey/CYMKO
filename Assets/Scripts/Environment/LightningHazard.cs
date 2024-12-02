@@ -64,7 +64,7 @@ public class LightningStrike : MonoBehaviour
     {
 
         GameObject indicator = Instantiate(lightningIndicator, strikePosition, Quaternion.identity);
-        SFXManager.instance.playSoundFXClip(_warningSFX, transform, 0.6f);
+        SFXManager.instance.playSoundFXClip(_warningSFX, transform.position, 0.6f);
 
         Destroy(indicator, warningDuration);
 
@@ -88,7 +88,7 @@ public class LightningStrike : MonoBehaviour
          */
 
         GameObject lightningStrike = Instantiate(lightningEffect, targetStrikePosition, Quaternion.identity);
-        SFXManager.instance.playSoundFXClip(_strikesound, transform, 0.6f);
+        SFXManager.instance.playSoundFXClip(_strikesound, transform.position, 0.6f);
         Destroy(lightningStrike, strikeEffectDuration);
 
         //check if player is within strike radius

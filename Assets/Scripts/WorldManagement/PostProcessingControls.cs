@@ -6,14 +6,20 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
 public class PostProcessingControls : MonoBehaviour {
-     private ColorAdjustments ca;
+
+    private ColorAdjustments ca;
+    private float sat;
+
+    public void Load() {
+        Volume vol = FindObjectOfType<Volume>();
+        vol.profile.TryGet(out ca);
+        sat = PlayerPrefs.GetFloat("Saturation", 1);
+        ca.saturation.value = sat;
+    }
 
     // Start is called before the first frame update
     void Start() {
-        Volume vol = FindObjectOfType<Volume>();
-        vol.profile.TryGet(out ca);
-        float sat = PlayerPrefs.GetFloat("Saturation", 1);
-        ca.saturation.value = sat;
+        Load();
 
         transform.Find("Saturation").GetComponent<Slider>().value = sat;
     }

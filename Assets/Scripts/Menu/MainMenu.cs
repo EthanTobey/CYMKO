@@ -17,6 +17,8 @@ public class MainMenu : PauseMenu {
         //reset audio on game start
         if (!StaticGameState.gameStarted){
             StaticGameState.ResetAudio();
+            FindObjectOfType<PostProcessingControls>(true).Load();
+            FindObjectOfType<AudioControls>(true).Load();
             ResetKeybindings();
             cycleDropReset();
             controlSchemeReset();

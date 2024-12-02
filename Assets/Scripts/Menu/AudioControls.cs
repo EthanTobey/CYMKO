@@ -7,19 +7,26 @@ using UnityEngine.UI;
 public class AudioControls : MonoBehaviour {
 
     [SerializeField] private AudioMixer mixer;
+    private float master;
+    private float music;
+    private float sfx;
 
-    private void Start() { //read all volumes from player prefs
-        float master = PlayerPrefs.GetFloat("MasterVol", 1);
-        transform.Find("Master").GetComponent<Slider>().value = master;
+    public void Load() {
+        master = PlayerPrefs.GetFloat("MasterVol", 1);
         mixer.SetFloat("MasterVol", master == 0 ? -80 : Mathf.Log10(master) * 20); //Audio operates on dB scale
 
-        float music = PlayerPrefs.GetFloat("MusicVol", 1);
-        transform.Find("Music").GetComponent<Slider>().value = music;
-        mixer.SetFloat("MusicVol", music == 0 ? -80 : Mathf.Log10(music)*20);
+        music = PlayerPrefs.GetFloat("MusicVol", 1);
+        mixer.SetFloat("MusicVol", music == 0 ? -80 : Mathf.Log10(music) * 20);
 
-        float sfx = PlayerPrefs.GetFloat("SFXVol", 1);
+        sfx = PlayerPrefs.GetFloat("SFXVol", 1);
+        mixer.SetFloat("SFXVol", sfx == 0 ? -80 : Mathf.Log10(sfx) * 20);
+    }
+
+    private void Start() { //read all volumes from player prefs
+        Load();
+        transform.Find("Master").GetComponent<Slider>().value = master;
+        transform.Find("Music").GetComponent<Slider>().value = music;
         transform.Find("SFX").GetComponent<Slider>().value = sfx;
-        mixer.SetFloat("SFXVol", sfx == 0 ? -80 : Mathf.Log10(sfx)*20);
     }
 
     public void SetMasterVol(float vol) {

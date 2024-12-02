@@ -11,7 +11,7 @@ namespace Boss4SequenceManager {
 
         [SerializeField] private AudioClip beamSFX, bombDrop, slashSFX, chargeSFX, summonSFX;
         // damage event trigger for debugging
-        void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
+        // void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
         #region Action Nodes
 

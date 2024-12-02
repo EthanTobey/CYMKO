@@ -14,7 +14,7 @@ namespace Boss3SequenceManager {
         private bool swoopFXPlayed = false;
 
         private bool assessingOnBackCoroutine = false;  //avoid calling coroutine more than once at same time
-        void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
+        // void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
         #region Action Nodes
 

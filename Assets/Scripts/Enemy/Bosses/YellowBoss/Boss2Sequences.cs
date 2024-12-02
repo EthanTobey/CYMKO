@@ -16,7 +16,7 @@ namespace Boss2SequenceManager
         [SerializeField] private AudioClip boss2Dash, boss2Bite, boss2Spit, boss2tailWhip, boss2Crash;
 
         // damage event trigger for debugging
-        void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
+        // void Update() { if (Input.GetKeyDown(KeyCode.B)) GetComponent<EnemyHealth>().takeDamage(20); }
 
         #region Action Nodes
 

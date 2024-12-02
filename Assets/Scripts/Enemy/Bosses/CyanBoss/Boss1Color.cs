@@ -19,10 +19,10 @@ namespace Boss1ColorState
             currentColor = ColorStates.cyan; //defines boss as cyan
         }
         
-        void Update() {
-            if (Input.GetKeyDown(KeyCode.B)) //temporary cheat kill for boss
-                GetComponent<EnemyHealth>().takeDamage(20);
-        }
+        // void Update() {
+        //     if (Input.GetKeyDown(KeyCode.B)) //temporary cheat kill for boss
+        //         GetComponent<EnemyHealth>().takeDamage(20);
+        // }
 
         #region ActionNodes
 

@@ -26,7 +26,6 @@ public class Boss1Controller : AbstractBossController {
     #endregion
 
     # region Accessors
-    public Vector2 HeadPosition { get { return _attackPosition ; } }
     public Vector2 TailPosition { get { return _tailPosition ; } }
     public Vector2 BossTopPosition { get { return _backTopPosition ; } }
     public ScriptableBoss1AttackStats AttackStats { get { return _attackStats; } }

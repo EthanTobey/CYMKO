@@ -61,7 +61,7 @@ MonoBehaviour:
   beakStopTime: 1
   maxBombHeight: 10
   minBombHeight: 1
-  bombHorizError: 0.5
+  bombHorizError: 1
   maxAltitude: 4
   minGroundTime: 2
   maxGroundTime: 6

@@ -539,7 +539,7 @@ namespace Boss3SequenceManager {
 
             yield return new WaitForSeconds(bossController.AttackStats.stunDuration - 0.3f); //remaining stun time
             foreach (SpriteRenderer s in bossController.BossParts) 
-                s.color = Color.magenta;
+                s.color = Color.white;
             bossController.NewCharge = false;
             bossController.Charging = false;
             bossController.Animating = false;  //update animating to match charging

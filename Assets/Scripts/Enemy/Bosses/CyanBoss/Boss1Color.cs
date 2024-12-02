@@ -76,7 +76,7 @@ namespace Boss1ColorState
             }
 
             public void CompleteExecution() { 
-                RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.slamRange, Vector2.down, 1, bossController.AttackStats.playerLayer);
+                RaycastHit2D hit = Physics2D.CircleCast(bossController.AttackPosition, bossController.AttackStats.slamRange, Vector2.down, 1, bossController.AttackStats.playerLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     PlayerHealth.takeDamage(bossController.AttackStats.slamDamage);
@@ -144,9 +144,9 @@ namespace Boss1ColorState
             public PlayerOnBackCondition(Boss1Controller bossController) : base(boss => boss.GetComponent<PlayerOnBackCondition>().Execute(bossController)) {}
 
             public override bool Execute(Boss1Controller bossController) {
-                bool betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||  
-                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
-                bool onBackLevel = bossController.PlayerPosition.y > bossController.HeadPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
+                bool betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.AttackPosition.x) ||  
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.AttackPosition.x));
+                bool onBackLevel = bossController.PlayerPosition.y > bossController.AttackPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
 
                 bool alreadyAssessingOnBack = bossController.GetComponent<Boss1Color>().assessingOnBackCoroutine;
 
@@ -178,13 +178,14 @@ namespace Boss1ColorState
             public override bool Execute(Boss1Controller bossController) 
             {
                 // boss 2D position + relative horizontal position of the player
-                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.AttackPosition.x;
+                float horizontalPlayerDistance = bossController.PlayerPosition.x - bossController.transform.position.x;
+                bool inHorizontalPursuitRange = Math.Abs(bossController.PlayerPosition.x - bossController.AttackPosition.x) > bossController.AttackStats.biteRange && Math.Abs(horizontalPlayerDistance) > bossController.AttackStats.biteRange;
 
-                if(Math.Abs(horizontalPlayerDistance) > bossController.AttackStats.biteRange) { //tolerance to prevent over-pursuing
+                if (inHorizontalPursuitRange) { //tolerance to prevent over-pursuing
                     if (!bossController.BossAnimator.GetCurrentAnimatorStateInfo(0).IsName("Boss1Run")) //don't set trigger if already walking
                         bossController.BossAnimator.SetTrigger("Pursue");
                     // calculates a new position for the boss and applies a vector to the RB
-                    Vector2 direction = new Vector2(horizontalPlayerDistance,0).normalized;
+                    Vector2 direction = new Vector2(horizontalPlayerDistance, 0).normalized;
                     bossController.BossRB.velocity = direction * bossController.AttackStats.pursuitSpeed;
 
                     if(direction.x != bossController.Facing) { // if the player has moved behind the boss
@@ -249,7 +250,7 @@ namespace Boss1ColorState
 
             SFXManager.instance.playSoundFXClip(boss1Bite, bossController.AttackPosition, 1.0f);
 
-            RaycastHit2D hit = Physics2D.CircleCast(bossController.HeadPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
+            RaycastHit2D hit = Physics2D.CircleCast(bossController.AttackPosition, bossController.AttackStats.biteRange, Vector2.right, 0f, bossController.AttackStats.playerLayer);
                 if(hit.collider != null && hit.collider.tag == "Player") {
                     PlayerHealth PlayerHealth = hit.collider.GetComponent<PlayerHealth>();
                     if(PlayerHealth != null)
@@ -335,15 +336,15 @@ namespace Boss1ColorState
 
             float endTime = Time.time + bossController.AttackStats.backStandTimer;
 
-            bool betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||  
-                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
-            bool onBackLevel = bossController.PlayerPosition.y > bossController.HeadPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
+            bool betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.AttackPosition.x) ||  
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.AttackPosition.x));
+            bool onBackLevel = bossController.PlayerPosition.y > bossController.AttackPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
 
             while (Time.time < endTime && betweenHeadAndTail && onBackLevel) {
                 //update booleans
-                betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.HeadPosition.x) ||  
-                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.HeadPosition.x));
-                onBackLevel = bossController.PlayerPosition.y > bossController.HeadPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
+                betweenHeadAndTail = ((bossController.PlayerPosition.x >= bossController.TailPosition.x && bossController.PlayerPosition.x <= bossController.AttackPosition.x) ||  
+                                        (bossController.PlayerPosition.x <= bossController.TailPosition.x && bossController.PlayerPosition.x >= bossController.AttackPosition.x));
+                onBackLevel = bossController.PlayerPosition.y > bossController.AttackPosition.y && bossController.PlayerPosition.y < bossController.BossTopPosition.y;
                 yield return null;
             }
 

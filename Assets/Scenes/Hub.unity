@@ -39242,7 +39242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e36a04cd42e31a1409f4727000fae49d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneID: ScientistBossRoom
+  sceneID: FinalBossRoom
 --- !u!50 &1414441498
 Rigidbody2D:
   serializedVersion: 4
@@ -40291,7 +40291,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.1356015
+      value: -5.1327815
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y

@@ -36,6 +36,8 @@ public class ScriptablePlayerAttackStats : ScriptableObject
     public GameObject projectilePrefab;
     [Tooltip("Amount of ink/stamina used per projectile")]
     public int projectileInk = 1;
+    [Tooltip("How long before player can shoot again")]
+    public float shootCooldown = 0.5f;
 
     [Header("AOE")]
     [Tooltip("The radius of the AOE attack")]

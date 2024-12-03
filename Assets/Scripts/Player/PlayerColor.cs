@@ -26,6 +26,7 @@ public class PlayerColor : AbstractColorState {
     [SerializeField] private TrailRenderer tr; // trail renderer to visualize dash mechanic
     private bool _canDash = true;
     private bool _dashing = false;
+    private bool _canShoot = true;
     private Vector2 _dashingDir;
     //end dashing variables
 
@@ -99,7 +100,7 @@ public class PlayerColor : AbstractColorState {
                 break;
 
             case ColorStates.yellow:
-                if (ink >= _atkStats.projectileInk) {
+                if (ink >= _atkStats.projectileInk && _canShoot) {
                     PerformYellowAttack(AimingUp); //projectile
                     _health.setStamina(ink - _atkStats.projectileInk);
                 }
@@ -136,25 +137,30 @@ public class PlayerColor : AbstractColorState {
     }
 
     public void PerformYellowAttack(bool ShootUp) {
-        Vector2 shootDir; // vector to aim the projectile
-        string triggerKey; //corresponding trigger for animator call
-        if (ShootUp) {
-            shootDir = Vector2.up*_col.size.y/2; //shoot up if player is aiming up
-            triggerKey = "ProjUp";
-        } else {
-            shootDir = new Vector2(transform.localScale.x*_col.size.x/2, 0);  //shoot in horizontal direction player is facing if not aiming up
-            triggerKey = "ProjFwd";
+        if (_canShoot) {
+            _canShoot = false;  //start shoot cooldown
+            StartCoroutine(ShootCooldown());
+
+            Vector2 shootDir; // vector to aim the projectile
+            string triggerKey; //corresponding trigger for animator call
+            if (ShootUp) {
+                shootDir = Vector2.up*_col.size.y/2; //shoot up if player is aiming up
+                triggerKey = "ProjUp";
+            } else {
+                shootDir = new Vector2(transform.localScale.x*_col.size.x/2, 0);  //shoot in horizontal direction player is facing if not aiming up
+                triggerKey = "ProjFwd";
+            }
+            _anim.SetTrigger(triggerKey);
+            StartCoroutine(ClearProjectile(triggerKey));
+            GameObject projectile = Instantiate(_atkStats.projectilePrefab, transform.position, Quaternion.identity);
+            PlayerProjectileController bulletController = projectile.GetComponent<PlayerProjectileController>();
+
+            if (bulletController != null)
+                bulletController.Initialize(shootDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
+
+            if (_projSFX != null)
+                SFXManager.instance.playSoundFXClip(_projSFX, (Vector2)transform.position + shootDir, 0.6f);
         }
-        _anim.SetTrigger(triggerKey);
-        StartCoroutine(ClearProjectile(triggerKey));
-        GameObject projectile = Instantiate(_atkStats.projectilePrefab, transform.position, Quaternion.identity);
-        PlayerProjectileController bulletController = projectile.GetComponent<PlayerProjectileController>();
-
-        if (bulletController != null)
-            bulletController.Initialize(shootDir, _atkStats.projectileSpeed, _atkStats.damage[(int)currentColor]);
-
-        if (_projSFX != null)
-            SFXManager.instance.playSoundFXClip(_projSFX, (Vector2)transform.position + shootDir, 0.6f);
     }
     private IEnumerator ClearProjectile(string triggerKey) { // covers firing a projectile in the air where no animation plays
         yield return null;
@@ -178,6 +184,11 @@ public class PlayerColor : AbstractColorState {
             yield return new WaitForSeconds(_atkStats.dashingCooldown);    //enable cool down
             _canDash = true;                                            // set candash to true after cooldown finish
         }
+    }
+
+    private IEnumerator ShootCooldown() {
+        yield return new WaitForSeconds(_atkStats.shootCooldown);
+        _canShoot = true;
     }
 
     //helper method to disable or re-enable collisions with enemies

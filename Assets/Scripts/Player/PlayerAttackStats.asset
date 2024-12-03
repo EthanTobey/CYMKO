@@ -26,5 +26,6 @@ MonoBehaviour:
   projectileSpeed: 14
   projectilePrefab: {fileID: 8874404444765057285, guid: 0273a82507e782248bb592c5e6ebf7c0, type: 3}
   projectileInk: 1
+  shootCooldown: 0.4
   aoeRadius: 2.5
   AOEInk: 4

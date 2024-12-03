@@ -214,6 +214,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1839019118166506513, guid: 50d458dc0ecdc5c4cb71856685ad486d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 28.000061
+      objectReference: {fileID: 0}
+    - target: {fileID: 2967551542281553760, guid: 50d458dc0ecdc5c4cb71856685ad486d, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 33.00006
+      objectReference: {fileID: 0}
     - target: {fileID: 3413589701853624386, guid: 50d458dc0ecdc5c4cb71856685ad486d, type: 3}
       propertyPath: m_Name
       value: PauseMenu
@@ -636,7 +644,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 938637367388012375, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: sceneID
-      value: Hub
+      value: GameFinished
       objectReference: {fileID: 0}
     - target: {fileID: 2154198101394737666, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b

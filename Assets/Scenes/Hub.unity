@@ -767,7 +767,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: TrainingDummy (1)
+      value: MagentaAbilityTrainingDummy1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7530,7 +7530,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: YellowAbilityTrainingDummy1
+      value: YellowAbilityTrainingDummyY1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7786,7 +7786,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: TrainingDummy
+      value: MagentaAbilityTrainingDummyM1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12754,6 +12754,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1793483639}
     m_Modifications:
+    - target: {fileID: -7334331825089067290, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
+      propertyPath: _color
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1270138262618197062, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -13.280005
@@ -12796,7 +12800,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: CyanAbilityTrainingDummy1 (2)
+      value: CyanAbilityTrainingDummyC2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -13554,7 +13558,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: CyanAbilityTrainingDummy1 (1)
+      value: CyanAbilityTrainingDummyC1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14188,7 +14192,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: YellowAbilityTrainingDummy3
+      value: YellowAbilityTrainingDummy2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -14617,7 +14621,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: YellowAbilityTrainingDummy3 (1)
+      value: YellowAbilityTrainingDummyY3
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25199,7 +25203,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: YellowAbilityTrainingDummy2
+      value: YellowAbilityTrainingDummy1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25615,7 +25619,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: YellowAbilityTrainingDummy3 (2)
+      value: YellowAbilityTrainingDummyC1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -26190,10 +26194,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1793483639}
     m_Modifications:
-    - target: {fileID: -7334331825089067290, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
-      propertyPath: _color
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 1270138262618197062, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.1036339
@@ -39203,7 +39203,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: YellowAbilityTrainingDummy2 (1)
+      value: YellowAbilityTrainingDummyY2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -39710,7 +39710,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3603344846782234235, guid: 8adf585dd27c2954389f555e901d804b, type: 3}
       propertyPath: m_Name
-      value: TrainingDummy (2)
+      value: MagentaAbilityTrainingDummyM2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -54283,8 +54283,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Bet you only hurt one of them, huh?  For the duration that you are of
-        a certain color, no attacks of that color can damage you. The only exception
+      value: Bet it didn't do anything, huh?  For the duration that you are of a
+        certain color, no attacks of that color can damage you. The only exception
         is the default white form, where all colors can damage you.
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}

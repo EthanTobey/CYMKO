@@ -2,8 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class MovingPoster : MonoBehaviour
-{
+public class MovingPoster : MonoBehaviour {
 
     [SerializeField] private Material grayMat;
     [SerializeField] private Material cyanMat;
@@ -14,11 +13,6 @@ public class MovingPoster : MonoBehaviour
     [SerializeField] private GameObject cyanCartridge;
     [SerializeField] private GameObject yellowCartridge;
     [SerializeField] private GameObject magentaCartridge;
-    
-    [SerializeField] private GameObject cyanPortal;
-    [SerializeField] private GameObject yellowPortal;
-    [SerializeField] private GameObject magentaPortal;
-    [SerializeField] private GameObject blackPortal;
 
     public float speedX = 0.1f;
     public float speedY = 0;
@@ -28,39 +22,25 @@ public class MovingPoster : MonoBehaviour
     private Renderer rendererMat;
 
     // Start is called before the first frame update
-    void Start()
-    {
+    void Start() {
         rendererMat = this.GetComponent<Renderer>();
         
         blackCartridge.SetActive(true);
         cyanCartridge.SetActive(false);
         yellowCartridge.SetActive(false);
         magentaCartridge.SetActive(false);
-
-        cyanPortal.SetActive(true);
-        yellowPortal.SetActive(false);
-        magentaPortal.SetActive(false);
-        blackPortal.SetActive(false);
         
         if (StaticGameState.colorsUnlocked < 1){
             rendererMat.material = grayMat;
-            cyanPortal.SetActive(true);
 
         } else if (StaticGameState.colorsUnlocked < 2){
             cyanCartridge.SetActive(true);
-
-            cyanPortal.SetActive(true);
-            yellowPortal.SetActive(true);
 
             rendererMat.material = cyanMat;
 
         } else if (StaticGameState.colorsUnlocked < 3){
             cyanCartridge.SetActive(true);
             yellowCartridge.SetActive(true);
-
-            cyanPortal.SetActive(true);
-            yellowPortal.SetActive(true);
-            magentaPortal.SetActive(true);
 
             rendererMat.material = yellowMat;
             
@@ -69,20 +49,10 @@ public class MovingPoster : MonoBehaviour
             yellowCartridge.SetActive(true);
             magentaCartridge.SetActive(true);
 
-            cyanPortal.SetActive(true);
-            yellowPortal.SetActive(true);
-            magentaPortal.SetActive(true);
-            blackPortal.SetActive(true);
-
             rendererMat.material = magentaMat;
         }
 
         StartCoroutine(MovePosterTexture());
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
     }
 
     private IEnumerator MovePosterTexture(){

@@ -30,7 +30,7 @@ public class DisplayPopup : MonoBehaviour {
 
 
     void Start() {
-        if (_levelsToDisplay[StaticGameState.colorsUnlocked]) {
+        if (_levelsToDisplay[StaticGameState.bossesBeaten]) {
             _popupText = _popup.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
             _popup.SetActive(false); //make sure it is inactive
             _closing = false;
@@ -51,10 +51,10 @@ public class DisplayPopup : MonoBehaviour {
 
     private void OnTriggerEnter2D(Collider2D collision) {
         _closing = false;
-        if (_levelsToDisplay[StaticGameState.colorsUnlocked]) {
+        if (_levelsToDisplay[StaticGameState.bossesBeaten]) {
             int index = 0;
             if (_dynamicLevel)
-                index = _displayedLevels[StaticGameState.colorsUnlocked];
+                index = _displayedLevels[StaticGameState.bossesBeaten];
             fillKeyNames(index);
             _popupText.text = _curText;
             _popup.SetActive(true);

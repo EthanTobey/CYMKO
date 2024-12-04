@@ -25,17 +25,17 @@ public class Portal : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other) {
         if(sceneID == "LevelOne"){
-            if(StaticGameState.getBossRoomUnlocked(1) && StaticGameState.colorsUnlocked < 1) { //if boss unlocked but not defeated
+            if(StaticGameState.getBossRoomOpen(1)) { //if boss unlocked but not defeated
                 sceneID = "CyanBossRoom";
             } 
 
         } else if (sceneID == "LevelTwo"){
-            if(StaticGameState.getBossRoomUnlocked(2) && StaticGameState.colorsUnlocked < 2) {
+            if(StaticGameState.getBossRoomOpen(2)) {
                 sceneID = "YellowBossRoom";
             } 
 
         } else if (sceneID == "LevelThree"){
-            if(StaticGameState.getBossRoomUnlocked(3) && StaticGameState.colorsUnlocked < 3) {
+            if(StaticGameState.getBossRoomOpen(3)) {
                 sceneID = "MagentaBossRoom";
             } 
             

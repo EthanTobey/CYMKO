@@ -57,8 +57,11 @@ public class WorldManager : MonoBehaviour {
 
 
     public void beatLevel(int level) {
-        _playerColor.colorsUnlocked = level;
-        StaticGameState.colorsUnlocked = level;
+        StaticGameState.bossesBeaten = level;
+        if (level < 4) {
+            _playerColor.colorsUnlocked = level;
+            StaticGameState.colorsUnlocked = level;
+        }
     }
 
     private void OnTriggerEnter2D(Collider2D other) {

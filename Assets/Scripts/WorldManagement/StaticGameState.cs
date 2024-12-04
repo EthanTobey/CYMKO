@@ -20,11 +20,9 @@ public static class StaticGameState {
     public static int colorsUnlocked = 0;
 
 
-    // BOSS ROOM BOOLS
-    public static bool bossRoomUnlockedC = false;
-    public static bool bossRoomUnlockedY = false;
-    public static bool bossRoomUnlockedM = false;
-    public static bool bossRoomUnlockedS = false;
+    // BOSS TRACKERS
+    public static int bossRoomUnlocked = 0;
+    public static int bossesBeaten = 0; //essentially colorUnlocked, but can go up to 4 without affecting any color switchers
 
 
     public static void UpdateGeneralAudio(float value){
@@ -35,33 +33,17 @@ public static class StaticGameState {
         StaticGameState.generalAudio = 1f;
     }
 
-    public static void resetPlayerStats(int maxHealth, int maxStamina){
+    public static void resetPlayerStats(int maxHealth, int maxStamina) {
         StaticGameState.playerHealth = maxHealth;
         StaticGameState.playerStamina = maxStamina;
     }
 
     // BOSS ROOM GETTERS AND SETTERS
-     public static void setBossRoomUnlocked(int sceneID){
-        if(sceneID == 5){
-            bossRoomUnlockedC = true;
-        } else if (sceneID == 6){
-            bossRoomUnlockedY = true;
-        } else if (sceneID == 7){
-            bossRoomUnlockedM = true;
-        } else {
-            bossRoomUnlockedS= true;
-        }
+    public static void setBossRoomUnlocked(int bossNum) {
+        bossRoomUnlocked = bossNum;
     }
 
-    public static bool getBossRoomUnlocked(int bossNum){
-        if(bossNum == 1){
-            return bossRoomUnlockedC;
-        } else if (bossNum == 2){
-            return bossRoomUnlockedY;
-        } else if (bossNum == 3){
-            return bossRoomUnlockedM;
-        } else {
-            return bossRoomUnlockedS;
-        }
+    public static bool getBossRoomOpen(int bossNum) {
+        return bossRoomUnlocked == bossNum && bossesBeaten < bossNum;
     }
 }

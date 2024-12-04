@@ -63,7 +63,8 @@ public class WorldManager : MonoBehaviour {
 
     private void OnTriggerEnter2D(Collider2D other) {
         AbstractHealth triggerHealth = other.GetComponent<AbstractHealth>();
-        if (triggerHealth != null)
+
+        if (triggerHealth != null && triggerHealth is not BossHealth)
             triggerHealth.Die();
     }
 }

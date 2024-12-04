@@ -55,12 +55,14 @@ public class PlayerColor : AbstractColorState {
         if(!_independentColor)
             colorsUnlocked = StaticGameState.colorsUnlocked;
         if ((int)color <= colorsUnlocked && (int)color >= 0) {
+            //play color switch SFX if we are not switching to the color we're currently on
+            if (_colorswitchingSFX != null && currentColor != color)
+                SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform.position, 0.6f);
+
             currentColor = color;
-            Debug.Log("Current color state: " + currentColor);
             _spriteLib.spriteLibraryAsset = _spriteLibraries[(int)currentColor];
         }
-        if (_colorswitchingSFX != null)
-            SFXManager.instance.playSoundFXClip(_colorswitchingSFX, transform.position, 0.6f);
+        
     }
 
     public void melee() {

@@ -577,8 +577,7 @@ namespace Boss4SequenceManager {
                 }
 
                 // if it hits a wall, reverese direction
-                if (Physics2D.Raycast(bossController.WeaponPosition, Vector2.right * bossController.Facing, 0.1f, bossController.AttackStats.obstacleLayer).collider) 
-                {
+                if (bossController.BossCol.IsTouchingLayers(LayerMask.GetMask("Viewable"))) { //checks collider for collision
                     bossController.Facing *= -1;
                     bossController.transform.localScale = new Vector2(bossController.Facing, 1);
                     bossController.BossRB.velocity = new Vector2(bossController.Facing * bossController.AttackStats.flightSpeed, 0);

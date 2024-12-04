@@ -78,7 +78,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
     }
 
     private void Update() {
-        if(_isDashing) //prevents player from executing any other input while animating
+        if(_isDashing || !_health.alive) //prevents player from executing any other input while animating
             return;
 
         _time += Time.deltaTime;
@@ -180,7 +180,10 @@ public class PlayerController : MonoBehaviour, IPlayerController
 
     //player movement update loop
     private void FixedUpdate() {
-        if(_isDashing) { //prevents player from executing any other input while dashing
+        if (!_health.alive) { 
+            _rb.velocity = Vector2.zero;
+            return;
+        } if(_isDashing) { //prevents player from executing any other input while dashing
             _frameVelocity.y = 0f; //prevents weird momentum persistance after dash when jumping
             return;
         }

@@ -105,8 +105,6 @@ public class PlayerController : MonoBehaviour, IPlayerController
         }
 
         if (_frameInput.JumpDown) {
-            if (_jumpSFX != null)
-                SFXManager.instance.playSoundFXClip(_jumpSFX, _col.bounds.min + Vector3.right*_col.bounds.extents.x, 0.5f);
             _jumpToConsume = true;
             _timeJumpWasPressed = _time;
         }
@@ -292,8 +290,9 @@ public class PlayerController : MonoBehaviour, IPlayerController
     }
 
     //a helper method for HandleJump to execute jump functionality
-    private void ExecuteJump()
-    {
+    private void ExecuteJump() {
+        if (_jumpSFX != null)
+            SFXManager.instance.playSoundFXClip(_jumpSFX, _col.bounds.min + Vector3.right * _col.bounds.extents.x, 0.5f);
         _endedJumpEarly = false;
         _timeJumpWasPressed = 0;
         _bufferedJumpUsable = false;

@@ -31583,10 +31583,6 @@ MonoBehaviour:
   cyanCartridge: {fileID: 919132148660889923}
   yellowCartridge: {fileID: 919132149471497365}
   magentaCartridge: {fileID: 919132148644141081}
-  cyanPortal: {fileID: 315425720}
-  yellowPortal: {fileID: 332425867}
-  magentaPortal: {fileID: 7121082}
-  blackPortal: {fileID: 1414441496}
   speedX: -0.8
   speedY: 0
   delay: 1.5
@@ -31870,9 +31866,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Practice attacking these training dummies with the [MeleeKey] key. Pause
-        the game with the ESC key to check out the full controls and even change
-        them any time.
+      value: Practice attacking these training dummies with the [MeleeKey] key. Real
+        enemies will sometimes even drop health pickups when you beat them!
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
@@ -53177,8 +53172,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Did you know that you can double jump? Try it out by pressing [JumpKey]
-        quickly.
+      value: 'Did you know that you can double jump?
+
+        Try it out by pressing
+        [JumpKey] twice quickly.'
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]

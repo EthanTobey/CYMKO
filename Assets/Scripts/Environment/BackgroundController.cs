@@ -19,7 +19,8 @@ public class BackgroundController : MonoBehaviour {
         _level = StaticGameState.colorsUnlocked - _level; //adjusts to index 0 for the first time backgrounds need to update and increments accordingly
         if ( _backgrounds != null && _backgrounds.Length >= _level+1 && _level >= 0) {
             foreach (SpriteRenderer s in GetComponentsInChildren<SpriteRenderer>())
-                s.sprite = _backgrounds[_level];
+                if(!s.name.Contains("Sun")) //just for level three sun to move with bg but not get replaced
+                    s.sprite = _backgrounds[_level];
         }
     }
 

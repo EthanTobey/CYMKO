@@ -1025,7 +1025,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _level: 1
-  _backgrounds: []
+  _backgrounds:
+  - {fileID: 21300000, guid: e87fd619ca834f84ca9c679ee1ed4726, type: 3}
+  - {fileID: 21300000, guid: 1321419182537174fbabcb8571e34b5e, type: 3}
+  - {fileID: 21300000, guid: 1321419182537174fbabcb8571e34b5e, type: 3}
 --- !u!1001 &613459543
 PrefabInstance:
   m_ObjectHideFlags: 0

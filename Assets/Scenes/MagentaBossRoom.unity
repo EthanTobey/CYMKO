@@ -1394,6 +1394,10 @@ PrefabInstance:
       value: TestMagentaBoss
       objectReference: {fileID: 0}
     - target: {fileID: 8488282118171751567, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
+      propertyPath: Loop
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488282118171751567, guid: 137580def265e0e45a4d8c7a00110630, type: 3}
       propertyPath: m_Volume
       value: 0.2
       objectReference: {fileID: 0}

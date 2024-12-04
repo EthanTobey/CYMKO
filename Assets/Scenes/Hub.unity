@@ -13181,7 +13181,8 @@ PrefabInstance:
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
       value: Congratulations, you've collected all the cartridges! Try out your new
-        special attack by switching your color to magenta and pressing [ColorKey].
+        Magenta special attack by switching your color to magenta with [MagentaKey]
+        and pressing [ColorKey].
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
@@ -38605,7 +38606,7 @@ PrefabInstance:
       objectReference: {fileID: 718979903}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.size
-      value: 2
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
@@ -38615,18 +38616,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
-      value: WOW!!! Congratulations on beating the game! You can now wander the levels
-        and see the world as it was meant to be -- in full color! Thanks for playing
+      value: Congratulations, you retrieved the Cyan Cartridge! Check out the new
+        tutorial section to the left to learn about your new ability.
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[2]
-      value: WOW!!! Congratulations on beating the game! You can now wander the levels
-        and see the world as it was meant to be -- in full color! Thanks for playing
+      value: Congratulations, you retrieved the Yellow Cartridge! Check out the new
+        tutorial section to the left to learn about your new ability.
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[3]
-      value: WOW!!! Congratulations on beating the game! You can now wander the levels
-        and see the world as it was meant to be -- in full color! Thanks for playing
+      value: Congratulations, you retrieved the Magenta Cartridge! Check out the
+        new tutorial section to the left to learn about your new ability.
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[4]
@@ -38643,15 +38644,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _levelsToDisplay.Array.data[1]
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _levelsToDisplay.Array.data[2]
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _levelsToDisplay.Array.data[3]
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _levelsToDisplay.Array.data[4]
@@ -40737,9 +40738,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Well done, only one more of those big bad bosses to go! Remember to
-        try out your new projectile attack - switch your color to yellow and press
-        [ColorKey]. You can even fire upwards by pressing the up arrow while firing!
+      value: You've now unlocked the Yellow color ability! To try out your new projectile
+        attack, switch your color to yellow by pressing [YellowKey], and press [ColorKey].
+        You can even fire upwards by pressing the up arrow while firing!
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
@@ -54403,10 +54404,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: 'You can now switch your color to cyan and then perform a dash attack
-        with the Special Attack Key, [ColorKey]. While dashing, no enemy will be
-        able to hurt you! To see and change how you switch colors, pause with ESC
-        and check out the Controls menu. '
+      value: 'You can now switch your color to cyan by pressing [CyanKey] and then
+        perform a dash attack with the Special Attack Key, [ColorKey]. While dashing,
+        no enemy will be able to hurt you! To see and change how you switch colors,
+        pause with ESC and check out the Controls menu. '
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]

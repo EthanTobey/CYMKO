@@ -56,8 +56,7 @@ public class DisplayPopup : MonoBehaviour {
             if (_dynamicLevel)
                 index = _displayedLevels[StaticGameState.colorsUnlocked];
             fillKeyNames(index);
-            _popupText.text = _textOptions[index];
-            _curText = _popupText.text;
+            _popupText.text = _curText;
             _popup.SetActive(true);
         }
     }
@@ -79,17 +78,20 @@ public class DisplayPopup : MonoBehaviour {
         bool filling = false;
         int bindingStart = 0;
         int bindingLength = 0;
-        for (int j=0; j< _textOptions[index].Length; j++) {
-            if (_textOptions[index][j] == '[') {
+        _curText = _textOptions[index];
+        for (int j=0; j < _curText.Length; j++) {
+            if (_curText[j] == '[') {
                 filling = true;
                 bindingStart = j + 1;
-            } else if (filling && _textOptions[index][j] == ']') {
+            } else if (filling && _curText[j] == ']') {
                 filling = false;
                 bindingLength = j - bindingStart;
-                string binding = _textOptions[index].Substring(bindingStart, bindingLength);
+                string binding = _curText.Substring(bindingStart, bindingLength);
                 if(_playerStats.GetType().GetField(binding) != null) {
                     KeyCode keyCode = (KeyCode)_playerStats.GetType().GetField(binding).GetValue(_playerStats);
-                    _textOptions[index] = _textOptions[index].Replace('[' + binding + ']', checkForSpecialKeys(keyCode, keyCode.ToString()).ToUpper());
+                    _curText = _curText.Replace('[' + binding + ']', checkForSpecialKeys(keyCode, keyCode.ToString()).ToUpper());
+                    j = bindingStart; //may create some extra work for longer keys, but for most single letter keys will pick up in proper place
+                    //technically even skips the next character still, but that should be a space anyway
                 }
             }
         }

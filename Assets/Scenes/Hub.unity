@@ -6491,10 +6491,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: 'Amazing! Careful though, being in a colored state consumes ink. You
-        can see your ink gauge on the top right of your screen. To turn back to white,
-        press [WhiteKey] (or cycle back if you selected that option). To change how
-        you switch colors, press ESC and check out the Controls menu. '
+      value: Amazing! Careful though, being in a colored state consumes ink. You
+        can see your ink gauge on the top left of your screen. To turn back to white,
+        press [WhiteKey] (or cycle back if you selected that option in the Controls
+        menu).
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
@@ -40739,8 +40739,7 @@ PrefabInstance:
       propertyPath: _textOptions.Array.data[0]
       value: Well done, only one more of those big bad bosses to go! Remember to
         try out your new projectile attack - switch your color to yellow and press
-        the Special Attack Key, [ColorKey]. You can even fire upwards by pressing
-        the up arrow while firing!
+        [ColorKey]. You can even fire upwards by pressing the up arrow while firing!
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
@@ -53169,11 +53168,11 @@ PrefabInstance:
       objectReference: {fileID: 718979903}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _dynamicLevel
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.size
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
@@ -53182,11 +53181,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
-      value: 'Congratulations on beating your first boss! You can now switch your
-        color to cyan and then perform a dash attack with the Special Attack key.
-        In this form you will also be immune to any cyan attacks that come your way!
-        Take care because melee attacks will still hurt though... To change how you
-        switch colors, press ESC and check out the Controls menu. '
+      value: Congratulations on beating your first boss! You have now unlocked the
+        training area for your cyan ability just ahead!
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[2]
@@ -53214,7 +53210,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _levelsToDisplay.Array.data[1]
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _levelsToDisplay.Array.data[2]
@@ -54283,9 +54279,9 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: Bet it didn't do anything, huh?  For the duration that you are of a
-        certain color, no attacks of that color can damage you. The only exception
-        is the default white form, where all colors can damage you.
+      value: Bet it didn't do anything, huh? You won't take damage from enemies of
+        the same color as you either. Keep in mind that white is not a color of the
+        CYMK model, so you'll be vulnerable to all attacks.
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]
@@ -54407,11 +54403,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[0]
-      value: 'Congratulations on beating your first boss! You can now switch your
-        color to cyan and then perform a dash attack with the Special Attack Key,
-        [ColorKey]. In this form you will also be immune to any cyan attacks that
-        come your way! To change how you switch colors, press ESC and check out the
-        Controls menu. '
+      value: 'You can now switch your color to cyan and then perform a dash attack
+        with the Special Attack Key, [ColorKey]. While dashing, no enemy will be
+        able to hurt you! To see and change how you switch colors, pause with ESC
+        and check out the Controls menu. '
       objectReference: {fileID: 0}
     - target: {fileID: -8609675735367008769, guid: 4032fe5a5b78ce54d89f31b7fd6726c3, type: 3}
       propertyPath: _textOptions.Array.data[1]

@@ -42385,6 +42385,10 @@ PrefabInstance:
       propertyPath: m_PlayOnAwake
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4388688463788596698, guid: a6bbbc7ac244ee04d8e7ae8141fb314c, type: 3}
+      propertyPath: OutputAudioMixerGroup
+      value: 
+      objectReference: {fileID: -6192952287113889313, guid: 56bba4ca5a039ad47b8ebe1cbfb142b4, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

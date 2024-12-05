@@ -175,7 +175,7 @@ public class MainMenu : PauseMenu {
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;
                 break;
             case 1: //WAD
-                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.WAD;
+                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.WASD;
                 break;
             default:
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;

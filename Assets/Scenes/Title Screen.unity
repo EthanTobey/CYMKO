@@ -8895,12 +8895,12 @@ MonoBehaviour:
   m_Placeholder: {fileID: 0}
   m_ItemText: {fileID: 5726320507731569611}
   m_ItemImage: {fileID: 0}
-  m_Value: 1
+  m_Value: 0
   m_Options:
     m_Options:
-    - m_Text: WAD
-      m_Image: {fileID: 0}
     - m_Text: Arrow Keys
+      m_Image: {fileID: 0}
+    - m_Text: WASD
       m_Image: {fileID: 0}
   m_OnValueChanged:
     m_PersistentCalls:

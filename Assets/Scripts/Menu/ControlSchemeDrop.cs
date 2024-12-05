@@ -16,15 +16,17 @@ public class ControlSchemeDrop : MonoBehaviour
         GameObject player = GameObject.Find("Player");
         if(player != null)
             playerController = GameObject.Find("Player").GetComponent<PlayerController>();
+
+        dropdown.value = (int)moveStats.ControlScheme; //the initial playerprefs read done via main menu
     }
 
-    public void OnDropdownValueChanged(int val){
+    public void OnDropdownValueChanged(int val) {
         switch (val){
             case 0: //Arrow keys
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;
                 break;
-            case 1: //WAD
-                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.WAD;
+            case 1: //WASD
+                moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.WASD;
                 break;
             default:
                 moveStats.ControlScheme = ScriptableMoveStats.controlSchemes.ArrowKeys;

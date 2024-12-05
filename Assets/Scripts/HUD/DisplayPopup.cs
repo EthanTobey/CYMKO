@@ -62,8 +62,8 @@ public class DisplayPopup : MonoBehaviour {
     }
 
     private void OnTriggerExit2D(Collider2D collision) {
-        if(_popup != null && gameObject.activeSelf) {
-            StartCoroutine(ClosePopup());
+        if(_popup != null) {
+            this?.StartCoroutine(ClosePopup());
             _closing = true;
         }
     }

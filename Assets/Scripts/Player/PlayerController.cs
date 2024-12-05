@@ -70,7 +70,7 @@ public class PlayerController : MonoBehaviour, IPlayerController
                 HorzAxis = "HorizontalArrows";
                 LookAxis = "VerticalArrows";
                 break;
-            case ScriptableMoveStats.controlSchemes.WAD:
+            case ScriptableMoveStats.controlSchemes.WASD:
                 HorzAxis = "HorizontalAD";
                 LookAxis = "VerticalWS";
                 break;

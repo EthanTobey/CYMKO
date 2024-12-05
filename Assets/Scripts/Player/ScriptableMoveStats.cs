@@ -23,7 +23,7 @@ public class ScriptableMoveStats : ScriptableObject {
     public float HorizontalDeadZoneThreshold = 0.1f;
 
     [Tooltip("Primary movement controls, the option not chosen will be the aim controls")]
-    public enum controlSchemes { ArrowKeys, WAD };
+    public enum controlSchemes { ArrowKeys, WASD };
     public controlSchemes ControlScheme = controlSchemes.ArrowKeys;
 
     [Tooltip("Melee attack button")]

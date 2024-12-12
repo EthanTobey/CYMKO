@@ -6509,7 +6509,7 @@ PrefabInstance:
       objectReference: {fileID: 2014834127}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.84
+      value: 4.840753
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -7867,7 +7867,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 938637367388012375, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: sceneID
-      value: MagentaBossRoom
+      value: CyanBossRoom
       objectReference: {fileID: 0}
     - target: {fileID: 2154198101394737666, guid: c2f03deb8199c5448a092a2230cf75d4, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b

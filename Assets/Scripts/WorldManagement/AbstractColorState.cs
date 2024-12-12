@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.U2D.Animation;
 
 public abstract class AbstractColorState : MonoBehaviour { // abstract class for keeping track of color state
-    protected ColorStates currentColor;
+    public ColorStates currentColor;
     protected Rigidbody2D _rb;             //rigidbody component for movement
     protected CapsuleCollider2D _col;      //collider
 

@@ -17,7 +17,7 @@ public static class StaticGameState {
     // player stat trackers
     public static int playerHealth;
     public static int playerStamina;
-    public static int colorsUnlocked = 0;
+    public static int colorsUnlocked = 3;
 
 
     // BOSS TRACKERS

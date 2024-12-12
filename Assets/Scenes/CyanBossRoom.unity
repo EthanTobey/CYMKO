@@ -439,7 +439,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 24a2525c3d222784985b3c641b0cb44e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _bossNumber: 1
+  _bossNumber: 3
   _boss: {fileID: 1349436090}
   _hubPortal: {fileID: 1728518806}
 --- !u!1001 &859633885

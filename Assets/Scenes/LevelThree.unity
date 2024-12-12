@@ -130,6 +130,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 509738587}
     m_Modifications:
+    - target: {fileID: -4716033431592016729, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
+      propertyPath: currentColor
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 921148546470704984, guid: 31b1ed5c44538bb4e922a58242c2e55c, type: 3}
       propertyPath: m_labelHash
       value: 1.2079726e-29
@@ -5805,6 +5809,10 @@ PrefabInstance:
       propertyPath: patrolRightBound
       value: 
       objectReference: {fileID: 880282499}
+    - target: {fileID: 3064433400199336439, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
+      propertyPath: currentColor
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4960404521723506154, guid: 850ce55bab6143a4e91f1a29c10308b1, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -6509,7 +6517,7 @@ PrefabInstance:
       objectReference: {fileID: 2014834127}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.840753
+      value: 4.84
       objectReference: {fileID: 0}
     - target: {fileID: 8614998035683955407, guid: df304b382a0d1aa4ebd21b7b09abf28a, type: 3}
       propertyPath: m_LocalPosition.y
@@ -6605,6 +6613,10 @@ PrefabInstance:
       propertyPath: patrolRightBound
       value: 
       objectReference: {fileID: 458128409}
+    - target: {fileID: 749804929109549867, guid: 33aee998f398b9649904ed2d53aac284, type: 3}
+      propertyPath: currentColor
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 1444731740582356081, guid: 33aee998f398b9649904ed2d53aac284, type: 3}
       propertyPath: m_Name
       value: Projectile Enemy1
@@ -7663,6 +7675,14 @@ PrefabInstance:
       propertyPath: playerColor
       value: 
       objectReference: {fileID: 2014834128}
+    - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: _colorsToShow
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
+      propertyPath: _customColors
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3780113328841281556, guid: 8ac05164f4e4bb6449ac1db0a60271b8, type: 3}
       propertyPath: playerStart.x
       value: -2.5
@@ -8890,6 +8910,14 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: bb99da005bf0d7b478254d3daaaf6d11, type: 2}
+    - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: colorsUnlocked
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6291004355313236908, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
+      propertyPath: _independentColor
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6542753737071300800, guid: 0cca32d5bb714b74e868f7990a18437d, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -9271,8 +9299,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _level: 3
-  _backgrounds:
-  - {fileID: 21300000, guid: 96c6207bc07615a428b89f62b2e0ae01, type: 3}
+  _backgrounds: []
 --- !u!1 &2132514221
 GameObject:
   m_ObjectHideFlags: 0

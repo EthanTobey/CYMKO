@@ -1,51 +1,31 @@
-# CYMKO MVP1 Instructions and Notes
+# CYM-KO
 
-Opening the project:
-    Open Scenes/TestScene to see MVP 1 progress
-     - this scene is not a game level, just a progression 
-     from the sandbox with more essential game features included
+CYM-KO is an action-platformer with story elements, based on the premise of ink cartridges being stolen from a printer. The player has been ejected from their jungle-inspired poster world and must retrieve the cartridges to restore color to its rightful place. But this retrieval mission will not be easy—fearsome enemies lie in wait, and the player must use all their wits, along with gradually unlocking color abilities, to overcome every obstacle.
 
+## Features
+- **Innovative Color-Switching Mechanic** – Utilize different colors to unlock unique attack styles and immunities.
+- **Challenging Platforming Levels** – Navigate three distinct levels, each with unique enemies and hazards.
+- **Epic Boss Fights** – Battle four formidable bosses guarding the precious color cartridges.
+- **Customizable Controls** – Rebind keys to suit your playstyle, with movement required to be bound to either WASD or the arrow keys.
+- **Visually Stunning** – A celebration of ink-printing color theory brought to life through engaging gameplay and vibrant aesthetics.
 
-Gameplay Instructions:
-    Controls: 
-     - W        = Jump (twice to double jump)
-     - A        = Move Left
-     - D        = Move Right
-     - Space    = Jump (twice to double jump)
-     - LClick   = Melee Attack
-     - 1        = Change Color To Cyan
-     - 2        = Change Color To Yellow
-     - 3        = Change Color To Magenta
-     - LShift   = Use Color Ability
-     - ESC      = Pause Menu
+## Play Online or Download For Windows
+[This itch.io page](https://cwru-ecse390.itch.io/cymko-f2024-team-2) allows you to play online or dowload the game build for Winodws.
 
+## Default Controls
 
-Scene Description:
-     - The MVP1 sandbox scene demonstrates the current functionality
-       of the game. There are few assets currently integrated.
-     - The player is the blue stick figure
-     - The black stick figure is a melee enemy
-     - It should be noted that attack hitboxes are invisible and 
-       generous for the time being
-     - Two vertical red markers denote the edges of the enemy's
-       patrol range. If chasing the player, it can exit this area,
-       but otherwise will always stay within that zone.
-     - The white floor, red box, and blue box all represent collidable
-       surfaces the player can walk on.
+| Action                  | Default Key |
+|-------------------------|------------|
+| Movement               | Arrow Keys  |
+| Jump                   | Spacebar    |
+| Primary Fire (Melee)   | Q          |
+| Alternate Fire (Special Color Attacks) | E |
+| Switch Player Color (C, Y, M, K) | 1, 2, 3, Tab |
+| Fire Upward            | W / Up Arrow |
+| Lower Camera View      | S / Down Arrow |
 
-Gameplay Description:
-    The circle in the middle of the screen represents the current color.
-     - If it is Black, the player is in greyscale state and can only melee attack.
-     - If it is Cyan, the player is in Cyan color and can use the ranged attack by 
-       pressing Left Shift. The projectile should damage the enemy.
-     - If it is Yellow, the player is in Yellow color, and can use the dash in the 
-       direction they are currently moving. This dash does damage to the enemy.
-     - If it is Magenta, the player is in Magenta color, and can use the AOE attack 
-       in a circle around them. The bounds of this attack can be seen with a red wireframe
-       if gizmos are turned on. The AOE should damage the enemy.
-    
-    The enemy should die after taking enough damage from melee attacks or color abilities.
-
-    The white bar on the screen is the player's health bar. It should decrease when the player 
-    takes damage from the enemy attack. The enemy attack does not currenlty have a visible
-    animation, but can be triggerred by standing next to the enemy.
+## How to Play
+1. Traverse platforming levels, overcoming enemies and obstacles.
+2. Defeat bosses to collect missing color cartridges.
+3. Utilize color-switching abilities to adapt to different challenges.
+4. Restore color to your world and reclaim your rightful place!
